@@ -4,12 +4,14 @@
  * the body is read defensively as { error: { code, message, details } }.
  */
 export class ApiError extends Error {
-  constructor({ status, code, message, details }) {
+  constructor({ status, code, message, details, requestId }) {
     super(message || `Request failed with status ${status}`);
     this.name = "ApiError";
     this.status = status;
     this.code = code ?? null;
     this.details = details ?? null;
+    // The API's X-Request-Id for this call, to find it in the server log.
+    this.requestId = requestId ?? null;
   }
 
   get isUnauthorized() {
