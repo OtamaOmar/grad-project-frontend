@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+import { THEME_KEY as STORAGE_KEY } from "./storage";
 import { ThemeContext } from "./ThemeContext";
 
-const STORAGE_KEY = "theme";
 const THEMES = ["light", "dark", "system"];
 const darkQuery = () => window.matchMedia("(prefers-color-scheme: dark)");
 
