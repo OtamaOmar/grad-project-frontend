@@ -11,7 +11,7 @@ import { cn } from "@/utils/cn";
 export default function ProfilePage() {
   const { t, i18n } = useTranslation(["profile", "common"]);
   const { user, signOut, refresh } = useAuth();
-  const { theme, setTheme } = useTheme();
+  const { theme, resolvedTheme, setTheme } = useTheme();
   const toast = useToast();
 
   const currentLang = i18n.resolvedLanguage || "en";
@@ -92,7 +92,8 @@ export default function ProfilePage() {
         full_name: fullName.trim() || user?.displayName,
         phone: phone.trim(),
         preferred_language: currentLang,
-        preferred_theme: theme,
+        // The API stores light or dark; "system" is saved as what it shows now.
+        preferred_theme: resolvedTheme,
       });
       setFullNameDraft(null);
       setPhoneDraft(null);
