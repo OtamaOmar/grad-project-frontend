@@ -10,8 +10,9 @@ export function toSessionUser(apiUser) {
     staffCode: apiUser.staff_code ?? null,
     phone: apiUser.phone ?? null,
     officeHours: apiUser.office_hours ?? null,
-    preferredLanguage: apiUser.preferred_language ?? "en",
-    preferredTheme: apiUser.preferred_theme ?? "light",
+    // Null when the account has never saved one: nothing to apply then.
+    preferredLanguage: apiUser.preferred_language ?? null,
+    preferredTheme: apiUser.preferred_theme ?? null,
     onboarded: Boolean(apiUser.onboarded_at),
   };
 }
