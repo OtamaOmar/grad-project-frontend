@@ -1,5 +1,6 @@
 import { env } from "@/config/env";
 import { ApiError } from "./ApiError";
+import { logger } from "./logger";
 
 /**
  * Single HTTP entry point. Pages never call fetch directly: they call a function in
@@ -55,6 +56,7 @@ async function networkRequest(method, path, { query, body, signal } = {}) {
     });
   } catch (error) {
     if (error.name === "AbortError") throw error;
+    logger.warn("api", `${method} ${path} could not reach the API`, { status: 0 });
     throw new ApiError({ status: 0, code: "NETWORK_ERROR", message: error.message });
   }
 
@@ -62,7 +64,15 @@ async function networkRequest(method, path, { query, body, signal } = {}) {
   if (!response.ok) {
     const envelope = data?.error ?? data ?? {};
     const { details, message } = fieldIssues(envelope);
-    throw new ApiError({ status: response.status, code: envelope.code, message, details });
+    const requestId = response.headers.get("x-request-id") ?? undefined;
+    // 4xx answers are the user's own (wrong input, signed out); 5xx are ours to look at.
+    if (response.status >= 500) {
+      logger.error("api", `${method} ${path} → ${response.status} ${envelope.code ?? ""}`.trim(), {
+        status: response.status,
+        requestId,
+      });
+    }
+    throw new ApiError({ status: response.status, code: envelope.code, message, details, requestId });
   }
   return data;
 }

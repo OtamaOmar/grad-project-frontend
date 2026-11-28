@@ -1,5 +1,7 @@
+import { useEffect } from "react";
 import { useRouteError } from "react-router";
 import { errorKindOf } from "@/components/ui";
+import { logger } from "@/services/logger";
 import { StatusPage } from "./StatusPage";
 
 /**
@@ -8,7 +10,11 @@ import { StatusPage } from "./StatusPage";
  */
 export function RouteErrorBoundary() {
   const error = useRouteError();
-  if (import.meta.env.DEV) console.error(error);
+  const kind = errorKindOf(error);
+  useEffect(() => {
+    // API failures were already reported by http.js; a crash is a bug in a page.
+    if (kind === "crash") logger.error("crash", error?.message ?? String(error), { stack: error?.stack });
+  }, [error, kind]);
 
-  return <StatusPage kind={errorKindOf(error)} standalone />;
+  return <StatusPage kind={kind} standalone />;
 }
