@@ -1,8 +1,9 @@
-import { NavLink } from "react-router";
+import { NavLink, useMatch, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import * as m from "motion/react-m";
 import { Icon } from "@/components/ui";
 import { SPRING } from "@/motion/tokens";
+import { PATHS } from "@/routes/paths";
 import { cn } from "@/utils/cn";
 
 /**
@@ -11,6 +12,18 @@ import { cn } from "@/utils/cn";
  */
 export function RoleNav({ items, variant = "tabs", onNavigate }) {
   const { t } = useTranslation("nav");
+  const [query] = useSearchParams();
+  const match = useMatch(PATHS.coordinator.forecastRunDetails);
+
+  function destination(item) {
+    if (!item.forecastContext) return item.to;
+    const params = new URLSearchParams();
+    const termId = query.get("termId");
+    const runId = match?.params.runId ?? query.get("runId");
+    if (termId) params.set("termId", termId);
+    if (runId && item.forecastContext === "run") params.set("runId", runId);
+    return { pathname: item.to, search: params.toString() };
+  }
 
   if (variant === "list") {
     return (
@@ -19,7 +32,7 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
           {items.map((item) => (
             <li key={item.to}>
               <NavLink
-                to={item.to}
+                to={destination(item)}
                 end={item.end}
                 onClick={onNavigate}
                 className={({ isActive }) =>
@@ -47,7 +60,7 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
         {items.map((item) => (
           <li key={item.to}>
             <NavLink
-              to={item.to}
+              to={destination(item)}
               end={item.end}
               className={({ isActive }) =>
                 cn(

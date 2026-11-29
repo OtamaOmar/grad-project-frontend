@@ -1,12 +1,5 @@
-import { PagePlaceholder } from "@/components/common/PagePlaceholder";
+import ForecastMatrix from "./ForecastMatrix";
 
 export default function SectionCalculationPage() {
-  return (
-    <PagePlaceholder
-      titleKey="coordinator.sections"
-      owner="Abdelrahman"
-      branch="feature/forecast-visualization-ui"
-      design="Coordinator_Pages/section_calculation"
-    />
-  );
+  return <ForecastMatrix sections />;
 }
