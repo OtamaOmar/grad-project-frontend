@@ -1,7 +1,7 @@
 import { CLASS_SIZES, courseComponents, courses } from "../courses";
 import { forecastEvidence, forecastRuns, offeringForecasts } from "../forecasts";
 import { students } from "../people";
-import { BYLAW } from "../reference";
+import { mockForecastAggregate } from "../forecastAggregate";
 
 /**
  * Mock forecast engine for POST /forecast-runs. Deterministic like the real one
@@ -53,47 +53,7 @@ function generateRows(targetTermId, cutoffTermId) {
   const random = prng(targetTermId * 1000 + cutoffTermId);
   return courses
     .filter((course) => course.credits > 0)
-    .map((course) => {
-      const isOld = course.bylaw_id === BYLAW.OLD;
-      const method = isOld && course.id % 3 !== 0 ? "rates" : "simple_count";
-      const headcount = Math.round((isOld ? 8 + random() * 62 : 3 + random() * 38) * 100) / 100;
-      const unresolved = random() < 0.3 ? 1 + Math.floor(random() * 3) : 0;
-      const nullCap = !isOld && random() < 0.35 ? 1 + Math.floor(random() * 4) : 0;
-      const firstYear = isOld && random() < 0.25 ? 1 + Math.floor(random() * 3) : 0;
-      const capFlag = course.counts_toward_registration_cap === null ? 2 : 0;
-
-      const lines = Math.max(1, Math.round(headcount * 1.4));
-      const rules = method === "rates" ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 5];
-      let remaining = lines;
-      const byRule = rules
-        .map((ruleNumber, i) => {
-          const count =
-            i === rules.length - 1 ? remaining : Math.floor(remaining * (0.25 + random() * 0.35));
-          remaining -= count;
-          const trimmed = count > 3 && random() < 0.3 ? 1 : 0;
-          return { rule_number: ruleNumber, line_count: count, trimmed_by_cap_count: trimmed };
-        })
-        .filter((entry) => entry.line_count > 0);
-      const reasons = [];
-      if (unresolved) {
-        const senior = Math.ceil(unresolved / 2);
-        reasons.push({ unresolved_reason: "senior_standing_unscored", line_count: senior });
-        if (unresolved > senior) {
-          reasons.push({
-            unresolved_reason: "repeat_intention_unknown",
-            line_count: unresolved - senior,
-          });
-        }
-      }
-
-      return {
-        course_id: course.id,
-        method,
-        headcount,
-        counts: [unresolved, nullCap, firstYear, capFlag],
-        evidence: { by_rule: byRule, unresolved_reasons: reasons },
-      };
-    });
+    .map((course) => ({ course_id: course.id, ...mockForecastAggregate(course, random) }));
 }
 
 function rowsFromRun(sourceRunId) {
