@@ -90,9 +90,11 @@ export default function AdvisorDashboardPage() {
                           >
                             {row.full_name ?? row.university_id}
                           </Link>
-                          <bdi className="ms-2 text-xs text-on-surface-variant">
-                            {row.university_id}
-                          </bdi>
+                          {row.full_name && (
+                            <bdi className="ms-2 text-xs text-on-surface-variant">
+                              {row.university_id}
+                            </bdi>
+                          )}
                         </div>
                         <div className="flex flex-wrap gap-1.5">
                           <Badge tone="outline">{codeLabel(t, "bylaws", row.bylaw_code)}</Badge>
