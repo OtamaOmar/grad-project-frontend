@@ -3,17 +3,44 @@
     "breadcrumb": "Curriculum Workspace / Undergraduate Computer Science",
     "title": "Student Dashboard",
     "welcome": "Welcome back, {{name}}",
-    "subtitle": "Here is an overview of your academic progress, enrolled courses, and planning milestones.",
+    "subtitle": "Here is a snapshot of your official academic record. Planning sections are marked as demo data.",
     "activeTerm": "Term: {{term}}",
     "auditCycle": "Active Audit Cycle #{{cycle}}",
     "exportAudit": "Export Degree Audit"
   },
+  "terms": {
+    "fall": "Fall",
+    "spring": "Spring"
+  },
+  "bylaws": {
+    "bylaw_2025": "2025 CS Bylaw",
+    "old_cs": "Legacy CS Bylaw"
+  },
   "notificationBanner": {
     "title": "Degree Audit & Offering Forecast",
     "pendingReview": "Pending Review",
-    "description": "Fall 2026 forecast is in review by the Academic Curriculum Board.",
-    "updatedTime": "Updated 14 Oct 2025 · 09:15 UTC",
+    "description": "Forecasts, schedules, and audit details below are demonstration data, not official academic records.",
     "inspectQueue": "Inspect Queue"
+  },
+  "demoLabel": "Demo data",
+  "dataNotice": "Official identity and academic metrics come from your records. Planning, forecast, and timetable sections are mock data.",
+  "auditQueue": {
+    "demoDescription": "Planning and audit data are not supplied by the student academic records API.",
+    "demoNotice": "This page does not yet have a planning or audit API. The forecast and audit views are placeholders.",
+    "close": "Close",
+    "explore": "Explore Forecasts"
+  },
+  "schedule": {
+    "title": "Provisional Section Timetable Matrix",
+    "openSlot": "Open Slot",
+    "timeDay": "Time / Day",
+    "days": {
+      "sunday": "Sunday",
+      "monday": "Monday",
+      "tuesday": "Tuesday",
+      "wednesday": "Wednesday",
+      "thursday": "Thursday"
+    }
   },
   "summaryCards": {
     "gpa": {
@@ -31,25 +58,33 @@
       "hint": "Foundational & core credit allocation"
     },
     "courses": {
-      "label": "My Current Courses",
-      "count": "{{count}} Enrolled",
+      "label": "Unresolved Attempts",
+      "count": "{{count}} attempts",
       "credits": "{{count}} Credit Hours",
       "active": "Active this semester",
-      "hint": "Currently enrolled courses"
+      "hint": "Currently enrolled courses",
+      "pending": "Attempts awaiting final grades"
     },
     "standing": {
       "label": "Academic Standing",
+      "levels": {
+        "freshman": "Freshman",
+        "sophomore": "Sophomore",
+        "junior": "Junior",
+        "senior": "Senior"
+      },
       "good": "Good Standing",
       "activeRegular": "Active Regular",
       "probation": "Academic Warning",
       "notScored": "Not yet scored",
+      "minimumCredits": "Standing begins at {{min}} credits passed",
       "bylawCompliance": "In Full Bylaw Compliance",
       "hint": "Official standing verification"
     }
   },
   "currentCourses": {
-    "title": "My Current Courses",
-    "subtitle": "Active courses you are currently attending this term",
+    "title": "Attempts Awaiting Grades",
+    "subtitle": "Academic attempts without final grades",
     "viewAll": "View All Courses",
     "code": "Course Code",
     "courseTitle": "Course Title",
@@ -59,11 +94,14 @@
     "status": "Status",
     "enrolled": "Enrolled",
     "inProgress": "In Progress",
-    "empty": "You have no active course enrollments recorded for this term."
+    "empty": "You have no unresolved course attempts.",
+    "pendingGrade": "Grade pending"
   },
   "academicProgress": {
     "title": "Academic Progress",
-    "subtitle": "Completed vs. mandated component distribution across degree domains",
+    "subtitle": "Illustrative breakdown only; this data is not returned by the academic-record API.",
+    "source": "Official metrics from your academic record.",
+    "domainUnavailable": "Demo breakdown unavailable.",
     "viewAcademicData": "View Academic Data",
     "totalPace": "Total Pace",
     "completed": "Completed",
@@ -79,7 +117,7 @@
   },
   "expectedOfferings": {
     "title": "Expected Offerings",
-    "subtitle": "Automated registration forecast strictly computed per 2025 bylaw prerequisite satisfaction chains.",
+    "subtitle": "Demonstration forecast only; it is not computed from official student records.",
     "exploreOfferings": "Explore Expected Offerings",
     "recommended": "{{count}} Courses Recommended",
     "filterCohort": "Filter cohort:",
@@ -89,10 +127,19 @@
     "structure": "Structure",
     "prerequisites": "Prerequisite Satisfaction",
     "status": "Forecast Status",
+    "standardCohort": "Standard",
+    "honorsCohort": "Honors",
     "actions": "Action",
     "eligible": "Eligible & Projected",
+    "eligibility": {
+      "eligible": "Eligible",
+      "unresolved": "Awaiting grades",
+      "not_eligible": "Not eligible"
+    },
+    "sectionSlots": "Section slots",
     "details": "Offering Details",
     "empty": "No projected offerings calculated for the upcoming term.",
+    "notAuthoritative": "Demonstration only; not an official course forecast.",
     "footnote1": "* Mandatory core prerequisite for Junior-level software tracks.",
     "footnote2": "** Counts towards 32-credit Basic Science mandate.",
     "engineVersion": "Engine Ver: v4.8.1-Bylaw2025"
@@ -114,6 +161,7 @@
   "alerts": {
     "title": "Academic Alerts & Advising",
     "advisorPin": "Academic Advisory Pin:",
+    "advisorUnavailable": "Not available",
     "advisorName": "{{advisor}}",
     "viewAllNotifications": "View All Notifications"
   },

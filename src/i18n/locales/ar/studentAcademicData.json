@@ -2,11 +2,20 @@
   "breadcrumb": "السجل الأكاديمي / دفعة المرحلة الجامعية",
   "title": "بياناتي الأكاديمية",
   "academicYear": "العام الأكاديمي {{year}}",
+  "terms": {
+    "fall": "الخريف",
+    "spring": "الربيع"
+  },
   "exportAudit": "تصدير السجل الأكاديمي",
   "studentInfo": {
     "studentId": "الرقم الجامعي: {{id}}",
     "degreeCandidate": "مرشح للحصول على الدرجة العلمية",
     "activeRegular": "طالب منتظم نشط",
+    "program": "البرنامج",
+    "bylaws": {
+      "bylaw_2025": "لائحة علوم الحاسب 2025",
+      "old_cs": "لائحة علوم الحاسب السابقة"
+    },
     "department": "القسم",
     "bylaw": "اللائحة",
     "cohort": "الدفعة",
@@ -18,9 +27,15 @@
     "goodStanding": "وضع أكاديمي جيد",
     "academicStanding": "الوضع الأكاديمي",
     "notYetScored": "لم يتم التقييم بعد",
+    "levels": {
+      "freshman": "السنة الأولى",
+      "sophomore": "السنة الثانية",
+      "junior": "السنة الثالثة",
+      "senior": "السنة الرابعة"
+    },
+    "minimumCredits": "الحد الأدنى للساعات المجتازة: {{min}}",
     "requiresGraded": "يتطلب ≥ 12 ساعة معتمدة مقدرة",
     "cumulativeGpa": "المعدل التراكمي",
-    "termEvaluation": "تقييم الفصل",
     "degreeCreditCompletion": "إنجاز الساعات المعتمدة للدرجة",
     "creditsCount": "{{passed}} من أصل {{total}} ساعة معتمدة",
     "coreBreakdown": "المتطلبات الأساسية: {{passed}}/{{total}} س.م.",
@@ -28,8 +43,10 @@
     "completedPercent": "تم إنجاز {{percent}}%"
   },
   "currentCourses": {
-    "title": "المقررات الحالية",
-    "enrollmentSummary": "{{count}} تسجيلات نشطة ({{credits}} ساعة معتمدة مسجلة)",
+    "title": "محاولات غير محسومة",
+    "unresolvedSummary": "{{count}} محاولة بانتظار الدرجات ({{credits}} ساعة)",
+    "pendingGrade": "بانتظار الدرجة",
+    "empty": "لا توجد محاولات مقررات غير محسومة.",
     "courseCode": "رمز المقرر",
     "courseTitle": "اسم المقرر",
     "credits": "الساعات المعتمدة",
@@ -42,12 +59,13 @@
   "completedCourses": {
     "title": "المقررات المنجزة",
     "passedSummary": "{{count}} مقررات مجتازة ({{credits}} ساعات مكتسبة)",
+    "empty": "لا توجد مقررات مجتازة مسجلة.",
     "grade": "الدرجة",
     "passed": "ناجح"
   },
   "prerequisiteAlert": {
     "title": "تنبيه قواعد المتطلبات السابقة للقسم",
-    "description": "اجتياز CSCI 201 (بتقدير C أو أعلى) يستوفي المتطلبات السابقة لـ CSCI 310 (نظم التشغيل) و CSCI 321 (نظم قواعد البيانات) للمقررات المتوقعة في خريف 2025.",
+    "unavailableDescription": "لا تتوفر تنبيهات مباشرة للمتطلبات السابقة من سجلك الأكاديمي.",
     "viewDegreeTree": "عرض شجرة المقررات"
   }
 }

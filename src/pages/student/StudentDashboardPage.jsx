@@ -16,65 +16,6 @@ import { PATHS } from "@/routes/paths";
 import { studentApi } from "@/services/api/student/student";
 import { cn } from "@/utils/cn";
 
-// Fallback current courses matching active term records
-const DEFAULT_CURRENT_COURSES = [
-  {
-    course_id: 201,
-    code: "CSCI 201",
-    title: "Data Structures & Algorithms",
-    credits: 3,
-    termLabel: "Spring 2025",
-    section: "Sec 01",
-    status: "in_progress",
-  },
-  {
-    course_id: 112,
-    code: "MATH 112",
-    title: "Calculus II: Multivariable Foundations",
-    credits: 3,
-    termLabel: "Spring 2025",
-    section: "Sec 03",
-    status: "in_progress",
-  },
-  {
-    course_id: 220,
-    code: "CSCI 220",
-    title: "Discrete Mathematics for Computing",
-    credits: 3,
-    termLabel: "Spring 2025",
-    section: "Sec 02",
-    status: "in_progress",
-  },
-];
-
-// Fallback projected offerings matching the reference design and 2025 bylaw rules
-const DEFAULT_EXPECTED_COURSES = [
-  {
-    course_id: 207,
-    code: "CSCI 207",
-    title: "Data Structures & Algorithms II",
-    credits: "3.00",
-    structure: "3h Lec + 2h Tut + 2h Lab",
-    prereqText: "CSCI 102 Completed (Grade: A-)",
-    prereqMet: true,
-    status: "Eligible & Projected",
-    statusType: "success",
-    mandatory: true,
-  },
-  {
-    course_id: 201,
-    code: "MATH 201",
-    title: "Linear Algebra & Vector Analysis",
-    credits: "3.00",
-    structure: "3h Lec + 2h Tut",
-    prereqText: "MATH 102 Completed (Grade: B+)",
-    prereqMet: true,
-    status: "Eligible & Projected",
-    statusType: "success",
-    mandatory: true,
-  },
-];
-
 export default function StudentDashboardPage() {
   const { t } = useTranslation(["studentDashboard", "common"]);
   const navigate = useNavigate();
@@ -86,9 +27,7 @@ export default function StudentDashboardPage() {
   // Query 1: Primary dashboard summary and profile
   const {
     data: dashboardData,
-    isLoading: isDashLoading,
     isError: isDashError,
-    error: dashError,
     refetch: refetchDash,
   } = useQuery({
     queryKey: ["student", "dashboard"],
@@ -107,19 +46,19 @@ export default function StudentDashboardPage() {
     queryFn: studentApi.academicData,
   });
 
-  const isLoading = isDashLoading || isAcadLoading;
-  const isError = isDashError && isAcadError;
-  const error = dashError || acadError;
+  const isLoading = isAcadLoading;
+  const isError = isAcadError;
+  const error = acadError;
 
   const handleRefetch = () => {
-    refetchDash();
+    if (isDashError) refetchDash();
     refetchAcad();
   };
 
-  // Student Profile Data
+  // Identity and official academic values come from the session and academic-data API.
   const profile = useMemo(() => {
-    const raw = dashboardData?.profile || academicData?.profile || {};
-    const fullName = raw.full_name || user?.full_name || "Zayd M. Mansoor";
+    const raw = academicData?.profile || {};
+    const fullName = user?.displayName || user?.username || "—";
     const initials =
       fullName
         .split(" ")
@@ -127,160 +66,123 @@ export default function StudentDashboardPage() {
         .slice(0, 2)
         .map((w) => w[0])
         .join("")
-        .toUpperCase() || "ZM";
+        .toUpperCase() || "NU";
 
     return {
       fullName,
       initials,
-      studentId: raw.university_id || "2025-0142",
-      cohort: raw.cohort_year || "2025",
-      bylaw: raw.bylaw_code || "2025 bylaw",
-      programName: raw.program_name || "B.Sc. Computer Science",
-      facultyName: raw.faculty_name || "Faculty of Engineering & Applied Sciences",
-      section: "ENROLL-SEC-A",
-      enrollmentStatus: raw.enrollment_status || "Active Regular",
-      advisorName: raw.advisor_name || "Dr. Mostafa",
+      studentId: raw.university_id || "—",
+      cohort: raw.cohort_year ?? "—",
+      bylaw: raw.bylaw_code
+        ? t(`bylaws.${raw.bylaw_code}`, { defaultValue: raw.bylaw_code })
+        : "—",
+      programName: raw.program_name || "—",
+      trackName: raw.track_name || null,
     };
-  }, [dashboardData?.profile, academicData?.profile, user?.full_name]);
+  }, [academicData?.profile, t, user?.displayName, user?.username]);
 
-  // Planning Term Context
+  // Planning and forecast metadata comes from the mock dashboard endpoint.
   const termContext = useMemo(() => {
-    const term = dashboardData?.planning_term || academicData?.planning_term || {};
+    const term = dashboardData?.planning_term || {};
+    const termName = [
+      term.term_type
+        ? t(`terms.${term.term_type}`, { defaultValue: term.term_type })
+        : null,
+      term.academic_year,
+    ]
+      .filter(Boolean)
+      .join(" ");
     return {
-      termName: term.name || "Fall 2025/2026",
-      academicYear: term.academic_year || "2025/2026",
-      auditCycle: 3,
-      updatedTime: "14 Oct 2025 · 09:15 UTC",
+      termName: termName || "—",
+      auditCycle: dashboardData?.planning_position?.ordinal ?? null,
     };
-  }, [dashboardData?.planning_term, academicData?.planning_term]);
+  }, [dashboardData, t]);
 
-  // Standing & GPA Metrics
+  // Do not recalculate academic metrics: the backend is their source of truth.
   const summaryMetrics = useMemo(() => {
-    const dSummary = dashboardData?.summary || {};
-    const aSummary = academicData?.summary || {};
-
-    const passed = dSummary.credits_passed ?? aSummary.credits_passed ?? 42;
-    const total = dSummary.graduation_credits ?? aSummary.graduation_credits ?? 138;
-    const remaining =
-      dSummary.credits_remaining ?? aSummary.credits_remaining ?? Math.max(0, total - passed);
-    const progressPct =
-      dSummary.progress_percent ??
-      aSummary.progress_percent ??
-      (total ? Math.round((passed / total) * 1000) / 10 : 30.4);
-
-    const cgpaVal = dSummary.cgpa ?? aSummary.cgpa;
-    const cgpa = cgpaVal ? Number(cgpaVal).toFixed(2) : "3.67";
-    const standing = dSummary.standing || aSummary.standing || "good_standing";
+    const summary = academicData?.summary || {};
+    const progress = summary.progress_percent == null ? null : Number(summary.progress_percent);
 
     return {
-      cgpa,
-      creditsPassed: passed,
-      graduationCredits: total,
-      creditsRemaining: remaining,
-      progressPercent: progressPct,
-      standing,
-      year1Passed: 32,
-      year2Passed: 10,
+      cgpa: summary.cgpa ?? "—",
+      creditsPassed: summary.credits_passed ?? "—",
+      graduationCredits: summary.graduation_credits ?? "—",
+      creditsRemaining: summary.credits_remaining ?? "—",
+      progressPercent: progress != null && Number.isFinite(progress) ? progress : null,
+      standing: summary.standing ?? null,
+      standingBand: summary.standing_band ?? null,
+      unresolvedCount: summary.unresolved_count ?? "—",
     };
-  }, [dashboardData?.summary, academicData?.summary]);
+  }, [academicData?.summary]);
+  const standingLabel = summaryMetrics.standing
+    ? t(`summaryCards.standing.levels.${summaryMetrics.standing}`, {
+        defaultValue: summaryMetrics.standing.replaceAll("_", " "),
+      })
+    : t("summaryCards.standing.notScored", { defaultValue: "Not yet scored" });
+  const progressValue = summaryMetrics.progressPercent ?? 0;
 
-  // Current In-Progress Courses
+  // This endpoint's in_progress list contains unresolved attempts, not active enrollments.
   const currentCourses = useMemo(() => {
-    if (academicData?.in_progress && academicData.in_progress.length > 0) {
-      return academicData.in_progress.map((item, idx) => {
-        const termName = item.term
-          ? `${item.term.term_type ? item.term.term_type.charAt(0).toUpperCase() + item.term.term_type.slice(1) : ""} ${item.term.academic_year || ""}`.trim()
-          : "Spring 2025";
-        return {
-          course_id: item.course_id || item.id || 200 + idx,
-          code: item.code || item.course_code || `CSCI ${200 + idx}`,
-          title: item.title || item.course_title || "Enrolled Course",
-          credits: item.credits ?? 3,
-          termLabel: termName || "Spring 2025",
-          section: item.section || `Sec 0${(idx % 3) + 1}`,
-          status: "in_progress",
-        };
-      });
-    }
-    return DEFAULT_CURRENT_COURSES;
-  }, [academicData]);
+    return (academicData?.in_progress ?? []).map((item) => {
+      const termType = item.term?.term_type;
+      const termLabel = [
+        termType
+          ? t(`terms.${termType}`, {
+              defaultValue: termType.charAt(0).toUpperCase() + termType.slice(1),
+            })
+          : null,
+        item.term?.academic_year,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return {
+        course_id: item.course_id,
+        code: item.code,
+        title: item.title,
+        credits: item.credits,
+        termLabel: termLabel || "—",
+      };
+    });
+  }, [academicData?.in_progress, t]);
 
-  const totalCurrentCredits = useMemo(
-    () => currentCourses.reduce((sum, c) => sum + (Number(c.credits) || 0), 0),
-    [currentCourses],
-  );
-
-  // Curriculum Domain Breakdown
+  // Domain breakdown and forecasts are demo data until a student planning API exists.
   const domainBreakdown = useMemo(() => {
-    const rawAreas = dashboardData?.credits_by_area || academicData?.credits_by_area;
-    if (Array.isArray(rawAreas) && rawAreas.length >= 3) {
-      return rawAreas.map((a) => ({
-        name: a.area_label || a.area || "Domain Requirement",
-        passed: a.credits_passed ?? 0,
-        required: a.required_credits ?? 40,
-        percent:
-          a.progress_percent ??
-          (a.required_credits ? Math.round((a.credits_passed / a.required_credits) * 100) : 40),
-      }));
-    }
+    return (dashboardData?.credits_by_area ?? []).map((area) => ({
+      name: area.area_label || area.area || "—",
+      passed: area.credits_passed ?? null,
+      required: area.required_credits ?? null,
+      percent: area.progress_percent == null ? null : Number(area.progress_percent),
+    }));
+  }, [dashboardData?.credits_by_area]);
 
-    return [
-      {
-        name: t("academicProgress.core", { defaultValue: "Core Computer Science" }),
-        passed: 18,
-        required: 64,
-        percent: 28.1,
-        colorClass: "bg-primary",
-      },
-      {
-        name: t("academicProgress.math", { defaultValue: "Mathematics & Basic Sci." }),
-        passed: 16,
-        required: 32,
-        percent: 50.0,
-        colorClass: "bg-[#3D4F8C]",
-      },
-      {
-        name: t("academicProgress.breadth", { defaultValue: "Institutional Breadth" }),
-        passed: 8,
-        required: 18,
-        percent: 44.4,
-        colorClass: "bg-secondary",
-      },
-    ];
-  }, [dashboardData?.credits_by_area, academicData?.credits_by_area, t]);
-
-  // Expected Course Offerings
+  // Expected offerings remain mock-only; never backfill them with a local fixture.
   const expectedOfferings = useMemo(() => {
-    if (dashboardData?.expected_this_term && dashboardData.expected_this_term.length > 0) {
-      return dashboardData.expected_this_term.map((item) => {
-        const prereqNote =
-          item.satisfied_requisites && item.satisfied_requisites.length > 0
-            ? `${item.satisfied_requisites[0].required_course_code || "Prerequisite"} Completed`
-            : "Prerequisite Chain Verified";
+    return (dashboardData?.expected_this_term ?? []).map((item) => {
+      const satisfied = item.satisfied_requisites?.[0];
+      const structure = [
+        item.lecture_hours != null ? `${item.lecture_hours}h Lec` : null,
+        item.tutorial_hours != null ? `${item.tutorial_hours}h Tut` : null,
+        item.lab_hours != null ? `${item.lab_hours}h Lab` : null,
+      ]
+        .filter(Boolean)
+        .join(" + ");
 
-        const tutHours = item.tutorial_hours ? ` + ${item.tutorial_hours}h Tut` : "";
-        const labHours = item.lab_hours ? ` + ${item.lab_hours}h Lab` : "";
-        const structure = `${item.lecture_hours || 3}h Lec${tutHours}${labHours}`;
-
-        return {
-          course_id: item.course_id,
-          code: item.code,
-          title: item.title,
-          credits: Number(item.credits || 3).toFixed(2),
-          structure,
-          prereqText: prereqNote,
-          prereqMet: true,
-          status: "Eligible & Projected",
-          statusType: "success",
-          mandatory: item.plan_status === "this_term",
-        };
-      });
-    }
-    return DEFAULT_EXPECTED_COURSES;
+      return {
+        course_id: item.course_id,
+        code: item.code,
+        title: item.title,
+        credits: item.credits == null ? "—" : Number(item.credits).toFixed(2),
+        structure: structure || "—",
+        prereqText: satisfied?.required_course_code
+          ? `${satisfied.required_course_code} ${satisfied.letter || ""}`.trim()
+          : "—",
+        eligibility: item.eligibility,
+      };
+    });
   }, [dashboardData]);
 
   // Loading Skeleton State
-  if (isLoading && !dashboardData && !academicData) {
+  if (isLoading && !academicData) {
     return (
       <div className="flex flex-col gap-6 w-full" aria-busy="true">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-2">
@@ -364,13 +266,14 @@ export default function StudentDashboardPage() {
                 defaultValue: `Term: ${termContext.termName}`,
               })}
             </span>
-            <span className="text-outline-variant">·</span>
-            <span className="text-on-surface-variant text-body-xs">
-              {t("header.auditCycle", {
-                cycle: termContext.auditCycle,
-                defaultValue: `Active Audit Cycle #${termContext.auditCycle}`,
-              })}
-            </span>
+            {termContext.auditCycle != null && (
+              <>
+                <span className="text-outline-variant">·</span>
+                <span className="text-on-surface-variant text-body-xs">
+                  {t("header.auditCycle", { cycle: termContext.auditCycle })}
+                </span>
+              </>
+            )}
           </div>
           <Button
             variant="primary"
@@ -381,6 +284,14 @@ export default function StudentDashboardPage() {
             <span>{t("header.exportAudit", { defaultValue: "Export Degree Audit" })}</span>
           </Button>
         </div>
+      </div>
+
+      <div
+        role="note"
+        className="flex items-start gap-3 rounded-xl border border-outline-variant bg-surface-container-low p-4 text-body-sm text-on-surface-variant"
+      >
+        <Icon name="info" size={18} className="mt-0.5 shrink-0 text-primary" />
+        <p>{t("dataNotice")}</p>
       </div>
 
       {/* 2. Notification Banner Strip */}
@@ -397,7 +308,7 @@ export default function StudentDashboardPage() {
                 })}
               </span>
               <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFF6E8] text-[#B54708]">
-                {t("notificationBanner.pendingReview", { defaultValue: "Pending Review" })}
+                {t("demoLabel", { defaultValue: "Demo data" })}
               </span>
             </div>
             <p className="text-body-sm text-on-surface-variant mt-0.5">
@@ -408,12 +319,7 @@ export default function StudentDashboardPage() {
           </div>
         </div>
 
-        <div className="flex items-center gap-3 self-end sm:self-auto shrink-0 text-right">
-          <span className="text-body-xs text-outline hidden md:inline">
-            {t("notificationBanner.updatedTime", {
-              defaultValue: `Updated ${termContext.updatedTime}`,
-            })}
-          </span>
+        <div className="flex items-center gap-3 self-end sm:self-auto shrink-0">
           <Button
             variant="ghost"
             size="sm"
@@ -448,7 +354,7 @@ export default function StudentDashboardPage() {
             </div>
             <p className="mt-1 text-body-xs text-[#067647] font-semibold flex items-center gap-1">
               <Icon name="verified" size={13} />
-              {t("summaryCards.gpa.honors", { defaultValue: "Good Academic Standing" })}
+              {standingLabel}
             </p>
           </div>
           <div className="mt-3 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-body-xs text-on-surface-variant">
@@ -481,35 +387,37 @@ export default function StudentDashboardPage() {
                   defaultValue: `/ ${summaryMetrics.graduationCredits} total credits`,
                 })}
               </span>
-              <span className="text-label-sm font-semibold text-primary ml-auto font-mono">
-                {summaryMetrics.progressPercent}%
+              <span className="text-label-sm font-semibold text-primary ms-auto font-mono">
+                {summaryMetrics.progressPercent == null
+                  ? "—"
+                  : `${summaryMetrics.progressPercent}%`}
               </span>
             </div>
             <div className="mt-2">
-              <ProgressBar value={summaryMetrics.progressPercent} className="h-2" />
+              <ProgressBar value={progressValue} className="h-2" />
             </div>
           </div>
           <div className="mt-3 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-body-xs text-on-surface-variant">
             <span>
-              {t("summaryCards.credits.completed", {
-                count: summaryMetrics.creditsPassed,
-                defaultValue: `${summaryMetrics.creditsPassed} cr completed`,
-              })}
+              {summaryMetrics.creditsPassed === "—"
+                ? "—"
+                : t("summaryCards.credits.completed", { count: summaryMetrics.creditsPassed })}
             </span>
             <span className="font-semibold text-on-surface">
-              {t("summaryCards.credits.remaining", {
-                count: summaryMetrics.creditsRemaining,
-                defaultValue: `${summaryMetrics.creditsRemaining} cr remaining`,
-              })}
+              {summaryMetrics.creditsRemaining === "—"
+                ? "—"
+                : t("summaryCards.credits.remaining", {
+                    count: summaryMetrics.creditsRemaining,
+                  })}
             </span>
           </div>
         </div>
 
-        {/* Current Enrolled Courses Card */}
+        {/* Unresolved attempts card */}
         <div className="bg-surface-container-lowest rounded-xl border border-outline-variant p-5 shadow-sm flex flex-col justify-between">
           <div className="flex items-start justify-between">
             <span className="text-label-sm font-semibold tracking-wider text-on-surface-variant uppercase">
-              {t("summaryCards.courses.label", { defaultValue: "My Current Courses" })}
+              {t("summaryCards.courses.label", { defaultValue: "Courses awaiting grades" })}
             </span>
             <span className="grid size-9 place-items-center rounded-lg bg-surface-container-low text-primary">
               <Icon name="menu_book" size={20} />
@@ -518,23 +426,16 @@ export default function StudentDashboardPage() {
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
               <span className="font-serif text-3xl font-semibold text-on-surface tabular-nums">
-                {currentCourses.length}
+                {summaryMetrics.unresolvedCount}
               </span>
               <span className="text-body-sm text-outline font-medium">
                 {t("summaryCards.courses.count", {
-                  count: currentCourses.length,
-                  defaultValue: "Enrolled",
-                })}
-              </span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EFF6FF] text-[#1D4ED8] ml-auto">
-                {t("summaryCards.courses.credits", {
-                  count: totalCurrentCredits,
-                  defaultValue: `${totalCurrentCredits} Credit Hours`,
+                  count: summaryMetrics.unresolvedCount,
                 })}
               </span>
             </div>
             <p className="mt-1 text-body-xs text-on-surface-variant">
-              {t("summaryCards.courses.active", { defaultValue: "Active this semester" })}
+              {t("summaryCards.courses.pending", { defaultValue: "Attempts with grades pending" })}
             </p>
           </div>
           <div className="mt-3 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-body-xs text-on-surface-variant">
@@ -542,8 +443,7 @@ export default function StudentDashboardPage() {
               {currentCourses
                 .map((c) => c.code)
                 .slice(0, 2)
-                .join(", ")}
-              ...
+                .join(", ") || "—"}
             </span>
             <button
               onClick={() => navigate(PATHS.student.myCourses)}
@@ -566,14 +466,16 @@ export default function StudentDashboardPage() {
           </div>
           <div className="mt-3">
             <div className="flex items-center gap-2">
-              <span className="inline-flex items-center px-2.5 py-1 rounded text-label-sm font-semibold bg-[#E7F6EF] text-[#067647]">
-                {t("summaryCards.standing.activeRegular", { defaultValue: "Active Regular" })}
+              <span className="inline-flex items-center px-2.5 py-1 rounded text-label-sm font-semibold bg-surface-container text-on-surface-variant">
+                {standingLabel}
               </span>
             </div>
             <p className="mt-2 text-body-xs text-on-surface-variant">
-              {t("summaryCards.standing.bylawCompliance", {
-                defaultValue: "In Full Bylaw Compliance",
-              })}
+              {summaryMetrics.standingBand
+                ? t("summaryCards.standing.minimumCredits", {
+                    min: summaryMetrics.standingBand.min_credits_passed,
+                  })
+                : t("summaryCards.standing.notScored", { defaultValue: "Not yet scored" })}
             </p>
           </div>
           <div className="mt-3 pt-3 border-t border-outline-variant/60 flex items-center justify-between text-body-xs text-on-surface-variant font-mono">
@@ -601,18 +503,21 @@ export default function StudentDashboardPage() {
                     <span className="font-serif text-xl font-semibold text-on-surface">
                       {profile.fullName}
                     </span>
-                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E7F6EF] text-[#067647]">
-                      {profile.enrollmentStatus}
+                    <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+                      {standingLabel}
                     </span>
                   </div>
                   <p className="text-body-xs text-on-surface-variant mt-0.5">
-                    {profile.programName} · {profile.facultyName}
+                    {profile.programName}
+                    {profile.trackName && ` · ${profile.trackName}`}
                   </p>
                 </div>
               </div>
-              <span className="text-label-sm text-outline font-mono self-start sm:self-auto bg-surface-container-low px-2 py-1 rounded border border-outline-variant/40">
-                {profile.section}
-              </span>
+              {profile.trackName && (
+                <span className="text-label-sm text-outline font-mono self-start sm:self-auto bg-surface-container-low px-2 py-1 rounded border border-outline-variant/40">
+                  {profile.trackName}
+                </span>
+              )}
             </div>
 
             {/* Academic Tokens Row */}
@@ -646,7 +551,7 @@ export default function StudentDashboardPage() {
                   {t("academicProfile.standing", { defaultValue: "Standing" })}
                 </span>
                 <span className="inline-block mt-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
-                  {profile.enrollmentStatus}
+                  {standingLabel}
                 </span>
               </div>
             </div>
@@ -658,7 +563,7 @@ export default function StudentDashboardPage() {
                   <span className="font-semibold text-label-md text-on-surface">
                     {t("academicProgress.title", { defaultValue: "Degree Progress (Credits)" })}
                   </span>
-                  <span className="text-body-xs text-on-surface-variant ml-2">
+                  <span className="text-body-xs text-on-surface-variant ms-2">
                     {t("summaryCards.credits.hint", {
                       defaultValue: "Foundational & Core Allocation",
                     })}
@@ -671,35 +576,25 @@ export default function StudentDashboardPage() {
                   <span className="text-body-sm text-outline">
                     / {summaryMetrics.graduationCredits} credits
                   </span>
-                  <span className="text-label-sm font-semibold text-primary ml-2 font-mono">
-                    {summaryMetrics.progressPercent}%
+                  <span className="text-label-sm font-semibold text-primary ms-2 font-mono">
+                    {summaryMetrics.progressPercent == null
+                      ? "—"
+                      : `${summaryMetrics.progressPercent}%`}
                   </span>
                 </div>
               </div>
 
               {/* Progress Bar Track */}
-              <div className="w-full bg-[#F0EEF0] h-3 rounded-full overflow-hidden flex">
+              <div className="w-full bg-surface-container h-3 rounded-full overflow-hidden flex">
                 <div
                   className="grow-x bg-[#3D4F8C] h-full rounded-full transition-all duration-500"
                   style={{
-                    width: `${Math.min(100, Math.max(0, summaryMetrics.progressPercent))}%`,
+                    width: `${Math.min(100, Math.max(0, progressValue))}%`,
                   }}
                 />
               </div>
 
               <div className="flex flex-wrap justify-between items-center text-body-xs text-on-surface-variant mt-2.5 pt-1 gap-2">
-                <span>
-                  {t("academicProgress.year1", { defaultValue: "Year 1 Foundation" })}:{" "}
-                  <strong className="text-on-surface font-semibold">
-                    {summaryMetrics.year1Passed} cr
-                  </strong>
-                </span>
-                <span>
-                  {t("academicProgress.year2", { defaultValue: "Year 2 Specialization" })}:{" "}
-                  <strong className="text-on-surface font-semibold">
-                    {summaryMetrics.year2Passed} cr
-                  </strong>
-                </span>
                 <span>
                   {t("academicProgress.remaining", { defaultValue: "Remaining Requirement" })}:{" "}
                   <strong className="text-on-surface font-semibold">
@@ -713,9 +608,9 @@ export default function StudentDashboardPage() {
           {/* Footer Milestone */}
           <div className="mt-6 pt-4 border-t border-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between text-body-xs text-outline gap-2">
             <span className="flex items-center gap-1.5 text-on-surface-variant">
-              <Icon name="check_circle" size={16} className="text-[#067647]" />
-              {t("academicProgress.milestonePassed", {
-                defaultValue: "Curriculum milestone check passed for Sophomore standing",
+              <Icon name="info" size={16} className="text-primary" />
+              {t("academicProgress.source", {
+                defaultValue: "Official academic metrics from your academic record.",
               })}
             </span>
             <button
@@ -738,6 +633,9 @@ export default function StudentDashboardPage() {
                     defaultValue: "Curriculum Domain Breakdown",
                   })}
                 </span>
+                <span className="ms-2 rounded bg-surface-container px-2 py-0.5 text-[11px] font-semibold text-on-surface-variant">
+                  {t("demoLabel", { defaultValue: "Demo data" })}
+                </span>
                 <p className="text-body-xs text-on-surface-variant mt-0.5">
                   {t("academicProgress.subtitle", {
                     defaultValue: "Completed vs. Mandated Component Distribution",
@@ -756,7 +654,7 @@ export default function StudentDashboardPage() {
                 <div className="relative size-24">
                   <svg className="size-full transform -rotate-90" viewBox="0 0 36 36">
                     <path
-                      className="text-[#F0EEF0]"
+                      className="text-surface-container"
                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       fill="none"
                       stroke="currentColor"
@@ -767,7 +665,7 @@ export default function StudentDashboardPage() {
                       d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                       fill="none"
                       stroke="currentColor"
-                      strokeDasharray={`${summaryMetrics.progressPercent}, 100`}
+                      strokeDasharray={`${progressValue}, 100`}
                       strokeLinecap="round"
                       strokeWidth="3.8"
                     />
@@ -788,21 +686,29 @@ export default function StudentDashboardPage() {
 
               {/* Detail Domain Metric Bars */}
               <div className="sm:col-span-2 space-y-3">
-                {domainBreakdown.map((domain, i) => (
+                {domainBreakdown.length === 0 ? (
+                  <EmptyState
+                    title={t("academicProgress.domainUnavailable", {
+                      defaultValue: "Demo breakdown unavailable.",
+                    })}
+                  />
+                ) : domainBreakdown.map((domain, i) => (
                   <div key={i}>
                     <div className="flex justify-between text-body-xs mb-1">
                       <span className="text-on-surface-variant font-medium">{domain.name}</span>
                       <span className="font-mono text-on-surface font-semibold">
-                        {domain.passed} / {domain.required} cr
+                        {domain.passed ?? "—"} / {domain.required ?? "—"} cr
                       </span>
                     </div>
-                    <div className="w-full bg-[#F0EEF0] h-2 rounded-full overflow-hidden">
+                    <div className="w-full bg-surface-container h-2 rounded-full overflow-hidden">
                       <div
                         className={cn(
                           "grow-x h-full rounded-full transition-all duration-500",
                           domain.colorClass || "bg-primary",
                         )}
-                        style={{ width: `${Math.min(100, Math.max(0, domain.percent))}%` }}
+                        style={{
+                          width: `${Math.min(100, Math.max(0, domain.percent ?? 0))}%`,
+                        }}
                       />
                     </div>
                   </div>
@@ -818,13 +724,15 @@ export default function StudentDashboardPage() {
               <span className="text-on-surface-variant font-medium">
                 {t("alerts.advisorPin", { defaultValue: "Academic Advisory:" })}
               </span>
-              <span className="font-semibold text-primary">{profile.advisorName}</span>
+              <span className="font-semibold text-primary">
+                {t("alerts.advisorUnavailable", { defaultValue: "Not available" })}
+              </span>
             </div>
             <button
               onClick={() => navigate(PATHS.help)}
               className="text-primary hover:underline font-semibold"
             >
-              Contact →
+              {t("alerts.contact", { defaultValue: "Contact" })}
             </button>
           </div>
         </div>
@@ -836,15 +744,17 @@ export default function StudentDashboardPage() {
           <div>
             <div className="flex items-center gap-2">
               <h2 className="font-serif text-xl font-semibold text-on-surface">
-                {t("currentCourses.title", { defaultValue: "My Current Courses" })}
+                {t("currentCourses.title", { defaultValue: "Attempts awaiting grades" })}
               </h2>
               <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container-high text-primary">
-                {currentCourses.length} {t("currentCourses.enrolled", { defaultValue: "Enrolled" })}
+                {summaryMetrics.unresolvedCount}
+                {" "}
+                {t("currentCourses.pending", { defaultValue: "Pending" })}
               </span>
             </div>
             <p className="text-body-sm text-on-surface-variant mt-0.5">
               {t("currentCourses.subtitle", {
-                defaultValue: "Active courses you are currently attending this term",
+                defaultValue: "Course attempts recorded without a final grade.",
               })}
             </p>
           </div>
@@ -862,14 +772,14 @@ export default function StudentDashboardPage() {
         {currentCourses.length === 0 ? (
           <EmptyState
             title={t("currentCourses.empty", {
-              defaultValue: "You have no active course enrollments recorded for this term.",
+              defaultValue: "No unresolved course attempts.",
             })}
           />
         ) : (
           <div className="overflow-x-auto mt-4">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full text-start border-collapse">
               <thead>
-                <tr className="bg-[#F0EEF0] border-b border-outline-variant text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
+                <tr className="bg-surface-container border-b border-outline-variant text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                   <th className="py-2.5 px-3">
                     {t("currentCourses.code", { defaultValue: "Course Code" })}
                   </th>
@@ -883,12 +793,11 @@ export default function StudentDashboardPage() {
                     {t("currentCourses.term", { defaultValue: "Term" })}
                   </th>
                   <th className="py-2.5 px-3">
-                    {t("currentCourses.section", { defaultValue: "Section" })}
-                  </th>
-                  <th className="py-2.5 px-3">
                     {t("currentCourses.status", { defaultValue: "Status" })}
                   </th>
-                  <th className="py-2.5 px-3 text-right">Action</th>
+                  <th className="py-2.5 px-3 text-end">
+                    {t("currentCourses.action", { defaultValue: "Action" })}
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant text-body-sm">
@@ -901,25 +810,19 @@ export default function StudentDashboardPage() {
                       <span className="flex items-center gap-1">{c.code}</span>
                     </td>
                     <td className="py-3 px-3 font-semibold text-on-surface">{c.title}</td>
-                    <td className="py-3 px-3 font-mono">{c.credits}.0</td>
+                    <td className="py-3 px-3 font-mono">{c.credits ?? "—"}</td>
                     <td className="py-3 px-3 text-on-surface-variant">{c.termLabel}</td>
                     <td className="py-3 px-3">
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-body-xs font-mono bg-surface-container text-on-surface border border-outline-variant/50">
-                        {c.section}
+                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+                        {t("currentCourses.pendingGrade", { defaultValue: "Grade pending" })}
                       </span>
                     </td>
-                    <td className="py-3 px-3">
-                      <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#EFF6FF] text-[#1D4ED8]">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#1D4ED8]" />
-                        {t("currentCourses.inProgress", { defaultValue: "In Progress" })}
-                      </span>
-                    </td>
-                    <td className="py-3 px-3 text-right">
+                    <td className="py-3 px-3 text-end">
                       <button
                         onClick={() => navigate(PATHS.student.myCourses)}
                         className="px-2.5 py-1 bg-surface-container-lowest border border-outline-variant rounded hover:bg-surface-container text-label-sm text-primary transition-colors"
                       >
-                        Details
+                        {t("currentCourses.details", { defaultValue: "Details" })}
                       </button>
                     </td>
                   </tr>
@@ -939,16 +842,12 @@ export default function StudentDashboardPage() {
                 {t("expectedOfferings.title", { defaultValue: "Expected Offerings" })}
               </h2>
               <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E7F6EF] text-[#067647]">
-                {t("expectedOfferings.recommended", {
-                  count: expectedOfferings.length,
-                  defaultValue: `${expectedOfferings.length} Courses Recommended`,
-                })}
+                {t("demoLabel", { defaultValue: "Demo data" })}
               </span>
             </div>
             <p className="text-body-sm text-on-surface-variant mt-0.5">
               {t("expectedOfferings.subtitle", {
-                defaultValue:
-                  "Automated registration forecast strictly computed per 2025 bylaw prerequisite satisfaction chains.",
+                defaultValue: "Course forecasts are mock data and are not authoritative.",
               })}
             </p>
           </div>
@@ -963,8 +862,8 @@ export default function StudentDashboardPage() {
                 onChange={(e) => setSelectedCohort(e.target.value)}
                 className="h-8 px-2 bg-surface-container-lowest border border-outline-variant rounded text-label-sm text-on-surface focus:outline-none focus:border-primary"
               >
-                <option value="standard">Cohort 2025 (Standard Path)</option>
-                <option value="honors">Accelerated Honors Track</option>
+                <option value="standard">{t("expectedOfferings.standardCohort")}</option>
+                <option value="honors">{t("expectedOfferings.honorsCohort")}</option>
               </select>
             </div>
             <Button
@@ -983,9 +882,9 @@ export default function StudentDashboardPage() {
 
         {/* Expected Offerings Table */}
         <div className="overflow-x-auto mt-4">
-          <table className="w-full text-left border-collapse">
+          <table className="w-full text-start border-collapse">
             <thead>
-              <tr className="bg-[#F0EEF0] border-b border-outline-variant text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
+              <tr className="bg-surface-container border-b border-outline-variant text-[11px] font-semibold uppercase tracking-wider text-on-surface-variant">
                 <th className="py-2.5 px-3">
                   {t("expectedOfferings.code", { defaultValue: "Course Code" })}
                 </th>
@@ -1006,13 +905,13 @@ export default function StudentDashboardPage() {
                 <th className="py-2.5 px-3">
                   {t("expectedOfferings.status", { defaultValue: "Status" })}
                 </th>
-                <th className="py-2.5 px-3 text-right">
+                <th className="py-2.5 px-3 text-end">
                   {t("expectedOfferings.actions", { defaultValue: "Actions" })}
                 </th>
               </tr>
             </thead>
             <tbody className="divide-y divide-outline-variant text-body-sm">
-              {expectedOfferings.map((offering) => (
+              {expectedOfferings.length ? expectedOfferings.map((offering) => (
                 <tr
                   key={offering.course_id}
                   className="hover:bg-surface-container-low transition-colors"
@@ -1020,7 +919,7 @@ export default function StudentDashboardPage() {
                   <td className="py-3 px-3 font-semibold text-primary font-mono">
                     <button
                       onClick={() => navigate(`/student/expected-offerings/${offering.course_id}`)}
-                      className="hover:underline flex items-center gap-1 text-left"
+                      className="hover:underline flex items-center gap-1 text-start"
                     >
                       {offering.code}
                       <Icon name="open_in_new" size={13} className="text-outline" />
@@ -1036,47 +935,47 @@ export default function StudentDashboardPage() {
                   </td>
                   <td className="py-3 px-3">
                     <div className="flex items-center gap-1.5">
-                      <span className="size-1.5 rounded-full bg-[#067647]" />
                       <span className="text-on-surface">{offering.prereqText}</span>
                     </div>
                   </td>
                   <td className="py-3 px-3">
-                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-[#E7F6EF] text-[#067647]">
-                      <Icon name="check" size={13} />
-                      {t("expectedOfferings.eligible", { defaultValue: "Eligible & Projected" })}
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+                      {offering.eligibility
+                        ? t(`expectedOfferings.eligibility.${offering.eligibility}`, {
+                            defaultValue: offering.eligibility,
+                          })
+                        : "—"}
                     </span>
                   </td>
-                  <td className="py-3 px-3 text-right">
+                  <td className="py-3 px-3 text-end">
                     <button
                       onClick={() => navigate(PATHS.student.expectedOfferings)}
                       className="px-2.5 py-1 bg-surface-container-lowest border border-outline-variant rounded hover:bg-surface-container text-label-sm text-primary transition-colors font-semibold"
                     >
-                      Section Slots
+                      {t("expectedOfferings.sectionSlots", { defaultValue: "Section slots" })}
                     </button>
                   </td>
                 </tr>
-              ))}
+              )) : (
+                <tr>
+                  <td colSpan={7} className="py-4">
+                    <EmptyState
+                      title={t("expectedOfferings.empty", {
+                        defaultValue: "No demo offerings are available.",
+                      })}
+                    />
+                  </td>
+                </tr>
+              )}
             </tbody>
           </table>
         </div>
 
         {/* Table Footnotes */}
-        <div className="mt-4 pt-3 border-t border-outline-variant flex flex-wrap items-center justify-between text-body-xs text-on-surface-variant gap-2">
-          <div className="flex flex-wrap items-center gap-4">
-            <span>
-              {t("expectedOfferings.footnote1", {
-                defaultValue: "* Mandatory core prerequisite for Junior-level software tracks.",
-              })}
-            </span>
-            <span>
-              {t("expectedOfferings.footnote2", {
-                defaultValue: "** Counts towards 32-credit Basic Science mandate.",
-              })}
-            </span>
-          </div>
-          <div className="font-mono text-outline">
-            {t("expectedOfferings.engineVersion", { defaultValue: "Engine Ver: v4.8.1-Bylaw2025" })}
-          </div>
+        <div className="mt-4 pt-3 border-t border-outline-variant text-body-xs text-on-surface-variant">
+          {t("expectedOfferings.notAuthoritative", {
+            defaultValue: "Demonstration only; not an official course forecast.",
+          })}
         </div>
       </div>
 
@@ -1086,8 +985,11 @@ export default function StudentDashboardPage() {
           <div className="flex items-center gap-2">
             <Icon name="calendar_view_week" size={20} className="text-primary" />
             <h3 className="font-serif text-xl font-semibold text-on-surface">
-              Provisional Section Timetable Matrix
+              {t("schedule.title")}
             </h3>
+            <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+              {t("demoLabel")}
+            </span>
           </div>
           <div className="flex items-center gap-3 text-body-xs text-on-surface-variant flex-wrap">
             <span className="inline-flex items-center gap-1.5">
@@ -1098,29 +1000,29 @@ export default function StudentDashboardPage() {
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="size-2.5 rounded bg-surface-container border border-outline-variant" />{" "}
-              Open Slot
+              {t("schedule.openSlot")}
             </span>
           </div>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center text-body-xs pt-4 font-mono">
-          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-[#F0EEF0] rounded">
-            Time / Day
+          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-surface-container rounded">
+            {t("schedule.timeDay")}
           </div>
-          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-[#F0EEF0] rounded">
-            Sunday
+          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-surface-container rounded">
+            {t("schedule.days.sunday")}
           </div>
-          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-[#F0EEF0] rounded">
-            Monday
+          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-surface-container rounded">
+            {t("schedule.days.monday")}
           </div>
-          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-[#F0EEF0] rounded">
-            Tuesday
+          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-surface-container rounded">
+            {t("schedule.days.tuesday")}
           </div>
-          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-[#F0EEF0] rounded">
-            Wednesday
+          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-surface-container rounded">
+            {t("schedule.days.wednesday")}
           </div>
-          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-[#F0EEF0] rounded">
-            Thursday
+          <div className="p-2 font-semibold text-on-surface-variant uppercase bg-surface-container rounded">
+            {t("schedule.days.thursday")}
           </div>
 
           {/* Slot 08:30 - 10:00 */}
@@ -1130,14 +1032,14 @@ export default function StudentDashboardPage() {
           <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-outline flex items-center justify-center">
             --
           </div>
-          <div className="p-2 bg-surface-container-lowest rounded border-l-4 border-l-primary border border-outline-variant text-left">
+          <div className="p-2 bg-surface-container-lowest rounded border-s-4 border-s-primary border border-outline-variant text-start">
             <strong className="text-primary block font-mono">CSCI 207-L1</strong>
             <span className="text-[10px] text-on-surface-variant">Hall 301 · Dr. Tarek</span>
           </div>
           <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-outline flex items-center justify-center">
             --
           </div>
-          <div className="p-2 bg-surface-container-lowest rounded border-l-4 border-l-primary border border-outline-variant text-left">
+          <div className="p-2 bg-surface-container-lowest rounded border-s-4 border-s-primary border border-outline-variant text-start">
             <strong className="text-primary block font-mono">CSCI 207-L2</strong>
             <span className="text-[10px] text-on-surface-variant">Hall 301 · Dr. Tarek</span>
           </div>
@@ -1149,14 +1051,14 @@ export default function StudentDashboardPage() {
           <div className="p-2 bg-surface-container-low rounded border border-outline-variant flex items-center justify-center text-outline">
             10:15 - 11:45
           </div>
-          <div className="p-2 bg-surface-container-lowest rounded border-l-4 border-l-[#3D4F8C] border border-outline-variant text-left">
+          <div className="p-2 bg-surface-container-lowest rounded border-s-4 border-s-[#3D4F8C] border border-outline-variant text-start">
             <strong className="text-[#3D4F8C] block font-mono">MATH 201-L1</strong>
             <span className="text-[10px] text-on-surface-variant">Auditorium B · Dr. Noha</span>
           </div>
           <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-outline flex items-center justify-center">
             --
           </div>
-          <div className="p-2 bg-surface-container-lowest rounded border-l-4 border-l-[#3D4F8C] border border-outline-variant text-left">
+          <div className="p-2 bg-surface-container-lowest rounded border-s-4 border-s-[#3D4F8C] border border-outline-variant text-start">
             <strong className="text-[#3D4F8C] block font-mono">MATH 201-L2</strong>
             <span className="text-[10px] text-on-surface-variant">Auditorium B · Dr. Noha</span>
           </div>
@@ -1174,14 +1076,14 @@ export default function StudentDashboardPage() {
           <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-outline flex items-center justify-center">
             --
           </div>
-          <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-left">
+          <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-start">
             <strong className="text-on-surface block font-mono text-[11px]">CSCI 207-T01</strong>
             <span className="text-[10px] text-on-surface-variant">Lab 12 · Eng. Samar</span>
           </div>
           <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-outline flex items-center justify-center">
             --
           </div>
-          <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-left">
+          <div className="p-2 bg-surface-container-lowest rounded border border-outline-variant text-start">
             <strong className="text-on-surface block font-mono text-[11px]">MATH 201-T01</strong>
             <span className="text-[10px] text-on-surface-variant">Tut Room 4 · Eng. Hany</span>
           </div>
@@ -1322,48 +1224,24 @@ export default function StudentDashboardPage() {
         title={t("notificationBanner.title", {
           defaultValue: "Degree Audit & Offering Forecast Queue",
         })}
-        description="Active audit cycle metadata and automated prerequisite chain analysis."
+        description={t("auditQueue.demoDescription")}
         className="max-w-xl"
       >
         <div className="space-y-4 py-2">
           <div className="bg-surface-container-low rounded-xl p-4 border border-outline-variant space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-label-sm font-semibold text-on-surface">
-                Audit Engine Status
-              </span>
-              <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-[#FFF6E8] text-[#B54708]">
-                Cycle #3 Active
+                {t("demoLabel")}
               </span>
             </div>
             <p className="text-body-sm text-on-surface-variant">
-              Your degree audit is being processed alongside {termContext.termName} offerings. All
-              prerequisite chains for your 2025 cohort are evaluated against student historical
-              passing grades.
+              {t("auditQueue.demoNotice")}
             </p>
-          </div>
-
-          <div className="grid grid-cols-2 gap-3 text-body-sm">
-            <div className="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
-              <span className="block text-body-xs text-outline uppercase font-semibold">
-                Active Run ID
-              </span>
-              <span className="font-mono font-semibold text-on-surface mt-0.5 block">
-                RUN-2025-08-C3
-              </span>
-            </div>
-            <div className="p-3 rounded-lg border border-outline-variant bg-surface-container-lowest">
-              <span className="block text-body-xs text-outline uppercase font-semibold">
-                Last Processed
-              </span>
-              <span className="font-semibold text-on-surface mt-0.5 block">
-                {termContext.updatedTime}
-              </span>
-            </div>
           </div>
 
           <div className="pt-2 flex justify-end gap-2">
             <Button variant="secondary" onClick={() => setAuditQueueOpen(false)}>
-              Close
+              {t("auditQueue.close")}
             </Button>
             <Button
               variant="primary"
@@ -1372,7 +1250,7 @@ export default function StudentDashboardPage() {
                 navigate(PATHS.student.expectedOfferings);
               }}
             >
-              Explore Forecasts
+              {t("auditQueue.explore")}
             </Button>
           </div>
         </div>
