@@ -25,7 +25,7 @@ export function useNotifications(query = {}) {
 export function useUnreadNotifications() {
   return useQuery({
     queryKey: notificationKeys.unreadCount(),
-    queryFn: notificationsApi.unreadCount,
+    queryFn: () => notificationsApi.list({ page: 1, page_size: 1 }),
     refetchInterval: 30000,
   });
 }

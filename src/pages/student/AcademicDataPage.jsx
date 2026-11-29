@@ -3,12 +3,14 @@ import { useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Button, EmptyState, ErrorState, Icon, Skeleton } from "@/components/ui";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useAuth } from "@/hooks/useAuth";
 import { PATHS } from "@/routes/paths";
 import { studentApi } from "@/services/api/student/student";
 
 export default function AcademicDataPage() {
   const { t } = useTranslation(["studentAcademicData", "common"]);
+  useDocumentTitle(t("title"));
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -447,9 +449,6 @@ export default function AcademicDataPage() {
               <h2 className="font-serif text-headline-md font-semibold text-on-surface">
                 {t("completedCourses.title", { defaultValue: "Completed Courses" })}
               </h2>
-              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-secondary-container">
-                {completedCourses[0]?.termLabel || "—"}
-              </span>
             </div>
             <span className="text-body-xs text-secondary font-medium">
               {t("completedCourses.passedSummary", {

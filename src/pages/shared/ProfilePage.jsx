@@ -2,6 +2,7 @@ import { useId, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Avatar, Badge, Button, Card, Icon } from "@/components/ui";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/hooks/useTheme";
 import { useToast } from "@/hooks/useToast";
@@ -13,6 +14,7 @@ import { cn } from "@/utils/cn";
 
 export default function ProfilePage() {
   const { t, i18n } = useTranslation(["profile", "common"]);
+  useDocumentTitle(t("meta.title"));
   const { user, signOut } = useAuth();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const toast = useToast();

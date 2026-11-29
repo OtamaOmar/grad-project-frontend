@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import {
   Button,
   Dialog,
@@ -18,6 +19,7 @@ import { cn } from "@/utils/cn";
 
 export default function StudentDashboardPage() {
   const { t } = useTranslation(["studentDashboard", "common"]);
+  useDocumentTitle(t("header.title"));
   const navigate = useNavigate();
   const { user } = useAuth();
 
