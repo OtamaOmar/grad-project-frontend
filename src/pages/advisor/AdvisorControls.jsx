@@ -17,8 +17,8 @@ import { codeLabel, termLabel } from "./advisorData";
 export function AdvisorNotice() {
   const { t } = useTranslation("advisor");
   return (
-    <Alert tone="policy" title={t("readOnly")}>
-      {t("mockData")}. {t("governance")}
+    <Alert tone="warning" title={t("viewOnly")}>
+      {t("mockData")}. {t("forecastNote")}
     </Alert>
   );
 }
@@ -115,6 +115,7 @@ const tones = {
   failed: "danger",
   withdrawn: "neutral",
   in_progress: "info",
+  active: "info",
   not_scored: "warning",
   senior: "info",
   met: "success",

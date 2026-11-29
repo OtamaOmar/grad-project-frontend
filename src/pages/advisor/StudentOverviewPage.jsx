@@ -44,6 +44,11 @@ export default function StudentOverviewPage() {
     flags,
   } = data;
   const displayName = profile.full_name ?? profile.university_id;
+  // Courses registered this term with no grade yet (attempt_state "active").
+  const current = transcript.flatMap((term) =>
+    term.courses.filter((row) => row.attempt_state === "active").map((row) => ({ ...row, term })),
+  );
+  const currentCredits = current.reduce((sum, row) => sum + Number(row.credits ?? 0), 0);
   const columns = [
     {
       key: "course",
@@ -65,6 +70,12 @@ export default function StudentOverviewPage() {
         <AdvisorStatus group="attemptState" value={row.attempt_state ?? row.status} />
       ),
     },
+  ];
+  const currentColumns = [
+    columns[0],
+    columns[1],
+    { key: "term", header: t("term"), render: (row) => termLabel(t, row.term) },
+    columns[4],
   ];
   return (
     <div className="flex min-w-0 flex-col gap-6">
@@ -105,7 +116,7 @@ export default function StudentOverviewPage() {
               [t("bylaw"), codeLabel(t, "bylaws", profile.bylaw_code)],
               [t("program"), profile.program_name ?? profile.program_code],
               [t("track"), profile.track_name ?? profile.track_code],
-              [t("cohort"), formatNumber(profile.cohort_year)],
+              [t("cohort"), formatNumber(profile.cohort_year, { useGrouping: false })],
               [
                 t("academicStanding"),
                 <AdvisorStatus
@@ -166,6 +177,27 @@ export default function StudentOverviewPage() {
             </Alert>
           )}
         </div>
+      </Card>
+      <Card className="min-w-0">
+        <CardHeader
+          title={t("currentTerm")}
+          subtitle={t("currentTermHint")}
+          actions={
+            current.length > 0 && (
+              <Badge tone="outline">
+                {t("creditLoad", { count: formatNumber(currentCredits) })}
+              </Badge>
+            )
+          }
+        />
+        <DataTable
+          columns={currentColumns}
+          rows={current}
+          getRowId={(row) => row.enrollment_id}
+          minWidth={560}
+          caption={t("currentTerm")}
+          empty={t("noCurrentTerm")}
+        />
       </Card>
       <Card className="min-w-0">
         <CardHeader title={t("transcript")} subtitle={t("transcriptHint")} />

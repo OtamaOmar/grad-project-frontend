@@ -74,7 +74,8 @@
     "unresolved": "Unresolved",
     "incomplete": "Incomplete",
     "in_progress": "In progress",
-    "registered": "Registered"
+    "registered": "Registered",
+    "active": "Active"
   },
   "requirement": {
     "met": "Met",
@@ -200,5 +201,26 @@
   "noEvidence": "No aggregate rule evidence is available.",
   "unresolvedReasons": "Unresolved Reasons",
   "noReasons": "No unresolved reasons were recorded.",
-  "forecastAvailable": "Forecast available"
+  "forecastAvailable": "Forecast available",
+  "viewOnly": "View only. Opening decisions belong to the coordinator.",
+  "forecastNote": "Forecasts describe projected demand and do not guarantee registration.",
+  "assignedHint": "Assigned active students in the CS program",
+  "advisor": "Advisor",
+  "bylawHint": "Assigned students under this bylaw",
+  "graduationBaseline": "Graduation baseline",
+  "progressNote": "Calculated from passed credits. Courses registered this term count once they are graded.",
+  "currentTerm": "Current registered term",
+  "currentTermHint": "Courses registered this term that have no grade yet",
+  "creditLoad": "{{count}} credit load",
+  "noCurrentTerm": "No courses are registered for the current term.",
+  "creditHours": "Credit hours: {{count}}",
+  "unresolvedMeaning": "Unresolved means the rule is not scored yet.",
+  "courseDemand": "Projected Headcount by Course",
+  "courseDemandHint": "Courses on this page with demand. Navy bars are 2025 bylaw courses, grey bars old CS bylaw courses.",
+  "instructionalFormat": "Instructional format",
+  "labSession": "Laboratory session",
+  "none": "None",
+  "targetTerm": "Target term",
+  "titleWithCredits": "{{title}} ({{count}} credits)",
+  "weeklyHoursValue": "{{component}} ({{count}} hrs/wk)"
 }

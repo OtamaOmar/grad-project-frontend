@@ -67,6 +67,12 @@ export default function OfferingForecastPage() {
   const availableTerms = data?.available_terms ?? recovery.data?.available_terms;
   const totalsByBylaw = data?.totals.headcount_by_bylaw ?? [];
   const maxDemand = Math.max(1, ...totalsByBylaw.map((row) => Number(row.predicted_headcount)));
+  // Bars for the courses on this page with demand; a course belongs to one bylaw, so no sums.
+  const topCourses = (data?.items ?? [])
+    .filter((row) => Number(row.predicted_headcount) > 0)
+    .sort((a, b) => Number(b.predicted_headcount) - Number(a.predicted_headcount))
+    .slice(0, 8);
+  const topMax = Math.max(1, ...topCourses.map((row) => Number(row.predicted_headcount)));
   const columns = [
     {
       key: "course",
@@ -230,6 +236,28 @@ export default function OfferingForecastPage() {
           </>
         )}
       </Card>
+      {topCourses.length > 0 && (
+        <Card className="min-w-0">
+          <CardHeader title={t("courseDemand")} subtitle={t("courseDemandHint")} />
+          <ul className="flex h-56 items-end gap-3 overflow-x-auto px-4 pt-2 pb-4">
+            {topCourses.map((row) => (
+              <li key={row.course_id} className="flex h-full w-24 shrink-0 flex-col justify-end">
+                <div className="flex flex-1 items-end rounded-t-md bg-surface-container-low">
+                  <div
+                    className={`grow-y w-full rounded-t-md ${row.bylaw_code === "bylaw_2025" ? "bg-primary-container" : "bg-secondary"}`}
+                    style={{ height: `${(Number(row.predicted_headcount) / topMax) * 100}%` }}
+                    title={`${row.code}: ${formatNumber(row.predicted_headcount)}`}
+                  />
+                </div>
+                <p className="mt-2 text-center text-body-sm">
+                  <bdi className="block font-semibold">{row.code}</bdi>
+                  {formatNumber(row.predicted_headcount)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
       {totalsByBylaw.length > 0 && (
         <Card>
           <CardHeader title={t("demandDistribution")} subtitle={t("bylawTotalsHint")} />
