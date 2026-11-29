@@ -25,8 +25,7 @@ export function listOfferingDecisions(query) {
 
 /**
  * PUT /offering-decisions (contract). Upserts the decision for one course and term.
- * Never send section counts, `userId` or `approvedBy` (400). Course/term keys are a mock
- * assumption pending Backend B: `course_id` + `academic_term_id`, optional when
+ * Never send section counts, `userId` or `approvedBy`. Course/term keys are optional when
  * `offering_forecast_id` is sent.
  * @param {{ course_id?: number, academic_term_id?: number, offering_forecast_id?: number,
  *   lecture_open: boolean|null, tutorial_open: boolean|null, lab_open: boolean|null,

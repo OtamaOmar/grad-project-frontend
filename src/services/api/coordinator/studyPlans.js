@@ -1,4 +1,4 @@
-import { http } from "@/services/http";
+import { readForecastProposal } from "./forecastProposals";
 
 /**
  * Study plan baseline (PROPOSAL, read-only). Only old-bylaw sheets exist; the 2025 bylaw
@@ -17,7 +17,7 @@ import { http } from "@/services/http";
  *   students_2025_without_sheet: number, data_gaps: object[] }>}
  */
 export function listStudyPlanBaseline() {
-  return http.get("/coordinator/study-plan-baseline");
+  return readForecastProposal("/coordinator/study-plan-baseline");
 }
 
 /**
@@ -28,5 +28,5 @@ export function listStudyPlanBaseline() {
  *   elective_pool: { id, name, choose_count, courses: object[] }|null }]
  */
 export function getStudyPlanTemplate(templateId) {
-  return http.get(`/coordinator/study-plan-baseline/${templateId}`);
+  return readForecastProposal(`/coordinator/study-plan-baseline/${templateId}`);
 }

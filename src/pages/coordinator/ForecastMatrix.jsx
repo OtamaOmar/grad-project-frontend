@@ -151,6 +151,7 @@ export default function ForecastMatrix({ sections = false }) {
 
 function MatrixResults({ rows, sections, termId, runId, courseId, closeCourse }) {
   const { t } = useTranslation("coordinatorForecasts");
+  const { t: management } = useTranslation("coordinatorManagement");
   const [search, setSearch] = useState("");
   const [bylaw, setBylaw] = useState("");
   const [filter, setFilter] = useState("");
@@ -368,7 +369,17 @@ function MatrixResults({ rows, sections, termId, runId, courseId, closeCourse })
                 retry={selectedDetail.refetch}
               />
             ) : (
-              <SectionTable row={selectedDetail.data} />
+              <>
+                <SectionTable row={selectedDetail.data} />
+                <Button
+                  className="mt-3"
+                  as={Link}
+                  to={forecastUrl(paths.decisions, { termId, runId, courseId })}
+                  icon="fact_check"
+                >
+                  {management("decisionTitle")}
+                </Button>
+              </>
             ))}
         </Dialog>
       )}

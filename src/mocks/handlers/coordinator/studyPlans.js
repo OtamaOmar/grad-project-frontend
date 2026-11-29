@@ -7,7 +7,7 @@ import {
 } from "../../data/admin/study-plans";
 import { findCourse } from "../../data/courses";
 import { students } from "../../data/people";
-import { BYLAW, bylaws, dataGaps, tracks } from "../../data/reference";
+import { BYLAW, bylaws, dataGaps, programs, tracks } from "../../data/reference";
 import { studentsWithoutTemplate } from "../../data/coordinator/runs";
 import { courseRef } from "../../data/coordinator/views";
 import { requireRole } from "../../session";
@@ -47,6 +47,7 @@ function toTemplateRow(template) {
     ...template,
     // Derived
     bylaw_code: bylawCodeOf(template.bylaw_id),
+    program_name: programs.find((program) => program.id === template.program_id)?.name ?? null,
     track_code: track?.code ?? null,
     track_name: track?.name ?? null,
     slot_count: slots.length,

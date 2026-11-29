@@ -1,4 +1,5 @@
 import { http } from "@/services/http";
+import { readForecastProposal } from "./forecastProposals";
 
 /**
  * GET /courses/:courseId/rules (CONTRACT). Stored requisite groups for one course:
@@ -22,5 +23,5 @@ export function getCourseRules(courseId) {
  *   old_cs_source: string|null, bylaw_2025_source: string|null }> }>}
  */
 export function getBylawReference() {
-  return http.get("/coordinator/bylaw-reference");
+  return readForecastProposal("/coordinator/bylaw-reference");
 }
