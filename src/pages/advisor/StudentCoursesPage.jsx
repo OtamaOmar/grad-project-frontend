@@ -26,6 +26,7 @@ import {
   AdvisorStatus,
   AdvisorTermFilter,
   DegreeProgress,
+  MockDataBadge,
 } from "./AdvisorControls";
 import {
   advisorUrl,
@@ -150,7 +151,7 @@ export default function StudentCoursesPage() {
               </Badge>
               <Badge tone="outline">{codeLabel(t, "bylaws", data.profile.bylaw_code)}</Badge>
               <Badge>{t("readOnly")}</Badge>
-              <Badge tone="outline">{t("mockData")}</Badge>
+              <MockDataBadge />
             </>
           )
         }

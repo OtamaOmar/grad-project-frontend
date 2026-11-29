@@ -12,6 +12,7 @@ import {
   AdvisorState,
   AdvisorStatus,
   DegreeProgress,
+  MockDataBadge,
 } from "./AdvisorControls";
 import {
   advisorUrl,
@@ -112,7 +113,7 @@ export default function AdvisorStudentsPage() {
       <PageHeader
         title={t("students")}
         description={t("studentsIntro")}
-        meta={data && <Badge tone="outline">{t("mockData")}</Badge>}
+        meta={data && <MockDataBadge />}
       />
       <Card className="min-w-0">
         <CardHeader
