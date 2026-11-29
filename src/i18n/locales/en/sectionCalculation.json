@@ -1,0 +1,42 @@
+{
+  "bylaws": {
+    "old_cs": "Old CS bylaw",
+    "bylaw_2025": "2025 bylaw"
+  },
+  "unknown": "Unknown",
+  "components": {
+    "lecture": "Lecture",
+    "tutorial": "Tutorial",
+    "lab": "Lab"
+  },
+  "headcount": "Projected headcount",
+  "course": "Course",
+  "bylaw": "Bylaw",
+  "status": "Status",
+  "runFailed": "The forecast run failed.",
+  "resultsPending": "Forecast results are not available yet.",
+  "incomplete": "Incomplete",
+  "complete": "Complete",
+  "allBylaws": "All bylaws",
+  "all": "All",
+  "export": "Export CSV",
+  "search": "Search by course code or title",
+  "noMatching": "No courses match these filters.",
+  "courseNotFound": "Course not found in this run",
+  "sections": "Section Calculation",
+  "sectionsIntro": "Review per-course lecture, tutorial, and lab calculations.",
+  "component": "Component",
+  "capacity": "Class size limit",
+  "formula": "Formula",
+  "implied": "Implied sections",
+  "calculated": "Calculated",
+  "noComponent": "No component",
+  "unavailable": "Unavailable",
+  "available": "Has components",
+  "calculationPolicy": "Section calculation policy",
+  "calculationNote": "Each component uses projected headcount divided by its stored class size, rounded up. A missing component, missing limit, or old-bylaw course has no implied section count.",
+  "sectionMatrix": "Section calculation matrix",
+  "courseSections": "Sections for {{code}}",
+  "synthetic": "Synthetic forecast fixtures for planning review.",
+  "componentDemand": "Component demand"
+}
