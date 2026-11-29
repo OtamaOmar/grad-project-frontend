@@ -94,9 +94,15 @@ With `VITE_USE_MOCKS=true`, two lists still send calls to the real backend:
 * `BUILT_ON_BACKEND` in `src/services/http.js` (`/admin`, and `/data-gaps` from PR #58): always real.
 * `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/auth,/me`.
 
-The coordinator reads (backend #39, #52) stay opt-in while the forecast pages are on mocks: add `/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions`
-to `VITE_REAL_API_PATHS`. Opt in to `/offering-decisions` only together with `/coordinator/terms`,
-and do not follow links from the forecast pages (still on mocks): they carry mock course ids.
+The coordinator pages use the real backend when their paths are opted in. Add this to `.env`:
+
+```env
+VITE_REAL_API_PATHS=/auth,/me,/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions,/forecast-runs
+```
+
+Opt them in together: the forecast pages, decisions and history share term, run and course ids,
+so mixing real and mock paths shows empty pages. Still on mocks: course rules (`/courses/:id/rules`,
+Backend B) and AI explanations (`/explanations`, waiting on the FastAPI service).
 
 Advisor calls (Phase 2, no route in the contract) refuse the real backend with a `501` error
 instead of guessing a shape. Every call and its backend status
