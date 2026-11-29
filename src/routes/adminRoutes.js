@@ -17,4 +17,8 @@ export const adminRoutes = [
   { path: p.imports, ...lazyPage(() => import("@/pages/admin/ImportsPage")) },
   { path: p.dataGaps, ...lazyPage(() => import("@/pages/admin/DataGapsPage")) },
   { path: p.audit, ...lazyPage(() => import("@/pages/admin/AuditLogPage")) },
+  {
+    path: p.advisorAssignments,
+    ...lazyPage(() => import("@/pages/shared/AdvisorAssignmentsPage")),
+  },
 ];
