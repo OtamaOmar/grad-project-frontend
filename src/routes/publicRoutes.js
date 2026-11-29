@@ -10,6 +10,10 @@ export const publicRoutes = [
 export const guestRoutes = [
   { path: PATHS.login, ...lazyPage(() => import("@/pages/public/LoginPage")) },
   { path: PATHS.signUp, ...lazyPage(() => import("@/pages/public/SignUpPage")) },
+  {
+    path: PATHS.advisorSignUp,
+    ...lazyPage(() => import("@/pages/public/AdvisorSignUpPage")),
+  },
   { path: PATHS.forgotPassword, ...lazyPage(() => import("@/pages/public/ForgotPasswordPage")) },
   { path: PATHS.resetPassword, ...lazyPage(() => import("@/pages/public/ResetPasswordPage")) },
 ];

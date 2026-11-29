@@ -3,6 +3,10 @@ import { http } from "@/services/http";
 /** Auth endpoints from docs/api-contract.md. The session itself is an httpOnly cookie. */
 export const authApi = {
   login: ({ username, password }) => http.post("/auth/login", { username, password }),
+  /** Students sign in with the university ID alone (backend decision, 2026-11-29). */
+  studentLogin: (universityId) => http.post("/auth/student-login", { university_id: universityId }),
+  advisorSignUp: ({ username, password, fullName }) =>
+    http.post("/auth/signup/advisor", { username, password, full_name: fullName }),
   logout: () => http.post("/auth/logout"),
   me: () => http.get("/me"),
   saveOnboarding: (preferences) => http.patch("/me/onboarding", preferences),
@@ -13,7 +17,6 @@ export const authApi = {
   signUp: ({ universityId, username, password }) =>
     http.post("/auth/signup", { university_id: universityId, username, password }),
   requestPasswordReset: ({ email }) => http.post("/auth/forgot-password", { email }),
-  verifyResetToken: (token) =>
-    http.get("/auth/verify-reset-token", { query: { token } }),
+  verifyResetToken: (token) => http.get("/auth/verify-reset-token", { query: { token } }),
   resetPassword: ({ token, password }) => http.post("/auth/reset-password", { token, password }),
 };

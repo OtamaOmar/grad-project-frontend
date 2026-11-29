@@ -99,7 +99,15 @@ async function request(method, path, options) {
     return handleMockRequest(method, path, options);
   }
   const data = await networkRequest(method, path, options);
-  if (["/auth/login", "/auth/signup", "/auth/logout"].includes(path)) {
+  if (
+    [
+      "/auth/login",
+      "/auth/student-login",
+      "/auth/signup",
+      "/auth/signup/advisor",
+      "/auth/logout",
+    ].includes(path)
+  ) {
     await bridgeMockSession(path, data);
   }
   return data;
