@@ -9,7 +9,8 @@ import {
   within,
 } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
+import { env } from "@/config/env";
 import { THEME_KEY } from "@/features/preferences/storage";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
 import i18n from "@/i18n";
@@ -100,6 +101,38 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
   });
 
   it("filters and inspects the read-only gap registry in Arabic, RTL and dark mode", async () => {
+    const priorApiUrl = env.apiUrl;
+    env.apiUrl = "http://example.invalid/api";
+    const gap = {
+      id: 1,
+      gap_code: "GAP-001",
+      status: "open",
+      severity: "high",
+      category: "credit_cap",
+      affected_entity: "credit_limit",
+      description: "Credit gap",
+      source_reference: "Old bylaw Art. 16",
+      notes: null,
+      created_at: "2026-11-28T10:00:00Z",
+      updated_at: "2026-11-28T10:00:00Z",
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () =>
+        Response.json({
+          items: [gap],
+          total: 1,
+          page: 1,
+          page_size: 10,
+          open_count: 1,
+          resolved_count: 0,
+        }),
+      ),
+    );
+    onTestFinished(() => {
+      env.apiUrl = priorApiUrl;
+      vi.unstubAllGlobals();
+    });
     localStorage.setItem(THEME_KEY, "dark");
     await i18n.changeLanguage("ar");
     open("/coordinator/data-gaps?severity=high");
