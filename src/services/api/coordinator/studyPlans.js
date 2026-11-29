@@ -1,4 +1,16 @@
+import { env } from "@/config/env";
+import { ApiError } from "@/services/ApiError";
 import { http } from "@/services/http";
+
+function readDraft(path) {
+  if (
+    !env.useMocks ||
+    env.realApiPaths.some((prefix) => path === prefix || path.startsWith(prefix + "/"))
+  ) {
+    return Promise.reject(new ApiError({ status: 501, code: "FORECAST_PROPOSAL_UNAVAILABLE" }));
+  }
+  return http.get(path);
+}
 
 /**
  * Study plan baseline (PROPOSAL, read-only). Only old-bylaw sheets exist; the 2025 bylaw
@@ -10,14 +22,14 @@ import { http } from "@/services/http";
  * @returns {Promise<{ items: Array<{ id: number, bylaw_id: number, program_id: number,
  *   track_id: number, english_path: string, math_path: string, source_sheet: string,
  *   source_reference: string, bylaw_code: string, track_code: string, track_name: string,
- *   slot_count: number, elective_slot_count: number, total_credits: number,
- *   term_types_used: string[], matched_student_count: number,
+ *   slot_count: number, elective_slot_count: number, total_credits: number|null,
+ *   term_types_used: string[], matched_student_count: null,
  *   unreadable_regions: object[], status: "complete"|"partial" }>, total: number,
- *   templates_2025: [], students_without_template: number,
- *   students_2025_without_sheet: number, data_gaps: object[] }>}
+ *   templates_2025: [], students_without_template: null,
+ *   students_2025_without_sheet: null, data_gaps: object[] }>}
  */
 export function listStudyPlanBaseline() {
-  return http.get("/coordinator/study-plan-baseline");
+  return readDraft("/coordinator/study-plan-baseline");
 }
 
 /**
@@ -28,5 +40,5 @@ export function listStudyPlanBaseline() {
  *   elective_pool: { id, name, choose_count, courses: object[] }|null }]
  */
 export function getStudyPlanTemplate(templateId) {
-  return http.get(`/coordinator/study-plan-baseline/${templateId}`);
+  return readDraft(`/coordinator/study-plan-baseline/${templateId}`);
 }
