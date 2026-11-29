@@ -1,19 +1,7 @@
-import { env } from "@/config/env";
-import { ApiError } from "@/services/ApiError";
 import { http } from "@/services/http";
 
-function readDraft(path) {
-  if (
-    !env.useMocks ||
-    env.realApiPaths.some((prefix) => path === prefix || path.startsWith(prefix + "/"))
-  ) {
-    return Promise.reject(new ApiError({ status: 501, code: "FORECAST_PROPOSAL_UNAVAILABLE" }));
-  }
-  return http.get(path);
-}
-
 /**
- * Study plan baseline (PROPOSAL, read-only). Only old-bylaw sheets exist; the 2025 bylaw
+ * Study plan baseline (read-only, backend #52). Only old-bylaw sheets exist; the 2025 bylaw
  * has no templates yet (Nile ask 3).
  */
 
@@ -29,7 +17,7 @@ function readDraft(path) {
  *   students_2025_without_sheet: null, data_gaps: object[] }>}
  */
 export function listStudyPlanBaseline() {
-  return readDraft("/coordinator/study-plan-baseline");
+  return http.get("/coordinator/study-plan-baseline");
 }
 
 /**
@@ -40,5 +28,5 @@ export function listStudyPlanBaseline() {
  *   elective_pool: { id, name, choose_count, courses: object[] }|null }]
  */
 export function getStudyPlanTemplate(templateId) {
-  return readDraft(`/coordinator/study-plan-baseline/${templateId}`);
+  return http.get(`/coordinator/study-plan-baseline/${templateId}`);
 }
