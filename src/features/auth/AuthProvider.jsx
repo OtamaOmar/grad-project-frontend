@@ -9,7 +9,7 @@ import { PATHS } from "@/routes/paths";
 import { authApi } from "@/services/api/auth";
 import { setUnauthorizedHandler } from "@/services/queryClient";
 import { AuthContext } from "./AuthContext";
-import { SESSION_QUERY_KEY, toSessionUser } from "./session";
+import { clearSignedOut, markSignedOut, SESSION_QUERY_KEY, toSessionUser } from "./session";
 
 // Removes everything the browser holds about the signed-in user: every cached API
 // response, the session entry, the remembered username, session storage and the mock
@@ -107,6 +107,7 @@ export function AuthProvider({ children }) {
       const { user: apiUser } = await call();
       const next = toSessionUser(apiUser);
       queryClient.setQueryData(SESSION_QUERY_KEY, next);
+      clearSignedOut();
       applyPreferences(next);
       return next;
     },
@@ -135,6 +136,7 @@ export function AuthProvider({ children }) {
       // Still clear everything below: a failed request must not leave the user signed in here.
     }
     clearUserData(queryClient);
+    markSignedOut();
     // A full page load, not a router navigation: nothing of the old session survives in
     // memory, and the app starts again by asking the server who is signed in (nobody).
     window.location.replace(PATHS.login);

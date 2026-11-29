@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { MemoryRouter } from "react-router";
 import i18n from "@/i18n";
@@ -56,6 +56,19 @@ const academicRecord = () => ({
         {
           code: "CS101",
           title: "Foundations",
+          credits: 3,
+          attempt_state: "passed",
+          letter: "A",
+          grade_points: 4,
+        },
+      ],
+    },
+    {
+      term: { term_type: "spring", academic_year: 2026 },
+      courses: [
+        {
+          code: "CS201",
+          title: "Algorithms",
           credits: 3,
           attempt_state: "passed",
           letter: "A",
@@ -128,6 +141,7 @@ describe("student academic integration", () => {
   it("uses official academic summary and identity instead of dashboard mock values", async () => {
     renderPage(<StudentDashboardPage />);
 
+    await waitFor(() => expect(document.title).toBe("Student Dashboard · CS Planning"));
     expect(await screen.findByText("3.70")).toBeTruthy();
     expect(screen.getByText("2025-0001")).toBeTruthy();
     expect(screen.queryByText("0.00")).toBeNull();
@@ -137,10 +151,19 @@ describe("student academic integration", () => {
   it("renders transcript and unresolved attempts from the academic-data response", async () => {
     renderPage(<AcademicDataPage />);
 
+    await waitFor(() => expect(document.title).toBe("My Academic Data · CS Planning"));
     expect(await screen.findByText("CS102")).toBeTruthy();
     expect(screen.getByText("Unresolved Programming")).toBeTruthy();
     expect(screen.getByText("Grade pending")).toBeTruthy();
     expect(screen.getByText("Foundations")).toBeTruthy();
+    expect(screen.getByText("Algorithms")).toBeTruthy();
+    expect(screen.getByText("Fall 2025")).toBeTruthy();
+    expect(screen.getAllByText("Spring 2026").length).toBeGreaterThan(0);
+    expect(
+      within(screen.getByRole("heading", { name: "Completed Courses" }).parentElement).queryByText(
+        "Fall 2025",
+      ),
+    ).toBeNull();
     expect(screen.queryByText("CSCI 201")).toBeNull();
   });
 
@@ -162,6 +185,7 @@ describe("profile onboarding payload", () => {
   it("sends only supported profile preferences and a trimmed full name", async () => {
     renderPage(<ProfilePage />);
 
+    await waitFor(() => expect(document.title).toBe("Account & Profile Settings · CS Planning"));
     fireEvent.change(await screen.findByLabelText("Full Name"), {
       target: { value: "  Updated Student  " },
     });
