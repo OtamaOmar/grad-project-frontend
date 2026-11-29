@@ -1,7 +1,7 @@
-import { readForecastProposal } from "./forecastProposals";
+import { http } from "@/services/http";
 
 /**
- * GET /coordinator/decision-history (PROPOSAL). Append-only event log; each PUT adds one.
+ * GET /coordinator/decision-history (backend #52). Append-only event log; each PUT adds one.
  * @param {{ termId?: number, course_id?: number, action?: "created"|"updated",
  *   actor_name?: string, bylaw_code?: string, q?: string, sort?: string, page?: number,
  *   page_size?: number }} [query]
@@ -14,5 +14,5 @@ import { readForecastProposal } from "./forecastProposals";
  *   approvers: string[] }>}
  */
 export function listDecisionHistory(query) {
-  return readForecastProposal("/coordinator/decision-history", { query });
+  return http.get("/coordinator/decision-history", { query });
 }
