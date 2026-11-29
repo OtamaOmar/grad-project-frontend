@@ -101,15 +101,28 @@ export function AuthProvider({ children }) {
     [i18n, setTheme],
   );
 
-  const signIn = useCallback(
-    async (credentials) => {
-      const { user: apiUser } = await authApi.login(credentials);
+  // Every way in (password, university ID, advisor signup) ends the same way.
+  const startSession = useCallback(
+    async (call) => {
+      const { user: apiUser } = await call();
       const next = toSessionUser(apiUser);
       queryClient.setQueryData(SESSION_QUERY_KEY, next);
       applyPreferences(next);
       return next;
     },
     [queryClient, applyPreferences],
+  );
+  const signIn = useCallback(
+    (credentials) => startSession(() => authApi.login(credentials)),
+    [startSession],
+  );
+  const signInWithUniversityId = useCallback(
+    (universityId) => startSession(() => authApi.studentLogin(universityId)),
+    [startSession],
+  );
+  const signUpAdvisor = useCallback(
+    (fields) => startSession(() => authApi.advisorSignUp(fields)),
+    [startSession],
   );
 
   // Logs out: the server revokes the session and deletes the cookie, then everything this
@@ -138,11 +151,13 @@ export function AuthProvider({ children }) {
       user,
       status,
       signIn,
+      signInWithUniversityId,
+      signUpAdvisor,
       signOut,
       refresh: () => queryClient.invalidateQueries({ queryKey: SESSION_QUERY_KEY }),
       clearSession: () => clearUserData(queryClient),
     }),
-    [user, status, signIn, signOut, queryClient],
+    [user, status, signIn, signInWithUniversityId, signUpAdvisor, signOut, queryClient],
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
