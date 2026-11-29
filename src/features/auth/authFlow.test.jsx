@@ -1,7 +1,7 @@
 // Sign-in, sign-out and ended-session behaviour, with the real AuthProvider, guards and
 // 401 page on a memory router. Only the auth API is faked.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Link, Outlet, RouterProvider, createMemoryRouter } from "react-router";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
@@ -81,6 +81,9 @@ beforeEach(() => {
 });
 
 afterEach(() => {
+  // Unmount before clearing the shared client: a still-mounted app refetches /me when its
+  // cache is cleared, and that answer would land in the next test (signed out at random).
+  cleanup();
   queryClient.clear();
   vi.clearAllMocks();
   vi.unstubAllGlobals();
@@ -160,7 +163,9 @@ describe("session ended inside the app", () => {
 describe("language and theme across sign-in", () => {
   function SignInButton() {
     const { signIn } = useAuth();
-    return <button onClick={() => signIn({ username: "zz_admin", password: "x" })}>Sign in now</button>;
+    return (
+      <button onClick={() => signIn({ username: "zz_admin", password: "x" })}>Sign in now</button>
+    );
   }
 
   function renderLogin() {

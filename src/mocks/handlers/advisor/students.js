@@ -11,6 +11,7 @@ import {
 } from "../../data/advisor/derive";
 import { findStudent } from "../../data/people";
 import { CUTOFF_TERM_ID, PLANNING_TERM_ID, standingBands } from "../../data/reference";
+import { mockError } from "../../errors";
 import { requireRole } from "../../session";
 import { listResponse } from "../../utils";
 
@@ -109,6 +110,12 @@ export default [
       const student = requireAdvisee(user, params.studentId);
       const summary = studentSummary(student);
       const termId = Number(query.academic_term_id ?? PLANNING_TERM_ID);
+      const term = termInfo(termId);
+      if (!term) {
+        throw mockError(400, "VALIDATION_ERROR", "Unknown academic term.", {
+          fields: { academic_term_id: "invalid" },
+        });
+      }
       const all = remainingCourses(student, termId);
       let items = all;
       // eligibility / projection filters: exact code match.
@@ -122,7 +129,7 @@ export default [
         profile: studentProfile(student),
         summary,
         next_standing: nextStanding(student, summary.credits_passed),
-        planning_term: termInfo(termId),
+        planning_term: term,
         // Counts cover every remaining course, before the filters.
         counts: {
           remaining: all.length,

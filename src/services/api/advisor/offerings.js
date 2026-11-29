@@ -1,7 +1,7 @@
 import { http } from "@/services/http";
 
 /**
- * Advisor read-only offering information (Phase 2 — no API contract yet; proposed endpoints).
+ * Advisor read-only offering information (backend /api/advisor/*, only the advisor's assigned students).
  * Course-level only: no forecast lines and no other students' identities.
  *
  * Offering fields (on list rows and detail.offering): academic_term_id, forecast_run_id,
@@ -18,7 +18,7 @@ export const advisorOfferingsApi = {
    *   decision_status?: string, is_incomplete?: boolean, relevant?: boolean, sort?: string,
    *   page?: number, page_size?: number }} [query] relevant=true: courses in at least one
    *   advisee's remaining plan.
-   * @returns {Promise<{ planning_term, forecast_run, totals: { course_count,
+   * @returns {Promise<{ planning_term, available_terms, forecast_run, totals: { course_count, headcount_by_bylaw,
    *   predicted_headcount, implied_sections, incomplete_course_count, unresolved_pair_count,
    *   decided_count, advisee_relevant_count }, items: Array<{ course_id, code, title, credits,
    *   bylaw_id, bylaw_code, ...offering, advisee_count, advisee_eligible_count }>,
@@ -46,5 +46,6 @@ export const advisorOfferingsApi = {
    *   advisees: Array<{ student_id, university_id, full_name, eligibility, projection,
    *   attempts }> }>} advisees lists only the signed-in advisor's own students.
    */
-  get: (courseId, query) => http.get(`/advisor/offerings/${courseId}`, { query }),
+  get: (courseId, query) =>
+    http.get(`/advisor/offerings/${encodeURIComponent(courseId)}`, { query }),
 };

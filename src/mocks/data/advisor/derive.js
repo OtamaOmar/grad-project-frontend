@@ -266,7 +266,7 @@ export function studentFlags(student, summary = studentSummary(student)) {
 /**
  * Course-level offering information for a term: latest completed run + decision. Never
  * includes forecast lines or student identifiers.
- * decision_status: not_forecast | not_decided | open | not_open (derived from lecture_open).
+ * decision_status: not_forecast | not_decided | open | not_open (derived from recorded flags).
  */
 export function offeringFor(courseId, termId = PLANNING_TERM_ID) {
   const run = latestRunForTerm(termId);
@@ -275,6 +275,7 @@ export function offeringFor(courseId, termId = PLANNING_TERM_ID) {
     offeringDecisions.find(
       (row) => row.academic_term_id === Number(termId) && row.course_id === Number(courseId),
     ) ?? null;
+  const flags = decision ? [decision.lecture_open, decision.tutorial_open, decision.lab_open] : [];
   const implied = forecast
     ? [
         forecast.implied_lecture_sections,
@@ -298,13 +299,13 @@ export function offeringFor(courseId, termId = PLANNING_TERM_ID) {
     is_incomplete: forecast?.is_incomplete ?? null,
     unresolved_pair_count: forecast?.unresolved_pair_count ?? null,
     decision_id: decision?.id ?? null,
-    decision_status: decision
-      ? decision.lecture_open === false
+    decision_status: flags.includes(true)
+      ? "open"
+      : flags.includes(false)
         ? "not_open"
-        : "open"
-      : forecast
-        ? "not_decided"
-        : "not_forecast",
+        : forecast
+          ? "not_decided"
+          : "not_forecast",
     lecture_open: decision?.lecture_open ?? null,
     tutorial_open: decision?.tutorial_open ?? null,
     lab_open: decision?.lab_open ?? null,

@@ -7,6 +7,7 @@ export const PATHS = Object.freeze({
   landing: "/",
   login: "/login",
   signUp: "/signup",
+  advisorSignUp: "/signup/advisor",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",
   sessionExpired: "/session-expired",
@@ -30,6 +31,7 @@ export const PATHS = Object.freeze({
     imports: "/admin/imports",
     dataGaps: "/admin/data-gaps",
     audit: "/admin/audit",
+    advisorAssignments: "/admin/advisor-assignments",
   },
 
   coordinator: {
@@ -45,6 +47,7 @@ export const PATHS = Object.freeze({
     studyPlans: "/coordinator/study-plans",
     dataGaps: "/coordinator/data-gaps",
     explain: "/coordinator/explain",
+    advisorAssignments: "/coordinator/advisor-assignments",
   },
 
   student: {
