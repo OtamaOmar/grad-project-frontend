@@ -1,0 +1,64 @@
+{
+  "rulesTitle": "Bylaw and Rule Reference",
+  "rulesIntro": "Compare stored eligibility criteria, credit limits, standing bands, and grade scales.",
+  "readOnly": "Read only",
+  "comparison": "Bylaw comparison",
+  "registeredRules": "Registered rules",
+  "creditLimits": "Credit limits",
+  "standing": "Academic standing",
+  "grades": "Grade scale",
+  "cgpa": "CGPA conditions",
+  "population": "Applicable group",
+  "priority": "Priority",
+  "minCredits": "Minimum credits",
+  "maxCredits": "Maximum credits",
+  "earnedCredits": "Earned credits",
+  "grade": "Grade",
+  "points": "Grade points",
+  "percentage": "Percentage range",
+  "parameter": "Parameter",
+  "noRules": "No rule entries are available.",
+  "yes": "Yes",
+  "no": "No",
+  "termTypes": {
+    "fall_spring": "Fall or spring",
+    "summer": "Summer"
+  },
+  "populations": {
+    "default": "Default",
+    "past_first_year": "After the first year",
+    "first_semester": "First semester",
+    "graduating": "Graduating students",
+    "credits_remaining_below_minimum": "Remaining credits below minimum"
+  },
+  "levels": {
+    "freshman": "Freshman",
+    "sophomore": "Sophomore",
+    "junior": "Junior",
+    "senior": "Senior"
+  },
+  "parameters": {
+    "graduation_credits": "Graduation credits",
+    "pass_percentage": "Passing percentage",
+    "final_exam_min_percentage": "Minimum final exam percentage",
+    "training_credits_excluded_from_gpa": "Training excluded from GPA",
+    "max_credits_low_cgpa": "Maximum credits at low CGPA",
+    "max_credits_default": "Default maximum credits",
+    "max_credits_high_cgpa": "Maximum credits at high CGPA",
+    "max_credits_summer": "Summer maximum credits",
+    "senior_standing_min_credits": "Minimum credits for senior standing"
+  },
+  "source": "Source reference",
+  "category": "Category",
+  "clearFilters": "Clear filters",
+  "bylaws": {
+    "old_cs": "Old CS bylaw",
+    "bylaw_2025": "2025 bylaw"
+  },
+  "term": "Academic term",
+  "bylaw": "Bylaw",
+  "allBylaws": "All bylaws",
+  "retry": "Try again",
+  "proposalUnavailable": "This draft reference is available in mock mode.",
+  "loadError": "Could not load the bylaw reference."
+}
