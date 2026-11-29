@@ -44,13 +44,9 @@ export function LoginForm() {
   const validate = () => {
     const errors = {};
     const trimmedEmail = email.trim();
+    // A username or an email both work; for an email, the part before "@" is the username.
     if (!trimmedEmail) {
       errors.email = t("required");
-    } else {
-      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      if (!emailRegex.test(trimmedEmail)) {
-        errors.email = t("emailInvalid");
-      }
     }
 
     if (!password) {
@@ -121,7 +117,7 @@ export function LoginForm() {
             htmlFor="login-email"
             className="text-[11px] sm:text-xs font-semibold text-[#123B70] dark:text-blue-200 transition-colors"
           >
-            {t("institutionalEmail")}
+            {t("usernameOrEmail")}
           </label>
           <div className="relative">
             <span
@@ -132,11 +128,11 @@ export function LoginForm() {
             </span>
             <input
               id="login-email"
-              type="email"
-              autoComplete="username email"
+              type="text"
+              autoComplete="username"
               autoCapitalize="none"
               spellCheck={false}
-              placeholder={t("institutionalEmailPlaceholder")}
+              placeholder={t("usernameOrEmailPlaceholder")}
               value={email}
               onChange={(e) => {
                 setEmail(e.target.value);
@@ -154,7 +150,10 @@ export function LoginForm() {
             />
           </div>
           {fieldErrors.email && (
-            <p id="email-error" className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400">
+            <p
+              id="email-error"
+              className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400"
+            >
               <Icon name="error" size={13} />
               <span>{fieldErrors.email}</span>
             </p>
@@ -206,7 +205,10 @@ export function LoginForm() {
             </button>
           </div>
           {fieldErrors.password && (
-            <p id="password-error" className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400">
+            <p
+              id="password-error"
+              className="flex items-center gap-1 text-[11px] text-red-600 dark:text-red-400"
+            >
               <Icon name="error" size={13} />
               <span>{fieldErrors.password}</span>
             </p>
@@ -236,7 +238,7 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={submitting}
-          className="mt-1 sm:mt-1.5 flex h-10 sm:h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#0089ec] hover:bg-[#007ad3] active:bg-[#006bb8] dark:bg-[#0089ec] dark:hover:bg-[#0277d0] px-4 text-xs sm:text-sm font-semibold text-white shadow-sm hover:shadow-[0_4px_14px_rgba(0,137,236,0.35)] transition-all duration-200 disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
+          className="mt-1 sm:mt-1.5 flex h-9.5 sm:h-10 w-full items-center justify-center gap-2 rounded-lg bg-[#123B70] dark:bg-blue-600 hover:bg-[#0c2a52] dark:hover:bg-blue-500 active:bg-[#09203f] dark:active:bg-blue-700 px-4 text-xs sm:text-sm font-semibold text-white shadow-sm dark:shadow-blue-950/40 transition-all disabled:pointer-events-none disabled:opacity-60 cursor-pointer"
         >
           {submitting ? (
             <span className="flex items-center gap-2">
@@ -244,7 +246,10 @@ export function LoginForm() {
               <span>{t("submit")}...</span>
             </span>
           ) : (
-            <span>{t("submit")}</span>
+            <>
+              <span>{t("submit")}</span>
+              <Icon name="arrow_forward" size={16} flipRtl />
+            </>
           )}
         </button>
 
@@ -265,7 +270,10 @@ export function LoginForm() {
           <div className="mt-2 sm:mt-2.5 rounded-xl border border-slate-200/90 dark:border-slate-700/70 bg-slate-50/80 dark:bg-slate-800/50 p-2 sm:p-2.5 text-start transition-colors shadow-2xs">
             <div className="flex items-center justify-between pb-1 sm:pb-1.5 mb-1.5 border-b border-slate-200/80 dark:border-slate-700/60">
               <div className="flex items-center gap-1.5">
-                <span className="size-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse" aria-hidden="true" />
+                <span
+                  className="size-1.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"
+                  aria-hidden="true"
+                />
                 <p className="text-[10px] sm:text-[11px] font-bold tracking-wider text-slate-500 dark:text-slate-400 uppercase">
                   {t("demoAccounts")}
                 </p>
