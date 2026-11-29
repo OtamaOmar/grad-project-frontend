@@ -94,11 +94,13 @@ With `VITE_USE_MOCKS=true`, two lists still send calls to the real backend:
 * `BUILT_ON_BACKEND` in `src/services/http.js` (`/admin`, and `/data-gaps` from PR #58): always real.
 * `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/auth,/me`.
 
-The coordinator pages use the real backend when their paths are opted in. Add this to `.env`:
+The coordinator, advisor and advisor-assignment pages use the real backend when their paths are opted in. Add this to `.env`:
 
 ```env
-VITE_REAL_API_PATHS=/auth,/me,/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions,/forecast-runs
+VITE_REAL_API_PATHS=/auth,/me,/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions,/forecast-runs,/advisor,/advisor-assignments
 ```
+
+Students sign in on the Student tab with their university ID alone (`/auth/student-login`, under `/auth`). Advisors can create an account at `/signup/advisor`; a coordinator or admin then assigns their students on the Advisor assignments page.
 
 Opt them in together: the forecast pages, decisions and history share term, run and course ids,
 so mixing real and mock paths shows empty pages. Still on mocks: course rules (`/courses/:id/rules`,
