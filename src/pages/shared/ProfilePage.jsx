@@ -1,47 +1,57 @@
 import { useId, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Avatar, Badge, Button, Card, Icon } from "@/components/ui";
 import { useAuth } from "@/hooks/useAuth";
 import { useTheme } from "@/hooks/useTheme";
 import { useToast } from "@/hooks/useToast";
 import { ChangePasswordDialog } from "@/features/auth/ChangePasswordDialog";
+import { SESSION_QUERY_KEY, toSessionUser } from "@/features/auth/session";
 import { authApi } from "@/services/api/auth";
+import { studentApi } from "@/services/api/student/student";
 import { cn } from "@/utils/cn";
 
 export default function ProfilePage() {
   const { t, i18n } = useTranslation(["profile", "common"]);
-  const { user, signOut, refresh } = useAuth();
+  const { user, signOut } = useAuth();
   const { theme, resolvedTheme, setTheme } = useTheme();
   const toast = useToast();
+  const queryClient = useQueryClient();
+  const role = user?.role || "student";
+  const {
+    data: studentAcademicData,
+    isLoading: isStudentAcademicLoading,
+    isError: isStudentAcademicError,
+    refetch: refetchStudentAcademic,
+  } = useQuery({
+    queryKey: ["student", "academic-data"],
+    queryFn: studentApi.academicData,
+    enabled: user?.role === "student",
+  });
 
-  const currentLang = i18n.resolvedLanguage || "en";
+  const currentLang = (i18n.resolvedLanguage || "en").startsWith("ar") ? "ar" : "en";
 
   // Form editable state (draft overrides session values until saved or reset)
   const [fullNameDraft, setFullNameDraft] = useState(null);
-  const [phoneDraft, setPhoneDraft] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [passwordOpen, setPasswordOpen] = useState(false);
 
-  const fullName = fullNameDraft ?? user?.displayName ?? "";
-  const phone = phoneDraft ?? user?.phone ?? "+20 100 123 4567";
-
-  const role = user?.role || "student";
+  const fullName = fullNameDraft ?? user?.displayName ?? user?.username ?? "";
+  const studentProfile = studentAcademicData?.profile;
 
   // Resolved institutional identifier
   const identifierInfo = useMemo(() => {
     if (role === "student") {
       return {
         label: t("fields.studentId"),
-        value: user?.studentId ? "2025-0142" : "2025-0142",
+        value: studentProfile?.university_id || "—",
       };
     }
     return {
       label: t("fields.staffCode"),
-      value:
-        user?.staffCode ||
-        (role === "admin" ? "ADM-002" : role === "coordinator" ? "8841-CS" : "FAC-104"),
+      value: user?.staffCode || "—",
     };
-  }, [role, user, t]);
+  }, [role, studentProfile?.university_id, user?.staffCode, t]);
 
   const roleBadgeTone = useMemo(() => {
     switch (role) {
@@ -81,36 +91,75 @@ export default function ProfilePage() {
 
   const handleReset = () => {
     setFullNameDraft(null);
-    setPhoneDraft(null);
   };
 
   const handleSave = async (e) => {
     e?.preventDefault?.();
+    const trimmedName = fullNameDraft?.trim();
+    if (fullNameDraft !== null && !trimmedName) {
+      toast.error(t("actions.fullNameRequired"));
+      return;
+    }
+
     setIsSaving(true);
     try {
-      await authApi.saveOnboarding({
-        full_name: fullName.trim() || user?.displayName,
-        phone: phone.trim(),
+      const changes = {
         preferred_language: currentLang,
         // The API stores light or dark; "system" is saved as what it shows now.
         preferred_theme: resolvedTheme,
-      });
+      };
+      if (trimmedName) changes.full_name = trimmedName;
+
+      const { user: updatedUser } = await authApi.saveOnboarding(changes);
+      if (!updatedUser) throw new Error(t("actions.errorToast"));
+      queryClient.setQueryData(SESSION_QUERY_KEY, toSessionUser(updatedUser));
       setFullNameDraft(null);
-      setPhoneDraft(null);
-      await refresh();
       toast.success(t("actions.successToast"));
-    } catch {
-      toast.error(t("actions.errorToast"));
+    } catch (error) {
+      toast.error(error?.message || t("actions.errorToast"));
     } finally {
       setIsSaving(false);
     }
   };
 
   const fullNameId = useId();
-  const emailId = useId();
-  const phoneId = useId();
+  const usernameId = useId();
   const idFieldId = useId();
-  const deptId = useId();
+  const programId = useId();
+  const unavailable = t("roles.student.notAvailable");
+  const standing = studentAcademicData?.summary?.standing;
+  const standingLabel = standing
+    ? t(`roles.student.standings.${standing}`, {
+        defaultValue: standing.replaceAll("_", " "),
+      })
+    : unavailable;
+  const bylaw = studentProfile?.bylaw_code
+    ? t(`roles.student.bylaws.${studentProfile.bylaw_code}`, {
+        defaultValue: studentProfile.bylaw_code.replaceAll("_", " "),
+      })
+    : null;
+  const cohortValue =
+    [studentProfile?.cohort_year, bylaw].filter(Boolean).join(" · ") ||
+    unavailable;
+  const creditsValue =
+    studentAcademicData?.summary?.credits_passed != null &&
+    studentAcademicData?.summary?.graduation_credits != null
+      ? t("roles.student.creditHoursValue", {
+          passed: studentAcademicData.summary.credits_passed,
+          total: studentAcademicData.summary.graduation_credits,
+        })
+      : unavailable;
+  const programValue =
+    [studentProfile?.program_name, studentProfile?.track_name].filter(Boolean).join(" · ") ||
+    unavailable;
+  const pathsValue =
+    [studentProfile?.english_path, studentProfile?.math_path]
+      .filter(Boolean)
+      .map((path) =>
+        t(`roles.student.paths.${path}`, { defaultValue: path.replaceAll("_", " ") }),
+      )
+      .join(" · ") ||
+    unavailable;
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 pb-12">
@@ -121,8 +170,6 @@ export default function ProfilePage() {
             <span>
               {t("meta.directory")} · {identifierInfo.label} #{identifierInfo.value}
             </span>
-            <span className="size-1.5 rounded-full bg-outline" />
-            <span>{t("meta.academicYear")}</span>
           </div>
           <h1 className="font-serif text-headline-xl font-semibold text-on-surface">
             {t("meta.title")}
@@ -130,14 +177,14 @@ export default function ProfilePage() {
           <p className="mt-1 text-body-md text-on-surface-variant">{t("meta.subtitle")}</p>
         </div>
 
-        {/* Nile Single Sign-On Badge */}
+        {/* Account session status */}
         <div className="flex items-center gap-3 rounded-lg border border-outline-variant/70 bg-surface-container-low px-4 py-2.5 shadow-sm">
           <Icon name="verified_user" size={24} className="text-primary" />
           <div className="flex flex-col">
             <span className="text-label-sm font-semibold text-on-surface">
-              {t("meta.ssoActive")}
+              {t("meta.accountActive")}
             </span>
-            <span className="text-body-xs text-on-surface-variant">{t("meta.ssoSync")}</span>
+            <span className="text-body-xs text-on-surface-variant">{t("meta.accountSource")}</span>
           </div>
         </div>
       </div>
@@ -151,7 +198,7 @@ export default function ProfilePage() {
               <Avatar name={fullName || user?.displayName || "NU"} size="lg" strong />
               <div
                 className="absolute -bottom-1 -end-1 flex size-5 items-center justify-center rounded-full bg-primary text-on-primary shadow-sm"
-                title="Verified Nile University Member"
+                title={t("identity.memberAccount")}
               >
                 <Icon name="school" size={13} />
               </div>
@@ -161,11 +208,15 @@ export default function ProfilePage() {
                 <h2 className="truncate font-serif text-headline-md font-semibold text-on-surface">
                   {fullName || user?.displayName || "Nile User"}
                 </h2>
-                <Badge tone={roleBadgeTone}>{role.charAt(0).toUpperCase() + role.slice(1)}</Badge>
+                <Badge tone={roleBadgeTone}>
+                  {t(`common:roles.${role}`, {
+                    defaultValue: role.charAt(0).toUpperCase() + role.slice(1),
+                  })}
+                </Badge>
                 <Badge tone="neutral">{academicTag}</Badge>
               </div>
               <p className="mt-0.5 truncate text-body-sm text-on-surface-variant">
-                {t("identity.faculty")} · Department of Computer Science
+                {t("identity.faculty")} · {t("identity.department")}
               </p>
             </div>
           </div>
@@ -196,46 +247,24 @@ export default function ProfilePage() {
 
             {/* University Email (Read-only) */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={emailId} className="text-label-md font-semibold text-on-surface">
-                {t("fields.email")}
+              <label htmlFor={usernameId} className="text-label-md font-semibold text-on-surface">
+                {t("fields.username")}
               </label>
               <div className="relative">
                 <input
-                  id={emailId}
-                  type="email"
+                  id={usernameId}
+                  type="text"
                   readOnly
-                  value={`${user?.username || "user"}@nu.edu.eg`}
+                  value={user?.username || "—"}
                   className="h-10 w-full cursor-not-allowed rounded-md border border-outline-variant bg-surface-container-low px-3 ps-10 text-body-md text-on-surface-variant"
                 />
                 <Icon
-                  name="mail"
+                  name="person"
                   size={20}
                   className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
                 />
               </div>
-              <p className="text-body-xs text-on-surface-variant">{t("fields.emailHint")}</p>
-            </div>
-
-            {/* Contact Phone Number */}
-            <div className="flex flex-col gap-1.5">
-              <label htmlFor={phoneId} className="text-label-md font-semibold text-on-surface">
-                {t("fields.phone")}
-              </label>
-              <div className="relative">
-                <input
-                  id={phoneId}
-                  type="text"
-                  value={phone}
-                  onChange={(e) => setPhoneDraft(e.target.value)}
-                  className="h-10 w-full rounded-md border border-outline-variant bg-surface-container-lowest px-3 ps-10 text-body-md text-on-surface transition-colors focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
-                />
-                <Icon
-                  name="phone"
-                  size={20}
-                  className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
-                />
-              </div>
-              <p className="text-body-xs text-on-surface-variant">{t("fields.phoneHint")}</p>
+              <p className="text-body-xs text-on-surface-variant">{t("fields.usernameHint")}</p>
             </div>
 
             {/* Institutional Identifier (Read-only) */}
@@ -262,15 +291,15 @@ export default function ProfilePage() {
 
             {/* Academic Department (Read-only) */}
             <div className="flex flex-col gap-1.5">
-              <label htmlFor={deptId} className="text-label-md font-semibold text-on-surface">
-                {t("fields.department")}
+              <label htmlFor={programId} className="text-label-md font-semibold text-on-surface">
+                {t("fields.program")}
               </label>
               <div className="relative">
                 <input
-                  id={deptId}
+                  id={programId}
                   type="text"
                   readOnly
-                  value="Department of Computer Science"
+                  value={role === "student" ? studentProfile?.program_name || "—" : "—"}
                   className="h-10 w-full cursor-not-allowed rounded-md border border-outline-variant bg-surface-container-low px-3 ps-10 text-body-md text-on-surface-variant"
                 />
                 <Icon
@@ -279,7 +308,9 @@ export default function ProfilePage() {
                   className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2 text-on-surface-variant"
                 />
               </div>
-              <p className="text-body-xs text-on-surface-variant">{t("identity.faculty")}</p>
+              <p className="text-body-xs text-on-surface-variant">
+                {role === "student" ? studentProfile?.track_name || unavailable : unavailable}
+              </p>
             </div>
           </div>
 
@@ -296,7 +327,10 @@ export default function ProfilePage() {
             <div className="flex items-center gap-2 pt-1 text-body-md text-on-surface">
               <Icon name="verified" size={18} className="text-primary" />
               <span className="font-semibold">
-                {role.toUpperCase()} — {academicTag}
+                {t(`common:roles.${role}`, {
+                  defaultValue: role.charAt(0).toUpperCase() + role.slice(1),
+                })}{" "}
+                — {academicTag}
               </span>
             </div>
             <p className="flex items-center gap-1.5 pt-1 text-body-xs text-on-surface-variant">
@@ -479,7 +513,7 @@ export default function ProfilePage() {
           {/* 5. Role-Specific Academic Context Card */}
           <div className="rounded-xl border border-outline-variant/70 bg-surface-container-low p-5">
             {role === "student" && (
-              <div className="space-y-4">
+              <div className="space-y-4" aria-busy={isStudentAcademicLoading}>
                 <div className="flex items-center gap-2 text-label-lg font-semibold text-on-surface">
                   <Icon name="school" size={20} className="text-primary" />
                   <span>{t("roles.student.title")}</span>
@@ -489,8 +523,8 @@ export default function ProfilePage() {
                     <div className="text-body-xs text-on-surface-variant">
                       {t("roles.student.standing")}
                     </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-success">
-                      {t("roles.student.standingVal")}
+                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
+                      {standingLabel}
                     </div>
                   </div>
                   <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
@@ -498,7 +532,7 @@ export default function ProfilePage() {
                       {t("roles.student.cohort")}
                     </div>
                     <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.student.cohortVal")}
+                      {cohortValue}
                     </div>
                   </div>
                   <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
@@ -506,7 +540,7 @@ export default function ProfilePage() {
                       {t("roles.student.creditHours")}
                     </div>
                     <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.student.creditHoursVal")}
+                      {creditsValue}
                     </div>
                   </div>
                   <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
@@ -514,7 +548,7 @@ export default function ProfilePage() {
                       {t("roles.student.program")}
                     </div>
                     <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.student.programVal")}
+                      {programValue}
                     </div>
                   </div>
                   <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3 sm:col-span-2">
@@ -522,10 +556,22 @@ export default function ProfilePage() {
                       {t("roles.student.path")}
                     </div>
                     <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.student.pathVal")}
+                      {pathsValue}
                     </div>
                   </div>
                 </div>
+                {isStudentAcademicError && (
+                  <p role="alert" className="flex items-center justify-between gap-3 text-body-sm text-error">
+                    <span>{t("roles.student.academicDataError")}</span>
+                    <button
+                      type="button"
+                      onClick={() => refetchStudentAcademic()}
+                      className="font-semibold underline"
+                    >
+                      {t("actions.retry")}
+                    </button>
+                  </p>
+                )}
               </div>
             )}
 
