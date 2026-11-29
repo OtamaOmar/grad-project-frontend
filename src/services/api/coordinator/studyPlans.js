@@ -1,7 +1,7 @@
 import { http } from "@/services/http";
 
 /**
- * Study plan baseline (PROPOSAL, read-only, backend draft PR #52). Only old-bylaw sheets exist; the 2025 bylaw
+ * Study plan baseline (read-only, backend #52). Only old-bylaw sheets exist; the 2025 bylaw
  * has no templates yet (Nile ask 3).
  */
 
