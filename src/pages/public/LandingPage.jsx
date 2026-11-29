@@ -385,7 +385,13 @@ export default function LandingPage() {
         title={t("contactModal.title")}
         size="sm"
         footer={
-          <div className="flex gap-2">
+          <div className="flex flex-wrap gap-2">
+            <Link
+              to={PATHS.signUp}
+              className="inline-flex h-9 items-center justify-center rounded-md border border-[#D0D5DD] dark:border-[#293451] px-4 text-xs font-semibold text-[#101828] dark:text-[#F5F7FF] transition-colors hover:bg-[#F0EEF0] dark:hover:bg-[#171F3A]"
+            >
+              {t("contactModal.studentSignUp")}
+            </Link>
             <a
               href={`mailto:${t("contactModal.email")}?subject=ACOPS%20Account%20Request`}
               className="inline-flex h-9 items-center justify-center rounded-md bg-[#021F94] hover:bg-[#1436C4] dark:bg-[#6B8CFF] dark:hover:bg-[#8DA5FF] px-4 text-xs font-semibold text-white dark:text-[#07102E] transition-colors"
