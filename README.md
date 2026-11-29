@@ -91,8 +91,8 @@ Pages never call `fetch` directly. Switching from mocks to the real backend is a
 
 With `VITE_USE_MOCKS=true`, two lists still send calls to the real backend:
 
-* `BUILT_ON_BACKEND` in `src/services/http.js` (today `/admin`): always real.
-* `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/data-gaps`.
+* `BUILT_ON_BACKEND` in `src/services/http.js` (`/admin`, and `/data-gaps` from PR #58): always real.
+* `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/auth,/me`.
 
 Calls that have no route in the API contract yet (coordinator proposals, every advisor call) refuse
 the real backend with a `501` error instead of guessing a shape. Every call and its backend status
