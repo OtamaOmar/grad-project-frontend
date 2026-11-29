@@ -94,8 +94,7 @@ With `VITE_USE_MOCKS=true`, two lists still send calls to the real backend:
 * `BUILT_ON_BACKEND` in `src/services/http.js` (`/admin`, and `/data-gaps` from PR #58): always real.
 * `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/auth,/me`.
 
-The coordinator reads proposed in backend PR #39 (built in draft PR #52) are opt-in until that PR
-merges: add `/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions`
+The coordinator reads (backend #39, #52) stay opt-in while the forecast pages are on mocks: add `/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions`
 to `VITE_REAL_API_PATHS`. Opt in to `/offering-decisions` only together with `/coordinator/terms`,
 and do not follow links from the forecast pages (still on mocks): they carry mock course ids.
 
