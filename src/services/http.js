@@ -75,7 +75,7 @@ const BUILT_ON_BACKEND = ["/admin", "/data-gaps"];
 
 // True when this path should use the real backend even though mocks are on.
 // "/admin/users" matches "/admin/users" and "/admin/users/summary", not "/admin/users-x".
-const usesRealApi = (path) =>
+export const usesRealApi = (path) =>
   [...BUILT_ON_BACKEND, ...env.realApiPaths].some(
     (prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`),
   );

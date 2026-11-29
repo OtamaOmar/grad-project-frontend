@@ -11,14 +11,26 @@ import {
   Select,
 } from "@/components/ui";
 import { PageLoader } from "@/components/common/PageLoader";
+import { env } from "@/config/env";
+import { usesRealApi } from "@/services/http";
 import { formatNumber, formatPercent } from "@/utils/format";
 import { codeLabel, termLabel } from "./advisorData";
+
+// True while the advisor pages read the mock data (so the "Mock data" label shows).
+const advisorOnMocks = () => env.useMocks && !usesRealApi("/advisor/dashboard");
+
+/** The "Mock data" chip, shown only while the advisor pages use mocks. */
+export function MockDataBadge() {
+  const { t } = useTranslation("advisor");
+  return advisorOnMocks() ? <Badge tone="outline">{t("mockData")}</Badge> : null;
+}
 
 export function AdvisorNotice() {
   const { t } = useTranslation("advisor");
   return (
     <Alert tone="warning" title={t("viewOnly")}>
-      {t("mockData")}. {t("forecastNote")}
+      {advisorOnMocks() && `${t("mockData")}. `}
+      {t("forecastNote")}
     </Alert>
   );
 }
@@ -28,17 +40,15 @@ export function AdvisorState({ query, empty = "noRecords", back }) {
   if (query?.isPending) return <PageLoader />;
   const { error } = query ?? {};
   const title =
-    error?.code === "ADVISOR_PROPOSAL_UNAVAILABLE"
-      ? "productionUnavailable"
-      : error?.status === 403
-        ? "forbidden"
-        : error?.status === 404
-          ? "notFound"
-          : error?.details?.fields?.academic_term_id
-            ? "invalidTerm"
-            : error
-              ? "loadError"
-              : empty;
+    error?.status === 403
+      ? "forbidden"
+      : error?.status === 404
+        ? "notFound"
+        : error?.details?.fields?.academic_term_id
+          ? "invalidTerm"
+          : error
+            ? "loadError"
+            : empty;
   const retry = error && title === "loadError";
   return (
     <EmptyState

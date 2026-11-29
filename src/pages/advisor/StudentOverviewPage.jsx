@@ -13,7 +13,13 @@ import {
 } from "@/components/ui";
 import { advisorStudentsApi } from "@/services/api/advisor/students";
 import { formatNumber } from "@/utils/format";
-import { AdvisorFacts, AdvisorState, AdvisorStatus, DegreeProgress } from "./AdvisorControls";
+import {
+  AdvisorFacts,
+  AdvisorState,
+  AdvisorStatus,
+  DegreeProgress,
+  MockDataBadge,
+} from "./AdvisorControls";
 import { advisorUrl, codeLabel, paths, termLabel } from "./advisorData";
 
 export default function StudentOverviewPage() {
@@ -92,7 +98,7 @@ export default function StudentOverviewPage() {
               <bdi>{profile.university_id}</bdi>
             </Badge>
             <Badge>{t("readOnly")}</Badge>
-            <Badge tone="outline">{t("mockData")}</Badge>
+            <MockDataBadge />
           </>
         }
         actions={
