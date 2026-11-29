@@ -48,3 +48,34 @@ mocks/
 - **Writes** mutate the in-memory arrays, so a change shows up on the next read until reload.
 - Data must be **deterministic** (no `Math.random()` at module load without a seed).
 - Pages never import from `mocks/`; they call `services/api/*`.
+
+### Coordinator forecasts
+
+The forecast UI uses the checked-in term-scoped run list, run creation, and course
+forecast routes. Run detail links carry `termId`. Older run-ID-only links resolve
+against term-scoped lists, so the UI needs neither a run-header endpoint nor the
+existing mock-only cross-term listing extension.
+
+The Coordinator dashboard, term options, and section list/detail routes are
+existing mock proposals pending backend confirmation. Their service calls stay on
+the mock transport and are unavailable in production mode. Generated mock runs and
+aggregate evidence are restored from tab-scoped session storage on refresh.
+They remain synthetic and are not shared across browser sessions.
+
+### Coordinator decisions and management
+
+Offering decision reads and writes use the checked-in contract. Decision history,
+bylaw comparison and study-plan baseline reads remain mock proposals. The mock
+course-rule read includes component metadata for courses without forecast rows.
+Contextual explanation requests (forecast/course/term and decision identifiers)
+are mock-only until the explanation request schema is agreed. Mock answers are
+localized summaries of stored records and do not use an AI backend. Mock decision
+changes and their audit events are restored from tab-scoped session storage.
+
+### Advisor
+
+The six read-only screens use the five existing Phase 2 proposal reads in mock
+mode. The offering list also returns term options and separate bylaw headcounts
+for the planning matrix. Student overview and remaining-course reads return
+403 for unknown or unassigned student IDs. Advisor services do not send these
+proposed paths to a production backend.
