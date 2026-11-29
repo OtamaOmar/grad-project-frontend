@@ -94,9 +94,12 @@ describe("Advisor routes with the Phase 2 mock reads", { timeout: 16000 }, () =>
     fireEvent.change(screen.getByRole("combobox", { name: "Bylaw" }), {
       target: { value: "bylaw_2025" },
     });
-    const filtered = await screen.findByRole("table", { name: "Assigned student roster" });
-    expect(within(filtered).getAllByRole("link").length).toBeGreaterThan(0);
-    expect(within(filtered).queryByText("Old CS bylaw")).toBeNull();
+    // The table stays on screen while the filtered page loads: wait for its new rows.
+    await waitFor(() => {
+      const filtered = screen.getByRole("table", { name: "Assigned student roster" });
+      expect(within(filtered).getAllByRole("link").length).toBeGreaterThan(0);
+      expect(within(filtered).queryByText("Old CS bylaw")).toBeNull();
+    });
   });
 
   it("shows assigned academic records and remaining courses, with eligibility inspection and navigation", async () => {

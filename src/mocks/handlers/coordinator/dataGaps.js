@@ -1,4 +1,5 @@
 import { dataGaps } from "../../data/reference";
+import { mockError } from "../../errors";
 import { requireRole } from "../../session";
 import { listResponse } from "../../utils";
 
@@ -6,12 +7,18 @@ import { listResponse } from "../../utils";
  * GET /data-gaps is a CONTRACT endpoint (docs/api-contract.md): recorded holes in the
  * source data. status is `open` or `resolved`. Coordinator only; a student gets 403.
  *
- * Query (mock conveniences on top of the contract): status, category, severity,
- * affected_entity, q, sort, page, page_size. `severity` is a UI-only field, not a column.
- * The response adds `open_count` / `resolved_count` (derived) for the screen's stat cards.
+ * Mirrors the coordinator register and its unfiltered totals.
  */
 
-const STATUSES = ["open", "resolved"];
+const SORTS = [
+  "id",
+  "gap_code",
+  "category",
+  "status",
+  "affected_entity",
+  "created_at",
+  "updated_at",
+];
 
 export default [
   {
@@ -19,12 +26,25 @@ export default [
     path: "/data-gaps",
     handler: ({ query }) => {
       requireRole("coordinator");
-      const status = STATUSES.includes(query.status) ? query.status : undefined;
+      const sort = query.sort || "id";
+      if (!SORTS.includes(sort.replace(/^-/, "")))
+        throw mockError(400, "VALIDATION_ERROR", "Unknown sort.");
+      const rows = dataGaps.map((gap) => ({
+        ...gap,
+        gap_code: "GAP-" + String(gap.id).padStart(3, "0"),
+      }));
       const list = listResponse(
-        dataGaps,
-        { page_size: 100, ...query, status },
+        rows,
+        { ...query, sort: sort.replace("gap_code", "id") },
         {
-          searchFields: ["description", "source_reference", "notes", "affected_entity"],
+          searchFields: [
+            "gap_code",
+            "description",
+            "source_reference",
+            "notes",
+            "category",
+            "affected_entity",
+          ],
           filters: ["status", "category", "severity", "affected_entity"],
           defaultSort: "id",
         },

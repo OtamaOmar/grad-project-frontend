@@ -9,25 +9,95 @@ import {
   CardHeader,
   DataTable,
   Dialog,
+  EmptyState,
+  Field,
+  SearchInput,
+  Select,
   PageHeader,
   Pagination,
   StatCard,
 } from "@/components/ui";
+import { PageLoader } from "@/components/common/PageLoader";
 import { useListParams } from "@/hooks/useListParams";
 import { getStudyPlanTemplate, listStudyPlanBaseline } from "@/services/api/coordinator/studyPlans";
 import { formatNumber } from "@/utils/format";
-import { ForecastState } from "./ForecastControls";
-import { BYLAW_CODES } from "./forecastData";
-import {
-  InspectButton,
-  ManagementFilter,
-  ManagementSearch,
-  RecordDetails,
-} from "./ManagementControls";
+const BYLAW_CODES = ["old_cs", "bylaw_2025"];
+function ForecastState({ pending, error, retry, empty = "noRun" }) {
+  const { t } = useTranslation("coordinatorStudyPlanBaseline");
+  if (pending) return <PageLoader />;
+  return (
+    <EmptyState
+      icon={error ? "error" : "search_off"}
+      title={t(
+        error?.code === "FORECAST_PROPOSAL_UNAVAILABLE"
+          ? "proposalUnavailable"
+          : error
+            ? "loadError"
+            : empty,
+      )}
+      action={
+        error &&
+        error.code !== "FORECAST_PROPOSAL_UNAVAILABLE" && (
+          <Button variant="secondary" onClick={retry}>
+            {t("retry")}
+          </Button>
+        )
+      }
+    />
+  );
+}
+
+function ManagementFilter({ label, value, onChange, options, all }) {
+  return (
+    <Field label={label}>
+      {(props) => (
+        <Select
+          {...props}
+          value={value ?? ""}
+          onChange={(event) => onChange(event.target.value)}
+          options={all ? [{ value: "", label: all }, ...options] : options}
+        />
+      )}
+    </Field>
+  );
+}
+
+function RecordDetails({ fields }) {
+  return (
+    <dl className="grid gap-3 sm:grid-cols-2">
+      {fields.map(([label, value]) => (
+        <div key={label} className="min-w-0 rounded-lg bg-surface-container-low p-3">
+          <dt className="text-label-md text-on-surface-variant">{label}</dt>
+          <dd className="mt-1 whitespace-pre-wrap [overflow-wrap:anywhere]">{value ?? "—"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
+
+function ManagementSearch({ value, onChange }) {
+  const { t } = useTranslation("coordinatorStudyPlanBaseline");
+  return (
+    <SearchInput
+      aria-label={t("search")}
+      placeholder={t("search")}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
+}
+
+function InspectButton({ onClick }) {
+  const { t } = useTranslation("coordinatorStudyPlanBaseline");
+  return (
+    <Button variant="ghost" size="sm" icon="visibility" onClick={onClick}>
+      {t("inspect")}
+    </Button>
+  );
+}
 
 export default function StudyPlanBaselinePage() {
-  const { t } = useTranslation("coordinatorManagement");
-  const { t: label } = useTranslation("coordinatorForecasts");
+  const { t } = useTranslation("coordinatorStudyPlanBaseline");
   const { params, setParam, setPage, reset } = useListParams();
   const [, setSearchParams] = useSearchParams();
   function selectTemplate(id) {
@@ -41,7 +111,8 @@ export default function StudyPlanBaselinePage() {
       { replace: true },
     );
   }
-  const { q, program, track, bylaw, templateId, page, page_size } = params;
+  const { q, program, track, bylaw, templateId, page } = params;
+  const page_size = 10;
   const query = useQuery({
     queryKey: ["coordinator", "study-plan-baseline"],
     queryFn: listStudyPlanBaseline,
@@ -68,7 +139,7 @@ export default function StudyPlanBaselinePage() {
         .filter((row) => row.program_id != null)
         .map((row) => [
           row.program_id,
-          row.program_name ?? t("programNumber", { id: formatNumber(row.program_id) }),
+          row.program_code ?? t("programNumber", { id: formatNumber(row.program_id) }),
         ]),
     ).entries(),
   ];
@@ -94,14 +165,26 @@ export default function StudyPlanBaselinePage() {
       ),
     },
     { key: "track", header: t("track"), render: (row) => row.track_name ?? row.track_code ?? "—" },
-    { key: "english", header: t("englishPath"), render: (row) => row.english_path ?? "—" },
-    { key: "math", header: t("mathPath"), render: (row) => row.math_path ?? "—" },
+    {
+      key: "english",
+      header: t("englishPath"),
+      render: (row) =>
+        row.english_path
+          ? t(`englishPaths.${row.english_path}`, { defaultValue: row.english_path })
+          : "—",
+    },
+    {
+      key: "math",
+      header: t("mathPath"),
+      render: (row) =>
+        row.math_path ? t(`mathPaths.${row.math_path}`, { defaultValue: row.math_path }) : "—",
+    },
     {
       key: "terms",
       header: t("termsUsed"),
       render: (row) =>
         row.term_types_used
-          ?.map((type) => label(`terms.${type}`, { defaultValue: type }))
+          ?.map((type) => t(`terms.${type}`, { defaultValue: type }))
           .join(" · ") || "—",
     },
     {
@@ -111,16 +194,16 @@ export default function StudyPlanBaselinePage() {
     },
     {
       key: "status",
-      header: label("status"),
+      header: t("status"),
       render: (row) => (
         <Badge tone={row.status === "complete" ? "success" : "warning"}>
-          {row.status === "complete" ? label("complete") : t("partial")}
+          {row.status === "complete" ? t("complete") : t("partial")}
         </Badge>
       ),
     },
     {
       key: "actions",
-      header: label("actions"),
+      header: t("actions"),
       render: (row) => <InspectButton onClick={() => selectTemplate(row.id)} />,
     },
   ];
@@ -143,7 +226,7 @@ export default function StudyPlanBaselinePage() {
             />
             <StatCard
               icon="person_off"
-              label={label("missingTemplates")}
+              label={t("missingTemplates")}
               value={formatNumber(query.data.students_without_template)}
             />
             <StatCard
@@ -164,22 +247,22 @@ export default function StudyPlanBaselinePage() {
             <div className="grid items-end gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
               <ManagementSearch value={q} onChange={(value) => setParam("q", value)} />
               <ManagementFilter
-                label={label("bylaw")}
-                all={label("allBylaws")}
+                label={t("bylaw")}
+                all={t("allBylaws")}
                 value={bylaw}
                 onChange={(value) => setParam("bylaw", value)}
-                options={BYLAW_CODES.map((value) => ({ value, label: label(`bylaws.${value}`) }))}
+                options={BYLAW_CODES.map((value) => ({ value, label: t(`bylaws.${value}`) }))}
               />
               <ManagementFilter
                 label={t("program")}
-                all={label("all")}
+                all={t("all")}
                 value={program}
                 onChange={(value) => setParam("program", value)}
                 options={programs.map(([value, name]) => ({ value, label: name }))}
               />
               <ManagementFilter
                 label={t("track")}
-                all={label("all")}
+                all={t("all")}
                 value={track}
                 onChange={(value) => setParam("track", value)}
                 options={tracks.map(([value, name]) => ({ value, label: name }))}
@@ -235,8 +318,7 @@ export default function StudyPlanBaselinePage() {
 }
 
 function TemplateSlots({ template }) {
-  const { t } = useTranslation("coordinatorManagement");
-  const { t: label } = useTranslation("coordinatorForecasts");
+  const { t } = useTranslation("coordinatorStudyPlanBaseline");
   const bySemester = new Map();
   for (const slot of template.slots ?? []) {
     const key = JSON.stringify([slot.study_year, slot.term_type]);
@@ -264,7 +346,7 @@ function TemplateSlots({ template }) {
             <summary className="cursor-pointer font-semibold">
               {t("studySemester", {
                 year: formatNumber(year),
-                term: label(`terms.${term}`, { defaultValue: term ?? "—" }),
+                term: t(`terms.${term}`, { defaultValue: term ?? "—" }),
               })}
             </summary>
             <ol className="mt-3 space-y-2">
@@ -281,7 +363,7 @@ function TemplateSlots({ template }) {
                       {t("chooseCourses", { count: formatNumber(row.elective_pool.choose_count) })}
                       <ul className="ps-6">
                         {row.elective_pool.courses.filter(Boolean).map((course) => (
-                          <li key={course.id}>
+                          <li key={course.code}>
                             <bdi>{course.code}</bdi> · {course.title}
                           </li>
                         ))}

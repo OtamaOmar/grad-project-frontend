@@ -19,21 +19,36 @@ import { http } from "@/services/http";
  *   implied_lab_sections: number|null, predicted_headcount: string|null,
  *   differs_from_implied: boolean }>, total: number, page: number, page_size: number }>}
  */
-export function listOfferingDecisions(query) {
-  return http.get("/offering-decisions", { query });
+export function listOfferingDecisions({ termId, q, bylaw_code, course_id, sort, page, page_size }) {
+  return http.get("/offering-decisions", {
+    query: { termId, q, bylaw_code, course_id, sort, page, page_size },
+  });
 }
 
 /**
  * PUT /offering-decisions (contract). Upserts the decision for one course and term.
- * Never send section counts, `userId` or `approvedBy`. Course/term keys are optional when
- * `offering_forecast_id` is sent.
- * @param {{ course_id?: number, academic_term_id?: number, offering_forecast_id?: number,
+ * The current team contract identifies the record by course and term.
+ * @param {{ course_id: number, academic_term_id: number,
  *   lecture_open: boolean|null, tutorial_open: boolean|null, lab_open: boolean|null,
  *   decision_notes?: string }} decision Flags are null for components the course lacks.
  *   decision_notes is required when the opening differs from the implied counts (400
  *   `required_when_differs`).
  * @returns {Promise<object>} The saved decision row (same shape as a list item).
  */
-export function saveOfferingDecision(decision) {
-  return http.put("/offering-decisions", decision);
+export function saveOfferingDecision({
+  course_id,
+  academic_term_id,
+  lecture_open,
+  tutorial_open,
+  lab_open,
+  decision_notes,
+}) {
+  return http.put("/offering-decisions", {
+    course_id,
+    academic_term_id,
+    lecture_open,
+    tutorial_open,
+    lab_open,
+    decision_notes,
+  });
 }

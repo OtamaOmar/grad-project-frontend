@@ -7,15 +7,56 @@ import {
   Card,
   CardHeader,
   DataTable,
+  Field,
+  Select,
+  EmptyState,
   PageHeader,
   StatCard,
 } from "@/components/ui";
+import { PageLoader } from "@/components/common/PageLoader";
 import { useListParams } from "@/hooks/useListParams";
-import { getBylawReference, getCourseRules } from "@/services/api/coordinator/rules";
+import { getBylawReference } from "@/services/api/coordinator/rules";
 import { formatNumber } from "@/utils/format";
-import { ForecastState } from "./ForecastControls";
-import { BYLAW_CODES } from "./forecastData";
-import { ManagementFilter } from "./ManagementControls";
+const BYLAW_CODES = ["old_cs", "bylaw_2025"];
+function ManagementFilter({ label, value, onChange, options, all }) {
+  return (
+    <Field label={label}>
+      {(props) => (
+        <Select
+          {...props}
+          value={value ?? ""}
+          onChange={(event) => onChange(event.target.value)}
+          options={all ? [{ value: "", label: all }, ...options] : options}
+        />
+      )}
+    </Field>
+  );
+}
+
+function ForecastState({ pending, error, retry, empty = "noRun" }) {
+  const { t } = useTranslation("coordinatorRuleReference");
+  if (pending) return <PageLoader />;
+  return (
+    <EmptyState
+      icon={error ? "error" : "search_off"}
+      title={t(
+        error?.code === "FORECAST_PROPOSAL_UNAVAILABLE"
+          ? "proposalUnavailable"
+          : error
+            ? "loadError"
+            : empty,
+      )}
+      action={
+        error &&
+        error.code !== "FORECAST_PROPOSAL_UNAVAILABLE" && (
+          <Button variant="secondary" onClick={retry}>
+            {t("retry")}
+          </Button>
+        )
+      }
+    />
+  );
+}
 
 const categories = ["creditLimits", "standing", "grades"];
 
@@ -35,18 +76,12 @@ function range(row, name, inclusive = false) {
 }
 
 export default function RuleReferencePage() {
-  const { t } = useTranslation("coordinatorManagement");
-  const { t: label } = useTranslation("coordinatorForecasts");
+  const { t } = useTranslation("coordinatorRuleReference");
   const { params, setParam } = useListParams({ category: "creditLimits" });
-  const { bylaw, category, courseId } = params;
+  const { bylaw, category } = params;
   const query = useQuery({
     queryKey: ["coordinator", "bylaw-reference"],
     queryFn: getBylawReference,
-  });
-  const rules = useQuery({
-    queryKey: ["coordinator", "course-rules", courseId],
-    enabled: /^[1-9]\d*$/.test(courseId ?? ""),
-    queryFn: () => getCourseRules(Number(courseId)),
   });
   const norm = (value) =>
     value == null
@@ -69,7 +104,7 @@ export default function RuleReferencePage() {
       numberColumn("priority"),
       {
         key: "term",
-        header: label("term"),
+        header: t("term"),
         render: (row) => t(`termTypes.${row.term_type}`, { defaultValue: row.term_type }),
       },
       {
@@ -111,7 +146,7 @@ export default function RuleReferencePage() {
     },
     ...BYLAW_CODES.map((code) => ({
       key: code,
-      header: label(`bylaws.${code}`),
+      header: t(`bylaws.${code}`),
       render: (row) => (
         <>
           {norm(row[code])}
@@ -129,63 +164,6 @@ export default function RuleReferencePage() {
         description={t("rulesIntro")}
         meta={<Badge>{t("readOnly")}</Badge>}
       />
-      {courseId && (
-        <Card className="p-4">
-          <h2 className="mb-3 font-semibold">{t("requisites")}</h2>
-          {!rules.data ? (
-            <ForecastState
-              pending={rules.isLoading}
-              error={rules.error?.status !== 404 && rules.error}
-              empty="courseNotFound"
-              retry={rules.refetch}
-            />
-          ) : (
-            <div className="space-y-3">
-              <p>
-                {rules.data.course.code} · {rules.data.course.title}
-              </p>
-              <p className="text-body-sm text-on-surface-variant">{t("requisiteLogic")}</p>
-              {rules.data.groups.length === 0 && <p>{t("noRules")}</p>}
-              {rules.data.groups.map((group) => (
-                <section
-                  key={group.group_number}
-                  className="rounded-lg bg-surface-container-low p-3"
-                >
-                  <h3 className="font-semibold">
-                    {t("group", { group: formatNumber(group.group_number) })}
-                  </h3>
-                  <ul className="space-y-1">
-                    {group.requisites.map((row) => (
-                      <li key={row.id}>
-                        <Badge>
-                          {t(`requisiteTypes.${row.requisite_type}`, {
-                            defaultValue: row.requisite_type,
-                          })}
-                        </Badge>{" "}
-                        {row.required_course?.code ??
-                          row.placement?.name ??
-                          (row.standing_band &&
-                            t(`levels.${row.standing_band.level}`, {
-                              defaultValue: row.standing_band.level,
-                            })) ??
-                          "—"}
-                        {row.standing_band && (
-                          <span className="ms-2">{range(row.standing_band, "credits_passed")}</span>
-                        )}
-                        {row.source_reference && (
-                          <small className="ms-2 text-on-surface-variant">
-                            {row.source_reference}
-                          </small>
-                        )}
-                      </li>
-                    ))}
-                  </ul>
-                </section>
-              ))}
-            </div>
-          )}
-        </Card>
-      )}
       {query.isPending || query.isError ? (
         <ForecastState pending={query.isPending} error={query.error} retry={query.refetch} />
       ) : (
@@ -195,7 +173,7 @@ export default function RuleReferencePage() {
               <StatCard
                 key={row.code}
                 icon="gavel"
-                label={label(`bylaws.${row.code}`)}
+                label={t(`bylaws.${row.code}`)}
                 value={formatNumber(row.rule_count)}
                 hint={t("registeredRules")}
               />
@@ -214,11 +192,11 @@ export default function RuleReferencePage() {
           </Card>
           <Card className="grid items-end gap-3 p-4 sm:grid-cols-2">
             <ManagementFilter
-              label={label("bylaw")}
-              all={label("allBylaws")}
+              label={t("bylaw")}
+              all={t("allBylaws")}
               value={bylaw}
               onChange={(value) => setParam("bylaw", value)}
-              options={BYLAW_CODES.map((value) => ({ value, label: label(`bylaws.${value}`) }))}
+              options={BYLAW_CODES.map((value) => ({ value, label: t(`bylaws.${value}`) }))}
             />
             <ManagementFilter
               label={t("category")}
@@ -236,7 +214,7 @@ export default function RuleReferencePage() {
                   standing: row.standing_bands,
                   grades: row.grade_scale?.entries,
                 }[chosen] ?? [];
-              const title = `${label(`bylaws.${row.code}`)} · ${t(chosen)}`;
+              const title = `${t(`bylaws.${row.code}`)} · ${t(chosen)}`;
               return (
                 <Card className="min-w-0" key={row.code}>
                   <CardHeader title={title} subtitle={row.source_reference} />

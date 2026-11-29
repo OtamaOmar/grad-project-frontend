@@ -1,5 +1,16 @@
+import { env } from "@/config/env";
+import { ApiError } from "@/services/ApiError";
 import { http } from "@/services/http";
-import { readForecastProposal } from "./forecastProposals";
+
+function readDraft(path) {
+  if (
+    !env.useMocks ||
+    env.realApiPaths.some((prefix) => path === prefix || path.startsWith(prefix + "/"))
+  ) {
+    return Promise.reject(new ApiError({ status: 501, code: "FORECAST_PROPOSAL_UNAVAILABLE" }));
+  }
+  return http.get(path);
+}
 
 /**
  * GET /courses/:courseId/rules (CONTRACT). Stored requisite groups for one course:
@@ -18,10 +29,10 @@ export function getCourseRules(courseId) {
  * GET /coordinator/bylaw-reference (PROPOSAL). Both bylaws' stored rule rows, read-only.
  * @returns {Promise<{ bylaws: Array<object & { credit_limits: object[],
  *   standing_bands: object[], grade_scale: object|null, course_count: number,
- *   requisite_count: number, rule_count: number }>, class_sizes: object,
+ *   requisite_count: number, rule_count: number }>, class_sizes: null,
  *   comparison: Array<{ parameter: string, old_cs: unknown, bylaw_2025: unknown,
  *   old_cs_source: string|null, bylaw_2025_source: string|null }> }>}
  */
 export function getBylawReference() {
-  return readForecastProposal("/coordinator/bylaw-reference");
+  return readDraft("/coordinator/bylaw-reference");
 }

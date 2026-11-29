@@ -1,4 +1,4 @@
-import { readForecastProposal } from "./forecastProposals";
+import { http } from "@/services/http";
 
 /**
  * GET /coordinator/terms (PROPOSAL). Term picker options, newest first.
@@ -9,5 +9,5 @@ import { readForecastProposal } from "./forecastProposals";
  *   default_cutoff_term_id: number }>}
  */
 export function listCoordinatorTerms() {
-  return readForecastProposal("/coordinator/terms");
+  return http.get("/coordinator/terms");
 }

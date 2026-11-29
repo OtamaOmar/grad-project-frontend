@@ -9,64 +9,75 @@ import {
   CardHeader,
   DataTable,
   Dialog,
+  Field,
+  Input,
+  SearchInput,
+  Select,
   PageHeader,
   Pagination,
   StatCard,
 } from "@/components/ui";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { PageLoader } from "@/components/common/PageLoader";
 import { useListParams } from "@/hooks/useListParams";
 import { listDataGaps } from "@/services/api/coordinator/dataGaps";
 import { formatDate, formatNumber } from "@/utils/format";
-import { ForecastState } from "./ForecastControls";
-import { allPages } from "./forecastData";
-import {
-  InspectButton,
-  ManagementFilter,
-  ManagementSearch,
-  RecordDetails,
-} from "./ManagementControls";
+const SORTS = [
+  "id",
+  "gap_code",
+  "category",
+  "status",
+  "affected_entity",
+  "created_at",
+  "updated_at",
+];
+const PAGE_SIZE = 10;
+function RecordDetails({ fields }) {
+  return (
+    <dl className="grid gap-3 sm:grid-cols-2">
+      {fields.map(([label, value]) => (
+        <div key={label} className="min-w-0 rounded-lg bg-surface-container-low p-3">
+          <dt className="text-label-md text-on-surface-variant">{label}</dt>
+          <dd className="mt-1 whitespace-pre-wrap [overflow-wrap:anywhere]">{value ?? "—"}</dd>
+        </div>
+      ))}
+    </dl>
+  );
+}
 
 export default function UnresolvedCasesPage() {
-  const { t } = useTranslation("coordinatorManagement");
-  const { t: label } = useTranslation("coordinatorForecasts");
-  const { params, setParam, setPage, reset } = useListParams();
-  const [selected, setSelected] = useState(null);
-  const query = useQuery({
-    queryKey: ["coordinator", "data-gaps"],
-    queryFn: () => allPages(listDataGaps),
-  });
-  const rows = query.data ?? [];
-  const { q, category, severity, status, page, page_size } = params;
-  const field = (group, value) => (value ? t(`${group}.${value}`, { defaultValue: value }) : "—");
-  const filtered = rows.filter(
-    (row) =>
-      (!status || row.status === status) &&
-      (!category || row.category === category) &&
-      (!severity || row.severity === severity) &&
-      [
-        row.description,
-        row.notes,
-        row.source_reference,
-        field("entities", row.affected_entity),
-        field("categories", row.category),
-      ].some((value) => value?.toLowerCase().includes(q.trim().toLowerCase())),
+  const { t } = useTranslation("unresolvedCases");
+  const { params, setParam, setPage, setSort, sort, reset } = useListParams(
+    {},
+    { pageSize: PAGE_SIZE },
   );
-  const current = Math.min(page, Math.max(1, Math.ceil(filtered.length / page_size)));
-  const filters = ["category", "severity", "status"].map((key) => ({
-    key,
-    options: [...new Set(rows.map((row) => row[key]).filter(Boolean))].map((value) => ({
-      value,
-      label: field(
-        { category: "categories", severity: "severities", status: "gapStatuses" }[key],
-        value,
-      ),
-    })),
-  }));
+  const [selected, setSelected] = useState(null);
+  const { q, category, severity, status, affected_entity, page } = params;
+  const search = useDebouncedValue(q);
+  const request = {
+    q: search.trim() || undefined,
+    category,
+    severity,
+    status,
+    affected_entity,
+    page: Math.max(1, page),
+    page_size: PAGE_SIZE,
+    sort: SORTS.includes(sort?.key) ? params.sort : "id",
+  };
+  const query = useQuery({
+    queryKey: ["coordinator", "data-gaps", request],
+    queryFn: () => listDataGaps(request),
+  });
+  const data = query.data;
+  const field = (group, value) => (value ? t(`${group}.${value}`, { defaultValue: value }) : "—");
   const columns = [
     {
-      key: "case",
+      key: "gap_code",
+      sortable: true,
       header: t("case"),
       render: (row) => (
         <>
+          <bdi className="block font-semibold">{row.gap_code ?? formatNumber(row.id)}</bdi>
           <strong>{row.description ?? "—"}</strong>
           <small className="block text-on-surface-variant">
             {field("categories", row.category)}
@@ -75,7 +86,8 @@ export default function UnresolvedCasesPage() {
       ),
     },
     {
-      key: "entity",
+      key: "affected_entity",
+      sortable: true,
       header: t("affected"),
       render: (row) => field("entities", row.affected_entity),
     },
@@ -99,7 +111,8 @@ export default function UnresolvedCasesPage() {
     },
     {
       key: "status",
-      header: label("status"),
+      sortable: true,
+      header: t("status"),
       render: (row) => (
         <Badge tone={row.status === "resolved" ? "success" : "neutral"}>
           {field("gapStatuses", row.status)}
@@ -108,76 +121,132 @@ export default function UnresolvedCasesPage() {
     },
     {
       key: "actions",
-      header: label("actions"),
-      render: (row) => <InspectButton onClick={() => setSelected(row)} />,
+      header: t("actions"),
+      render: (row) => (
+        <Button variant="ghost" size="sm" icon="visibility" onClick={() => setSelected(row)}>
+          {t("inspect")}
+        </Button>
+      ),
     },
   ];
   return (
     <div className="flex min-w-0 flex-col gap-6">
       <PageHeader title={t("gapsTitle")} description={t("gapsIntro")} />
-      {query.isPending || query.isError ? (
-        <ForecastState pending={query.isPending} error={query.error} retry={query.refetch} />
-      ) : (
+      {data && (
         <>
           <div className="grid gap-3 sm:grid-cols-3">
             <StatCard
               icon="fact_check"
               label={t("recordedCases")}
-              value={formatNumber(rows.length)}
+              value={formatNumber(
+                data.open_count == null || data.resolved_count == null
+                  ? null
+                  : data.open_count + data.resolved_count,
+              )}
             />
-            <StatCard
-              icon="flag"
-              label={t("openCases")}
-              value={formatNumber(rows.filter((row) => row.status === "open").length)}
-            />
+            <StatCard icon="flag" label={t("openCases")} value={formatNumber(data.open_count)} />
             <StatCard
               icon="verified"
               label={t("resolvedCases")}
-              value={formatNumber(rows.filter((row) => row.status === "resolved").length)}
+              value={formatNumber(data.resolved_count)}
             />
           </div>
-          <Card className="min-w-0">
-            <CardHeader
-              title={t("registry")}
-              actions={
-                <Button variant="ghost" onClick={reset}>
-                  {t("clearFilters")}
-                </Button>
-              }
-            />
-            <div className="grid items-end gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
-              <ManagementSearch value={q} onChange={(value) => setParam("q", value)} />
-              {filters.map(({ key, options }) => (
-                <ManagementFilter
-                  key={key}
-                  label={key === "status" ? label("status") : t(key)}
-                  value={params[key]}
-                  all={label("all")}
-                  options={options}
-                  onChange={(value) => setParam(key, value)}
+        </>
+      )}
+      <Card className="min-w-0">
+        <CardHeader
+          title={t("registry")}
+          actions={
+            <Button variant="ghost" onClick={reset}>
+              {t("clearFilters")}
+            </Button>
+          }
+        />
+        <div className="grid items-end gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+          <SearchInput
+            value={q}
+            aria-label={t("search")}
+            placeholder={t("search")}
+            onChange={(event) => setParam("q", event.target.value)}
+          />
+          {["category", "affected_entity"].map((key) => (
+            <Field key={key} label={t(key === "category" ? "category" : "affected")}>
+              {(props) => (
+                <Input
+                  {...props}
+                  value={params[key] ?? ""}
+                  onChange={(event) => setParam(key, event.target.value)}
                 />
-              ))}
-            </div>
+              )}
+            </Field>
+          ))}
+          {[
+            ["status", "gapStatuses", ["open", "resolved"]],
+            ["severity", "severities", ["high", "medium", "low"]],
+          ].map(([key, group, values]) => (
+            <Field key={key} label={t(key)}>
+              {(props) => (
+                <Select
+                  {...props}
+                  value={params[key] ?? ""}
+                  onChange={(event) => setParam(key, event.target.value)}
+                  options={[
+                    { value: "", label: t("all") },
+                    ...values.map((value) => ({ value, label: field(group, value) })),
+                  ]}
+                />
+              )}
+            </Field>
+          ))}
+          <Field label={t("sort")}>
+            {(props) => (
+              <Select
+                {...props}
+                value={request.sort}
+                onChange={(event) => setParam("sort", event.target.value)}
+                options={SORTS.flatMap((key) => [
+                  { value: key, label: t(`sortFields.${key}`) },
+                  { value: `-${key}`, label: t("descending", { field: t(`sortFields.${key}`) }) },
+                ])}
+              />
+            )}
+          </Field>
+        </div>
+        {query.isPending ? (
+          <PageLoader />
+        ) : query.isError ? (
+          <div className="p-4">
+            <Alert
+              tone="danger"
+              actions={<Button onClick={() => query.refetch()}>{t("retry")}</Button>}
+            >
+              {t(query.error.status === 403 ? "forbidden" : "loadError")}
+            </Alert>
+          </div>
+        ) : (
+          <>
             <DataTable
               columns={columns}
-              rows={filtered.slice((current - 1) * page_size, current * page_size)}
+              rows={data.items}
+              sort={sort}
+              onSortChange={setSort}
               getRowId={(row) => row.id}
               minWidth={820}
               caption={t("registry")}
               empty={t("noCases")}
             />
             <Pagination
-              page={current}
-              pageSize={page_size}
-              total={filtered.length}
+              page={data.page}
+              pageSize={data.page_size}
+              total={data.total}
               onPageChange={setPage}
             />
-          </Card>
-          <Alert tone="policy" title={t("readOnly")}>
-            {t("gapPolicy")}
-          </Alert>
-        </>
-      )}
+          </>
+        )}
+      </Card>
+      <Alert tone="policy" title={t("readOnly")}>
+        {t("gapPolicy")}
+      </Alert>
       {selected && (
         <Dialog
           open
@@ -190,12 +259,8 @@ export default function UnresolvedCasesPage() {
             fields={[
               [t("category"), field("categories", selected.category)],
               [t("severity"), field("severities", selected.severity)],
-              [label("status"), field("gapStatuses", selected.status)],
+              [t("status"), field("gapStatuses", selected.status)],
               [t("affected"), field("entities", selected.affected_entity)],
-              [
-                t("affectedRecord"),
-                selected.affected_record_id ?? selected.affected_entity_id ?? selected.affected_id,
-              ],
               [t("source"), selected.source_reference],
               [t("forecastEffect"), selected.notes],
               [t("timestamp"), formatDate(selected.updated_at ?? selected.created_at, "datetime")],

@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router";
 import {
   Alert,
   Badge,
@@ -9,204 +8,408 @@ import {
   Card,
   CardHeader,
   DataTable,
+  Dialog,
   Field,
   Input,
   PageHeader,
+  Pagination,
+  SearchInput,
+  Select,
   StatCard,
   Textarea,
 } from "@/components/ui";
-import { PATHS } from "@/routes/paths";
-import { getRunCourse, listRunCourses } from "@/services/api/coordinator/forecastRuns";
+import { env } from "@/config/env";
+import { useDebouncedValue } from "@/hooks/useDebouncedValue";
+import { useListParams } from "@/hooks/useListParams";
 import {
   listOfferingDecisions,
   saveOfferingDecision,
 } from "@/services/api/coordinator/offeringDecisions";
-import { getCourseRules } from "@/services/api/coordinator/rules";
+import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
 import { formatDate, formatNumber } from "@/utils/format";
-import { ForecastState, RunFields } from "./ForecastControls";
-import { allPages, COMPONENTS, forecastUrl, useForecastContext } from "./forecastData";
-import { DecisionFlags, ManagementFilter, ManagementSearch } from "./ManagementControls";
 
-const paths = PATHS.coordinator;
+const COMPONENTS = ["lecture", "tutorial", "lab"];
+const SORTS = [
+  "course_code",
+  "course_title",
+  "bylaw_code",
+  "predicted_headcount",
+  "approved_by_name",
+  "approved_at",
+  "updated_at",
+  "created_at",
+];
+const PAGE_SIZE = 10;
+const decisionKey = (termId) => ["coordinator", "offering-decisions", termId];
 const flagKey = (type) => `${type}_open`;
 const countKey = (type) => `implied_${type}_sections`;
-const positiveId = (value) => /^[1-9]\d*$/.test(value ?? "") && Number.isSafeInteger(Number(value));
+const positiveId = (value) =>
+  /^[1-9]\d*$/.test(value ?? "") && Number.isSafeInteger(Number(value)) ? Number(value) : undefined;
+
+function TermPicker({ termId, terms, onChange }) {
+  const { t } = useTranslation("offeringDecisions");
+  const [input, setInput] = useState(termId ?? "");
+  if (terms?.length)
+    return (
+      <Field label={t("term")}>
+        {(props) => (
+          <Select
+            {...props}
+            value={termId ?? ""}
+            onChange={(event) => onChange(event.target.value)}
+            options={[
+              { value: "", label: t("chooseTerm") },
+              ...(termId && !terms.some((term) => term.id === termId)
+                ? [{ value: termId, label: formatNumber(termId) }]
+                : []),
+              ...terms.map((term) => ({
+                value: term.id,
+                label: t("termLabel", {
+                  season: t(`seasons.${term.term_type}`, { defaultValue: term.term_type }),
+                  year: formatNumber(term.academic_year, { useGrouping: false }),
+                }),
+              })),
+            ]}
+          />
+        )}
+      </Field>
+    );
+  return (
+    <form
+      className="flex flex-wrap items-end gap-2"
+      onSubmit={(event) => {
+        event.preventDefault();
+        if (positiveId(input)) onChange(input);
+      }}
+    >
+      <Field label={t("termId")}>
+        {(props) => (
+          <Input
+            {...props}
+            inputMode="numeric"
+            value={input}
+            onChange={(event) => setInput(event.target.value)}
+          />
+        )}
+      </Field>
+      <Button type="submit" variant="secondary" disabled={!positiveId(input)}>
+        {t("loadTerm")}
+      </Button>
+    </form>
+  );
+}
 
 export default function OfferingDecisionPage() {
-  const { t } = useTranslation("coordinatorManagement");
-  const context = useForecastContext();
-  const { termId, runId, courseId, requestedRun, setContext, terms } = context;
-  const [search, setSearch] = useState("");
-  const [lookupId, setLookupId] = useState("");
-  const completed = context.run?.status === "completed";
-  const forecasts = useQuery({
-    queryKey: ["coordinator", "courses", runId],
-    enabled: completed,
-    queryFn: () => allPages((page) => listRunCourses(runId, page)),
-  });
-  const saved = useQuery({
-    queryKey: ["coordinator", "decisions", termId],
-    enabled: positiveId(termId),
-    queryFn: () => allPages((page) => listOfferingDecisions({ termId, ...page })),
-  });
-  const record = saved.data?.find((row) => String(row.course_id) === courseId);
-  const forecast = forecasts.data?.find((row) => String(row.course_id) === courseId);
-  const course = useQuery({
-    queryKey: ["coordinator", "course-rules", courseId],
-    enabled:
-      positiveId(courseId) &&
-      !record &&
-      !forecast &&
-      saved.isSuccess &&
-      (!completed || forecasts.isSuccess),
-    queryFn: () => getCourseRules(Number(courseId)),
-  });
-  const catalog = course.data?.course;
-  const options = [
-    ...new Map(
-      [...(saved.data ?? []), ...(forecasts.data ?? [])].map((row) => [
-        row.course_id,
-        `${row.course_code} · ${row.course_title}`,
-      ]),
-    ).entries(),
-  ];
-  if (catalog && !options.some(([id]) => id === catalog.id))
-    options.push([catalog.id, `${catalog.code} · ${catalog.title}`]);
-  const selected = options.filter(
-    ([id, label]) =>
-      String(id) === courseId || label.toLowerCase().includes(search.trim().toLowerCase()),
+  const { t } = useTranslation("offeringDecisions");
+  const { params, setParam, setPage } = useListParams(
+    { sort: "course_code" },
+    { pageSize: PAGE_SIZE },
   );
-  const invalidRun = requestedRun && (!context.run || !completed) && !context.pending;
-  const linkContext = { termId, runId: runId ?? requestedRun, courseId };
-  const courseName = forecast?.course_code ?? record?.course_code ?? catalog?.code;
-  const waiting = saved.isLoading || forecasts.isLoading || course.isLoading;
-  const queryError = saved.error ?? forecasts.error ?? course.error;
-
-  function selectCourse(id) {
-    setContext({
-      ...(termId && { termId }),
-      ...((runId ?? requestedRun) && { runId: runId ?? requestedRun }),
-      ...(id && { courseId: id }),
-    });
-  }
+  const {
+    termId: termParam,
+    q,
+    bylaw_code: bylaw,
+    course_id: courseFilter,
+    sort: rawSort,
+    page,
+  } = params;
+  const [editor, setEditor] = useState(null);
+  const [savedTerm, setSavedTerm] = useState(null);
+  const mockMode = env.useMocks && !env.realApiPaths.includes("/offering-decisions");
+  const terms = useQuery({
+    queryKey: ["coordinator", "terms"],
+    queryFn: listCoordinatorTerms,
+    enabled: mockMode,
+  });
+  const termId = termParam ? positiveId(termParam) : terms.data?.planning_term_id;
+  const search = useDebouncedValue(q);
+  const sort = SORTS.includes(rawSort.replace(/^-/, "")) ? rawSort : "course_code";
+  const filters = {
+    termId,
+    q: search.trim() || undefined,
+    bylaw_code: bylaw || undefined,
+    course_id: positiveId(courseFilter),
+    sort,
+    page: positiveId(page) ?? 1,
+    page_size: PAGE_SIZE,
+  };
+  const query = useQuery({
+    queryKey: [...decisionKey(termId), filters],
+    enabled: Boolean(termId),
+    queryFn: () => listOfferingDecisions(filters),
+  });
+  const data = query.data;
+  const columns = [
+    {
+      key: "course_code",
+      header: t("course"),
+      render: (row) => (
+        <>
+          <bdi className="font-semibold">{row.course_code ?? formatNumber(row.course_id)}</bdi>
+          <span className="block text-body-sm text-on-surface-variant">{row.course_title}</span>
+        </>
+      ),
+    },
+    {
+      key: "bylaw_code",
+      header: t("bylaw"),
+      render: (row) =>
+        row.bylaw_code ? t(`bylaws.${row.bylaw_code}`, { defaultValue: row.bylaw_code }) : "—",
+    },
+    {
+      key: "predicted_headcount",
+      header: t("headcount"),
+      align: "end",
+      render: (row) => formatNumber(row.predicted_headcount),
+    },
+    {
+      key: "sections",
+      header: t("sections"),
+      render: (row) => (
+        <div className="flex flex-wrap gap-1">
+          {COMPONENTS.map((type) => (
+            <Badge key={type} tone="outline">
+              {t(`components.${type}`)} · {formatNumber(row[countKey(type)])}
+            </Badge>
+          ))}
+        </div>
+      ),
+    },
+    {
+      key: "approval",
+      header: t("approval"),
+      render: (row) => (
+        <>
+          {row.approved_by_name ?? "—"}
+          <small className="block text-on-surface-variant">
+            {formatDate(row.approved_at, "datetime")}
+          </small>
+        </>
+      ),
+    },
+    {
+      key: "edit",
+      header: t("actions"),
+      render: (row) => (
+        <Button
+          variant="ghost"
+          size="sm"
+          icon="edit"
+          aria-label={t("editCourse", { course: row.course_code ?? row.course_id })}
+          onClick={() => setEditor({ record: row })}
+        >
+          {t("edit")}
+        </Button>
+      ),
+    },
+  ];
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      {mockMode && <Alert tone="warning">{t("mockNotice")}</Alert>}
       <PageHeader
-        title={t("decisionTitle")}
-        description={t("decisionIntro")}
+        title={t("title")}
+        description={t("intro")}
         actions={
-          <Button
-            as={Link}
-            variant="secondary"
-            icon="history"
-            to={forecastUrl(paths.decisionHistory, { termId, courseId })}
-          >
-            {t("historyTitle")}
+          <Button icon="add" disabled={!termId} onClick={() => setEditor({})}>
+            {t("add")}
           </Button>
         }
       />
-      <Card className="space-y-4 p-4">
-        {terms.data ? (
-          <RunFields context={context} />
-        ) : terms.isPending ? (
-          <ForecastState pending />
-        ) : (
-          <Field label={t("termId")}>
-            {(props) => (
-              <Input
-                {...props}
-                inputMode="numeric"
-                value={termId || ""}
-                onChange={(event) =>
-                  setContext(event.target.value ? { termId: event.target.value } : {})
-                }
-              />
-            )}
-          </Field>
-        )}
-        <div className="grid items-end gap-3 md:grid-cols-2">
-          <ManagementSearch value={search} onChange={setSearch} />
-          <ManagementFilter
-            label={t("course")}
-            value={courseId}
-            onChange={selectCourse}
-            all={t("selectCourse")}
-            options={selected.map(([value, label]) => ({ value, label }))}
-          />
-        </div>
-        <form
-          className="flex flex-wrap items-end gap-2"
-          onSubmit={(event) => {
-            event.preventDefault();
-            if (positiveId(lookupId)) selectCourse(lookupId);
+      <Card className="p-4">
+        <TermPicker
+          key={termId ?? ""}
+          termId={termId}
+          terms={terms.data?.items}
+          onChange={(value) => {
+            setSavedTerm(null);
+            setParam("termId", value);
           }}
-        >
-          <Field label={t("courseId")}>
-            {(props) => (
-              <Input
-                {...props}
-                inputMode="numeric"
-                value={lookupId}
-                onChange={(event) => setLookupId(event.target.value)}
-              />
-            )}
-          </Field>
-          <Button type="submit" variant="secondary" disabled={!positiveId(lookupId)}>
-            {t("findCourse")}
-          </Button>
-        </form>
+        />
       </Card>
-      {terms.data && (context.pending || context.error) ? (
-        <ForecastState {...context} />
-      ) : invalidRun ? (
-        <ForecastState empty="runNotFound" />
-      ) : waiting || queryError ? (
-        <ForecastState
-          pending={waiting}
-          error={queryError?.status !== 404 && queryError}
-          empty="courseNotFound"
-          retry={() => {
-            if (saved.isError) saved.refetch();
-            if (forecasts.isError) forecasts.refetch();
-            if (course.isError) course.refetch();
+      {termId && savedTerm === termId && (
+        <div role="status">
+          <Alert tone="success">{t("saved")}</Alert>
+        </div>
+      )}
+      {!termId ? (
+        <Alert tone="info">{t("termHelp")}</Alert>
+      ) : (
+        <Card className="min-w-0">
+          <CardHeader title={t("register")} />
+          <div className="grid items-end gap-3 p-4 sm:grid-cols-2 xl:grid-cols-4">
+            <SearchInput
+              aria-label={t("search")}
+              placeholder={t("search")}
+              value={q}
+              onChange={(event) => setParam("q", event.target.value)}
+            />
+            <Field label={t("bylaw")}>
+              {(props) => (
+                <Select
+                  {...props}
+                  value={bylaw ?? ""}
+                  onChange={(event) => setParam("bylaw_code", event.target.value)}
+                  options={[
+                    { value: "", label: t("allBylaws") },
+                    ...["old_cs", "bylaw_2025"].map((value) => ({
+                      value,
+                      label: t(`bylaws.${value}`),
+                    })),
+                  ]}
+                />
+              )}
+            </Field>
+            <Field label={t("courseFilter")}>
+              {(props) => (
+                <Input
+                  {...props}
+                  value={courseFilter ?? ""}
+                  inputMode="numeric"
+                  onChange={(event) => setParam("course_id", event.target.value)}
+                />
+              )}
+            </Field>
+            <Field label={t("sort")}>
+              {(props) => (
+                <Select
+                  {...props}
+                  value={sort}
+                  onChange={(event) => setParam("sort", event.target.value)}
+                  options={SORTS.flatMap((key) => [
+                    { value: key, label: t("asc", { field: t(`sorts.${key}`) }) },
+                    { value: `-${key}`, label: t("desc", { field: t(`sorts.${key}`) }) },
+                  ])}
+                />
+              )}
+            </Field>
+          </div>
+          {query.isError ? (
+            <div className="p-4">
+              <Alert
+                tone="danger"
+                actions={
+                  <Button variant="secondary" onClick={() => query.refetch()}>
+                    {t("retry")}
+                  </Button>
+                }
+              >
+                {t(query.error.status === 403 ? "forbidden" : "loadError")}
+              </Alert>
+            </div>
+          ) : (
+            <>
+              <DataTable
+                columns={columns}
+                rows={data?.items ?? []}
+                loading={query.isPending}
+                caption={t("register")}
+                empty={t("empty")}
+                minWidth={820}
+              />
+              {data && (
+                <Pagination
+                  page={data.page}
+                  pageSize={data.page_size}
+                  total={data.total}
+                  onPageChange={setPage}
+                />
+              )}
+            </>
+          )}
+        </Card>
+      )}
+      <Alert tone="policy" title={t("governance")}>
+        {t("policy")}
+      </Alert>
+      {editor && termId && (
+        <DecisionDialog
+          key={termId}
+          termId={termId}
+          record={editor.record}
+          onClose={() => setEditor(null)}
+          onSaved={() => {
+            setEditor((current) => (current === editor ? null : current));
+            setSavedTerm(termId);
           }}
         />
-      ) : courseName ? (
-        <DecisionEditor
-          key={`${termId}:${runId}:${courseId}`}
-          context={linkContext}
-          record={record}
-          forecast={forecast}
-          catalog={catalog}
-          catalogComponents={course.data?.components}
-          courseName={courseName}
-        />
-      ) : (
-        <Alert tone="info">{t("selectCourseHelp")}</Alert>
       )}
     </div>
   );
 }
 
-function DecisionEditor({ context, record, forecast, catalog, catalogComponents, courseName }) {
-  const { t } = useTranslation("coordinatorManagement");
-  const { t: label } = useTranslation("coordinatorForecasts");
+function DecisionDialog({ termId, record, onClose, onSaved }) {
+  const { t } = useTranslation("offeringDecisions");
+  const [input, setInput] = useState("");
+  const [courseId, setCourseId] = useState(positiveId(record?.course_id));
+  const lookup = useQuery({
+    queryKey: [...decisionKey(termId), "course", courseId],
+    enabled: Boolean(courseId && !record),
+    queryFn: () => listOfferingDecisions({ termId, course_id: courseId, page: 1, page_size: 1 }),
+  });
+
+  return (
+    <Dialog
+      open
+      size="lg"
+      title={record?.course_code ? t("editorTitle", { course: record.course_code }) : t("title")}
+      onClose={onClose}
+    >
+      {!courseId ? (
+        <form
+          className="flex flex-wrap items-end gap-3"
+          onSubmit={(event) => {
+            event.preventDefault();
+            setCourseId(positiveId(input));
+          }}
+        >
+          <Field required label={t("courseId")}>
+            {(props) => (
+              <Input
+                {...props}
+                inputMode="numeric"
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+              />
+            )}
+          </Field>
+          <Button type="submit" variant="secondary" disabled={!positiveId(input)}>
+            {t("loadCourse")}
+          </Button>
+        </form>
+      ) : !record && lookup.isPending ? (
+        <p role="status">{t("loading")}</p>
+      ) : !record && lookup.isError ? (
+        <Alert
+          tone="danger"
+          actions={
+            <Button variant="secondary" onClick={() => lookup.refetch()}>
+              {t("retry")}
+            </Button>
+          }
+        >
+          {t(lookup.error.status === 403 ? "forbidden" : "loadError")}
+        </Alert>
+      ) : (
+        <DecisionEditor
+          termId={termId}
+          courseId={courseId}
+          record={record ?? lookup.data?.items[0]}
+          onClose={onClose}
+          onSaved={onSaved}
+        />
+      )}
+    </Dialog>
+  );
+}
+
+function DecisionEditor({ termId, courseId, record, onClose, onSaved }) {
+  const { t } = useTranslation("offeringDecisions");
   const client = useQueryClient();
   const [draft, setDraft] = useState({});
-  const [notes, setNotes] = useState(null);
+  const [notes, setNotes] = useState(record?.decision_notes ?? "");
   const [attempted, setAttempted] = useState(false);
-  const { termId, courseId } = context;
-  const detail = useQuery({
-    queryKey: ["coordinator", "course", context.runId, String(courseId)],
-    enabled: Boolean(forecast),
-    queryFn: () => getRunCourse(context.runId, courseId),
-  });
-  const componentRows = detail.data?.components ?? record?.components ?? catalogComponents;
-  const offered = componentRows?.map((row) => (typeof row === "string" ? row : row.component_type));
-  const supported = offered?.length ? offered : COMPONENTS;
-  const source = forecast ?? record;
-  const linkedForecastId = forecast?.offering_forecast_id ?? record?.offering_forecast_id;
+  const supported = record?.components?.length ? record.components : COMPONENTS;
   const values = Object.fromEntries(
     COMPONENTS.map((type) => {
       const key = flagKey(type);
@@ -220,156 +423,122 @@ function DecisionEditor({ context, record, forecast, catalog, catalogComponents,
       ];
     }),
   );
-  const text = (notes ?? record?.decision_notes ?? "").trim();
-  const override = COMPONENTS.some(
-    (type) =>
-      source?.[countKey(type)] != null &&
-      values[flagKey(type)] != null &&
-      values[flagKey(type)] !== Number(source[countKey(type)]) > 0,
-  );
+  const differs = COMPONENTS.some((type) => {
+    const implied = record?.[countKey(type)];
+    const flag = values[flagKey(type)];
+    return implied != null && flag != null && flag !== Number(implied) > 0;
+  });
   const mutation = useMutation({
     mutationFn: saveOfferingDecision,
     onSuccess: async () => {
-      await client.invalidateQueries({ queryKey: ["coordinator"] });
-      setDraft({});
-      setNotes(null);
-      setAttempted(false);
+      await client.invalidateQueries({ queryKey: decisionKey(termId) });
+      onSaved();
     },
   });
-  const needsNotes =
-    override || mutation.error?.details?.fields?.decision_notes === "required_when_differs";
-  const latest = mutation.data ?? record;
+  const notesHint =
+    differs || mutation.error?.details?.fields?.decision_notes === "required_when_differs";
+  const notesError = notesHint && !notes.trim() && (attempted || mutation.isError);
 
   function submit(event) {
     event.preventDefault();
     setAttempted(true);
-    if ((needsNotes && !text) || mutation.isPending) return;
+    if ((notesHint && !notes.trim()) || mutation.isPending) return;
     mutation.mutate({
-      course_id: Number(courseId),
-      academic_term_id: Number(termId),
+      course_id: courseId,
+      academic_term_id: termId,
       ...values,
-      ...(text && { decision_notes: text }),
-      ...(linkedForecastId && { offering_forecast_id: linkedForecastId }),
+      ...(notes.trim() && { decision_notes: notes.trim() }),
     });
   }
 
-  if (forecast && (detail.isPending || detail.isError))
-    return <ForecastState pending={detail.isPending} error={detail.error} retry={detail.refetch} />;
-
-  const columns = [
-    { key: "component", header: label("component"), render: (type) => label(`components.${type}`) },
-    {
-      key: "implied",
-      header: label("implied"),
-      render: (type) => formatNumber(source?.[countKey(type)]),
-    },
-    {
-      key: "directive",
-      header: t("directive"),
-      render: (type) => {
-        if (!supported.includes(type)) return label("noComponent");
-        const key = flagKey(type);
-        return (
-          <ManagementFilter
-            label={label(`components.${type}`)}
-            value={String(values[key])}
-            onChange={(value) => {
-              mutation.reset();
-              setDraft({ ...draft, [key]: value === "null" ? null : value === "true" });
-            }}
-            options={[
-              { value: "null", label: t("undecided") },
-              { value: "true", label: t("open") },
-              { value: "false", label: t("closed") },
-            ]}
-          />
-        );
-      },
-    },
-  ];
   return (
-    <form className="space-y-6" onSubmit={submit} noValidate>
-      <div className="grid gap-4 md:grid-cols-2">
+    <form className="space-y-5" onSubmit={submit} noValidate>
+      <div className="grid gap-3 sm:grid-cols-2">
         <StatCard
           label={t("course")}
-          value={<bdi>{courseName}</bdi>}
-          hint={forecast?.course_title ?? record?.course_title ?? catalog?.title}
+          value={record?.course_code ?? formatNumber(courseId)}
+          hint={record?.course_title}
         />
-        <StatCard
-          label={label("headcount")}
-          value={formatNumber(source?.predicted_headcount)}
-          hint={t("projectionOnly")}
-        />
+        <StatCard label={t("headcount")} value={formatNumber(record?.predicted_headcount)} />
       </div>
-      <Card className="min-w-0">
-        <CardHeader title={t("provisioning")} subtitle={t("decisionPolicy")} />
-        {!offered?.length && (
-          <div className="px-4">
-            <Alert tone="info">{t("noComponentRecord")}</Alert>
-          </div>
-        )}
-        <DataTable
-          rows={COMPONENTS}
-          columns={columns}
-          getRowId={(type) => type}
-          minWidth={560}
-          caption={t("provisioning")}
-        />
-        <div className="space-y-4 p-4">
-          {needsNotes && <Alert tone="warning">{t("notesRequired")}</Alert>}
-          <Field
-            label={t("notes")}
-            required={needsNotes}
-            error={attempted && needsNotes && !text ? t("notesRequired") : undefined}
-          >
-            {(props) => (
-              <Textarea
-                {...props}
-                value={notes ?? record?.decision_notes ?? ""}
-                onChange={(event) => {
-                  mutation.reset();
-                  setNotes(event.target.value);
-                }}
-              />
-            )}
-          </Field>
-          {mutation.isError && !(needsNotes && !text) && (
-            <Alert tone="danger">{t("saveError")}</Alert>
-          )}
-          {mutation.isSuccess && (
-            <div role="status">
-              <Alert tone="success">{t("saved")}</Alert>
-            </div>
-          )}
-          <div className="flex flex-wrap gap-2">
-            <Button type="submit" icon="save" loading={mutation.isPending}>
-              {t("save")}
-            </Button>
-            {latest?.id && (
-              <Button
-                as={Link}
-                variant="secondary"
-                icon="psychology"
-                to={forecastUrl(paths.explain, context)}
+      <section aria-label={t("provisioning")} className="space-y-3">
+        <h3 className="font-serif text-headline-sm font-semibold">{t("provisioning")}</h3>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {COMPONENTS.map((type) => {
+            const key = flagKey(type);
+            return (
+              <fieldset
+                key={type}
+                disabled={mutation.isPending || !supported.includes(type)}
+                className="space-y-2 rounded-lg border border-outline-variant bg-surface-container-low p-3"
               >
-                {t("explainRecord")}
-              </Button>
-            )}
-          </div>
+                <legend className="px-1 font-semibold">{t(`components.${type}`)}</legend>
+                <p className="text-body-sm">
+                  {t("implied", { value: formatNumber(record?.[countKey(type)]) })}
+                </p>
+                {supported.includes(type) ? (
+                  [true, false, null].map((value) => (
+                    <label key={String(value)} className="flex items-center gap-2 text-body-sm">
+                      <input
+                        type="radio"
+                        className="size-4 accent-primary"
+                        name={key}
+                        checked={values[key] === value}
+                        onChange={() => {
+                          mutation.reset();
+                          setDraft({ ...draft, [key]: value });
+                        }}
+                      />
+                      {t(value === null ? "undecided" : value ? "open" : "closed")}
+                    </label>
+                  ))
+                ) : (
+                  <p className="text-body-sm text-on-surface-variant">{t("noComponent")}</p>
+                )}
+                {mutation.error?.details?.fields?.[key] && (
+                  <p className="text-body-sm text-error">{t("invalidComponent")}</p>
+                )}
+              </fieldset>
+            );
+          })}
         </div>
-      </Card>
-      {latest && (
-        <Card className="space-y-3 p-4">
-          <div className="flex flex-wrap items-center gap-2">
-            <h2 className="font-semibold">{t("storedDecision")}</h2>
-            {latest.differs_from_implied && <Badge tone="warning">{t("override")}</Badge>}
-          </div>
-          <DecisionFlags row={latest} />
-          <p className="text-body-sm text-on-surface-variant">
-            {latest.approved_by_name ?? "—"} · {formatDate(latest.approved_at, "datetime")}
-          </p>
-        </Card>
+      </section>
+      <Field
+        label={t("notes")}
+        required={notesHint}
+        hint={t("notesHint")}
+        error={notesError ? t("notesRequired") : undefined}
+      >
+        {(props) => (
+          <Textarea
+            {...props}
+            disabled={mutation.isPending}
+            value={notes}
+            onChange={(event) => {
+              setNotes(event.target.value);
+            }}
+          />
+        )}
+      </Field>
+      {mutation.isError && !notesError && (
+        <Alert tone="danger">
+          {t(
+            mutation.error.status === 403
+              ? "forbidden"
+              : mutation.error.details?.fields?.course_id
+                ? "invalidCourse"
+                : "saveError",
+          )}
+        </Alert>
       )}
+      <div className="flex flex-wrap justify-end gap-2">
+        <Button variant="secondary" disabled={mutation.isPending} onClick={onClose}>
+          {t("cancel")}
+        </Button>
+        <Button type="submit" icon="save" loading={mutation.isPending}>
+          {t("save")}
+        </Button>
+      </div>
     </form>
   );
 }

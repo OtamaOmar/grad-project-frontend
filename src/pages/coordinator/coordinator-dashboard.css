@@ -1,7 +1,7 @@
 @import url("https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap");
 
-/* Forecast run details palette, scoped to the coordinator workspace. */
-.coordinator-dashboard,
+/* Tokens and shell adjustments apply only while the dashboard is mounted. */
+.app-layout:has(.coordinator-dashboard),
 .cd-dialog {
   --cd-bg: #f9f9ff;
   --cd-card: #fff;
@@ -26,7 +26,7 @@
   font-size: 14px;
   line-height: 1.45;
 }
-.dark .coordinator-dashboard,
+.dark .app-layout:has(.coordinator-dashboard),
 .dark .cd-dialog {
   --cd-bg: #080d1f;
   --cd-card: #161b2d;
@@ -45,6 +45,69 @@
   --cd-warning-bg: #382c24;
   --cd-success: #42e09a;
   --cd-success-bg: #123d32;
+}
+.app-layout:has(.coordinator-dashboard) > .app-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  min-height: 64px;
+  padding: 0 24px;
+  background: var(--cd-card);
+  border-color: var(--cd-line);
+}
+.app-layout:has(.coordinator-dashboard) .app-brand {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 10px;
+  font:
+    400 14px "Source Sans 3",
+    sans-serif;
+  white-space: nowrap;
+}
+.app-layout:has(.coordinator-dashboard) .app-brand::before {
+  content: "Nile University";
+  font:
+    600 18px "Source Serif 4",
+    Georgia,
+    serif;
+  color: var(--cd-primary);
+}
+.app-layout:has(.coordinator-dashboard) .app-navigation {
+  flex: 1;
+  display: flex;
+  align-items: stretch;
+  flex-wrap: nowrap;
+  gap: 4px;
+  margin: 0;
+  align-self: stretch;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+.app-layout:has(.coordinator-dashboard) .app-navigation a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 10px;
+  color: var(--cd-text);
+  border-bottom: 2px solid transparent;
+  font-size: 13px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.app-layout:has(.coordinator-dashboard) .app-navigation a:hover {
+  background: var(--cd-low);
+}
+.app-layout:has(.coordinator-dashboard) .app-navigation a[aria-current="page"] {
+  border-bottom-color: var(--cd-teal);
+  font-weight: 600;
+}
+.app-layout:has(.coordinator-dashboard) > #main {
+  padding: 0;
 }
 .coordinator-dashboard {
   min-width: 0;
@@ -949,10 +1012,10 @@
     align-items: start;
     flex-direction: column;
   }
-  .coordinator-dashboard > .app-header {
+  .app-layout:has(.coordinator-dashboard) > .app-header {
     gap: 18px;
   }
-  .coordinator-dashboard .app-brand {
+  .app-layout:has(.coordinator-dashboard) .app-brand {
     font-size: 12px;
   }
   .cd-workspace {
@@ -1018,15 +1081,15 @@
   .cd-sync {
     margin-inline-start: 42px;
   }
-  .coordinator-dashboard > .app-header {
+  .app-layout:has(.coordinator-dashboard) > .app-header {
     display: block;
     min-height: 98px;
     padding: 12px 20px 0;
   }
-  .coordinator-dashboard .app-navigation {
+  .app-layout:has(.coordinator-dashboard) .app-navigation {
     margin-top: 4px;
   }
-  .coordinator-dashboard .app-navigation a {
+  .app-layout:has(.coordinator-dashboard) .app-navigation a {
     padding: 10px;
   }
   .cd-explain {
@@ -1092,15 +1155,15 @@
   }
 }
 @media (max-width: 639px) {
-  .coordinator-dashboard > .app-header {
+  .app-layout:has(.coordinator-dashboard) > .app-header {
     padding: 12px 16px 0;
   }
-  .coordinator-dashboard .app-brand {
+  .app-layout:has(.coordinator-dashboard) .app-brand {
     display: block;
     font-size: 11px;
     white-space: normal;
   }
-  .coordinator-dashboard .app-brand::before {
+  .app-layout:has(.coordinator-dashboard) .app-brand::before {
     display: block;
     margin-bottom: 2px;
     font-size: 17px;
