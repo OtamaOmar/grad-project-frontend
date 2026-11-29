@@ -3,6 +3,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { env } from "@/config/env";
+import { hasSavedChoice, LANGUAGE_KEY, THEME_KEY } from "@/features/preferences/storage";
 import { useTheme } from "@/hooks/useTheme";
 import { PATHS } from "@/routes/paths";
 import { authApi } from "@/services/api/auth";
@@ -87,12 +88,15 @@ export function AuthProvider({ children }) {
   const user = session.data ?? null;
   const status = session.isPending ? "loading" : user ? "authenticated" : "anonymous";
 
+  // The language and theme chosen in this browser (on the login page or anywhere else)
+  // stay as they are after sign-in. The account's saved choice only fills in a setting
+  // this browser has never chosen, for example on a new device.
   const applyPreferences = useCallback(
     (next) => {
-      if (next.preferredLanguage && next.preferredLanguage !== i18n.resolvedLanguage) {
+      if (next.preferredLanguage && !hasSavedChoice(LANGUAGE_KEY)) {
         i18n.changeLanguage(next.preferredLanguage);
       }
-      if (next.preferredTheme) setTheme(next.preferredTheme);
+      if (next.preferredTheme && !hasSavedChoice(THEME_KEY)) setTheme(next.preferredTheme);
     },
     [i18n, setTheme],
   );

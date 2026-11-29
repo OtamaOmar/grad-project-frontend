@@ -5,6 +5,7 @@ import { act, fireEvent, render, screen, waitFor } from "@testing-library/react"
 import { QueryClientProvider, useQuery } from "@tanstack/react-query";
 import { Link, Outlet, RouterProvider, createMemoryRouter } from "react-router";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
+import i18n from "@/i18n";
 import { useAuth } from "@/hooks/useAuth";
 import SessionExpiredPage from "@/pages/errors/SessionExpiredPage";
 import { RequireAuth } from "@/routes/guards";
@@ -153,5 +154,71 @@ describe("session ended inside the app", () => {
 
     await screen.findByRole("heading", { name: "Sign in to continue" });
     expect(where(router)).toBe("/session-expired?redirect=%2Fadmin%2Fcourses");
+  });
+});
+
+describe("language and theme across sign-in", () => {
+  function SignInButton() {
+    const { signIn } = useAuth();
+    return <button onClick={() => signIn({ username: "zz_admin", password: "x" })}>Sign in now</button>;
+  }
+
+  function renderLogin() {
+    const router = createMemoryRouter(
+      [
+        {
+          element: (
+            <AuthProvider>
+              <Outlet />
+            </AuthProvider>
+          ),
+          children: [{ path: PATHS.login, element: <SignInButton /> }],
+        },
+      ],
+      { initialEntries: [PATHS.login] },
+    );
+    render(
+      <ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <RouterProvider router={router} />
+        </QueryClientProvider>
+      </ThemeProvider>,
+    );
+  }
+
+  const SAVED_AS_LIGHT_ARABIC = { ...ADMIN, preferred_language: "ar", preferred_theme: "light" };
+
+  beforeEach(() => {
+    authApi.me.mockRejectedValue(unauthorized());
+    authApi.login.mockResolvedValue({ user: SAVED_AS_LIGHT_ARABIC });
+  });
+
+  afterEach(async () => {
+    localStorage.clear();
+    await i18n.changeLanguage("en");
+    localStorage.clear();
+    document.documentElement.classList.remove("dark");
+  });
+
+  it("keeps the language and theme chosen on the login page", async () => {
+    localStorage.setItem("theme", "dark");
+    await i18n.changeLanguage("en"); // saves "language" like the EN/ع button does
+    renderLogin();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in now" }));
+    await waitFor(() => expect(authApi.login).toHaveBeenCalled());
+
+    expect(i18n.language).toBe("en");
+    expect(document.documentElement.classList.contains("dark")).toBe(true);
+  });
+
+  it("uses the account's saved choice on a browser that has none", async () => {
+    localStorage.clear();
+    renderLogin();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Sign in now" }));
+    await waitFor(() => expect(i18n.language).toBe("ar"));
+    expect(document.documentElement.classList.contains("dark")).toBe(false);
+    expect(localStorage.getItem("theme")).toBe("light");
   });
 });
