@@ -67,7 +67,7 @@ export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
           {t("nav:help")}
         </NavLink>
         <NotificationMenu unreadCount={unreadCount} />
-        <PreferenceControls className="hidden sm:flex" />
+        <PreferenceControls className="hidden sm:flex" saveToAccount />
         <span aria-hidden="true" className="mx-1.5 hidden h-6 w-px bg-outline-variant sm:block" />
         <AccountMenu user={user} role={role} onSignOut={onSignOut} />
       </div>

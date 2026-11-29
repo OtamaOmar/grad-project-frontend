@@ -5,13 +5,29 @@ import { Icon } from "@/components/ui";
 import { EASE } from "@/motion/tokens";
 import { useLanguage } from "@/hooks/useLanguage";
 import { useTheme } from "@/hooks/useTheme";
+import { authApi } from "@/services/api/auth";
 import { cn } from "@/utils/cn";
 
-/** Language (EN / ع) and light/dark toggles used in the header and public pages. */
-export function PreferenceControls({ className }) {
+// Saves one choice to the signed-in account, so a new browser starts with it. A failed save
+// is ignored: the choice already applies here and stays in this browser.
+const saveChoice = (preference) => authApi.saveOnboarding(preference).catch(() => {});
+
+/**
+ * Language (EN / ع) and light/dark toggles used in the header and public pages.
+ * `saveToAccount` (signed-in shell only) also stores each choice on the account.
+ */
+export function PreferenceControls({ className, saveToAccount = false }) {
   const { t } = useTranslation();
-  const { language, toggleLanguage } = useLanguage();
-  const { resolvedTheme, toggleTheme } = useTheme();
+  const { language, toggleLanguage: switchLanguage } = useLanguage();
+  const { resolvedTheme, toggleTheme: switchTheme } = useTheme();
+  const toggleLanguage = () => {
+    switchLanguage();
+    if (saveToAccount) saveChoice({ preferred_language: language === "ar" ? "en" : "ar" });
+  };
+  const toggleTheme = () => {
+    switchTheme();
+    if (saveToAccount) saveChoice({ preferred_theme: resolvedTheme === "dark" ? "light" : "dark" });
+  };
 
   return (
     <div className={cn("flex items-center gap-1", className)}>
