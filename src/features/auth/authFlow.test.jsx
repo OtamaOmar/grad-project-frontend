@@ -163,7 +163,9 @@ describe("session ended inside the app", () => {
 describe("language and theme across sign-in", () => {
   function SignInButton() {
     const { signIn } = useAuth();
-    return <button onClick={() => signIn({ username: "zz_admin", password: "x" })}>Sign in now</button>;
+    return (
+      <button onClick={() => signIn({ username: "zz_admin", password: "x" })}>Sign in now</button>
+    );
   }
 
   function renderLogin() {

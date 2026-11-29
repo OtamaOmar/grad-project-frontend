@@ -11,14 +11,12 @@ import {
 } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { env } from "@/config/env";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
 import i18n from "@/i18n";
 import { PreferenceControls } from "@/layouts/shell/PreferenceControls";
 import { appUsers, advisorAssignments } from "@/mocks/data/people";
 import { setSessionUser } from "@/mocks/session";
 import { advisorRoutes } from "@/routes/advisorRoutes";
-import { advisorOfferingsApi } from "@/services/api/advisor/offerings";
 import { advisorStudentsApi } from "@/services/api/advisor/students";
 
 configure({ asyncUtilTimeout: 5000 });
@@ -68,7 +66,7 @@ afterEach(async () => {
   await i18n.changeLanguage("en");
 });
 
-describe("Advisor routes with the Phase 2 mock reads", { timeout: 16000 }, () => {
+describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
   it("navigates from dashboard to the roster and paginates and filters assigned students", async () => {
     const router = open("/advisor");
     await screen.findByRole("heading", { name: "Advisor Dashboard" });
@@ -191,21 +189,5 @@ describe("Advisor routes with the Phase 2 mock reads", { timeout: 16000 }, () =>
     fireEvent.click(screen.getByRole("button", { name: i18n.t("preferences.toggleLanguage") }));
     await screen.findByRole("heading", { name: "لوحة المرشد الأكاديمي" });
     expect(document.documentElement.dir).toBe("rtl");
-  });
-
-  it("keeps proposed Advisor reads off the production transport", async () => {
-    const useMocks = env.useMocks;
-    try {
-      env.useMocks = false;
-      await expect(advisorOfferingsApi.list()).rejects.toMatchObject({
-        code: "ADVISOR_PROPOSAL_UNAVAILABLE",
-      });
-      open("/advisor");
-      await screen.findByText(
-        "Advisor data is available in mock mode while the Phase 2 backend contract is pending.",
-      );
-    } finally {
-      env.useMocks = useMocks;
-    }
   });
 });

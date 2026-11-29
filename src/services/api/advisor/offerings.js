@@ -1,7 +1,7 @@
-import { readAdvisorProposal } from "./readAdvisorProposal";
+import { http } from "@/services/http";
 
 /**
- * Advisor read-only offering information (Phase 2 — no API contract yet; proposed endpoints).
+ * Advisor read-only offering information (backend /api/advisor/*, only the advisor's assigned students).
  * Course-level only: no forecast lines and no other students' identities.
  *
  * Offering fields (on list rows and detail.offering): academic_term_id, forecast_run_id,
@@ -24,7 +24,7 @@ export const advisorOfferingsApi = {
    *   bylaw_id, bylaw_code, ...offering, advisee_count, advisee_eligible_count }>,
    *   total, page, page_size }>}
    */
-  list: (query) => readAdvisorProposal("/advisor/offerings", { query }),
+  list: (query) => http.get("/advisor/offerings", { query }),
 
   /**
    * GET /advisor/offerings/:courseId
@@ -47,5 +47,5 @@ export const advisorOfferingsApi = {
    *   attempts }> }>} advisees lists only the signed-in advisor's own students.
    */
   get: (courseId, query) =>
-    readAdvisorProposal(`/advisor/offerings/${encodeURIComponent(courseId)}`, { query }),
+    http.get(`/advisor/offerings/${encodeURIComponent(courseId)}`, { query }),
 };
