@@ -49,9 +49,11 @@ export default function AdvisorStudentsPage() {
           to={advisorUrl(paths.studentOverview, { studentId: row.id, termId })}
         >
           {row.full_name ?? row.university_id}
-          <bdi className="block w-fit text-body-sm font-normal text-on-surface-variant">
-            {row.university_id}
-          </bdi>
+          {row.full_name && (
+            <bdi className="block w-fit text-body-sm font-normal text-on-surface-variant">
+              {row.university_id}
+            </bdi>
+          )}
         </Link>
       ),
     },
