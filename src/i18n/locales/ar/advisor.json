@@ -74,7 +74,8 @@
     "unresolved": "غير محسوم",
     "incomplete": "غير مكتمل",
     "in_progress": "قيد الدراسة",
-    "registered": "مسجّل"
+    "registered": "مسجّل",
+    "active": "مسجل حالياً"
   },
   "requirement": {
     "met": "مستوفى",
@@ -200,5 +201,26 @@
   "noEvidence": "لا تتوفر أدلة مجمّعة للقواعد.",
   "unresolvedReasons": "أسباب الحالات غير المحسومة",
   "noReasons": "لم تُسجّل أسباب غير محسومة.",
-  "forecastAvailable": "التنبؤ متاح"
+  "forecastAvailable": "التنبؤ متاح",
+  "viewOnly": "للعرض فقط. قرارات فتح المقررات من صلاحية المنسق.",
+  "forecastNote": "التوقعات تصف الطلب المتوقع ولا تضمن التسجيل.",
+  "assignedHint": "الطلاب النشطون المسندون في برنامج علوم الحاسب",
+  "advisor": "المرشد",
+  "bylawHint": "الطلاب المسندون في هذه اللائحة",
+  "graduationBaseline": "متطلب التخرج",
+  "progressNote": "محسوب من الساعات المجتازة. مقررات الفصل الحالي تُحتسب بعد رصد درجاتها.",
+  "currentTerm": "الفصل المسجل الحالي",
+  "currentTermHint": "المقررات المسجلة هذا الفصل ولم تُرصد درجاتها بعد",
+  "creditLoad": "عبء {{count}} ساعة",
+  "noCurrentTerm": "لا توجد مقررات مسجلة في الفصل الحالي.",
+  "creditHours": "الساعات المعتمدة: {{count}}",
+  "unresolvedMeaning": "غير محسوم يعني أن القاعدة لم تُقيَّم بعد.",
+  "courseDemand": "العدد المتوقع حسب المقرر",
+  "courseDemandHint": "مقررات هذه الصفحة التي عليها طلب. الأعمدة الكحلية لمقررات لائحة 2025، والرمادية لمقررات اللائحة القديمة.",
+  "instructionalFormat": "نمط التدريس",
+  "labSession": "جلسة المعمل",
+  "none": "لا يوجد",
+  "targetTerm": "الفصل المستهدف",
+  "titleWithCredits": "{{title}} ({{count}} ساعات معتمدة)",
+  "weeklyHoursValue": "{{component}} ({{count}} ساعة/أسبوع)"
 }

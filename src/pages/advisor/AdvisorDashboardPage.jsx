@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Badge, Button, Card, CardHeader, PageHeader, StatCard } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, Icon, PageHeader, StatCard } from "@/components/ui";
 import { advisorDashboardApi } from "@/services/api/advisor/dashboard";
 import { formatNumber } from "@/utils/format";
 import { AdvisorNotice, AdvisorState, AdvisorStatus, DegreeProgress } from "./AdvisorControls";
@@ -14,6 +14,7 @@ export default function AdvisorDashboardPage() {
   const termId = data?.planning_term?.id;
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      {data && <AdvisorNotice />}
       <PageHeader
         title={t("dashboard")}
         description={t("dashboardIntro")}
@@ -40,13 +41,18 @@ export default function AdvisorDashboardPage() {
         <AdvisorState query={query} />
       ) : (
         <>
-          <AdvisorNotice />
           <div className="grid gap-4 sm:grid-cols-3">
             <StatCard
               icon="groups"
               label={t("assigned")}
               value={formatNumber(data.caseload.total)}
-              hint={data.advisor.full_name}
+              hint={t("assignedHint")}
+              footer={
+                <>
+                  <span className="text-on-surface-variant">{t("advisor")}</span>
+                  <strong>{data.advisor.full_name}</strong>
+                </>
+              }
             />
             {data.caseload.by_bylaw.map((row) => (
               <StatCard
@@ -54,7 +60,15 @@ export default function AdvisorDashboardPage() {
                 icon="school"
                 label={codeLabel(t, "bylaws", row.bylaw_code)}
                 value={formatNumber(row.count)}
-                hint={t("degreeCredits", { count: formatNumber(row.graduation_credits) })}
+                hint={t("bylawHint")}
+                footer={
+                  <>
+                    <span className="text-on-surface-variant">{t("graduationBaseline")}</span>
+                    <strong>
+                      {t("degreeCredits", { count: formatNumber(row.graduation_credits) })}
+                    </strong>
+                  </>
+                }
               />
             ))}
           </div>
@@ -95,6 +109,10 @@ export default function AdvisorDashboardPage() {
               ) : (
                 <AdvisorState empty="noStudents" />
               )}
+              <p className="m-4 mt-0 flex items-center gap-2 rounded-lg bg-surface-container-low p-3 text-body-sm text-on-surface-variant">
+                <Icon name="sync" size={18} />
+                {t("progressNote")}
+              </p>
             </Card>
             <div className="min-w-0 space-y-5">
               <Card>

@@ -84,6 +84,9 @@ export default function StudentCoursesPage() {
         <Link className="font-semibold text-primary hover:underline" to={offering(row.course_id)}>
           <bdi>{row.code}</bdi>
           <span className="block font-normal">{row.title}</span>
+          <small className="block font-normal text-on-surface-variant">
+            {t("creditHours", { count: formatNumber(row.credits) })}
+          </small>
         </Link>
       ),
     },
@@ -142,6 +145,9 @@ export default function StudentCoursesPage() {
         meta={
           data && (
             <>
+              <Badge tone="outline">
+                <bdi>{data.profile.university_id}</bdi>
+              </Badge>
               <Badge tone="outline">{codeLabel(t, "bylaws", data.profile.bylaw_code)}</Badge>
               <Badge>{t("readOnly")}</Badge>
               <Badge tone="outline">{t("mockData")}</Badge>
@@ -174,7 +180,7 @@ export default function StudentCoursesPage() {
             </Card>
           </div>
           {data.counts.unresolved > 0 && (
-            <Alert tone="warning" title={t("eligibility.unresolved")}>
+            <Alert tone="warning" title={t("unresolvedMeaning")}>
               {t("unresolvedEligibility")}
             </Alert>
           )}

@@ -41,6 +41,13 @@ export default function OfferingInformationPage() {
     );
 
   const { course, components, forecast, offering, decision, requisites } = data;
+  const byType = (type) => components.find((row) => row.component_type === type);
+  const [lecture, tutorial, lab] = COMPONENTS.map(byType);
+  const hoursLabel = (row) =>
+    t("weeklyHoursValue", {
+      component: codeLabel(t, "components", row.component_type),
+      count: formatNumber(row.weekly_contact_hours),
+    });
   const componentColumns = [
     {
       key: "component",
@@ -111,7 +118,10 @@ export default function OfferingInformationPage() {
       </div>
       <PageHeader
         title={t("offeringDetailNamed", { code: course.code })}
-        description={course.title}
+        description={t("titleWithCredits", {
+          title: course.title,
+          count: formatNumber(course.credits),
+        })}
         meta={
           <>
             <Badge tone="outline">{termLabel(t, term)}</Badge>
@@ -121,19 +131,31 @@ export default function OfferingInformationPage() {
         }
       />
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-        <StatCard label={t("credits")} value={formatNumber(course.credits)} />
         <StatCard
+          icon="co_present"
+          label={t("instructionalFormat")}
+          value={lecture ? hoursLabel(lecture) : "—"}
+          hint={tutorial && hoursLabel(tutorial)}
+        />
+        <StatCard
+          icon="science"
+          label={t("labSession")}
+          value={lab ? hoursLabel(lab) : t("none")}
+          hint={lab?.lab_kind && codeLabel(t, "labKinds", lab.lab_kind)}
+        />
+        <StatCard icon="calendar_month" label={t("targetTerm")} value={termLabel(t, term)} />
+        <StatCard
+          icon="groups"
           label={t("headcount")}
           value={formatNumber(offering.predicted_headcount)}
           hint={codeLabel(t, "methods", offering.method)}
-        />
-        <StatCard
-          label={t("impliedSections")}
-          value={formatNumber(offering.implied_sections_total)}
-        />
-        <StatCard
-          label={t("offeringStatus")}
-          value={<AdvisorStatus group="decision" value={offering.decision_status} />}
+          badge={<AdvisorStatus group="decision" value={offering.decision_status} />}
+          footer={
+            <>
+              <span className="text-on-surface-variant">{t("impliedSections")}</span>
+              <strong>{formatNumber(offering.implied_sections_total)}</strong>
+            </>
+          }
         />
       </div>
       {!forecast && <Alert tone="info">{t("noCourseForecast")}</Alert>}
