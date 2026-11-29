@@ -1,5 +1,6 @@
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
+import { LANGUAGE_KEY as STORAGE_KEY } from "@/features/preferences/storage";
 
 /**
  * Every file in ./locales/<lang>/<namespace>.json is registered automatically.
@@ -18,8 +19,6 @@ export const LANGUAGES = Object.freeze({
   en: { label: "English", dir: "ltr", locale: "en-GB" },
   ar: { label: "العربية", dir: "rtl", locale: "ar-EG" },
 });
-
-const STORAGE_KEY = "language";
 
 function readSavedLanguage() {
   try {

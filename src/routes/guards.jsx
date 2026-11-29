@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { Navigate, Outlet, useSearchParams } from "react-router";
+import { Navigate, Outlet, useLocation, useSearchParams } from "react-router";
 import { PageLoader } from "@/components/common/PageLoader";
 import { postLoginPath } from "@/features/auth/redirect";
 import { useAuth } from "@/hooks/useAuth";
@@ -10,17 +10,13 @@ import { PATHS } from "./paths";
 /** Signed-in only. Remembers where the user was going so login can send them back. */
 export function RequireAuth() {
   const { status, refresh } = useAuth();
+  const location = useLocation();
 
+  // Ask the server again on every page change, so a session ended elsewhere (another tab,
+  // a password change, an expired cookie) sends the user to login instead of into the app.
   useEffect(() => {
-    // If restored from browser bfcache (Back/Forward Cache), verify session
-    const handlePageShow = (event) => {
-      if (event.persisted) {
-        refresh?.();
-      }
-    };
-    window.addEventListener("pageshow", handlePageShow);
-    return () => window.removeEventListener("pageshow", handlePageShow);
-  }, [refresh]);
+    if (status === "authenticated") refresh();
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (status === "loading") return <PageLoader fullScreen />;
   if (status === "anonymous") {

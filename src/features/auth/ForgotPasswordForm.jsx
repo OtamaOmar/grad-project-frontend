@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
-import { Alert, Icon } from "@/components/ui";
+import { Alert, Icon, Skeleton } from "@/components/ui";
 import { PATHS } from "@/routes/paths";
 import { authApi } from "@/services/api/auth";
 
@@ -150,8 +150,8 @@ export function ForgotPasswordForm() {
   // ==========================================
   if (step === "success") {
     return (
-      <div className="flex flex-col items-center text-center pt-2">
-        <div className="flex size-14 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 shadow-xs mb-4">
+      <div className="step-in flex flex-col items-center text-center pt-2">
+        <div className="success-pop flex size-14 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 shadow-xs mb-4">
           <Icon name="check_circle" size={32} />
         </div>
 
@@ -181,11 +181,12 @@ export function ForgotPasswordForm() {
     // 2a. Token Verifying Loader
     if (verifyingToken) {
       return (
-        <div className="flex flex-col items-center justify-center py-10 text-center">
-          <span className="size-8 animate-spin rounded-full border-2 border-[#123B70]/20 border-t-[#123B70] dark:border-blue-400/20 dark:border-t-blue-400" />
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">
-            Verifying security token...
-          </p>
+        <div role="status" aria-busy="true" className="step-in flex flex-col gap-3 py-6">
+          <span className="sr-only">Verifying security token...</span>
+          <Skeleton className="h-5 w-2/3" />
+          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-11 w-full" />
+          <Skeleton className="h-11 w-1/2" />
         </div>
       );
     }
@@ -193,7 +194,7 @@ export function ForgotPasswordForm() {
     // 2b. Invalid or Expired Token State
     if (!tokenValid) {
       return (
-        <div className="flex flex-col items-center text-center pt-2">
+        <div className="step-in flex flex-col items-center text-center pt-2">
           <div className="flex size-14 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-600 dark:text-amber-400 shadow-xs mb-4">
             <Icon name="link_off" size={32} />
           </div>
@@ -229,7 +230,7 @@ export function ForgotPasswordForm() {
 
     // 2c. Valid Token: Enter New Password
     return (
-      <div>
+      <div className="step-in">
         {/* Reset Password Heading */}
         <div className="mt-5 mb-4 text-start">
           <h2 className="text-2xl sm:text-2.5xl font-bold text-[#123B70] dark:text-white tracking-tight transition-colors">
@@ -311,7 +312,10 @@ export function ForgotPasswordForm() {
               </button>
             </div>
             {passwordErrors.newPassword && (
-              <p id="new-password-error" className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
+              <p
+                id="new-password-error"
+                className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400"
+              >
                 <Icon name="error" size={15} />
                 <span>{passwordErrors.newPassword}</span>
               </p>
@@ -346,7 +350,9 @@ export function ForgotPasswordForm() {
                   }
                 }}
                 aria-invalid={passwordErrors.confirmPassword ? true : undefined}
-                aria-describedby={passwordErrors.confirmPassword ? "confirm-password-error" : undefined}
+                aria-describedby={
+                  passwordErrors.confirmPassword ? "confirm-password-error" : undefined
+                }
                 className={`h-11 w-full rounded-lg border bg-white dark:bg-slate-800/80 ps-11 pe-11 text-sm text-slate-800 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 transition-colors focus:border-[#123B70] dark:focus:border-blue-400 focus:ring-2 focus:ring-[#123B70]/15 dark:focus:ring-blue-400/20 focus:outline-none ${
                   passwordErrors.confirmPassword
                     ? "border-red-500 focus:border-red-500 focus:ring-red-100 dark:focus:ring-red-950/40"
@@ -363,7 +369,10 @@ export function ForgotPasswordForm() {
               </button>
             </div>
             {passwordErrors.confirmPassword && (
-              <p id="confirm-password-error" className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
+              <p
+                id="confirm-password-error"
+                className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400"
+              >
                 <Icon name="error" size={15} />
                 <span>{passwordErrors.confirmPassword}</span>
               </p>
@@ -379,9 +388,15 @@ export function ForgotPasswordForm() {
               <Icon
                 name={hasMinLength ? "check_circle" : "circle"}
                 size={13}
-                className={hasMinLength ? "text-emerald-600 dark:text-emerald-400" : "text-slate-300 dark:text-slate-600"}
+                className={
+                  hasMinLength
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-slate-300 dark:text-slate-600"
+                }
               />
-              <span className={hasMinLength ? "text-slate-800 dark:text-slate-200 font-medium" : ""}>
+              <span
+                className={hasMinLength ? "text-slate-800 dark:text-slate-200 font-medium" : ""}
+              >
                 {t("reqMinLength")}
               </span>
             </div>
@@ -389,9 +404,17 @@ export function ForgotPasswordForm() {
               <Icon
                 name={hasLettersAndNumbers ? "check_circle" : "circle"}
                 size={13}
-                className={hasLettersAndNumbers ? "text-emerald-600 dark:text-emerald-400" : "text-slate-300 dark:text-slate-600"}
+                className={
+                  hasLettersAndNumbers
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-slate-300 dark:text-slate-600"
+                }
               />
-              <span className={hasLettersAndNumbers ? "text-slate-800 dark:text-slate-200 font-medium" : ""}>
+              <span
+                className={
+                  hasLettersAndNumbers ? "text-slate-800 dark:text-slate-200 font-medium" : ""
+                }
+              >
                 {t("reqLettersNumbers")}
               </span>
             </div>
@@ -439,7 +462,7 @@ export function ForgotPasswordForm() {
   // Render: Step 1 — Request Reset Link Form
   // ==========================================
   return (
-    <div>
+    <div className="step-in">
       {/* Forgot Password Heading */}
       <div className="mt-5 mb-4 text-start">
         <h2 className="text-2xl sm:text-2.5xl font-bold text-[#123B70] dark:text-white tracking-tight transition-colors">
@@ -497,7 +520,10 @@ export function ForgotPasswordForm() {
             />
           </div>
           {emailError && (
-            <p id="forgot-email-error" className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400">
+            <p
+              id="forgot-email-error"
+              className="flex items-center gap-1 text-xs text-red-600 dark:text-red-400"
+            >
               <Icon name="error" size={15} />
               <span>{emailError}</span>
             </p>
