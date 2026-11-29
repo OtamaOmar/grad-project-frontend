@@ -1,11 +1,15 @@
-import { CLASS_SIZES, courses, placements, requisites } from "../../data/courses";
+import { courses, placements, requisites } from "../../data/courses";
 import {
   bylaws,
   creditLimits,
   gradeScaleEntries,
   gradeScales,
   standingBands,
+  programs,
+  tracks,
 } from "../../data/reference";
+import { planTemplates } from "../../data/admin/study-plans";
+import { students } from "../../data/people";
 import { courseRef } from "../../data/coordinator/views";
 import { mockError } from "../../errors";
 import { requireRole } from "../../session";
@@ -42,71 +46,23 @@ function toRequisite(row) {
   };
 }
 
-const findLimit = (bylawId, predicate) =>
-  creditLimits.find((limit) => limit.bylaw_id === bylawId && predicate(limit)) ?? null;
-
-/** Side-by-side values read from stored rows (null stays null; nothing is inferred). */
+// Draft backend PR #39: only stored bylaw fields enter the comparison.
+const COMPARED_FIELDS = [
+  "graduation_credits",
+  "pass_percentage",
+  "final_exam_min_percentage",
+  "training_credits_excluded_from_gpa",
+];
 function comparison() {
-  const [oldBylaw, newBylaw] = bylaws;
-  const pair = (key, pick) => {
-    const oldValue = pick(oldBylaw);
-    const newValue = pick(newBylaw);
-    return {
-      parameter: key,
-      old_cs: oldValue?.value ?? null,
-      bylaw_2025: newValue?.value ?? null,
-      old_cs_source: oldValue?.source ?? null,
-      bylaw_2025_source: newValue?.source ?? null,
-    };
-  };
-  const bylawField = (field) => (bylaw) => ({
-    value: bylaw[field],
-    source: bylaw.source_reference,
-  });
-  const limitValue = (predicate) => (bylaw) => {
-    const limit = findLimit(bylaw.id, predicate);
-    return limit ? { value: limit.max_credits, source: limit.source_reference } : null;
-  };
-  const seniorBand = (bylaw) => {
-    const band = standingBands.find((row) => row.bylaw_id === bylaw.id && row.level === "senior");
-    return band ? { value: band.min_credits_passed, source: band.source_reference } : null;
-  };
-  return [
-    pair("graduation_credits", bylawField("graduation_credits")),
-    pair("pass_percentage", bylawField("pass_percentage")),
-    pair("final_exam_min_percentage", bylawField("final_exam_min_percentage")),
-    pair("training_credits_excluded_from_gpa", bylawField("training_credits_excluded_from_gpa")),
-    pair(
-      "max_credits_low_cgpa",
-      limitValue((l) => l.term_type === "fall_spring" && l.max_cgpa === "2.00"),
-    ),
-    pair(
-      "max_credits_default",
-      limitValue(
-        (l) =>
-          l.term_type === "fall_spring" &&
-          l.population === "default" &&
-          l.min_cgpa === null &&
-          l.max_cgpa === null &&
-          l.max_credits !== null,
-      ),
-    ),
-    pair(
-      "max_credits_high_cgpa",
-      limitValue(
-        (l) =>
-          l.term_type === "fall_spring" &&
-          l.min_cgpa !== null &&
-          Number(l.min_cgpa) >= 3 &&
-          l.max_cgpa === null,
-      ),
-    ),
-    pair(
-      "max_credits_summer",
-      limitValue((l) => l.term_type === "summer" && l.population === "default"),
-    ),
-    pair("senior_standing_min_credits", seniorBand),
-  ];
+  const old = bylaws.find((row) => row.code === "old_cs");
+  const current = bylaws.find((row) => row.code === "bylaw_2025");
+  return COMPARED_FIELDS.map((parameter) => ({
+    parameter,
+    old_cs: old?.[parameter] ?? null,
+    bylaw_2025: current?.[parameter] ?? null,
+    old_cs_source: old?.source_reference ?? null,
+    bylaw_2025_source: current?.source_reference ?? null,
+  }));
 }
 
 export default [
@@ -143,24 +99,39 @@ export default [
           const scale = gradeScales.find((item) => item.bylaw_id === bylaw.id) ?? null;
           const courseIds = courses.filter((c) => c.bylaw_id === bylaw.id).map((c) => c.id);
           const requisiteCount = requisites.filter((r) => courseIds.includes(r.course_id)).length;
+          const ownPrograms = programs.filter((program) => program.bylaw_id === bylaw.id);
+          const ownTracks = tracks.filter((track) =>
+            ownPrograms.some((program) => program.id === track.program_id),
+          );
+          const letters = gradeScaleEntries.filter((entry) => entry.grade_scale_id === scale?.id);
           return {
             ...bylaw,
+            programs: ownPrograms,
+            tracks: ownTracks,
+            program_count: ownPrograms.length,
+            track_count: ownTracks.length,
+            credit_limit_count: limits.length,
+            grade_scale_id: scale?.id ?? null,
+            grade_letter_count: letters.length,
+            standing_band_count: bands.length,
+            plan_template_count: planTemplates.filter((plan) => plan.bylaw_id === bylaw.id).length,
+            student_count: students.filter((student) => student.bylaw_id === bylaw.id).length,
             credit_limits: limits,
             standing_bands: bands,
             grade_scale: scale
               ? {
                   ...scale,
-                  entries: gradeScaleEntries.filter((entry) => entry.grade_scale_id === scale.id),
+                  entries: letters,
                 }
               : null,
             // Derived counts for the "Registered constraints" stat card.
             course_count: courseIds.length,
             requisite_count: requisiteCount,
-            rule_count: limits.length + bands.length + requisiteCount,
+            rule_count: limits.length,
           };
         }),
-        // Team class sizes used for implied sections (config, not bylaw text).
-        class_sizes: CLASS_SIZES,
+        // PR #39 leaves the class-size source open.
+        class_sizes: null,
         comparison: comparison(),
       };
     },

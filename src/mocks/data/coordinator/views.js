@@ -170,20 +170,23 @@ export function toSectionRow(row) {
     method: row.method,
     predicted_headcount: row.predicted_headcount,
     is_incomplete: row.is_incomplete,
-    // Derived: true when the course has no course_component rows (old bylaw today).
+    // True when at least one stored course component exists.
     has_components: components.length > 0,
     components: COMPONENT_TYPES.map((type) => {
       const component = components.find((c) => c.component_type === type) ?? null;
-      const classSize = row[`${type}_class_size`];
+      const classSize = component ? (row[`${type}_class_size`] ?? null) : null;
       return {
         component_type: type,
         exists: Boolean(component),
         lab_kind: component?.lab_kind ?? null,
         weekly_contact_hours: component?.weekly_contact_hours ?? null,
         class_size: classSize,
-        implied_sections: row[`implied_${type}_sections`],
+        implied_sections: classSize == null ? null : (row[`implied_${type}_sections`] ?? null),
         // Display formula only; the stored implied count is the source of truth.
-        formula: classSize ? `ceil(${row.predicted_headcount} / ${classSize})` : null,
+        formula:
+          classSize && row.predicted_headcount != null
+            ? `ceil(${row.predicted_headcount} / ${classSize})`
+            : null,
         open: decision ? decision[`${type}_open`] : null,
       };
     }),
