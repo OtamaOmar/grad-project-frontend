@@ -79,7 +79,7 @@ export function AppLayout({ role, user, onSignOut, children }) {
       <Drawer open={menuOpen} onClose={() => setMenuOpenOn(null)} side="start" title={t("menu")}>
         <RoleNav items={items} variant="list" />
         <div className="border-t border-outline-variant/70 p-4">
-          <PreferenceControls />
+          <PreferenceControls saveToAccount />
         </div>
       </Drawer>
 
