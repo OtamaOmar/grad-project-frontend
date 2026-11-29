@@ -71,3 +71,11 @@ Contextual explanation requests (forecast/course/term and decision identifiers)
 are mock-only until the explanation request schema is agreed. Mock answers are
 localized summaries of stored records and do not use an AI backend. Mock decision
 changes and their audit events are restored from tab-scoped session storage.
+
+### Advisor
+
+The six read-only screens use the five existing Phase 2 proposal reads in mock
+mode. The offering list also returns term options and separate bylaw headcounts
+for the planning matrix. Student overview and remaining-course reads return
+403 for unknown or unassigned student IDs. Advisor services do not send these
+proposed paths to a production backend.

@@ -15,7 +15,7 @@ import {
   offeringDecisions,
 } from "../../data/forecasts";
 import { findStudent } from "../../data/people";
-import { PLANNING_TERM_ID, standingBands } from "../../data/reference";
+import { academicTerms, PLANNING_TERM_ID, standingBands } from "../../data/reference";
 import { mockError } from "../../errors";
 import { requireRole } from "../../session";
 import { listResponse } from "../../utils";
@@ -107,13 +107,29 @@ export default [
       }
       if (String(query.relevant) === "true") rows = rows.filter((row) => row.advisee_count > 0);
       const forecast = all.filter((row) => row.offering_forecast_id !== null);
+      const totalsByBylaw = new Map();
+      for (const row of forecast) {
+        const total = totalsByBylaw.get(row.bylaw_code) ?? 0;
+        totalsByBylaw.set(
+          row.bylaw_code,
+          total + Math.round(Number(row.predicted_headcount) * 100),
+        );
+      }
 
       return {
+        // Mock-only metadata for the term picker on the existing offering list.
+        available_terms: [...academicTerms]
+          .sort((a, b) => b.starts_on.localeCompare(a.starts_on))
+          .map((term) => termInfo(term.id)),
         planning_term: termInfo(termId),
         forecast_run: runInfo(termId),
         // Totals over every forecast course in the run, before filters.
         totals: {
           course_count: forecast.length,
+          headcount_by_bylaw: [...totalsByBylaw].map(([bylaw_code, cents]) => ({
+            bylaw_code,
+            predicted_headcount: (cents / 100).toFixed(2),
+          })),
           predicted_headcount: forecast
             .reduce((sum, row) => sum + Number(row.predicted_headcount), 0)
             .toFixed(2),

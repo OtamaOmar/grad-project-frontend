@@ -1,4 +1,4 @@
-import { http } from "@/services/http";
+import { readAdvisorProposal } from "./readAdvisorProposal";
 
 /**
  * Advisor dashboard (Phase 2 — no API contract yet; proposed endpoint).
@@ -20,5 +20,5 @@ import { http } from "@/services/http";
  * }
  */
 export const advisorDashboardApi = {
-  get: () => http.get("/advisor/dashboard"),
+  get: () => readAdvisorProposal("/advisor/dashboard"),
 };
