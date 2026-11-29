@@ -63,7 +63,12 @@ export const NAVIGATION = Object.freeze({
   ],
   [ROLES.ADVISOR]: [
     { to: PATHS.advisor.dashboard, label: "dashboard", icon: "dashboard", end: true },
-    { to: PATHS.advisor.students, label: "students", icon: "groups" },
-    { to: PATHS.advisor.offerings, label: "offeringInformation", icon: "event_note" },
+    { to: PATHS.advisor.students, forecastContext: "term", label: "students", icon: "groups" },
+    {
+      to: PATHS.advisor.offerings,
+      forecastContext: "term",
+      label: "offeringInformation",
+      icon: "event_note",
+    },
   ],
 });
