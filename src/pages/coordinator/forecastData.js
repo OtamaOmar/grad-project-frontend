@@ -1,5 +1,4 @@
 import { useQuery } from "@tanstack/react-query";
-import { env } from "@/config/env";
 import { useSearchParams } from "react-router";
 import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
 import { listForecastRuns } from "@/services/api/coordinator/forecastRuns";
@@ -13,8 +12,6 @@ export function forecastUrl(path, { termId, runId, courseId } = {}) {
   if (courseId) query.set("courseId", courseId);
   return query.size ? `${path}?${query}` : path;
 }
-
-const unavailable = { code: "FORECAST_PROPOSAL_UNAVAILABLE" };
 
 export function useForecastTerms(enabled) {
   return useQuery({ queryKey: ["coordinator", "terms"], queryFn: listCoordinatorTerms, enabled });
@@ -46,28 +43,28 @@ export function useForecastRuns(termId, enabled) {
   });
 }
 
+// The term to open when the URL names none: the planning term, or (while the backend leaves
+// it null, a Backend B question) the newest term that has a run, else the newest term.
+export function defaultTermId(terms) {
+  if (!terms) return undefined;
+  if (terms.planning_term_id) return terms.planning_term_id;
+  const items = terms.items ?? [];
+  return (items.find((term) => term.run_count > 0) ?? items[0])?.id;
+}
+
 export function useForecastContext() {
   const [params, setParams] = useSearchParams();
-  const enabled =
-    env.useMocks &&
-    !env.realApiPaths.some(
-      (path) =>
-        path === "/coordinator" ||
-        path === "/coordinator/terms" ||
-        path.startsWith("/coordinator/forecast-runs") ||
-        path.startsWith("/forecast-runs"),
-    );
-  const terms = useForecastTerms(enabled);
-  const termId = Number(params.get("termId")) || terms.data?.planning_term_id;
+  const terms = useForecastTerms(true);
+  const termId = Number(params.get("termId")) || defaultTermId(terms.data);
   const requestedRun = params.get("runId");
-  const runs = useForecastRuns(termId, enabled);
+  const runs = useForecastRuns(termId, true);
   const run =
     runs.data?.find((row) => (row.id ?? row.forecast_run_id) === requestedRun) ??
     (!requestedRun ? runs.data?.find((row) => row.status === "completed") : undefined);
   // Older links contain just a run ID. Resolve them using term-scoped contract reads.
   const lookup = useQuery({
     queryKey: ["coordinator", "run-lookup", requestedRun, termId],
-    enabled: Boolean(enabled && requestedRun && !run && runs.isSuccess && terms.isSuccess),
+    enabled: Boolean(requestedRun && !run && runs.isSuccess && terms.isSuccess),
     queryFn: async () => {
       for (const term of terms.data.items) {
         if (term.id === termId || term.run_count === 0) continue;
@@ -84,12 +81,12 @@ export function useForecastContext() {
     runs,
     lookup,
     termId: resolved?.academic_term_id ?? termId,
-    run: enabled ? resolved : undefined,
-    runId: enabled ? (resolved?.id ?? resolved?.forecast_run_id) : undefined,
+    run: resolved,
+    runId: resolved?.id ?? resolved?.forecast_run_id,
     requestedRun,
     courseId: params.get("courseId"),
-    pending: enabled && (terms.isPending || runs.isLoading || (lookup.isFetching && !resolved)),
-    error: enabled ? (terms.error ?? runs.error ?? lookup.error) : unavailable,
+    pending: terms.isPending || runs.isLoading || (lookup.isFetching && !resolved),
+    error: terms.error ?? runs.error ?? lookup.error,
     retry: () => {
       if (terms.isError) terms.refetch();
       if (runs.isError) runs.refetch();
