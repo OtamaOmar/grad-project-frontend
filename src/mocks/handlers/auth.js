@@ -9,10 +9,13 @@ export default [
     method: "POST",
     path: "/auth/login",
     handler: ({ body }) => {
-      const username = String(body?.username ?? "")
+      const raw = String(body?.username ?? body?.email ?? "")
         .trim()
         .toLowerCase();
-      const user = appUsers.find((candidate) => candidate.username === username);
+      const username = raw.includes("@") ? raw.split("@")[0] : raw;
+      const user =
+        appUsers.find((candidate) => candidate.username === raw) ??
+        appUsers.find((candidate) => candidate.username === username);
       if (!user || body?.password !== MOCK_PASSWORD) {
         throw mockError(401, "INVALID_CREDENTIALS", "Username or password is incorrect.");
       }
@@ -44,10 +47,26 @@ export default [
     path: "/me/onboarding",
     handler: ({ body }) => {
       const user = requireRole();
-      const allowed = ["full_name", "birthdate", "preferred_language", "preferred_theme"];
+      const allowed = ["full_name", "birthdate", "preferred_language", "preferred_theme", "phone", "office_hours"];
       for (const key of allowed) if (body?.[key] !== undefined) user[key] = body[key];
       user.onboarded_at ??= now();
       user.updated_at = now();
+      return { user: toMe(user) };
+    },
+  },
+  {
+    method: "PATCH",
+    path: "/me/password",
+    // Mirrors PATCH /api/me/password: a wrong current password is a 400 on that field.
+    // shortcut: every mock account shares MOCK_PASSWORD, so the new one is not stored;
+    // the real backend stores it.
+    handler: ({ body }) => {
+      const user = requireRole();
+      if (body?.current_password !== MOCK_PASSWORD) {
+        throw mockError(400, "VALIDATION_FAILED", "The current password is not right.", {
+          fields: { current_password: "incorrect" },
+        });
+      }
       return { user: toMe(user) };
     },
   },
@@ -114,4 +133,56 @@ export default [
       return { user: toMe(user) };
     },
   },
+  {
+    method: "POST",
+    path: "/auth/forgot-password",
+    handler: ({ body }) => {
+      const email = String(body?.email ?? "").trim();
+      if (!email) throw mockError(400, "EMAIL_REQUIRED", "Email address is required.");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        throw mockError(400, "INVALID_EMAIL", "Please enter a valid institutional email.");
+      }
+      return {
+        success: true,
+        message: "If an account exists for this email address, password reset instructions will be sent.",
+        demoToken: "mock-valid-token-12345",
+      };
+    },
+  },
+  {
+    method: "GET",
+    path: "/auth/verify-reset-token",
+    handler: ({ query, searchParams }) => {
+      const token = query?.token ?? searchParams?.get?.("token");
+      if (!token || token === "expired" || token === "invalid") {
+        throw mockError(
+          400,
+          "INVALID_OR_EXPIRED_TOKEN",
+          "This password reset link is invalid or has expired.",
+        );
+      }
+      return { valid: true };
+    },
+  },
+  {
+    method: "POST",
+    path: "/auth/reset-password",
+    handler: ({ body }) => {
+      const token = String(body?.token ?? "");
+      const password = String(body?.password ?? "");
+      if (!token || token === "expired" || token === "invalid") {
+        throw mockError(
+          400,
+          "INVALID_OR_EXPIRED_TOKEN",
+          "This password reset link is invalid or has expired.",
+        );
+      }
+      if (password.length < 8) {
+        throw mockError(400, "PASSWORD_TOO_SHORT", "Password must be at least 8 characters long.");
+      }
+      return { success: true };
+    },
+  },
 ];
+

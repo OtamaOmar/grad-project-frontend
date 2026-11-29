@@ -2,14 +2,16 @@ import { Link, NavLink } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Badge, Icon, IconButton } from "@/components/ui";
 import { ROLE_HOME } from "@/config/roles";
+import { useAIChat } from "@/hooks/useAIChat";
 import { PATHS } from "@/routes/paths";
-import { cn } from "@/utils/cn";
 import { AccountMenu } from "./AccountMenu";
+import { NotificationMenu } from "./NotificationMenu";
 import { PreferenceControls } from "./PreferenceControls";
 
 /** Brand row: menu button (mobile), brand, role badge, and the header actions. */
-export function TopBar({ role, user, onOpenMenu, onOpenExplain, onSignOut, unreadCount = 0 }) {
+export function TopBar({ role, user, onOpenMenu, onSignOut, unreadCount = 0 }) {
   const { t } = useTranslation(["common", "nav", "shell"]);
+  const { openChat } = useAIChat();
 
   return (
     <div className="flex h-shell-header items-center gap-2">
@@ -41,37 +43,30 @@ export function TopBar({ role, user, onOpenMenu, onOpenExplain, onSignOut, unrea
       )}
 
       <div className="ms-auto flex items-center gap-0.5">
-        {onOpenExplain && (
-          <IconButton
-            icon="rule"
-            label={t("shell:openExplain")}
-            onClick={onOpenExplain}
-            className="xl:hidden"
+        {/* Dedicated Global AI Chat button right next to Help */}
+        <button
+          type="button"
+          onClick={openChat}
+          className="pressable group flex h-10 items-center gap-1.5 rounded-md px-2.5 text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+          title={t("nav:aiChat", { defaultValue: "AI Chat" })}
+          aria-label={t("nav:aiChat", { defaultValue: "AI Chat" })}
+        >
+          <Icon
+            name="auto_awesome"
+            size={20}
+            className="text-primary transition-transform duration-300 ease-[var(--ease-out)] group-hover:rotate-12 group-hover:scale-110"
           />
-        )}
+          <span className="hidden sm:inline">{t("nav:aiChat", { defaultValue: "AI Chat" })}</span>
+        </button>
+
         <NavLink
           to={PATHS.help}
-          className="hidden h-10 items-center gap-1.5 rounded-md px-2.5 text-label-lg text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface md:flex"
+          className="pressable hidden h-10 items-center gap-1.5 rounded-md px-2.5 text-label-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface md:flex"
         >
           <Icon name="help" size={20} />
           {t("nav:help")}
         </NavLink>
-        <Link
-          to={PATHS.notifications}
-          aria-label={t("nav:notifications")}
-          title={t("nav:notifications")}
-          className="relative grid size-10 place-items-center rounded-md text-on-surface-variant transition-colors hover:bg-surface-container-high hover:text-on-surface"
-        >
-          <Icon name="notifications" size={22} />
-          {unreadCount > 0 && (
-            <span
-              aria-hidden="true"
-              className={cn(
-                "absolute end-2 top-2 size-2 rounded-full bg-primary-container ring-2 ring-surface-container-lowest",
-              )}
-            />
-          )}
-        </Link>
+        <NotificationMenu unreadCount={unreadCount} />
         <PreferenceControls className="hidden sm:flex" />
         <span aria-hidden="true" className="mx-1.5 hidden h-6 w-px bg-outline-variant sm:block" />
         <AccountMenu user={user} role={role} onSignOut={onSignOut} />

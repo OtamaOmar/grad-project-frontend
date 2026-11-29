@@ -1,6 +1,7 @@
-import { Navigate, Outlet, useLocation } from "react-router";
+import { useEffect } from "react";
+import { Navigate, Outlet, useLocation, useSearchParams } from "react-router";
 import { PageLoader } from "@/components/common/PageLoader";
-import { ROLE_HOME } from "@/config/roles";
+import { postLoginPath } from "@/features/auth/redirect";
 import { useAuth } from "@/hooks/useAuth";
 import { AppLayout } from "@/layouts/AppLayout";
 import ForbiddenPage from "@/pages/errors/ForbiddenPage";
@@ -8,8 +9,14 @@ import { PATHS } from "./paths";
 
 /** Signed-in only. Remembers where the user was going so login can send them back. */
 export function RequireAuth() {
-  const { status } = useAuth();
+  const { status, refresh } = useAuth();
   const location = useLocation();
+
+  // Ask the server again on every page change, so a session ended elsewhere (another tab,
+  // a password change, an expired cookie) sends the user to login instead of into the app.
+  useEffect(() => {
+    if (status === "authenticated") refresh();
+  }, [location.pathname]); // eslint-disable-line react-hooks/exhaustive-deps
 
   if (status === "loading") return <PageLoader fullScreen />;
   if (status === "anonymous") {
@@ -19,12 +26,18 @@ export function RequireAuth() {
   return <Outlet />;
 }
 
-/** Signed-out only (login, sign up, password reset): a signed-in user goes to their home. */
+/**
+ * Signed-out only (login, sign up, password reset). A signed-in user goes to ?redirect=
+ * or their home — the same target LoginForm uses, so the two never race.
+ */
 export function GuestOnly() {
   const { status, user } = useAuth();
+  const [searchParams] = useSearchParams();
 
   if (status === "loading") return <PageLoader fullScreen />;
-  if (status === "authenticated") return <Navigate to={ROLE_HOME[user.role]} replace />;
+  if (status === "authenticated") {
+    return <Navigate to={postLoginPath(searchParams, user.role)} replace />;
+  }
   return <Outlet />;
 }
 
