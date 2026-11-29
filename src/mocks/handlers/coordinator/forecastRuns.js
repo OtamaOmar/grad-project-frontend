@@ -1,7 +1,6 @@
-import { forecastCutoffTerms } from "@/utils/forecastCutoff";
 import { findCourse } from "../../data/courses";
 import { forecastEvidence, forecastForCourse, forecastRuns } from "../../data/forecasts";
-import { academicTerms, findTerm } from "../../data/reference";
+import { findTerm } from "../../data/reference";
 import { createForecastRun } from "../../data/coordinator/runs";
 import {
   componentsFor,
@@ -58,7 +57,7 @@ export default [
           },
         });
       }
-      if (!forecastCutoffTerms(academicTerms, target).some((term) => term.id === cutoff.id)) {
+      if (cutoff.starts_on >= target.starts_on) {
         throw mockError(
           400,
           "VALIDATION_ERROR",

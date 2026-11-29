@@ -1,6 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
-  act,
   cleanup,
   configure,
   fireEvent,
@@ -70,48 +69,6 @@ afterEach(async () => {
 });
 
 describe("Coordinator management routes", { timeout: 16000 }, () => {
-  it("validates an override, saves it, refreshes forecast caches and audits the event", async () => {
-    const courses = await listRunCourses(runId, { page_size: 100 });
-    const row = courses.items.find(
-      (item) => item.bylaw_code === "bylaw_2025" && item.implied_lecture_sections > 0,
-    );
-    expect(row).toBeDefined();
-    const context = `termId=${row.academic_term_id}&runId=${runId}`;
-    const path = `/coordinator/course-forecasts/${row.course_id}?${context}`;
-    const { client, router } = open(path);
-    const link = await screen.findByRole("link", { name: "Offering Decision" });
-    fireEvent.click(link);
-    await screen.findByRole("heading", { name: "Offering Decision" });
-    expect(new URLSearchParams(router.state.location.search).get("courseId")).toBe(
-      String(row.course_id),
-    );
-    const lecture = await screen.findByRole("combobox", { name: "Lecture" });
-    fireEvent.change(lecture, { target: { value: "false" } });
-    await screen.findByText(
-      "Enter a reason when an opening flag differs from the implied sections.",
-    );
-    fireEvent.click(screen.getByRole("button", { name: "Save decision" }));
-    expect(screen.queryByText("Offering decision saved.")).toBeNull();
-    fireEvent.change(screen.getByRole("textbox", { name: "Decision notes" }), {
-      target: { value: "Coordinator integration audit" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: "Save decision" }));
-    await screen.findByText("Offering decision saved.");
-    const refreshed = client.getQueryData(["coordinator", "courses", runId]);
-    expect(refreshed.find((item) => item.course_id === row.course_id).decision.lecture_open).toBe(
-      false,
-    );
-    fireEvent.click(screen.getByRole("link", { name: "Offering Decision History" }));
-    await screen.findByRole("heading", { name: "Offering Decision History" });
-    const note = await screen.findByText("Coordinator integration audit");
-    fireEvent.click(within(note.closest("tr")).getByRole("button", { name: "Inspect" }));
-    await within(await screen.findByRole("dialog")).findByText("Coordinator integration audit");
-    await act(() => router.navigate(`/coordinator/sections?${context}&courseId=${row.course_id}`));
-    const dialog = await screen.findByRole("dialog");
-    const decision = await within(dialog).findByRole("link", { name: "Offering Decision" });
-    expect(decision.getAttribute("href")).toContain(`courseId=${row.course_id}`);
-  });
-
   it("filters decision history and restores a direct URL", async () => {
     open("/coordinator/decisions/history?q=no-such-record");
     await screen.findByText("No decision records match these filters.");

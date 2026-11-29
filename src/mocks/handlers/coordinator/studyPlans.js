@@ -3,81 +3,88 @@ import {
   electivePools,
   planSlots,
   planTemplates,
-  unreadablePlanRegions,
 } from "../../data/admin/study-plans";
 import { findCourse } from "../../data/courses";
-import { students } from "../../data/people";
-import { BYLAW, bylaws, dataGaps, programs, tracks } from "../../data/reference";
-import { studentsWithoutTemplate } from "../../data/coordinator/runs";
-import { courseRef } from "../../data/coordinator/views";
+import { bylaws, dataGaps, programs, tracks } from "../../data/reference";
 import { requireRole } from "../../session";
 import { findOr404 } from "../../utils";
 
-/**
- * PROPOSAL (not in docs/api-contract.md): read-only Study plan baseline screen. The
- * forecast reads demand from these official sheets (plan_template / plan_slot,
- * forecast-io.md). Only the old bylaw has templates; the 2025 bylaw has none (Nile ask 3),
- * so `templates_2025` is always empty and its students contribute no sheet demand.
- *
- *   GET /coordinator/study-plan-baseline               templates + coverage counts
- *   GET /coordinator/study-plan-baseline/:templateId   one sheet: slots by year and term
- */
-
-const trackOf = (trackId) => tracks.find((track) => track.id === trackId) ?? null;
-const bylawCodeOf = (bylawId) => bylaws.find((bylaw) => bylaw.id === bylawId)?.code ?? null;
-
-const matchesTemplate = (student, template) =>
-  student.bylaw_id === template.bylaw_id &&
-  student.track_id === template.track_id &&
-  student.english_path === template.english_path &&
-  student.math_path === template.math_path;
-
-function slotCredits(slot) {
-  if (slot.course_id) return findCourse(slot.course_id)?.credits ?? 0;
-  const pool = electivePools.find((item) => item.id === slot.elective_pool_id);
-  const first = electivePoolCourses.find((row) => row.elective_pool_id === pool?.id);
-  return first ? (findCourse(first.course_id)?.credits ?? 0) * (pool?.choose_count ?? 1) : 0;
-}
-
-function toTemplateRow(template) {
-  const slots = planSlots.filter((slot) => slot.plan_template_id === template.id);
-  const track = trackOf(template.track_id);
-  const regions = unreadablePlanRegions.filter((r) => r.plan_template_id === template.id);
-  return {
-    ...template,
-    // Derived
-    bylaw_code: bylawCodeOf(template.bylaw_id),
-    program_name: programs.find((program) => program.id === template.program_id)?.name ?? null,
-    track_code: track?.code ?? null,
-    track_name: track?.name ?? null,
-    slot_count: slots.length,
-    elective_slot_count: slots.filter((slot) => slot.elective_pool_id !== null).length,
-    total_credits: slots.reduce((sum, slot) => sum + slotCredits(slot), 0),
-    term_types_used: [...new Set(slots.map((slot) => slot.term_type))],
-    matched_student_count: students.filter((student) => matchesTemplate(student, template)).length,
-    unreadable_regions: regions,
-    status: regions.length ? "partial" : "complete",
-  };
+/** Backend draft PR #39: database-derived sheet fields; coverage fields stay null. */
+function courseFields(id) {
+  const course = findCourse(id);
+  return course ? { code: course.code, title: course.title, credits: course.credits } : null;
 }
 
 function toSlot(slot) {
-  if (slot.course_id) {
-    return { ...slot, course: courseRef(slot.course_id), elective_pool: null };
-  }
-  const pool = electivePools.find((item) => item.id === slot.elective_pool_id);
+  const { id, study_year, term_type, position, course_id, elective_pool_id, source_reference } =
+    slot;
+  const pool = electivePools.find((item) => item.id === elective_pool_id);
   return {
-    ...slot,
-    course: null,
+    id,
+    study_year,
+    term_type,
+    position,
+    course_id,
+    elective_pool_id,
+    source_reference,
+    course: courseFields(course_id),
     elective_pool: pool
       ? {
-          id: pool.id,
           name: pool.name,
           choose_count: pool.choose_count,
           courses: electivePoolCourses
             .filter((row) => row.elective_pool_id === pool.id)
-            .map((row) => courseRef(row.course_id)),
+            .map((row) => courseFields(row.course_id))
+            .filter(Boolean),
         }
       : null,
+  };
+}
+
+function slotCredits(slot) {
+  if (slot.course_id != null) return slot.course?.credits ?? null;
+  const pool = slot.elective_pool;
+  const sizes = new Set(pool?.courses.map((course) => course.credits));
+  if (sizes.size !== 1 || sizes.has(null) || sizes.has(undefined) || pool.choose_count == null)
+    return null;
+  return [...sizes][0] * pool.choose_count;
+}
+
+function baselineGaps() {
+  return dataGaps
+    .filter((gap) => gap.status === "open" && /plan_slot|plan_template/i.test(gap.affected_entity))
+    .map((gap) => {
+      // Mock workbook labels differ from the backend imports. Link named sheets to their bylaw.
+      const bylawIds = planTemplates
+        .filter((template) => gap.source_reference?.includes(template.source_sheet))
+        .map((template) => template.bylaw_id);
+      const scope =
+        gap.bylaw_scope ??
+        bylaws.filter((bylaw) => bylawIds.includes(bylaw.id)).map((bylaw) => bylaw.code);
+      return { ...gap, bylaw_scope: scope };
+    });
+}
+
+function toTemplateRow(template, gaps) {
+  const slots = planSlots.filter((slot) => slot.plan_template_id === template.id).map(toSlot);
+  const track = tracks.find((item) => item.id === template.track_id);
+  const bylawCode = bylaws.find((item) => item.id === template.bylaw_id)?.code ?? null;
+  const credits = slots.map(slotCredits);
+  return {
+    ...template,
+    bylaw_code: bylawCode,
+    program_code: programs.find((program) => program.id === template.program_id)?.code ?? null,
+    track_code: track?.code ?? null,
+    track_name: track?.name ?? null,
+    slot_count: slots.length,
+    elective_slot_count: slots.filter((slot) => slot.elective_pool_id != null).length,
+    total_credits: credits.some((value) => value == null)
+      ? null
+      : credits.reduce((sum, value) => sum + value, 0),
+    term_types_used: [...new Set(slots.map((slot) => slot.term_type))],
+    matched_student_count: null,
+    unreadable_regions: [],
+    status: gaps.some((gap) => gap.bylaw_scope.includes(bylawCode)) ? "partial" : "complete",
   };
 }
 
@@ -87,16 +94,16 @@ export default [
     path: "/coordinator/study-plan-baseline",
     handler: () => {
       requireRole("coordinator");
-      const items = planTemplates.map(toTemplateRow);
+      const gaps = baselineGaps();
+      const items = planTemplates.map((template) => toTemplateRow(template, gaps));
       return {
         items,
         total: items.length,
-        templates_2025: [],
-        students_without_template: studentsWithoutTemplate(),
-        // 2025 students have no baseline sheet demand until the plan arrives.
-        students_2025_without_sheet: students.filter((s) => s.bylaw_id === BYLAW.NEW).length,
-        data_gaps: dataGaps.filter((gap) =>
-          ["plan_slot", "elective_pool_course"].includes(gap.affected_entity),
+        templates_2025: items.filter((template) => template.bylaw_code === "bylaw_2025"),
+        students_without_template: null,
+        students_2025_without_sheet: null,
+        data_gaps: gaps.filter((gap) =>
+          items.some((template) => gap.bylaw_scope.includes(template.bylaw_code)),
         ),
       };
     },
@@ -116,7 +123,7 @@ export default [
             a.position - b.position,
         )
         .map(toSlot);
-      return { ...toTemplateRow(template), slots };
+      return { ...toTemplateRow(template, baselineGaps()), slots };
     },
   },
 ];

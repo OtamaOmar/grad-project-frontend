@@ -1,0 +1,59 @@
+{
+  "plansTitle": "الخطط الدراسية الأساسية",
+  "plansIntro": "اطّلع على قوالب الخطط الرسمية وتغطيتها وخانات المقررات التي يستخدمها التنبؤ الأساسي.",
+  "readOnly": "للقراءة فقط",
+  "templates": "القوالب",
+  "newBylawWithoutSheet": "طلاب لائحة ٢٠٢٥ دون خطة",
+  "templateCoverage": "تغطية القوالب",
+  "program": "البرنامج",
+  "programNumber": "البرنامج {{id}}",
+  "track": "المسار",
+  "sheet": "معرّف الورقة",
+  "englishPath": "مسار الإنجليزية",
+  "mathPath": "مسار الرياضيات",
+  "termsUsed": "الفصول المستخدمة",
+  "matchedStudents": "الطلاب المطابقون",
+  "partial": "جزئي",
+  "noTemplates": "لا توجد قوالب تطابق عوامل التصفية.",
+  "no2025Templates": "لا تتوفر قوالب خطط دراسية للائحة ٢٠٢٥.",
+  "sheetValidation": "التحقق من أوراق الخطط",
+  "slots": "خانات المقررات",
+  "credits": "الساعات المعتمدة",
+  "unreadableSheet": "تعذرت قراءة بعض أجزاء الورقة المصدر.",
+  "noSlots": "لم تُسجّل خانات لهذا القالب.",
+  "studySemester": "السنة {{year}} · {{term}}",
+  "chooseCourses": "عدد المقررات المطلوبة: {{count}}",
+  "unavailableSlot": "تفاصيل الخانة غير متاحة",
+  "search": "ابحث في السجلات",
+  "inspect": "عرض التفاصيل",
+  "clearFilters": "مسح عوامل التصفية",
+  "source": "مرجع المصدر",
+  "bylaws": {
+    "old_cs": "لائحة علوم الحاسب القديمة",
+    "bylaw_2025": "لائحة ٢٠٢٥"
+  },
+  "bylaw": "اللائحة",
+  "complete": "مكتمل",
+  "all": "الكل",
+  "allBylaws": "كل اللوائح",
+  "status": "الحالة",
+  "actions": "الإجراءات",
+  "terms": {
+    "fall": "الخريف",
+    "spring": "الربيع",
+    "summer": "الصيف"
+  },
+  "missingTemplates": "طلاب بلا قالب خطة دراسية",
+  "recordNotFound": "لم يتم العثور على السجل.",
+  "retry": "حاول مجددًا",
+  "proposalUnavailable": "تتوفر هذه الخطط المقترحة في الوضع التجريبي.",
+  "loadError": "تعذّر تحميل الخطط الدراسية الأساسية.",
+  "englishPaths": {
+    "intensive": "مكثّف",
+    "english_1": "إنجليزية ١"
+  },
+  "mathPaths": {
+    "precalculus": "ما قبل التفاضل",
+    "calculus_1": "تفاضل ١"
+  }
+}

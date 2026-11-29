@@ -1,23 +1,23 @@
-﻿import { useQuery } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
+import { env } from "@/config/env";
 import { useSearchParams } from "react-router";
 import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
 import { listForecastRuns } from "@/services/api/coordinator/forecastRuns";
 
 export const COMPONENTS = ["lecture", "tutorial", "lab"];
-export const RUN_STATUSES = ["completed", "running", "failed", "pending"];
 
-export function forecastUrl(path, { termId, runId, courseId, cutoffTermId, start } = {}) {
+export function forecastUrl(path, { termId, runId, courseId } = {}) {
   const query = new URLSearchParams();
   if (termId) query.set("termId", termId);
   if (runId) query.set("runId", runId);
   if (courseId) query.set("courseId", courseId);
-  if (start) query.set("start", "1");
-  if (cutoffTermId) query.set("cutoffTermId", cutoffTermId);
   return query.size ? `${path}?${query}` : path;
 }
 
-export function useForecastTerms() {
-  return useQuery({ queryKey: ["coordinator", "terms"], queryFn: listCoordinatorTerms });
+const unavailable = { code: "FORECAST_PROPOSAL_UNAVAILABLE" };
+
+export function useForecastTerms(enabled) {
+  return useQuery({ queryKey: ["coordinator", "terms"], queryFn: listCoordinatorTerms, enabled });
 }
 
 export async function allPages(fetchPage) {
@@ -31,10 +31,10 @@ export async function allPages(fetchPage) {
   return items;
 }
 
-export function useForecastRuns(termId) {
+export function useForecastRuns(termId, enabled) {
   return useQuery({
     queryKey: ["coordinator", "runs", termId],
-    enabled: Boolean(termId),
+    enabled: Boolean(termId && enabled),
     queryFn: async () => {
       const runs = await allPages((page) => listForecastRuns({ termId, ...page }));
       return runs.sort((a, b) => (b.started_at ?? "").localeCompare(a.started_at ?? ""));
@@ -46,19 +46,28 @@ export function useForecastRuns(termId) {
   });
 }
 
-export function useForecastContext(routeRunId) {
+export function useForecastContext() {
   const [params, setParams] = useSearchParams();
-  const terms = useForecastTerms();
+  const enabled =
+    env.useMocks &&
+    !env.realApiPaths.some(
+      (path) =>
+        path === "/coordinator" ||
+        path === "/coordinator/terms" ||
+        path.startsWith("/coordinator/forecast-runs") ||
+        path.startsWith("/forecast-runs"),
+    );
+  const terms = useForecastTerms(enabled);
   const termId = Number(params.get("termId")) || terms.data?.planning_term_id;
-  const requestedRun = routeRunId || params.get("runId");
-  const runs = useForecastRuns(termId);
+  const requestedRun = params.get("runId");
+  const runs = useForecastRuns(termId, enabled);
   const run =
     runs.data?.find((row) => (row.id ?? row.forecast_run_id) === requestedRun) ??
     (!requestedRun ? runs.data?.find((row) => row.status === "completed") : undefined);
   // Older links contain just a run ID. Resolve them using term-scoped contract reads.
   const lookup = useQuery({
     queryKey: ["coordinator", "run-lookup", requestedRun, termId],
-    enabled: Boolean(requestedRun && !run && runs.isSuccess && terms.isSuccess),
+    enabled: Boolean(enabled && requestedRun && !run && runs.isSuccess && terms.isSuccess),
     queryFn: async () => {
       for (const term of terms.data.items) {
         if (term.id === termId || term.run_count === 0) continue;
@@ -75,12 +84,12 @@ export function useForecastContext(routeRunId) {
     runs,
     lookup,
     termId: resolved?.academic_term_id ?? termId,
-    run: resolved,
-    runId: resolved?.id ?? resolved?.forecast_run_id,
+    run: enabled ? resolved : undefined,
+    runId: enabled ? (resolved?.id ?? resolved?.forecast_run_id) : undefined,
     requestedRun,
     courseId: params.get("courseId"),
-    pending: terms.isPending || runs.isLoading || (lookup.isFetching && !resolved),
-    error: terms.error ?? runs.error ?? lookup.error,
+    pending: enabled && (terms.isPending || runs.isLoading || (lookup.isFetching && !resolved)),
+    error: enabled ? (terms.error ?? runs.error ?? lookup.error) : unavailable,
     retry: () => {
       if (terms.isError) terms.refetch();
       if (runs.isError) runs.refetch();

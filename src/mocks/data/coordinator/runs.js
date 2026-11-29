@@ -1,7 +1,7 @@
 import { CLASS_SIZES, courseComponents, courses } from "../courses";
 import { forecastEvidence, forecastRuns, offeringForecasts } from "../forecasts";
 import { students } from "../people";
-import { BYLAW } from "../reference";
+import { mockForecastAggregate } from "../forecastAggregate";
 
 /**
  * Mock forecast engine for POST /forecast-runs. Deterministic like the real one
@@ -20,43 +20,9 @@ function prng(seed) {
   };
 }
 
-// Mock-only persistence for runs created in this tab. Seed fixtures stay in source.
-const STORAGE_KEY = "acops.mock.coordinator.forecast-runs.v1";
+let runCounter = 0;
 
-function readSavedRuns() {
-  try {
-    const entries = JSON.parse(globalThis.sessionStorage?.getItem(STORAGE_KEY) ?? "[]");
-    return Array.isArray(entries)
-      ? entries.filter((entry) => entry?.run?.id && Array.isArray(entry.rows) && entry.evidence)
-      : [];
-  } catch {
-    return [];
-  }
-}
-
-const savedRuns = readSavedRuns();
-for (const { run, rows, evidence } of savedRuns) {
-  forecastRuns.push(run);
-  offeringForecasts.push(...rows);
-  Object.assign(forecastEvidence, evidence);
-}
-
-function saveMockRun(run, rows) {
-  savedRuns.push({
-    run,
-    rows,
-    evidence: Object.fromEntries(rows.map((row) => [row.id, forecastEvidence[row.id]])),
-  });
-  try {
-    globalThis.sessionStorage?.setItem(STORAGE_KEY, JSON.stringify(savedRuns));
-  } catch {
-    // Storage can be unavailable; the running mock session still has the new rows.
-  }
-}
-
-let runCounter = savedRuns.length;
-
-/** Keep identifiers distinct from seeded runs and runs restored after a refresh. */
+/** uuid-shaped id; unique per call, stable across reloads for the same call order. */
 function nextRunId() {
   runCounter += 1;
   const random = prng(90210 + runCounter);
@@ -87,47 +53,7 @@ function generateRows(targetTermId, cutoffTermId) {
   const random = prng(targetTermId * 1000 + cutoffTermId);
   return courses
     .filter((course) => course.credits > 0)
-    .map((course) => {
-      const isOld = course.bylaw_id === BYLAW.OLD;
-      const method = isOld && course.id % 3 !== 0 ? "rates" : "simple_count";
-      const headcount = Math.round((isOld ? 8 + random() * 62 : 3 + random() * 38) * 100) / 100;
-      const unresolved = random() < 0.3 ? 1 + Math.floor(random() * 3) : 0;
-      const nullCap = !isOld && random() < 0.35 ? 1 + Math.floor(random() * 4) : 0;
-      const firstYear = isOld && random() < 0.25 ? 1 + Math.floor(random() * 3) : 0;
-      const capFlag = course.counts_toward_registration_cap === null ? 2 : 0;
-
-      const lines = Math.max(1, Math.round(headcount * 1.4));
-      const rules = method === "rates" ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 5];
-      let remaining = lines;
-      const byRule = rules
-        .map((ruleNumber, i) => {
-          const count =
-            i === rules.length - 1 ? remaining : Math.floor(remaining * (0.25 + random() * 0.35));
-          remaining -= count;
-          const trimmed = count > 3 && random() < 0.3 ? 1 : 0;
-          return { rule_number: ruleNumber, line_count: count, trimmed_by_cap_count: trimmed };
-        })
-        .filter((entry) => entry.line_count > 0);
-      const reasons = [];
-      if (unresolved) {
-        const senior = Math.ceil(unresolved / 2);
-        reasons.push({ unresolved_reason: "senior_standing_unscored", line_count: senior });
-        if (unresolved > senior) {
-          reasons.push({
-            unresolved_reason: "repeat_intention_unknown",
-            line_count: unresolved - senior,
-          });
-        }
-      }
-
-      return {
-        course_id: course.id,
-        method,
-        headcount,
-        counts: [unresolved, nullCap, firstYear, capFlag],
-        evidence: { by_rule: byRule, unresolved_reasons: reasons },
-      };
-    });
+    .map((course) => ({ course_id: course.id, ...mockForecastAggregate(course, random) }));
 }
 
 function rowsFromRun(sourceRunId) {
@@ -211,6 +137,5 @@ export function createForecastRun({ targetTermId, cutoffTermId, user, at }) {
     error_message: null,
   };
   forecastRuns.push(run);
-  saveMockRun(run, rows);
   return run;
 }

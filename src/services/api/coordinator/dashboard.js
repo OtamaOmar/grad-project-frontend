@@ -1,4 +1,4 @@
-import { readForecastProposal } from "./forecastProposals";
+import { http } from "@/services/http";
 
 /**
  * GET /coordinator/dashboard?termId= (PROPOSAL). Summary of the latest completed run.
@@ -11,5 +11,5 @@ import { readForecastProposal } from "./forecastProposals";
  *   Rows in top_courses / needs_review have the GET /forecast-runs/:runId/courses shape.
  */
 export function getCoordinatorDashboard(query) {
-  return readForecastProposal("/coordinator/dashboard", { query });
+  return http.get("/coordinator/dashboard", { query });
 }
