@@ -18,6 +18,7 @@ import {
   PageHeader,
 } from "@/components/ui";
 import { ROLES } from "@/config/roles";
+import { TemporaryPasswordDialog } from "@/features/admin/users/TemporaryPasswordDialog";
 import { UserFormDialog } from "@/features/admin/users/UserFormDialog";
 import {
   useCreateUser,
@@ -28,6 +29,7 @@ import {
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useListParams } from "@/hooks/useListParams";
 import { useToast } from "@/hooks/useToast";
+import { ModalSlot } from "@/motion/ModalSlot";
 import { formatDate, formatNumber } from "@/utils/format";
 
 const ROLE_TONE = {
@@ -60,6 +62,7 @@ export default function UsersPage() {
 
   const [dialog, setDialog] = useState(null); // { mode: "create" } | { mode: "edit", user }
   const [confirmUser, setConfirmUser] = useState(null);
+  const [createdUser, setCreatedUser] = useState(null); // shows its one-time password
 
   const closeDialog = () => {
     setDialog(null);
@@ -73,6 +76,7 @@ export default function UsersPage() {
         onSuccess: (user) => {
           toast.success(t("toast.created", { name: user.full_name }));
           closeDialog();
+          if (user.temporary_password) setCreatedUser(user);
         },
       });
     } else {
@@ -305,17 +309,19 @@ export default function UsersPage() {
         {t("policyBody")}
       </Alert>
 
-      {dialog && (
-        <UserFormDialog
-          key={dialog.user?.id ?? "new"}
-          open
-          user={dialog.user}
-          onClose={closeDialog}
-          onSubmit={submitDialog}
-          submitting={createUser.isPending || updateUser.isPending}
-          error={createUser.error ?? updateUser.error}
-        />
-      )}
+      <ModalSlot value={dialog}>
+        {(dialog, open) => (
+          <UserFormDialog
+            key={dialog.user?.id ?? "new"}
+            open={open}
+            user={dialog.user}
+            onClose={closeDialog}
+            onSubmit={submitDialog}
+            submitting={createUser.isPending || updateUser.isPending}
+            error={createUser.error ?? updateUser.error}
+          />
+        )}
+      </ModalSlot>
 
       <ConfirmDialog
         open={Boolean(confirmUser)}
@@ -327,6 +333,8 @@ export default function UsersPage() {
         description={t("confirm.deactivateBody")}
         confirmLabel={t("confirm.deactivate")}
       />
+
+      <TemporaryPasswordDialog user={createdUser} onClose={() => setCreatedUser(null)} />
     </div>
   );
 }
