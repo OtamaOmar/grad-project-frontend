@@ -1,4 +1,4 @@
-import { http } from "@/services/http";
+import { readForecastProposal } from "./forecastProposals";
 
 /**
  * Section calculation (PROPOSAL). Read from the run's offering_forecast rows; implied
@@ -19,7 +19,9 @@ import { http } from "@/services/http";
  *   total: number, page: number, page_size: number, class_sizes: object }>}
  */
 export function listRunSections(runId, query) {
-  return http.get(`/coordinator/forecast-runs/${encodeURIComponent(runId)}/sections`, { query });
+  return readForecastProposal(`/coordinator/forecast-runs/${encodeURIComponent(runId)}/sections`, {
+    query,
+  });
 }
 
 /**
@@ -29,5 +31,7 @@ export function listRunSections(runId, query) {
  * @returns {Promise<object>} One list item plus `class_sizes`.
  */
 export function getRunCourseSections(runId, courseId) {
-  return http.get(`/coordinator/forecast-runs/${encodeURIComponent(runId)}/sections/${courseId}`);
+  return readForecastProposal(
+    `/coordinator/forecast-runs/${encodeURIComponent(runId)}/sections/${courseId}`,
+  );
 }

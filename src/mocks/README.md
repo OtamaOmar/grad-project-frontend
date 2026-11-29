@@ -48,3 +48,16 @@ mocks/
 - **Writes** mutate the in-memory arrays, so a change shows up on the next read until reload.
 - Data must be **deterministic** (no `Math.random()` at module load without a seed).
 - Pages never import from `mocks/`; they call `services/api/*`.
+
+### Coordinator forecasts
+
+The forecast UI uses the checked-in term-scoped run list, run creation, and course
+forecast routes. Run detail links carry `termId`. Older run-ID-only links resolve
+against term-scoped lists, so the UI needs neither a run-header endpoint nor the
+existing mock-only cross-term listing extension.
+
+The Coordinator dashboard, term options, and section list/detail routes are
+existing mock proposals pending backend confirmation. Their service calls stay on
+the mock transport and are unavailable in production mode. Generated mock runs and
+aggregate evidence are restored from tab-scoped session storage on refresh.
+They remain synthetic and are not shared across browser sessions.

@@ -1,209 +1,163 @@
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { generatePath, Link } from "react-router";
+import { generatePath, Link, useSearchParams } from "react-router";
 import {
   Alert,
   Badge,
   Button,
   Card,
   CardHeader,
-  Checkbox,
   DataTable,
   Dialog,
-  EmptyState,
   Field,
   Icon,
-  IconButton,
-  Input,
   PageHeader,
   Pagination,
-  ProgressBar,
   SearchInput,
   Select,
   StatCard,
 } from "@/components/ui";
-import { useToast } from "@/hooks/useToast";
 import { PATHS } from "@/routes/paths";
+import { createForecastRun } from "@/services/api/coordinator/forecastRuns";
+import { forecastCutoffTerms } from "@/utils/forecastCutoff";
 import { formatDate, formatNumber } from "@/utils/format";
-import {
-  sampleForecastRuns,
-  sampleRunTerms,
-  getSampleForecastRuns,
-  addSampleForecastRun,
-} from "./forecastRunsSampleData";
+import { useToast } from "@/hooks/useToast";
+import { downloadForecastCsv, forecastUrl, RUN_STATUSES, useForecastContext } from "./forecastData";
+import { ForecastState, TermField } from "./ForecastControls";
+import { formatTermDate, termName } from "./forecastLabels";
 
-// Local midnight keeps the calendar day the same in every time zone.
-const formatDay = (value) => formatDate(new Date(`${value}T00:00`));
 const PAGE_SIZE = 5;
-const runPath = (run) => generatePath(PATHS.coordinator.forecastRunDetails, { runId: run.id });
-
-function Status({ status }) {
-  const { t } = useTranslation("coordinatorForecastRuns");
-  return status === "Ready" ? (
-    <Badge tone="success" dot>
-      {t("status.Ready")}
-    </Badge>
-  ) : (
-    <Badge tone="info" icon="sync">
-      {t(`status.${status}`)}
-    </Badge>
-  );
-}
 
 export default function ForecastRunsPage() {
   const { t } = useTranslation("coordinatorForecastRuns");
+  const { t: label } = useTranslation("coordinatorForecasts");
   const toast = useToast();
-  const [runs, setRuns] = useState(getSampleForecastRuns);
-  const [search, setSearch] = useState("");
-  const [status, setStatus] = useState("all");
-  const [year, setYear] = useState("all");
-  const [page, setPage] = useState(1);
-  const [selected, setSelected] = useState(null);
-  const [newRunOpen, setNewRunOpen] = useState(false);
-  const [term, setTerm] = useState("Spring 2027");
-  const [cutoff, setCutoff] = useState("2026-10-15");
-  const [undergraduate, setUndergraduate] = useState(true);
-  const [doubleMajors, setDoubleMajors] = useState(true);
-  const [facultyConstraints, setFacultyConstraints] = useState(false);
+  const client = useQueryClient();
+  const context = useForecastContext();
+  const { termId } = context;
+  const terms = context.terms.data?.items ?? [];
+  const [params, setParams] = useSearchParams();
+  const [newRunOpen, setNewRunOpen] = useState(params.get("start") === "1");
+  const [target, setTarget] = useState("");
+  const [cutoff, setCutoff] = useState(params.get("cutoffTermId"));
   const [formError, setFormError] = useState("");
-  const termLabel = (value) => {
-    const [season, termYear] = value.split(" ");
-    return `${t(`seasons.${season}`)} ${termYear}`;
-  };
-  const matching = runs.filter(
-    (run) =>
-      (status === "all" || run.status === status) &&
-      (year === "all" || run.year === year) &&
-      `${run.term} ${termLabel(run.term)} ${run.id} ${formatDay(run.cutoff)} ${run.cutoff}`
-        .toLowerCase()
-        .includes(search.trim().toLowerCase()),
+  const [search, setSearch] = useState("");
+  const [status, setStatus] = useState("");
+  const [page, setPage] = useState(1);
+  const targetTerm = terms.find((term) => term.id === Number(target || termId));
+  const cutoffOptions = forecastCutoffTerms(terms, targetTerm);
+  const cutoffTerm = cutoffOptions.find(
+    (term) => term.id === Number(cutoff ?? context.terms.data?.default_cutoff_term_id),
   );
-  const pages = Math.max(1, Math.ceil(matching.length / PAGE_SIZE));
-  const currentPage = Math.min(page, pages);
-  const visible = matching.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  const active = runs.filter((run) => run.status === "Running").length;
-  const targetTerm = sampleRunTerms.find((item) => item.label === term);
-  const years = [...new Set(runs.map((run) => run.year))].sort().reverse();
+  const mutation = useMutation({
+    mutationFn: createForecastRun,
+    onSuccess: async (result) => {
+      await client.invalidateQueries({ queryKey: ["coordinator"] });
+      setParams({ termId: result.academic_term_id });
+      clearFilters();
+      toast.success(t("toast.added", { id: result.forecast_run_id }));
+      setNewRunOpen(false);
+    },
+    onError: () => setFormError(t("dialog.createError")),
+  });
 
   function clearFilters() {
     setSearch("");
-    setStatus("all");
-    setYear("all");
+    setStatus("");
     setPage(1);
   }
-  function openNewRun() {
+
+  function openDialog() {
+    setTarget("");
+    setCutoff(null);
     setFormError("");
     setNewRunOpen(true);
   }
-  function createSampleRun(event) {
-    event.preventDefault();
-    if (!undergraduate && !doubleMajors) {
-      setFormError(t("dialog.scopeError"));
-      return;
-    }
-    const id = `SAMPLE-2027-${targetTerm.code}${runs.length - sampleForecastRuns.length + 1}`;
-    const run = {
-      id,
-      term,
-      year: "2027",
-      cutoff,
-      status: "Running",
-      created: new Intl.DateTimeFormat("en-CA", {
-        timeZone: "Africa/Cairo",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-      }).format(new Date()),
-      creator: "Local sample session",
-      scope: [
-        undergraduate && "Undergraduate CS",
-        doubleMajors && "Double majors (AI / Data Science)",
-      ]
-        .filter(Boolean)
-        .join("; "),
-      facultyConstraints,
-    };
-    addSampleForecastRun(run);
-    setRuns(getSampleForecastRuns());
-    setSelected(run);
-    clearFilters();
-    toast.success(t("toast.added", { id }));
+
+  function closeDialog() {
+    if (mutation.isPending) return;
     setNewRunOpen(false);
-  }
-  function exportRuns() {
-    const rows = [
-      ["Sample forecast runs only; not measured results"],
-      ["Run ID", "Term", "Cutoff", "Status", "Created", "Creator"],
-      ...matching.map((run) => [
-        run.id,
-        run.term,
-        run.cutoff,
-        run.status,
-        run.created,
-        run.creator,
-      ]),
-    ];
-    const csv = rows
-      .map((row) => row.map((value) => `"${String(value).replaceAll('"', '""')}"`).join(","))
-      .join("\r\n");
-    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "sample-forecast-runs.csv";
-    link.click();
-    URL.revokeObjectURL(url);
-    toast.info(t("toast.exported", { count: formatNumber(matching.length) }));
+    if (params.has("start")) setParams({ termId });
   }
 
+  function submit(event) {
+    event.preventDefault();
+    if (!targetTerm || !cutoffTerm) {
+      setFormError(t("dialog.cutoffError"));
+      return;
+    }
+    mutation.mutate({ targetTermId: targetTerm.id, informationCutoffTermId: cutoffTerm.id });
+  }
+
+  if (context.pending || context.error) return <ForecastState {...context} />;
+
+  const runs = (context.runs.data ?? []).map((run) => ({
+    ...run,
+    id: run.id ?? run.forecast_run_id,
+    term: termName(label, terms.find((term) => term.id === run.academic_term_id) ?? run),
+    cutoff:
+      terms.find((term) => term.id === run.information_cutoff_term_id)?.ends_on ??
+      run.cutoff_ends_on,
+  }));
+  const latest = runs.find((run) => run.status === "completed");
+  const active = runs.filter((run) => ["pending", "running"].includes(run.status)).length;
+  const matching = runs.filter(
+    (run) =>
+      (!status || status === run.status) &&
+      `${run.term} ${run.id} ${run.cutoff ?? ""} ${formatTermDate(run.cutoff)}`
+        .toLowerCase()
+        .includes(search.trim().toLowerCase()),
+  );
+  const currentPage = Math.min(page, Math.max(1, Math.ceil(matching.length / PAGE_SIZE)));
+  const statusName = (value) => t(`status.${value}`, { defaultValue: label("unknown") });
+  const runPath = (run) =>
+    forecastUrl(generatePath(PATHS.coordinator.forecastRunDetails, { runId: run.id }), {
+      termId: run.academic_term_id,
+    });
   const columns = [
     {
       key: "term",
       header: t("log.term"),
       render: (run) => (
         <div className="flex items-center gap-3">
-          <span
-            aria-hidden="true"
-            className={`size-2 shrink-0 rounded-full ${run.status === "Running" ? "bg-info" : "bg-success"}`}
-          />
-          <div className="flex min-w-0 flex-col">
-            <span className="flex items-center gap-2">
-              <Link
-                to={runPath(run)}
-                aria-label={t("log.open", { term: termLabel(run.term), id: run.id })}
-                className="font-semibold text-primary hover:underline"
-              >
-                {termLabel(run.term)}
-              </Link>
-              {selected?.id === run.id && <Badge tone="primary">{t("log.new")}</Badge>}
-            </span>
-            <span className="font-mono text-label-sm text-on-surface-variant">
+          <Badge tone={run.status === "completed" ? "success" : "info"} dot>
+            <span className="sr-only">{statusName(run.status)}</span>
+          </Badge>
+          <div>
+            <Link className="font-semibold text-primary hover:underline" to={runPath(run)}>
+              {run.term}
+            </Link>
+            <code className="block break-all text-label-sm text-on-surface-variant">
               {t("log.runId", { id: run.id })}
-            </span>
+            </code>
           </div>
         </div>
       ),
     },
+    { key: "cutoff", header: t("log.cutoff"), render: (run) => formatTermDate(run.cutoff) },
     {
-      key: "cutoff",
-      header: t("log.cutoff"),
+      key: "status",
+      header: t("log.status"),
       render: (run) => (
-        <div className="flex flex-col">
-          <span>{formatDay(run.cutoff)}</span>
-          <span className="text-body-sm text-on-surface-variant">{t("log.lock")}</span>
-        </div>
+        <Badge
+          tone={
+            run.status === "completed" ? "success" : run.status === "failed" ? "danger" : "info"
+          }
+          dot
+        >
+          {statusName(run.status)}
+        </Badge>
       ),
     },
-    { key: "status", header: t("log.status"), render: (run) => <Status status={run.status} /> },
     {
       key: "created",
       header: t("log.created"),
       render: (run) => (
-        <div className="flex flex-col">
-          <span>{formatDay(run.created)}</span>
-          <span className="text-body-sm text-on-surface-variant">
-            {t("log.by", { name: run.creator })}
-          </span>
-        </div>
+        <>
+          {formatDate(run.started_at)}
+          <small className="block">{t("log.by", { name: run.started_by_name ?? "—" })}</small>
+        </>
       ),
     },
     {
@@ -211,14 +165,7 @@ export default function ForecastRunsPage() {
       header: t("log.actions"),
       align: "end",
       render: (run) => (
-        <Button
-          as={Link}
-          to={runPath(run)}
-          variant="ghost"
-          size="sm"
-          iconEnd="arrow_forward"
-          aria-label={t("log.detailsLabel", { id: run.id })}
-        >
+        <Button as={Link} to={runPath(run)} variant="ghost" size="sm" iconEnd="arrow_forward">
           {t("log.details")}
         </Button>
       ),
@@ -227,22 +174,14 @@ export default function ForecastRunsPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <Alert
-        tone="warning"
-        title={t("notice.title")}
-        actions={<Badge tone="warning">{t("notice.badge")}</Badge>}
-      >
+      <Alert tone="info" title={t("notice.title")}>
         {t("notice.body")}
       </Alert>
-
       <PageHeader
+        className="max-xl:flex-col max-xl:items-start"
         title={t("title")}
         description={t("description")}
-        meta={
-          <Badge tone="outline" className="font-mono">
-            {t("engine")}
-          </Badge>
-        }
+        meta={<Badge tone="outline">{t("engine")}</Badge>}
         actions={
           <>
             <SearchInput
@@ -253,206 +192,171 @@ export default function ForecastRunsPage() {
                 setSearch(event.target.value);
                 setPage(1);
               }}
-              className="w-64"
             />
-            <Button icon="add" onClick={openNewRun}>
+            <TermField
+              terms={terms}
+              termId={termId}
+              onChange={(id) => {
+                setParams({ termId: id });
+                clearFilters();
+              }}
+            />
+            <Button icon="add" onClick={openDialog}>
               {t("newRun")}
             </Button>
           </>
         }
       />
-
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard
           label={t("stats.active")}
           icon="sync"
-          value={t("stats.activeValue", { count: formatNumber(active) })}
-          hint={<span className="text-warning">{t("stats.activeHint")}</span>}
-          footer={<ProgressBar value={62} label={t("stats.progress")} />}
+          value={formatNumber(active)}
+          hint={t("stats.activeHint")}
         />
         <StatCard
           label={t("stats.latest")}
           icon="verified"
-          value={termLabel("Fall 2026")}
-          hint={<span className="text-success">{t("stats.latestHint")}</span>}
-          footer={
-            <span className="text-on-surface-variant">
-              {t("stats.latestFooter", { date: formatDay("2026-09-15") })}
-            </span>
-          }
+          value={latest?.term ?? "—"}
+          hint={t("stats.latestFooter", { date: formatTermDate(latest?.cutoff) })}
         />
         <StatCard
           label={t("stats.cohort")}
           icon="groups"
-          value={formatNumber(1482)}
-          hint={t("stats.cohortHint")}
-          footer={<span className="text-on-surface-variant">{t("stats.cohortFooter")}</span>}
+          value={formatNumber(latest?.course_count)}
         />
         <StatCard
           label={t("stats.accuracy")}
           icon="trending_up"
-          value={formatNumber(0.948, { style: "percent", minimumFractionDigits: 1 })}
-          hint={<span className="text-success">{t("stats.accuracyHint")}</span>}
-          footer={<span className="text-on-surface-variant">{t("stats.accuracyFooter")}</span>}
+          value={formatNumber(latest?.incomplete_course_count)}
         />
       </div>
-
       <Card className="min-w-0">
         <CardHeader
           title={
             <span className="flex flex-wrap items-center gap-2">
               {t("log.title")}
-              <Badge tone="neutral" className="font-sans">
-                {t("log.total", { count: formatNumber(runs.length) })}
-              </Badge>
+              <Badge>{t("log.total", { count: formatNumber(runs.length) })}</Badge>
             </span>
           }
           actions={
             <>
               <Select
                 aria-label={t("log.statusLabel")}
-                className="w-40"
                 value={status}
                 onChange={(event) => {
                   setStatus(event.target.value);
                   setPage(1);
                 }}
                 options={[
-                  { value: "all", label: t("log.allStatuses") },
-                  { value: "Ready", label: t("status.Ready") },
-                  { value: "Running", label: t("status.Running") },
+                  { value: "", label: t("log.allStatuses") },
+                  ...RUN_STATUSES.map((value) => ({ value, label: statusName(value) })),
                 ]}
               />
-              <Select
-                aria-label={t("log.yearLabel")}
-                className="w-40"
-                value={year}
-                onChange={(event) => {
-                  setYear(event.target.value);
-                  setPage(1);
-                }}
-                options={[
-                  { value: "all", label: t("log.allYears") },
-                  ...years.map((value) => ({ value, label: value })),
-                ]}
-              />
-              <IconButton
+              <Button
                 icon="download"
-                label={t("log.export")}
-                onClick={exportRuns}
-                className="border border-outline-variant"
-              />
+                variant="secondary"
+                disabled={!matching.length}
+                onClick={() =>
+                  downloadForecastCsv("forecast-runs", [
+                    [
+                      label("run"),
+                      t("log.term"),
+                      t("log.cutoff"),
+                      t("log.status"),
+                      t("log.created"),
+                    ],
+                    ...matching.map((run) => [
+                      run.id,
+                      run.term,
+                      run.cutoff,
+                      statusName(run.status),
+                      run.started_at,
+                    ]),
+                  ])
+                }
+              >
+                {label("export")}
+              </Button>
             </>
           }
         />
         <DataTable
           columns={columns}
-          rows={visible}
+          rows={matching.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE)}
+          getRowId={(run) => run.id}
           minWidth={760}
           caption={t("log.caption")}
-          empty={
-            <EmptyState
-              icon="search_off"
-              title={t("log.emptyTitle")}
-              description={t("log.emptyBody")}
-              action={
-                <Button variant="secondary" onClick={clearFilters}>
-                  {t("log.clearFilters")}
-                </Button>
-              }
-              className="py-0"
-            />
-          }
+          empty={t("log.emptyTitle")}
         />
         <Pagination
           page={currentPage}
           pageSize={PAGE_SIZE}
           total={matching.length}
           onPageChange={setPage}
-          className="border-t border-outline-variant/70"
         />
       </Card>
-
       <div className="grid gap-4 md:grid-cols-3">
         {[
-          { key: "engine", icon: "account_tree" },
-          { key: "capacity", icon: "tune" },
-          { key: "audit", icon: "description" },
-        ].map((card) => (
-          <Card key={card.key} className="p-5">
-            <h2 className="flex items-center gap-2 font-serif text-headline-sm font-semibold text-on-surface">
-              <Icon name={card.icon} size={20} className="text-primary" />
-              {t(`info.${card.key}Title`)}
+          ["engine", "account_tree"],
+          ["capacity", "tune"],
+          ["audit", "description"],
+        ].map(([key, icon]) => (
+          <Card className="p-5" key={key}>
+            <h2 className="flex items-center gap-2 font-serif text-headline-sm font-semibold">
+              <Icon name={icon} className="text-primary" />
+              {t(`info.${key}Title`)}
             </h2>
-            <p className="mt-2 text-body-sm text-on-surface-variant">{t(`info.${card.key}Body`)}</p>
+            <p className="mt-2 text-body-sm text-on-surface-variant">{t(`info.${key}Body`)}</p>
           </Card>
         ))}
       </div>
-
       <Dialog
         open={newRunOpen}
-        onClose={() => setNewRunOpen(false)}
+        onClose={closeDialog}
         title={t("dialog.title")}
         description={t("dialog.description")}
         footer={
           <>
-            <Button variant="secondary" onClick={() => setNewRunOpen(false)}>
+            <Button variant="secondary" disabled={mutation.isPending} onClick={closeDialog}>
               {t("dialog.cancel")}
             </Button>
-            <Button type="submit" form="fr-new-run" icon="add">
+            <Button type="submit" form="fr-new-run" icon="add" loading={mutation.isPending}>
               {t("dialog.submit")}
             </Button>
           </>
         }
       >
-        <form id="fr-new-run" onSubmit={createSampleRun} className="flex flex-col gap-4">
-          <Field label={t("dialog.term")}>
+        <form id="fr-new-run" onSubmit={submit} className="flex flex-col gap-4">
+          <TermField
+            terms={terms}
+            termId={target || termId}
+            onChange={(value) => {
+              setTarget(value);
+              setCutoff(null);
+              setFormError("");
+            }}
+          />
+          <Field label={t("dialog.cutoff")} required>
             {(props) => (
               <Select
                 {...props}
-                value={term}
+                required
+                value={cutoffTerm?.id ?? ""}
                 onChange={(event) => {
-                  setTerm(event.target.value);
+                  setCutoff(event.target.value);
                   setFormError("");
                 }}
-                options={sampleRunTerms.map((item) => ({
-                  value: item.label,
-                  label: termLabel(item.label),
-                }))}
+                options={[
+                  { value: "", label: t("dialog.selectCutoff") },
+                  ...cutoffOptions.map((term) => ({
+                    value: term.id,
+                    label: termName(label, term),
+                  })),
+                ]}
               />
             )}
           </Field>
-          <Field label={t("dialog.cutoff")} required>
-            {(props) => (
-              <Input
-                {...props}
-                type="date"
-                max={targetTerm.start}
-                value={cutoff}
-                onChange={(event) => setCutoff(event.target.value)}
-              />
-            )}
-          </Field>
-          <fieldset className="flex flex-col gap-2">
-            <legend className="mb-1.5 text-label-md font-semibold text-on-surface">
-              {t("dialog.scope")}
-            </legend>
-            <Checkbox
-              label={t("dialog.undergraduate")}
-              checked={undergraduate}
-              onChange={(event) => setUndergraduate(event.target.checked)}
-            />
-            <Checkbox
-              label={t("dialog.doubleMajors")}
-              checked={doubleMajors}
-              onChange={(event) => setDoubleMajors(event.target.checked)}
-            />
-            <Checkbox
-              label={t("dialog.faculty")}
-              checked={facultyConstraints}
-              onChange={(event) => setFacultyConstraints(event.target.checked)}
-            />
-          </fieldset>
           <Alert tone="info">{t("dialog.note")}</Alert>
           {formError && <Alert tone="danger">{formError}</Alert>}
         </form>

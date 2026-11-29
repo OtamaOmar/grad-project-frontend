@@ -20,9 +20,43 @@ function prng(seed) {
   };
 }
 
-let runCounter = 0;
+// Mock-only persistence for runs created in this tab. Seed fixtures stay in source.
+const STORAGE_KEY = "acops.mock.coordinator.forecast-runs.v1";
 
-/** uuid-shaped id; unique per call, stable across reloads for the same call order. */
+function readSavedRuns() {
+  try {
+    const entries = JSON.parse(globalThis.sessionStorage?.getItem(STORAGE_KEY) ?? "[]");
+    return Array.isArray(entries)
+      ? entries.filter((entry) => entry?.run?.id && Array.isArray(entry.rows) && entry.evidence)
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+const savedRuns = readSavedRuns();
+for (const { run, rows, evidence } of savedRuns) {
+  forecastRuns.push(run);
+  offeringForecasts.push(...rows);
+  Object.assign(forecastEvidence, evidence);
+}
+
+function saveMockRun(run, rows) {
+  savedRuns.push({
+    run,
+    rows,
+    evidence: Object.fromEntries(rows.map((row) => [row.id, forecastEvidence[row.id]])),
+  });
+  try {
+    globalThis.sessionStorage?.setItem(STORAGE_KEY, JSON.stringify(savedRuns));
+  } catch {
+    // Storage can be unavailable; the running mock session still has the new rows.
+  }
+}
+
+let runCounter = savedRuns.length;
+
+/** Keep identifiers distinct from seeded runs and runs restored after a refresh. */
 function nextRunId() {
   runCounter += 1;
   const random = prng(90210 + runCounter);
@@ -177,5 +211,6 @@ export function createForecastRun({ targetTermId, cutoffTermId, user, at }) {
     error_message: null,
   };
   forecastRuns.push(run);
+  saveMockRun(run, rows);
   return run;
 }
