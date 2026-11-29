@@ -12,6 +12,7 @@ import {
   AdvisorState,
   AdvisorStatus,
   DegreeProgress,
+  MockDataBadge,
 } from "./AdvisorControls";
 import {
   advisorUrl,
@@ -48,9 +49,11 @@ export default function AdvisorStudentsPage() {
           to={advisorUrl(paths.studentOverview, { studentId: row.id, termId })}
         >
           {row.full_name ?? row.university_id}
-          <bdi className="block w-fit text-body-sm font-normal text-on-surface-variant">
-            {row.university_id}
-          </bdi>
+          {row.full_name && (
+            <bdi className="block w-fit text-body-sm font-normal text-on-surface-variant">
+              {row.university_id}
+            </bdi>
+          )}
         </Link>
       ),
     },
@@ -112,7 +115,7 @@ export default function AdvisorStudentsPage() {
       <PageHeader
         title={t("students")}
         description={t("studentsIntro")}
-        meta={data && <Badge tone="outline">{t("mockData")}</Badge>}
+        meta={data && <MockDataBadge />}
       />
       <Card className="min-w-0">
         <CardHeader

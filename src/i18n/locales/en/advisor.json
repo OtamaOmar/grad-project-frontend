@@ -12,7 +12,6 @@
   "readOnly": "Read only",
   "mockData": "Mock data",
   "governance": "Opening decisions belong to the Coordinator. Forecasts describe projected demand and do not guarantee registration.",
-  "productionUnavailable": "Advisor data is available in mock mode while the Phase 2 backend contract is pending.",
   "forbidden": "You do not have access to this record.",
   "notFound": "This record could not be found.",
   "invalidTerm": "Select an available academic term.",
