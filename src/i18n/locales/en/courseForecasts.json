@@ -1,0 +1,45 @@
+{
+  "bylaws": {
+    "old_cs": "Old CS bylaw",
+    "bylaw_2025": "2025 bylaw"
+  },
+  "unknown": "Unknown",
+  "components": {
+    "lecture": "Lecture",
+    "tutorial": "Tutorial",
+    "lab": "Lab"
+  },
+  "headcount": "Projected headcount",
+  "course": "Course",
+  "bylaw": "Bylaw",
+  "status": "Status",
+  "runFailed": "The forecast run failed.",
+  "resultsPending": "Forecast results are not available yet.",
+  "incomplete": "Incomplete",
+  "complete": "Complete",
+  "allBylaws": "All bylaws",
+  "all": "All",
+  "export": "Export CSV",
+  "search": "Search by course code or title",
+  "noMatching": "No courses match these filters.",
+  "courseNotFound": "Course not found in this run",
+  "courseForecasts": "Course Forecasts",
+  "courseForecastsIntro": "Review projected demand and applied rules for courses in a forecast run.",
+  "method": "Method",
+  "methods": {
+    "rates": "Rate-based",
+    "simple_count": "Simple count"
+  },
+  "rules": "Rules applied",
+  "courseDetails": "Course Forecast Details: {{code}}",
+  "forecastMatrix": "Curriculum Demand Matrix",
+  "gaps": {
+    "null_cap_student_count": "Missing credit cap",
+    "first_year_undefined_student_count": "Undefined first-year status",
+    "cap_flag_unknown_student_count": "Unknown cap applicability",
+    "unresolved_pair_count": "Unresolved pairs"
+  },
+  "synthetic": "Synthetic forecast fixtures for planning review.",
+  "decision": "Opening decision",
+  "decided": "Decided"
+}

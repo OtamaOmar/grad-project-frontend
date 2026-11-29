@@ -1,6 +1,7 @@
 import { CLASS_SIZES, courseComponents, courses } from "./courses";
+import { mockForecastAggregate } from "./forecastAggregate";
 import { appUsers } from "./people";
-import { BYLAW, CUTOFF_TERM_ID, PLANNING_TERM_ID } from "./reference";
+import { CUTOFF_TERM_ID, PLANNING_TERM_ID } from "./reference";
 
 /**
  * Forecast runs, offering_forecast rows (one per course per run), the per-rule aggregate
@@ -86,16 +87,9 @@ for (const [runId, termId, cutoffId, status, startedAt, , seed] of RUNS) {
   const random = prng(seed);
 
   for (const course of forecastable) {
-    const isOld = course.bylaw_id === BYLAW.OLD;
-    // Old courses with enough history use rates; every 2025 course is simple_count.
-    const method = isOld && course.id % 3 !== 0 ? "rates" : "simple_count";
-    const headcount = Math.round((isOld ? 8 + random() * 62 : 3 + random() * 38) * 100) / 100;
+    const { method, headcount, counts, evidence } = mockForecastAggregate(course, random);
+    const [unresolved, nullCap, firstYearUndefined, capFlagUnknown] = counts;
     const sizes = componentSizes(course.id);
-
-    const unresolved = random() < 0.3 ? 1 + Math.floor(random() * 3) : 0;
-    const nullCap = !isOld && random() < 0.35 ? 1 + Math.floor(random() * 4) : 0;
-    const firstYearUndefined = isOld && random() < 0.25 ? 1 + Math.floor(random() * 3) : 0;
-    const capFlagUnknown = course.counts_toward_registration_cap === null ? 2 : 0;
 
     const row = {
       id: ++forecastId,
@@ -122,34 +116,7 @@ for (const [runId, termId, cutoffId, status, startedAt, , seed] of RUNS) {
     };
     offeringForecasts.push(row);
 
-    // Lines per rule (1–6) roughly proportional to the headcount.
-    const lines = Math.max(1, Math.round(headcount * 1.4));
-    const rules = isOld && method === "rates" ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 5];
-    let remaining = lines;
-    const byRule = rules
-      .map((ruleNumber, i) => {
-        const count =
-          i === rules.length - 1 ? remaining : Math.floor(remaining * (0.25 + random() * 0.35));
-        remaining -= count;
-        return {
-          rule_number: ruleNumber,
-          line_count: count,
-          trimmed_by_cap_count: count > 3 && random() < 0.3 ? 1 : 0,
-        };
-      })
-      .filter((entry) => entry.line_count > 0);
-
-    const reasons = [];
-    if (unresolved) {
-      const senior = Math.ceil(unresolved / 2);
-      reasons.push({ unresolved_reason: "senior_standing_unscored", line_count: senior });
-      if (unresolved - senior > 0)
-        reasons.push({
-          unresolved_reason: "repeat_intention_unknown",
-          line_count: unresolved - senior,
-        });
-    }
-    forecastEvidence[row.id] = { by_rule: byRule, unresolved_reasons: reasons };
+    forecastEvidence[row.id] = evidence;
   }
 }
 
