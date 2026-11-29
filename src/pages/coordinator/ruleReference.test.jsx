@@ -73,10 +73,11 @@ it("loads a direct bylaw filter and switches rule categories", async () => {
   await screen.findByRole("table", { name: "2025 bylaw · Academic standing" });
 });
 
-it("keeps the proposed bylaw read off production transport", async () => {
-  env.realApiPaths = ["/coordinator"];
-  const fetch = vi.fn();
+it("calls the backend for the bylaw read once the path is opted in", async () => {
+  env.apiUrl = "http://example.invalid/api";
+  env.realApiPaths = ["/coordinator/bylaw-reference"];
+  const fetch = vi.fn(async () => Response.json({ bylaws: [], class_sizes: null, comparison: [] }));
   vi.stubGlobal("fetch", fetch);
-  await expect(getBylawReference()).rejects.toMatchObject({ status: 501 });
-  expect(fetch).not.toHaveBeenCalled();
+  await expect(getBylawReference()).resolves.toMatchObject({ class_sizes: null });
+  expect(new URL(fetch.mock.calls[0][0]).pathname).toBe("/api/coordinator/bylaw-reference");
 });
