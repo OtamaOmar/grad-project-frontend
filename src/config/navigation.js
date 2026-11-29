@@ -10,6 +10,7 @@ export const NAVIGATION = Object.freeze({
   [ROLES.ADMIN]: [
     { to: PATHS.admin.dashboard, label: "dashboard", icon: "dashboard", end: true },
     { to: PATHS.admin.users, label: "users", icon: "group" },
+    { to: PATHS.admin.advisorAssignments, label: "advisorAssignments", icon: "supervisor_account" },
     { to: PATHS.admin.universityData, label: "universityData", icon: "account_balance" },
     { to: PATHS.admin.courses, label: "courses", icon: "menu_book" },
     { to: PATHS.admin.programs, label: "programs", icon: "account_tree" },
@@ -53,6 +54,11 @@ export const NAVIGATION = Object.freeze({
     { to: PATHS.coordinator.rules, label: "rules", icon: "gavel" },
     { to: PATHS.coordinator.studyPlans, label: "studyPlans", icon: "list_alt" },
     { to: PATHS.coordinator.dataGaps, label: "dataGaps", icon: "report" },
+    {
+      to: PATHS.coordinator.advisorAssignments,
+      label: "advisorAssignments",
+      icon: "supervisor_account",
+    },
     { to: PATHS.coordinator.explain, label: "explain", icon: "psychology" },
   ],
   [ROLES.STUDENT]: [
