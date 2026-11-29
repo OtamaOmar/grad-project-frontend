@@ -61,3 +61,13 @@ existing mock proposals pending backend confirmation. Their service calls stay o
 the mock transport and are unavailable in production mode. Generated mock runs and
 aggregate evidence are restored from tab-scoped session storage on refresh.
 They remain synthetic and are not shared across browser sessions.
+
+### Coordinator decisions and management
+
+Offering decision reads and writes use the checked-in contract. Decision history,
+bylaw comparison and study-plan baseline reads remain mock proposals. The mock
+course-rule read includes component metadata for courses without forecast rows.
+Contextual explanation requests (forecast/course/term and decision identifiers)
+are mock-only until the explanation request schema is agreed. Mock answers are
+localized summaries of stored records and do not use an AI backend. Mock decision
+changes and their audit events are restored from tab-scoped session storage.

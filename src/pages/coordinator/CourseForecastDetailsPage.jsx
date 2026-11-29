@@ -20,6 +20,7 @@ import { COMPONENTS, downloadForecastCsv, forecastUrl, useForecastContext } from
 
 export default function CourseForecastDetailsPage() {
   const { t } = useTranslation("coordinatorForecasts");
+  const { t: management } = useTranslation("coordinatorManagement");
   const { courseId } = useParams();
   const context = useForecastContext();
   const { run, runId, termId } = context;
@@ -129,6 +130,31 @@ export default function CourseForecastDetailsPage() {
           </Button>
         }
       />
+      <div className="flex flex-wrap gap-2">
+        <Button
+          as={Link}
+          to={forecastUrl(PATHS.coordinator.decisions, { termId, runId, courseId })}
+          icon="fact_check"
+        >
+          {management("decisionTitle")}
+        </Button>
+        <Button
+          as={Link}
+          to={forecastUrl(PATHS.coordinator.explain, { termId, runId, courseId })}
+          variant="secondary"
+          icon="psychology"
+        >
+          {management("explainRecord")}
+        </Button>
+        <Button
+          as={Link}
+          to={forecastUrl(PATHS.coordinator.rules, { courseId })}
+          variant="secondary"
+          icon="gavel"
+        >
+          {management("requisites")}
+        </Button>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           label={t("headcount")}

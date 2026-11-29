@@ -6,7 +6,7 @@ import {
   gradeScales,
   standingBands,
 } from "../../data/reference";
-import { courseRef } from "../../data/coordinator/views";
+import { componentsFor, courseRef } from "../../data/coordinator/views";
 import { mockError } from "../../errors";
 import { requireRole } from "../../session";
 
@@ -122,6 +122,7 @@ export default [
       return {
         course_id: course.id,
         course,
+        components: componentsFor(course.id), // Mock catalog metadata for unforecast decisions.
         groups: groupNumbers.map((groupNumber) => ({
           group_number: groupNumber,
           requisites: rows.filter((row) => row.group_number === groupNumber).map(toRequisite),

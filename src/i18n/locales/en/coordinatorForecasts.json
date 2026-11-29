@@ -109,5 +109,6 @@
   "demandByBylaw": "Projected demand by bylaw",
   "startedBy": "Started by",
   "missingTemplates": "Students without a template",
-  "proposalUnavailable": "This forecast view depends on a mock API proposal that is unavailable in production mode."
+  "proposalUnavailable": "This forecast view depends on a mock API proposal that is unavailable in production mode.",
+  "recordNotFound": "Record not found."
 }

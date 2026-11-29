@@ -1,12 +1,7 @@
 import { findCourse } from "../../data/courses";
 import { decisionEvents, offeringDecisions, offeringForecasts } from "../../data/forecasts";
 import { findTerm } from "../../data/reference";
-import {
-  componentsFor,
-  courseRef,
-  decisionFor,
-  latestCompletedRun,
-} from "../../data/coordinator/views";
+import { componentsFor, courseRef, decisionFor } from "../../data/coordinator/views";
 import {
   rejectIdentityFields,
   rejectUnknownFields,
@@ -23,10 +18,46 @@ import { listResponse, nextId, now } from "../../utils";
  *
  * PUT /offering-decisions upserts one offering_decision per (course, term). The body holds
  * opening flags only: no section counts, and no approver (it comes from the session).
- * Assumption to confirm with Backend B: the contract does not name the course/term keys of
- * the body; the mock uses the column names course_id and academic_term_id, both optional
- * when offering_forecast_id is sent.
+ * Course and term keys may be omitted when offering_forecast_id is sent.
  */
+
+// Persist mock writes within the tab so refreshed decision links see the same record.
+const storageKey = "acops.mock.coordinator.decisions.v1";
+const changedDecisions = new Map();
+const newEvents = [];
+try {
+  const saved = JSON.parse(globalThis.sessionStorage?.getItem(storageKey) ?? "{}");
+  for (const row of saved.decisions ?? []) {
+    if (!row?.id || !row.course_id || !row.academic_term_id) continue;
+    const prior = decisionFor(row.academic_term_id, row.course_id);
+    if (prior) Object.assign(prior, row);
+    else offeringDecisions.push(row);
+    changedDecisions.set(row.id, row);
+  }
+  for (const event of saved.events ?? []) {
+    if (!event?.id || decisionEvents.some((row) => row.id === event.id)) continue;
+    decisionEvents.push(event);
+    newEvents.push(event);
+  }
+} catch {
+  // Storage can be unavailable; mock writes still work in memory.
+}
+
+function persistDecision(decision, event) {
+  changedDecisions.set(decision.id, decision);
+  newEvents.push(event);
+  try {
+    globalThis.sessionStorage?.setItem(
+      storageKey,
+      JSON.stringify({
+        decisions: [...changedDecisions.values()],
+        events: newEvents,
+      }),
+    );
+  } catch {
+    // Storage can be unavailable; mock writes still work in memory.
+  }
+}
 
 const COMPONENTS = ["lecture", "tutorial", "lab"];
 const FLAG = { lecture: "lecture_open", tutorial: "tutorial_open", lab: "lab_open" };
@@ -44,12 +75,16 @@ const invalid = (message, fields) => mockError(400, "VALIDATION_ERROR", message,
 
 function forecastRowFor(termId, courseId, offeringForecastId) {
   if (offeringForecastId) return offeringForecasts.find((row) => row.id === offeringForecastId);
-  const run = latestCompletedRun(termId);
-  return run
-    ? (offeringForecasts.find(
-        (row) => row.forecast_run_id === run.id && row.course_id === courseId,
-      ) ?? null)
-    : null;
+  return offeringForecasts.reduce((newest, row) => {
+    if (row.academic_term_id !== termId || row.course_id !== courseId) return newest;
+    if (
+      !newest ||
+      row.created_at > newest.created_at ||
+      (row.created_at === newest.created_at && row.id > newest.id)
+    )
+      return row;
+    return newest;
+  }, null);
 }
 
 /** Components whose flag disagrees with the implied count (null implied = no comparison). */
@@ -202,7 +237,7 @@ export default [
         offeringDecisions.push(decision);
       }
 
-      decisionEvents.push({
+      const event = {
         id: nextId(decisionEvents),
         decision_id: decision.id,
         academic_term_id: termId,
@@ -212,7 +247,9 @@ export default [
         decision_notes: notes,
         actor_name: user.full_name,
         occurred_at: at,
-      });
+      };
+      decisionEvents.push(event);
+      persistDecision(decision, event);
       return toDecisionRow(decision);
     },
   },

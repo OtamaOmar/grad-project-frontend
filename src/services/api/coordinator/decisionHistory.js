@@ -1,4 +1,4 @@
-import { http } from "@/services/http";
+import { readForecastProposal } from "./forecastProposals";
 
 /**
  * GET /coordinator/decision-history (PROPOSAL). Append-only event log; each PUT adds one.
@@ -14,5 +14,5 @@ import { http } from "@/services/http";
  *   approvers: string[] }>}
  */
 export function listDecisionHistory(query) {
-  return http.get("/coordinator/decision-history", { query });
+  return readForecastProposal("/coordinator/decision-history", { query });
 }
