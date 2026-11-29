@@ -3,6 +3,23 @@ import { mockError } from "../errors";
 import { getSessionUser, requireRole, setSessionUser, toMe } from "../session";
 import { nextId, now } from "../utils";
 
+const newUser = (fields) => ({
+  id: nextId(appUsers),
+  full_name: null,
+  student_id: null,
+  staff_code: null,
+  auth_provider: "local",
+  birthdate: null,
+  preferred_language: "en",
+  preferred_theme: "light",
+  is_active: true,
+  onboarded_at: null,
+  last_login_at: now(),
+  created_at: now(),
+  updated_at: now(),
+  ...fields,
+});
+
 /** Auth routes from docs/api-contract.md (Phase 1 route table). */
 export default [
   {
@@ -21,6 +38,49 @@ export default [
       }
       if (!user.is_active) throw mockError(403, "ACCOUNT_INACTIVE", "This account is deactivated.");
       user.last_login_at = now();
+      setSessionUser(user);
+      return { user: toMe(user) };
+    },
+  },
+  {
+    method: "POST",
+    path: "/auth/student-login",
+    // Mirrors POST /api/auth/student-login: the ID alone; the first sign-in creates the account.
+    handler: ({ body }) => {
+      const id = String(body?.university_id ?? "")
+        .trim()
+        .toUpperCase();
+      const student = students.find((row) => row.university_id.toUpperCase() === id);
+      if (!student) {
+        throw mockError(401, "INVALID_CREDENTIALS", "This university ID is not recognised.");
+      }
+      let user = appUsers.find((row) => row.student_id === student.id);
+      if (!user) {
+        user = newUser({ role: "student", username: id.toLowerCase(), student_id: student.id });
+        appUsers.push(user);
+      }
+      if (!user.is_active) throw mockError(403, "ACCOUNT_INACTIVE", "This account is deactivated.");
+      user.last_login_at = now();
+      setSessionUser(user);
+      return { user: toMe(user) };
+    },
+  },
+  {
+    method: "POST",
+    path: "/auth/signup/advisor",
+    handler: ({ body }) => {
+      const username = String(body?.username ?? "")
+        .trim()
+        .toLowerCase();
+      if (!username || appUsers.some((user) => user.username === username)) {
+        throw mockError(409, "USERNAME_TAKEN", "This username is taken.");
+      }
+      const user = newUser({
+        role: "advisor",
+        username,
+        full_name: String(body?.full_name ?? "").trim() || null,
+      });
+      appUsers.push(user);
       setSessionUser(user);
       return { user: toMe(user) };
     },
@@ -47,7 +107,7 @@ export default [
     path: "/me/onboarding",
     handler: ({ body }) => {
       const user = requireRole();
-       const allowed = ["full_name", "birthdate", "preferred_language", "preferred_theme"];
+      const allowed = ["full_name", "birthdate", "preferred_language", "preferred_theme"];
       const unsupported = Object.keys(body ?? {}).filter((key) => !allowed.includes(key));
       if (unsupported.length) {
         throw mockError(
@@ -154,7 +214,8 @@ export default [
       }
       return {
         success: true,
-        message: "If an account exists for this email address, password reset instructions will be sent.",
+        message:
+          "If an account exists for this email address, password reset instructions will be sent.",
         demoToken: "mock-valid-token-12345",
       };
     },
@@ -194,4 +255,3 @@ export default [
     },
   },
 ];
-

@@ -70,12 +70,12 @@ async function networkRequest(method, path, { query, body, signal } = {}) {
 // Paths the backend serves for every page that uses them. They always use the real API,
 // even with mocks on (their mock handlers are deleted). Sign-in stays switchable
 // (VITE_REAL_API_PATHS=/auth,/me) so mock-only work still runs without a backend; the admin
-// pages need the real sign-in.
-const BUILT_ON_BACKEND = ["/admin"];
+// and coordinator data-gap pages need the real sign-in.
+const BUILT_ON_BACKEND = ["/admin", "/data-gaps"];
 
 // True when this path should use the real backend even though mocks are on.
 // "/admin/users" matches "/admin/users" and "/admin/users/summary", not "/admin/users-x".
-const usesRealApi = (path) =>
+export const usesRealApi = (path) =>
   [...BUILT_ON_BACKEND, ...env.realApiPaths].some(
     (prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`),
   );
@@ -99,7 +99,15 @@ async function request(method, path, options) {
     return handleMockRequest(method, path, options);
   }
   const data = await networkRequest(method, path, options);
-  if (["/auth/login", "/auth/signup", "/auth/logout"].includes(path)) {
+  if (
+    [
+      "/auth/login",
+      "/auth/student-login",
+      "/auth/signup",
+      "/auth/signup/advisor",
+      "/auth/logout",
+    ].includes(path)
+  ) {
     await bridgeMockSession(path, data);
   }
   return data;

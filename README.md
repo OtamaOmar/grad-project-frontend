@@ -7,7 +7,7 @@ The application provides interfaces for:
 * Students
 * Advisors
 * Coordinators
-* Admins (reference data; mock data only until the API contract adds an admin role)
+* Admins (reference data; runs on the real backend API)
 
 It supports academic planning, course offerings, recommendations, notifications, and related university workflows.
 
@@ -49,7 +49,7 @@ grad-project-frontend/
 │   │   ├── public/             # Landing, login, sign up, password reset
 │   │   ├── shared/             # Notifications, help, profile (any signed-in role)
 │   │   ├── admin/ coordinator/ student/ advisor/
-│   │   └── errors/             # 404, 403
+│   │   └── errors/             # 404, 403, session expired
 │   ├── routes/
 │   │   ├── paths.js            # Every URL in the app — import from here
 │   │   ├── router.jsx          # Route tree
@@ -77,8 +77,7 @@ grad-project-frontend/
 | Advisor | `/advisor/*` | Abdelrahman |
 | Admin | `/admin/*` | Omar |
 
-All paths live in `src/routes/paths.js`. Every page starts as a placeholder that names its owner,
-branch, and design folder; replace the file's contents with the real page.
+All paths live in `src/routes/paths.js`. All 47 pages are built; none is a placeholder.
 
 ### How a page gets data
 
@@ -89,6 +88,27 @@ Page → feature hook (TanStack Query) → services/api/<resource>.js → servic
 ```
 
 Pages never call `fetch` directly. Switching from mocks to the real backend is an `.env` change.
+
+With `VITE_USE_MOCKS=true`, two lists still send calls to the real backend:
+
+* `BUILT_ON_BACKEND` in `src/services/http.js` (`/admin`, and `/data-gaps` from PR #58): always real.
+* `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/auth,/me`.
+
+The coordinator, advisor and advisor-assignment pages use the real backend when their paths are opted in. Add this to `.env`:
+
+```env
+VITE_REAL_API_PATHS=/auth,/me,/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions,/forecast-runs,/advisor,/advisor-assignments
+```
+
+Students sign in on the Student tab with their university ID alone (`/auth/student-login`, under `/auth`). Advisors can create an account at `/signup/advisor`; a coordinator or admin then assigns their students on the Advisor assignments page.
+
+Opt them in together: the forecast pages, decisions and history share term, run and course ids,
+so mixing real and mock paths shows empty pages. Still on mocks: course rules (`/courses/:id/rules`,
+Backend B) and AI explanations (`/explanations`, waiting on the FastAPI service).
+
+Advisor calls (Phase 2, no route in the contract) refuse the real backend with a `501` error
+instead of guessing a shape. Every call and its backend status
+is listed in the backend repo's `docs/frontend-api-inventory.md`.
 
 ### Language and theme
 
@@ -117,7 +137,11 @@ Example:
 ```env
 VITE_API_URL=http://localhost:3000/api
 VITE_USE_MOCKS=true
+VITE_REAL_API_PATHS=
 ```
+
+Open the app at `http://localhost:5173`, not `127.0.0.1`: the session cookie only works on
+`localhost` (the dev server redirects).
 
 > **Note:** Vite exposes variables prefixed with `VITE_` to the client. Never store secrets or private credentials in `VITE_*` environment variables.
 
@@ -139,6 +163,12 @@ Preview the production build locally:
 
 ```bash
 npm run preview
+```
+
+Run the tests (Vitest + Testing Library, also run in CI):
+
+```bash
+npm test
 ```
 
 Run ESLint:
@@ -227,7 +257,9 @@ The frontend communicates with the Node.js backend through the configured API UR
 
 🚧 **Under Development**
 
-The frontend foundation and project structure are established. Application pages, features, API integration, authentication, academic planning workflows, recommendations, and notifications will be implemented incrementally.
+Every page is built. Admin pages run on the real API; other pages use mocks unless opted in. Coordinator
+forecast pages switch from mocks once the forecast engine API is merged. Advisor pages are Phase 2
+and stay on mocks.
 
 ## License
 

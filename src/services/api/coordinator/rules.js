@@ -14,10 +14,10 @@ export function getCourseRules(courseId) {
 }
 
 /**
- * GET /coordinator/bylaw-reference (PROPOSAL). Both bylaws' stored rule rows, read-only.
+ * GET /coordinator/bylaw-reference (backend #52). Both bylaws' stored rule rows, read-only.
  * @returns {Promise<{ bylaws: Array<object & { credit_limits: object[],
  *   standing_bands: object[], grade_scale: object|null, course_count: number,
- *   requisite_count: number, rule_count: number }>, class_sizes: object,
+ *   requisite_count: number, rule_count: number }>, class_sizes: null,
  *   comparison: Array<{ parameter: string, old_cs: unknown, bylaw_2025: unknown,
  *   old_cs_source: string|null, bylaw_2025_source: string|null }> }>}
  */

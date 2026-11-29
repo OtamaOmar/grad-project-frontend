@@ -1,3 +1,5 @@
+import { forecastForCourse, offeringDecisions } from "../data/forecasts";
+import { courseRef } from "../data/coordinator/views";
 import { requireRole } from "../session";
 
 /**
@@ -38,6 +40,49 @@ const ANSWERS = [
   },
 ];
 
+// Mock-only context contract. Resolve record identifiers on the server side, just like
+// the planned service. Return aggregate counts and references without student records.
+function contextualExplanation(body, question) {
+  const refuse = (answerKey) => ({ refused: true, answerKey, citations: [] });
+  if (!question.trim() || question.length > 500) return refuse("contextInvalid");
+  if (DECISION_WORDS.test(question)) return refuse("contextBoundary");
+
+  if (body.kind === "decision") {
+    const row = offeringDecisions.find((decision) => decision.id === body.decision_id);
+    if (!row || row.academic_term_id !== body.term_id || row.course_id !== body.course_id) {
+      return refuse("contextInvalid");
+    }
+    const flags = [row.lecture_open, row.tutorial_open, row.lab_open];
+    return {
+      refused: false,
+      answerKey: row.decision_notes ? "contextDecisionNotes" : "contextDecision",
+      values: {
+        code: courseRef(row.course_id)?.code ?? row.course_id,
+        open: flags.filter((flag) => flag === true).length,
+        closed: flags.filter((flag) => flag === false).length,
+        notes: row.decision_notes,
+      },
+      citations: [{ id: String(row.id), labelKey: "decisionCitation" }],
+    };
+  }
+
+  const row = forecastForCourse(body.run_id, body.course_id);
+  if (!row || row.academic_term_id !== body.term_id) return refuse("contextInvalid");
+  return {
+    refused: false,
+    answerKey: "contextForecast",
+    values: {
+      code: courseRef(row.course_id)?.code ?? row.course_id,
+      headcount: Number(row.predicted_headcount),
+      unresolved: row.unresolved_pair_count,
+    },
+    citations: [
+      { id: String(row.id), labelKey: "forecastCitation" },
+      ...(row.source_reference ? [{ id: "source", label: row.source_reference }] : []),
+    ],
+  };
+}
+
 export default [
   {
     method: "POST",
@@ -45,6 +90,10 @@ export default [
     handler: ({ body }) => {
       requireRole();
       const question = String(body?.question ?? "");
+      if (body?.kind === "forecast" || body?.kind === "decision") {
+        requireRole("coordinator");
+        return contextualExplanation(body, question);
+      }
       if (DECISION_WORDS.test(question)) {
         return {
           refused: true,

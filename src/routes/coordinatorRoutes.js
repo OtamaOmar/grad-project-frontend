@@ -24,5 +24,9 @@ export const coordinatorRoutes = [
   { path: p.rules, ...lazyPage(() => import("@/pages/coordinator/RuleReferencePage")) },
   { path: p.studyPlans, ...lazyPage(() => import("@/pages/coordinator/StudyPlanBaselinePage")) },
   { path: p.dataGaps, ...lazyPage(() => import("@/pages/coordinator/UnresolvedCasesPage")) },
+  {
+    path: p.advisorAssignments,
+    ...lazyPage(() => import("@/pages/shared/AdvisorAssignmentsPage")),
+  },
   { path: p.explain, ...lazyPage(() => import("@/pages/coordinator/AiExplanationPage")) },
 ];

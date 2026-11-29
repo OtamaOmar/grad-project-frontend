@@ -5,7 +5,7 @@
 Phase 1 HTTP surface: who may call what, how identity is taken, and how errors and explanations behave.
 
 Updated 2026-11-27. Owner: Omar. Every change needs Omar's review; REST and error-envelope changes also need Backend B (Ayman).
-Related: [errors.md](../contracts/errors.md), [forecast-io.md](forecast-io.md), [evidence-format.md](evidence-format.md), [database-design.md](database-design.md).
+Related: [errors.md](../contracts/errors.md), [forecast-io.md](forecast-io.md), [evidence-format.md](evidence-format.md), [database-design.md](database-design.md), [frontend-api-inventory.md](frontend-api-inventory.md) (every call the frontend makes and its status).
 
 Each route below is marked **Built** (code and tests exist on the branch named) or **Planned** (agreed, not built yet, with its owner).
 
@@ -21,6 +21,8 @@ Roles on `app_user.role`:
 | `coordinator` | Opening decisions, forecast review | `npm run user:create -- --role coordinator ...` |
 | `advisor` | Reserved for Phase 2. No Phase 1 routes | `npm run user:create -- --role advisor ...` |
 | `admin` | The five team members. Admin pages | `npm run user:create -- --role admin ...`, each person for themselves |
+
+A lost staff password is replaced with `npm run user:reset-password -- --username <name>` (typed at a hidden prompt). It signs out every session of that account and is audited as `auth.password_reset`. Students change theirs from the profile page.
 
 **Phase 2 has no API contract.** Advising, dynamic offering blocks and the student plan workspace have no routes, no request bodies and no response samples. Do not add endpoints for `student_plan`, `offering_block`, `block_membership`, `block_forecast_link`, `advising_case` or `advising_message`.
 
@@ -85,8 +87,9 @@ One envelope, defined in [contracts/errors.md](../contracts/errors.md):
 | `POST /api/auth/signup/lookup` | Public | Built (`feature/backend-student-workflow`) | Body `{ university_id }`. Returns `{ university_id, cohort_year }`. `404 STUDENT_NOT_FOUND`, `409 ALREADY_LINKED` |
 | `POST /api/auth/signup` | Public | Built (`feature/backend-student-workflow`) | Body `{ university_id, username, password }`. Username 3-64 of `a-z 0-9 . _ -`; password 8-128. Creates the student account, signs in, `201 { user }`. `404`, `409 ALREADY_LINKED`, `409 USERNAME_TAKEN` |
 | `PATCH /api/me/onboarding` | Session | Built (`feature/backend-student-workflow`) | Body: any of `full_name`, `birthdate` (`YYYY-MM-DD`), `preferred_language` (`en`/`ar`), `preferred_theme` (`light`/`dark`). Saves only what is sent; the first save sets `onboarded_at`. Returns `{ user }` |
+| `PATCH /api/me/password` | Session | Built | Body `{ current_password, new_password }` (8-128, must differ). A wrong current password is `400` on `current_password` (code `incorrect`), never 401. Ends every other session of the user and sets a fresh cookie for this one. Returns `{ user }`. Audited as `auth.password_changed` |
 | `GET /api/student/academic-data` | Student | Built (`feature/backend-student-workflow`) | The signed-in student's record. See below |
-| `PUT /api/offering-decisions` | Coordinator | Built (`feature/backend-coordinator-workflow`) | Opening flags for one course and term. See below |
+| `PUT /api/offering-decisions` | Coordinator | Built (`feature/backend-coordinator-workflow`) | Opening flags for one course and term. Every save is audited as `offering_decision.saved` (before/after of the flags, notes and forecast row). See below |
 | `GET /api/offering-decisions?termId=` | Coordinator | Built (`feature/backend-coordinator-workflow`) | One page of the term's decisions. List query plus `bylaw_code`, `course_id`. Sorts: `course_code` (default), `course_title`, `bylaw_code`, `predicted_headcount`, `approved_by_name`, `approved_at`, `updated_at`, `created_at` |
 | `GET /api/admin/users/summary` | Admin | Built (`feature/backend-admin`) | `{ total_active, total, students, students_on_2025, advisors, coordinators, admins }` (active accounts, except `total`) |
 | `GET /api/admin/users` | Admin | Built (`feature/backend-admin`) | One page of accounts. List query plus `role`, `status` (`active`/`inactive`). Sorts: `display_id` (default), `full_name`, `username`, `role`, `status`, `created_at`. Row below |
@@ -118,7 +121,7 @@ One envelope, defined in [contracts/errors.md](../contracts/errors.md):
 | `GET /api/forecast-runs/:runId/courses` | Coordinator | Planned, Ayman | Dashboard rows for one run |
 | `GET /api/forecast-runs/:runId/courses/:courseId` | Coordinator | Planned, Ayman | One course: aggregates by rule, no student ids. See [evidence-format.md](evidence-format.md) |
 | `GET /api/courses/:courseId/rules` | Coordinator | Planned, Ayman | Stored requisite groups for that course |
-| `GET /api/data-gaps` | Coordinator | Planned, owner not set | Open holes. Status is `open` or `resolved` |
+| `GET /api/data-gaps` | Coordinator | Built | The data-gap register, read only. Same rows, filters (`q`, `status`, `category`, `severity`, `affected_entity`), sorts and paging as `GET /api/admin/data-gaps`, plus `open_count` and `resolved_count`. Status is `open` or `resolved`. Writes stay admin-only |
 | `POST /api/explanations` | Coordinator | Planned, Omar (blocked on the FastAPI service) | Builds context from stored rows and calls FastAPI. Does not store the answer |
 | `GET /health` (FastAPI) | Public on FastAPI | Planned, AI team | No service key. FastAPI binds `127.0.0.1` |
 | `POST /explain` (FastAPI) | Node only | Planned, AI team | Requires `X-Service-Key` |
@@ -153,7 +156,7 @@ Returned by login, signup, `/api/me` and onboarding. Never contains password dat
 - `credits_passed` counts each course once, even if it was passed twice.
 - `cgpa`: the highest grade per course counts (confirmed by the doctor on 2026-11-27). Only courses with `counts_in_gpa = true` and letters that have grade points take part. String such as `"2.91"`, or null.
 - `term_gpa`: every graded attempt in that term.
-- `standing`: the highest `standing_band` whose minimum the passed credits reach. Null when the bylaw has no numbered bands (the old bylaw today).
+- `standing`: the highest `standing_band` whose minimum the passed credits reach. Both bylaws have numbered bands (old: 0, 36, 71, 106 since the team decision of 2026-11-27), so it is null only when a bylaw has none.
 - Terms are oldest first (spring, summer, fall within a year). `in_progress` lists attempts whose `attempt_state` is `unresolved`.
 - Not included yet: `credit_limit`, `planning_term` (need the forecast engine) and `credits_by_area` (no area column).
 

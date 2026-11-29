@@ -1,7 +1,7 @@
 import { http } from "@/services/http";
 
 /**
- * Advisor views of assigned students (Phase 2 — no API contract yet; proposed endpoints).
+ * Advisor views of assigned students (backend /api/advisor/*, only the advisor's assigned students).
  * A student not assigned to the signed-in advisor answers 403 FORBIDDEN.
  * Flag codes: low_cgpa | unresolved_attempt | failed_outstanding | no_template | null_credit_cap.
  */
@@ -30,7 +30,7 @@ export const advisorStudentsApi = {
    *   summary = academicSummary() + graduation_credits, credits_remaining, progress_percent,
    *   standing_status ("scored" | "not_scored").
    */
-  get: (studentId) => http.get(`/advisor/students/${studentId}`),
+  get: (studentId) => http.get(`/advisor/students/${encodeURIComponent(studentId)}`),
 
   /**
    * GET /advisor/students/:studentId/courses — offering-relevant remaining plan courses.
@@ -43,5 +43,6 @@ export const advisorStudentsApi = {
    *   plan_year, plan_term, attempts, last_attempt, eligibility, requisite_groups, projection,
    *   offering }> }>} offering is the same course-level object as advisorOfferingsApi rows.
    */
-  courses: (studentId, query) => http.get(`/advisor/students/${studentId}/courses`, { query }),
+  courses: (studentId, query) =>
+    http.get(`/advisor/students/${encodeURIComponent(studentId)}/courses`, { query }),
 };
