@@ -21,5 +21,13 @@
   "refused": "Could not answer",
   "tooLong": "Questions are limited to {{max}} characters.",
   "you": "You",
-  "assistant": "Explain"
+  "assistant": "Explain",
+  "requestError": "Could not load an explanation. Try again.",
+  "contextInvalid": "No matching stored record was available for this question.",
+  "contextBoundary": "Explanations summarize recorded information. Opening decisions are made by the Coordinator.",
+  "contextForecast": "{{code}} has a projected headcount of {{headcount}} and {{unresolved}} unresolved pairs. These figures come from the selected forecast row.",
+  "contextDecision": "The current decision for {{code}} records {{open}} open and {{closed}} closed components.",
+  "contextDecisionNotes": "The current decision for {{code}} records {{open}} open and {{closed}} closed components. Recorded reason — {{notes}}",
+  "decisionCitation": "Stored decision",
+  "forecastCitation": "Stored forecast"
 }

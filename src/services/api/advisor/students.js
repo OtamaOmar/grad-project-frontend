@@ -1,4 +1,4 @@
-import { http } from "@/services/http";
+import { readAdvisorProposal } from "./readAdvisorProposal";
 
 /**
  * Advisor views of assigned students (Phase 2 — no API contract yet; proposed endpoints).
@@ -16,7 +16,7 @@ export const advisorStudentsApi = {
    *   progress_percent, cgpa, standing, standing_status, unresolved_count, flags }>,
    *   total: number, page: number, page_size: number }>}
    */
-  list: (query) => http.get("/advisor/students", { query }),
+  list: (query) => readAdvisorProposal("/advisor/students", { query }),
 
   /**
    * GET /advisor/students/:studentId — academic overview.
@@ -30,7 +30,7 @@ export const advisorStudentsApi = {
    *   summary = academicSummary() + graduation_credits, credits_remaining, progress_percent,
    *   standing_status ("scored" | "not_scored").
    */
-  get: (studentId) => http.get(`/advisor/students/${studentId}`),
+  get: (studentId) => readAdvisorProposal(`/advisor/students/${encodeURIComponent(studentId)}`),
 
   /**
    * GET /advisor/students/:studentId/courses — offering-relevant remaining plan courses.
@@ -43,5 +43,6 @@ export const advisorStudentsApi = {
    *   plan_year, plan_term, attempts, last_attempt, eligibility, requisite_groups, projection,
    *   offering }> }>} offering is the same course-level object as advisorOfferingsApi rows.
    */
-  courses: (studentId, query) => http.get(`/advisor/students/${studentId}/courses`, { query }),
+  courses: (studentId, query) =>
+    readAdvisorProposal(`/advisor/students/${encodeURIComponent(studentId)}/courses`, { query }),
 };
