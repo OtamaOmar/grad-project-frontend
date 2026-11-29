@@ -57,7 +57,6 @@ import { listDataGaps } from "@/services/api/coordinator/dataGaps";
 
 it("sends filter, search, sort and pagination to the API and displays unfiltered register counts", async () => {
   env.apiUrl = "http://example.invalid/api";
-  env.realApiPaths = ["/data-gaps"];
   const transport = vi.fn(async (url) => {
     const request = new URL(url);
     const page = Number(request.searchParams.get("page"));
@@ -115,17 +114,17 @@ it("sends filter, search, sort and pagination to the API and displays unfiltered
   });
 });
 
-it("keeps a coordinator-only mock register and paginates the filtered rows", async () => {
-  const data = await listDataGaps({
-    q: "GAP-",
-    severity: "high",
-    sort: "-gap_code",
-    page: 2,
-    page_size: 1,
-  });
-  expect(data.items).toHaveLength(1);
-  expect(data.items[0].gap_code).toMatch(/^GAP-/);
-  expect(data.open_count + data.resolved_count).toBeGreaterThan(data.total);
-  setSessionUser(appUsers.find((user) => user.username === "student"));
-  await expect(listDataGaps()).rejects.toMatchObject({ status: 403 });
+it("calls the real backend even with mocks on and no opt-in paths", async () => {
+  env.apiUrl = "http://example.invalid/api";
+  const transport = vi.fn(async () =>
+    Response.json(
+      { error: { code: "FORBIDDEN", message: "Forbidden." } },
+      { status: 403 },
+    ),
+  );
+  vi.stubGlobal("fetch", transport);
+  await expect(listDataGaps({ status: "open" })).rejects.toMatchObject({ status: 403 });
+  const request = new URL(transport.mock.calls[0][0]);
+  expect(request.pathname).toBe("/api/data-gaps");
+  expect(request.searchParams.get("status")).toBe("open");
 });
