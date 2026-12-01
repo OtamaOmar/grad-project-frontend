@@ -1,8 +1,9 @@
 # Mock API
 
-With `VITE_USE_MOCKS=true` (the default in `.env.example`), every call made through
-`services/http.js` is answered here, in the browser, with 150–450 ms of fake latency.
-Pages don't know the difference: switching to the real backend is `VITE_USE_MOCKS=false`.
+> **Test fixtures only.** The app has no mock data and never loads this folder; `src/test/setup.js` routes tests here.
+
+In tests, every call made through `services/http.js` that has a handler here is answered from
+these fixtures, with 150–450 ms of fake latency.
 
 ## Sign in
 

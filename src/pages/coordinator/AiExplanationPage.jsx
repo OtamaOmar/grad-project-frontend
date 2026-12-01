@@ -3,7 +3,6 @@ import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { generatePath, Link } from "react-router";
 import { Alert, Badge, Button, Card, CardHeader, PageHeader } from "@/components/ui";
-import { env } from "@/config/env";
 import { ExplainPanel } from "@/features/explain/ExplainPanel";
 import { PATHS } from "@/routes/paths";
 import { getRunCourse, listRunCourses } from "@/services/api/coordinator/forecastRuns";
@@ -15,7 +14,6 @@ import { termName } from "./forecastLabels";
 import { DecisionFlags, ManagementFilter, RecordDetails } from "./ManagementControls";
 
 const paths = PATHS.coordinator;
-const contextualMock = env.useMocks && !env.realApiPaths.includes("/explanations");
 
 export default function AiExplanationPage() {
   const { t } = useTranslation("coordinatorManagement");
@@ -174,20 +172,13 @@ export default function AiExplanationPage() {
             key={kind + JSON.stringify(explanation)}
             role="coordinator"
             kind={kind}
-            context={contextualMock ? explanation : undefined}
-            disabled={
-              selection.pending ||
-              loading ||
-              Boolean(!contextualMock || lookupError || (!forecast && !record))
-            }
+            context={undefined}
+            disabled={selection.pending || loading || true}
           />
         </Card>
       </div>
-      {contextualMock ? (
-        <Alert tone="info">{t("mockExplanation")}</Alert>
-      ) : (
-        <Alert tone="warning">{t("contextUnavailable")}</Alert>
-      )}
+      {/* POST /explanations waits for the FastAPI service. */}
+      <Alert tone="warning">{t("contextUnavailable")}</Alert>
     </div>
   );
 }

@@ -12,8 +12,8 @@ import {
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { RouterProvider, createMemoryRouter } from "react-router";
 import { ToastProvider } from "@/components/ui";
-import { advisorAssignments, appUsers } from "@/mocks/data/people";
-import { setSessionUser } from "@/mocks/session";
+import { advisorAssignments, appUsers } from "@/test/mockApi/data/people";
+import { setSessionUser } from "@/test/mockApi/session";
 import AdvisorAssignmentsPage from "./AdvisorAssignmentsPage";
 
 // The fake API answers after 150-450 ms per call; a save plus its refetch can pass 1 s.

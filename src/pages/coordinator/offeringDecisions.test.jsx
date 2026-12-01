@@ -11,8 +11,7 @@ import {
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { env } from "@/config/env";
-import { appUsers } from "@/mocks/data/people";
-import { setSessionUser } from "@/mocks/session";
+import { setSessionUser } from "@/test/mockApi/session";
 import { saveOfferingDecision } from "@/services/api/coordinator/offeringDecisions";
 import OfferingDecisionPage from "./OfferingDecisionPage";
 
@@ -287,15 +286,5 @@ describe("Offering Decisions API page", () => {
       page: "1",
       page_size: "1",
     });
-  });
-
-  it("keeps a working mock fallback without calling fetch", async () => {
-    env.realApiPaths = [];
-    setSessionUser(appUsers.find((user) => user.username === "coordinator"));
-    open();
-    await screen.findByRole("combobox", { name: "Academic term" });
-    await screen.findByText("Mock data. Decisions are saved to the demo session.");
-    expect((await screen.findAllByRole("button", { name: /Edit CSC/ })).length).toBeGreaterThan(0);
-    expect(fetchMock).not.toHaveBeenCalled();
   });
 });

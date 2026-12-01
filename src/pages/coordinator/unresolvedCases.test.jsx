@@ -11,8 +11,8 @@ import {
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { env } from "@/config/env";
-import { appUsers } from "@/mocks/data/people";
-import { setSessionUser } from "@/mocks/session";
+import { appUsers } from "@/test/mockApi/data/people";
+import { setSessionUser } from "@/test/mockApi/session";
 
 configure({ asyncUtilTimeout: 5000 });
 const priorEnv = { ...env };
@@ -117,10 +117,7 @@ it("sends filter, search, sort and pagination to the API and displays unfiltered
 it("calls the real backend even with mocks on and no opt-in paths", async () => {
   env.apiUrl = "http://example.invalid/api";
   const transport = vi.fn(async () =>
-    Response.json(
-      { error: { code: "FORBIDDEN", message: "Forbidden." } },
-      { status: 403 },
-    ),
+    Response.json({ error: { code: "FORBIDDEN", message: "Forbidden." } }, { status: 403 }),
   );
   vi.stubGlobal("fetch", transport);
   await expect(listDataGaps({ status: "open" })).rejects.toMatchObject({ status: 403 });

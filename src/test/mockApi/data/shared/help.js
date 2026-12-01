@@ -29,7 +29,8 @@ export const GOVERNANCE_LABELS = Object.freeze({
 export const ROLE_SUBTITLES = Object.freeze({
   admin: "System administration, access management, governance, and operational guidance.",
   coordinator: "Academic planning, scheduling workflows, approvals, and coordination guidelines.",
-  student: "Academic planning guidance, course information, registration support, and frequently asked questions.",
+  student:
+    "Academic planning guidance, course information, registration support, and frequently asked questions.",
   advisor: "Student advising, academic planning, course recommendations, and advising workflows.",
 });
 

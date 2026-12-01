@@ -11,25 +11,13 @@ import {
   Select,
 } from "@/components/ui";
 import { PageLoader } from "@/components/common/PageLoader";
-import { env } from "@/config/env";
-import { usesRealApi } from "@/services/http";
 import { formatNumber, formatPercent } from "@/utils/format";
 import { codeLabel, termLabel } from "./advisorData";
-
-// True while the advisor pages read the mock data (so the "Mock data" label shows).
-const advisorOnMocks = () => env.useMocks && !usesRealApi("/advisor/dashboard");
-
-/** The "Mock data" chip, shown only while the advisor pages use mocks. */
-export function MockDataBadge() {
-  const { t } = useTranslation("advisor");
-  return advisorOnMocks() ? <Badge tone="outline">{t("mockData")}</Badge> : null;
-}
 
 export function AdvisorNotice() {
   const { t } = useTranslation("advisor");
   return (
     <Alert tone="warning" title={t("viewOnly")}>
-      {advisorOnMocks() && `${t("mockData")}. `}
       {t("forecastNote")}
     </Alert>
   );
