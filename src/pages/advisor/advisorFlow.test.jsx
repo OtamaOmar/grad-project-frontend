@@ -14,8 +14,8 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
 import i18n from "@/i18n";
 import { PreferenceControls } from "@/layouts/shell/PreferenceControls";
-import { appUsers, advisorAssignments } from "@/mocks/data/people";
-import { setSessionUser } from "@/mocks/session";
+import { appUsers, advisorAssignments } from "@/test/mockApi/data/people";
+import { setSessionUser } from "@/test/mockApi/session";
 import { advisorRoutes } from "@/routes/advisorRoutes";
 import { advisorStudentsApi } from "@/services/api/advisor/students";
 

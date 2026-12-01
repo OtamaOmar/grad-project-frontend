@@ -71,8 +71,8 @@ describe("LandingPage", () => {
     ).toBe(true);
     expect(
       screen
-        .getAllByRole("link", { name: "Create student account" })
-        .some((link) => link.getAttribute("href") === "/signup"),
+        .getAllByRole("link", { name: "Student sign in" })
+        .some((link) => link.getAttribute("href") === "/login?as=student"),
     ).toBe(true);
   });
 

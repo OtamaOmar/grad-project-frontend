@@ -12,11 +12,13 @@ export const ERROR_KINDS = Object.freeze({
   server: { code: "500", icon: "dns" },
   offline: { code: "000", icon: "wifi_off" },
   crash: { code: "APP", icon: "bug_report" },
+  notWired: { code: "501", icon: "cable" },
 });
 
 /** Picks the kind for an ApiError, a router error response or a plain thrown error. */
 export function errorKindOf(error) {
   const status = error?.status;
+  if (error?.code === "NOT_WIRED") return "notWired";
   if (status === 0) return "offline";
   if (status === 401) return "unauthorized";
   if (status === 403) return "forbidden";

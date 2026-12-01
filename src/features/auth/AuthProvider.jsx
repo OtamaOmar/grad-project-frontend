@@ -2,7 +2,6 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef } from "react"
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useLocation, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
-import { env } from "@/config/env";
 import { hasSavedChoice, LANGUAGE_KEY, THEME_KEY } from "@/features/preferences/storage";
 import { useTheme } from "@/hooks/useTheme";
 import { PATHS } from "@/routes/paths";
@@ -26,7 +25,6 @@ function clearUserData(queryClient) {
   } catch {
     // Storage can be blocked (private mode); there is nothing stored to clear then.
   }
-  if (env.useMocks) import("@/mocks/session").then(({ setSessionUser }) => setSessionUser(null));
 }
 
 /**
@@ -127,7 +125,7 @@ export function AuthProvider({ children }) {
   );
 
   // Logs out: the server revokes the session and deletes the cookie, then everything this
-  // browser kept about the user is removed and the user lands on the login page.
+  // browser kept about the user is removed and the user lands on the landing page.
   // The local cleanup runs even if the server cannot be reached.
   const signOut = useCallback(async () => {
     try {
@@ -139,7 +137,7 @@ export function AuthProvider({ children }) {
     markSignedOut();
     // A full page load, not a router navigation: nothing of the old session survives in
     // memory, and the app starts again by asking the server who is signed in (nobody).
-    window.location.replace(PATHS.login);
+    window.location.replace(PATHS.landing);
   }, [queryClient]);
 
   // Any other request that comes back 401 mid-session means the same thing.

@@ -15,4 +15,3 @@ export function AIChatProvider({ children }) {
 
   return <AIChatContext.Provider value={value}>{children}</AIChatContext.Provider>;
 }
-
