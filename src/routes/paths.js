@@ -7,8 +7,6 @@ export const PATHS = Object.freeze({
   landing: "/",
   login: "/login",
   advisorSignUp: "/signup/advisor",
-  forgotPassword: "/forgot-password",
-  resetPassword: "/reset-password",
   sessionExpired: "/session-expired",
 
   // Shared (any signed-in role)

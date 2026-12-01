@@ -305,7 +305,7 @@ export function LoginForm() {
               )}
             </div>
 
-            {/* Remember me & Forgot Password */}
+            {/* Remember me & password help */}
             <div className="flex items-center justify-between pt-0.5 text-xs">
               <label className="inline-flex cursor-pointer select-none items-center gap-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-colors">
                 <input
@@ -316,12 +316,10 @@ export function LoginForm() {
                 />
                 <span className="text-[11px] sm:text-xs">{t("rememberMe")}</span>
               </label>
-              <Link
-                to={PATHS.forgotPassword}
-                className="text-[11px] sm:text-xs font-medium text-[#123B70] dark:text-blue-400 hover:text-[#0a2347] dark:hover:text-blue-300 hover:underline transition-colors"
-              >
-                {t("forgotPassword")}
-              </Link>
+              {/* No password reset: an admin resets staff passwords (user:reset-password). */}
+              <span className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400">
+                {t("forgotPasswordAskAdmin")}
+              </span>
             </div>
           </>
         )}
