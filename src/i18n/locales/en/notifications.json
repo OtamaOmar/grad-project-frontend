@@ -83,10 +83,6 @@
     "information": "Information",
     "resolved": "Resolved"
   },
-  "purge": {
-    "title": "Automatic Purge Protocol",
-    "body": "Notifications older than 30 academic calendar days are archived to the Departmental Audit Repository. For complete historical run logs and algorithm parameters, use the Explain panel or request an exported Ledger file."
-  },
   "empty": {
     "title": "You're All Caught Up!",
     "body": "You don't have any notifications right now.",
