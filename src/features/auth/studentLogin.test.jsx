@@ -82,4 +82,21 @@ describe("student sign-in", () => {
       expect(screen.getByText("This university ID is not recognised.")).toBeTruthy(),
     );
   });
+
+  it("localizes access restriction for non-active students", async () => {
+    authApi.studentLogin.mockRejectedValue(
+      new ApiError({ status: 403, code: "STUDENT_STATUS_RESTRICTED" }),
+    );
+    renderLogin();
+    fireEvent.click(await screen.findByRole("tab", { name: "Student" }));
+    fireEvent.change(screen.getByLabelText("University ID"), {
+      target: { value: "202312345" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: /Sign in/ }));
+    expect(
+      await screen.findByText(
+        "This student status does not allow sign-in. Contact an administrator.",
+      ),
+    ).toBeTruthy();
+  });
 });

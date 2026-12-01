@@ -156,7 +156,13 @@ export default function StudentCoursesPage() {
       />
       {!data ? (
         <>
-          <AdvisorState query={query} back={advisorUrl(paths.students, { termId })} />
+          {query.error?.code === "HISTORICAL_RECORDS_ONLY" ? (
+            <Alert tone="policy" title={t("historicalOnlyTitle")}>
+              {t("historicalOnlyBody")}
+            </Alert>
+          ) : (
+            <AdvisorState query={query} back={advisorUrl(paths.students, { termId })} />
+          )}
           {query.error?.status === 400 && termList.data && (
             <Card className="p-4">
               <AdvisorTermFilter

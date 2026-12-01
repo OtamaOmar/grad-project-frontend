@@ -37,3 +37,11 @@ export function useUpdateUser() {
     onSuccess: invalidate,
   });
 }
+
+export function useUpdateStudentStatus() {
+  const invalidate = useInvalidateUsers();
+  return useMutation({
+    mutationFn: ({ id, ...change }) => usersApi.updateStudentStatus(id, change),
+    onSuccess: invalidate,
+  });
+}

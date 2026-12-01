@@ -21,12 +21,13 @@ export const advisorStudentsApi = {
   /**
    * GET /advisor/students/:studentId — academic overview.
    * @param {number|string} studentId
-   * @returns {Promise<{ profile, summary, flags: string[], information_cutoff_term,
+   * @returns {Promise<{ student_status, profile, summary, flags?: string[], information_cutoff_term,
    *   transcript: Array<{ academic_term_id, academic_year, term_type, credits_attempted,
    *   credits_passed, term_gpa, courses: Array<{ enrollment_id, course_id, code, title, credits,
    *   counts_in_gpa, status, attempt_state, percentage, final_exam_percentage, letter,
    *   attempt_number }> }>, credit_limit: { academic_term_id, term_type, cgpa, matched_row,
    *   floor_row, max_credits, min_credits, unevaluated_populations, data_gap_ids } }>}
+   *   Non-active students return historical profile, summary, and transcript only.
    *   summary = academicSummary() + graduation_credits, credits_remaining, progress_percent,
    *   standing_status ("scored" | "not_scored").
    */
@@ -41,7 +42,8 @@ export const advisorStudentsApi = {
    *   counts: { remaining, remaining_credits, eligible, unresolved, not_eligible },
    *   items: Array<{ course_id, code, title, credits, counts_toward_degree, plan_semester,
    *   plan_year, plan_term, attempts, last_attempt, eligibility, requisite_groups, projection,
-   *   offering }> }>} offering is the same course-level object as advisorOfferingsApi rows.
+   *   offering }> }>} Non-active students receive HISTORICAL_RECORDS_ONLY.
+   *   offering is the same course-level object as advisorOfferingsApi rows.
    */
   courses: (studentId, query) =>
     http.get(`/advisor/students/${encodeURIComponent(studentId)}/courses`, { query }),
