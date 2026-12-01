@@ -101,13 +101,13 @@ describe("signed out", () => {
 });
 
 describe("sign out", () => {
-  it("ends the session on the server, forgets the user and reloads on the login page", async () => {
+  it("ends the session on the server, forgets the user and reloads on the landing page", async () => {
     const replace = vi.fn();
     vi.stubGlobal("location", { ...window.location, replace });
     renderApp("/admin/users");
     fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.login));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.landing));
     expect(authApi.logout).toHaveBeenCalledOnce();
     expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull();
   });
@@ -119,7 +119,7 @@ describe("sign out", () => {
     renderApp("/admin/users");
     fireEvent.click(await screen.findByRole("button", { name: "Sign out" }));
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.login));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.landing));
     expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull();
   });
 
@@ -130,7 +130,7 @@ describe("sign out", () => {
     await screen.findByRole("heading", { name: "Users" });
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
 
-    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.login));
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.landing));
     await act(async () => router.navigate(PATHS.login, { replace: true }));
     await act(async () => router.navigate(-1));
 

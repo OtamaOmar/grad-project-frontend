@@ -14,11 +14,10 @@ import { env } from "@/config/env";
 import { THEME_KEY } from "@/features/preferences/storage";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
 import i18n from "@/i18n";
-import { appUsers } from "@/mocks/data/people";
-import { setSessionUser } from "@/mocks/session";
+import { appUsers } from "@/test/mockApi/data/people";
+import { setSessionUser } from "@/test/mockApi/session";
 import { coordinatorRoutes } from "@/routes/coordinatorRoutes";
 import { listRunCourses } from "@/services/api/coordinator/forecastRuns";
-import { listOfferingDecisions } from "@/services/api/coordinator/offeringDecisions";
 import { listStudyPlanBaseline } from "@/services/api/coordinator/studyPlans";
 
 configure({ asyncUtilTimeout: 5000 });
@@ -145,28 +144,14 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
     await within(await screen.findByRole("dialog")).findByText("أثر الحالة في التنبؤ");
   });
 
-  it("explains stored aggregate evidence with a restored run, course, and term", async () => {
+  it("shows the explanation page as not connected until the AI service exists", async () => {
     const rows = await listRunCourses(runId, { page_size: 100 });
-    const decisions = await listOfferingDecisions({ termId: rows.items[0].academic_term_id });
-    const row = rows.items.find((item) =>
-      decisions.items.some((decision) => decision.course_id === item.course_id),
-    );
+    const row = rows.items[0];
     open(
       `/coordinator/explain?termId=${row.academic_term_id}&runId=${runId}&courseId=${row.course_id}`,
     );
     await screen.findByRole("heading", { name: "Audit & Model Explanation Engine" });
-    await waitFor(() => expect(screen.getByRole("textbox").disabled).toBe(false));
-    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Explain the demand" } });
-    fireEvent.click(screen.getByRole("button", { name: i18n.t("explain:send") }));
-    await screen.findByText(/projected headcount of/);
-    expect(screen.getByText("Stored forecast")).toBeTruthy();
-    fireEvent.change(screen.getByRole("combobox", { name: "Explain" }), {
-      target: { value: "decision" },
-    });
-    fireEvent.change(screen.getByRole("textbox"), {
-      target: { value: "Explain the recorded flags" },
-    });
-    fireEvent.click(screen.getByRole("button", { name: i18n.t("explain:send") }));
-    await screen.findByText(/The current decision for/);
+    // POST /explanations waits for the FastAPI service, so asking is switched off.
+    await waitFor(() => expect(screen.getByRole("textbox").disabled).toBe(true));
   });
 });

@@ -41,12 +41,8 @@ grad-project-frontend/
 │   │   ├── index.js            # i18next setup, auto-loads every locale file
 │   │   └── locales/{en,ar}/    # One JSON per namespace; same file name in both languages
 │   ├── layouts/                # RootLayout, PublicLayout, AppLayout (role shell)
-│   ├── mocks/
-│   │   ├── server.js           # In-browser mock API used when VITE_USE_MOCKS=true
-│   │   ├── data/               # Mock fixtures
-│   │   └── handlers/           # { method, path, handler } per resource, auto-registered
 │   ├── pages/                  # One file per routed screen
-│   │   ├── public/             # Landing, login, sign up, password reset
+│   │   ├── public/             # Landing, login, advisor sign up, password reset
 │   │   ├── shared/             # Notifications, help, profile (any signed-in role)
 │   │   ├── admin/ coordinator/ student/ advisor/
 │   │   └── errors/             # 404, 403, session expired
@@ -82,33 +78,35 @@ All paths live in `src/routes/paths.js`. All 47 pages are built; none is a place
 ### How a page gets data
 
 ```text
-Page → feature hook (TanStack Query) → services/api/<resource>.js → services/http.js
-                                                                     ├─ VITE_USE_MOCKS=true  → src/mocks
-                                                                     └─ VITE_USE_MOCKS=false → Node API
+Page → feature hook (TanStack Query) → services/api/<resource>.js → services/http.js → Node API
 ```
 
-Pages never call `fetch` directly. Switching from mocks to the real backend is an `.env` change.
+Pages never call `fetch` directly. **The app has no mock data**: every page reads the real
+backend, so run the backend (`grad-project-backend`) next to the frontend.
 
-With `VITE_USE_MOCKS=true`, two lists still send calls to the real backend:
+A call the backend does not serve yet fails at once with `NOT_WIRED`, and the page shows
+"Not connected yet" (the `NOT_WIRED` list in `src/services/http.js`). That list is exactly
+what is still unwired:
 
-* `BUILT_ON_BACKEND` in `src/services/http.js` (`/admin`, and `/data-gaps` from PR #58): always real.
-* `VITE_REAL_API_PATHS` in `.env`: a comma-separated list of path prefixes you opt into, for example `/auth,/me`.
+| Call | Waits for |
+|---|---|
+| `/auth/forgot-password`, `/auth/verify-reset-token`, `/auth/reset-password` | An email delivery decision |
+| `/notifications/*` | A notifications backend (the header shows no badge) |
+| `/help` | A help backend |
+| `/courses/:id/rules` | Backend B (Ayman) |
+| `/explanations` | The FastAPI AI service |
 
-The coordinator, advisor and advisor-assignment pages use the real backend when their paths are opted in. Add this to `.env`:
+Remove a line from the list when its route is built. Every call and its backend status is in
+the backend repo's `docs/frontend-api-inventory.md`.
 
-```env
-VITE_REAL_API_PATHS=/auth,/me,/coordinator/terms,/coordinator/bylaw-reference,/coordinator/study-plan-baseline,/coordinator/decision-history,/offering-decisions,/forecast-runs,/advisor,/advisor-assignments
-```
+Students sign in on the Student tab with their university ID alone (`/auth/student-login`);
+there is no student password signup. Advisors can create an account at `/signup/advisor`; a
+coordinator or admin then assigns their students on the Advisor assignments page. Signing out
+goes to the landing page.
 
-Students sign in on the Student tab with their university ID alone (`/auth/student-login`, under `/auth`). Advisors can create an account at `/signup/advisor`; a coordinator or admin then assigns their students on the Advisor assignments page.
-
-Opt them in together: the forecast pages, decisions and history share term, run and course ids,
-so mixing real and mock paths shows empty pages. Still on mocks: course rules (`/courses/:id/rules`,
-Backend B) and AI explanations (`/explanations`, waiting on the FastAPI service).
-
-Advisor calls (Phase 2, no route in the contract) refuse the real backend with a `501` error
-instead of guessing a shape. Every call and its backend status
-is listed in the backend repo's `docs/frontend-api-inventory.md`.
+**Tests** never call the network: `src/test/setup.js` answers API calls from the fixtures in
+`src/test/mockApi` (test-only; the app never loads them). A test can send chosen paths to a
+stubbed `fetch` with `env.useMocks = false` or `env.realApiPaths`.
 
 ### Language and theme
 
@@ -136,8 +134,6 @@ Example:
 
 ```env
 VITE_API_URL=http://localhost:3000/api
-VITE_USE_MOCKS=true
-VITE_REAL_API_PATHS=
 ```
 
 Open the app at `http://localhost:5173`, not `127.0.0.1`: the session cookie only works on
