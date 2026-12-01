@@ -11,8 +11,7 @@ import { http } from "@/services/http";
  */
 export const studentApi = {
   /**
-   * GET /student/dashboard
-   * @param {{ academic_term_id?: number }} [query]
+   * GET /student/dashboard (the planning term is the newest run's target term)
    * @returns {Promise<{ profile: object, summary: object, planning_term: object,
    *   planning_position: { study_year: number, term_type: string, ordinal: number },
    *   has_template: boolean, run: object|null,
@@ -21,7 +20,8 @@ export const studentApi = {
    *     matched_row: object|null },
    *   expected_this_term: object[], remaining_counts: object }>}
    */
-  dashboard: (query) => http.get("/student/dashboard", { query }),
+  // No arguments: React Query passes its own context object to queryFn.
+  dashboard: () => http.get("/student/dashboard"),
 
   /**
    * GET /student/academic-data
