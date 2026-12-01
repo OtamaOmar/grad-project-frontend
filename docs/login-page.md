@@ -13,7 +13,7 @@ The **Login Page** is the primary authentication gateway for the ACOPS applicati
    - Page title and subtitle ("Sign in with your university credentials").
    - Email/Username input field with email format validation.
    - Password input field with toggleable show/hide visibility.
-   - "Remember me" persistence checkbox and "Forgot password?" hyperlink.
+   - "Remember me" persistence checkbox and a note that an admin resets lost staff passwords (no reset page).
    - Primary "Sign In" submission button with integrated loading spinner.
 3. **Development Mock Quick-Login Switcher** (in mock/dev environment): Quick buttons allowing single-click sign-in as Student, Coordinator, Advisor, or Admin for fast evaluation.
 
@@ -32,7 +32,6 @@ The **Login Page** is the primary authentication gateway for the ACOPS applicati
 ## 6. Interactions
 - **Submit**: Submitting credentials triggers authentication and redirects to the role dashboard.
 - **Show/Hide Password**: Toggles password masking dynamically.
-- **Forgot Password Click**: Navigates to `PATHS.forgotPassword` (`/forgot-password`).
 - **Quick-Login Buttons**: Populates credentials and authenticates instantly.
 
 ## 7. Technologies Used

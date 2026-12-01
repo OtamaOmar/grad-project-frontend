@@ -13,6 +13,4 @@ export const guestRoutes = [
     path: PATHS.advisorSignUp,
     ...lazyPage(() => import("@/pages/public/AdvisorSignUpPage")),
   },
-  { path: PATHS.forgotPassword, ...lazyPage(() => import("@/pages/public/ForgotPasswordPage")) },
-  { path: PATHS.resetPassword, ...lazyPage(() => import("@/pages/public/ResetPasswordPage")) },
 ];
