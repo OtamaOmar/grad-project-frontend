@@ -42,7 +42,7 @@ grad-project-frontend/
 │   │   └── locales/{en,ar}/    # One JSON per namespace; same file name in both languages
 │   ├── layouts/                # RootLayout, PublicLayout, AppLayout (role shell)
 │   ├── pages/                  # One file per routed screen
-│   │   ├── public/             # Landing, login, advisor sign up, password reset
+│   │   ├── public/             # Landing, login, advisor sign up
 │   │   ├── shared/             # Notifications, help, profile (any signed-in role)
 │   │   ├── admin/ coordinator/ student/ advisor/
 │   │   └── errors/             # 404, 403, session expired
@@ -66,7 +66,7 @@ grad-project-frontend/
 
 | Area | Base path | Owner |
 |---|---|---|
-| Public | `/`, `/login`, `/signup`, `/forgot-password`, `/reset-password` | Hamza |
+| Public | `/`, `/login`, `/signup/advisor` | Hamza, Omar |
 | Shared | `/notifications`, `/help`, `/profile` | Hamza |
 | Student | `/student/*` | Hamza |
 | Coordinator | `/coordinator/*` | Abdelrahman |
@@ -90,7 +90,6 @@ what is still unwired:
 
 | Call | Waits for |
 |---|---|
-| `/auth/forgot-password`, `/auth/verify-reset-token`, `/auth/reset-password` | An email delivery decision |
 | `/notifications/*` | A notifications backend (the header shows no badge) |
 | `/help` | A help backend |
 | `/courses/:id/rules` | Backend B (Ayman) |
@@ -100,7 +99,8 @@ Remove a line from the list when its route is built. Every call and its backend 
 the backend repo's `docs/frontend-api-inventory.md`.
 
 Students sign in on the Student tab with their university ID alone (`/auth/student-login`);
-there is no student password signup. Advisors can create an account at `/signup/advisor`; a
+there is no student password signup and no password reset page (dropped 2026-12-01): an admin
+resets a staff password with `npm run user:reset-password` in the backend. Advisors can create an account at `/signup/advisor`; a
 coordinator or admin then assigns their students on the Advisor assignments page. Signing out
 goes to the landing page.
 

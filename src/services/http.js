@@ -71,7 +71,6 @@ async function networkRequest(method, path, { query, body, signal } = {}) {
 // at once with NOT_WIRED, so the page says "not connected yet" instead of showing sample data.
 // Remove a line here when its route is built.
 const NOT_WIRED = [
-  /^\/auth\/(forgot-password|reset-password|verify-reset-token)$/, // email delivery not decided
   /^\/help(\/|$)/,
   /^\/notifications(\/|$)/,
   /^\/profile$/, // the profile page uses /me and /me/onboarding

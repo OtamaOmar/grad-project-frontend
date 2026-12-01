@@ -2,9 +2,7 @@
   "public": {
     "landing": "مرحبًا",
     "login": "تسجيل الدخول",
-    "signUp": "إنشاء حساب",
-    "forgotPassword": "نسيت كلمة المرور",
-    "resetPassword": "إعادة تعيين كلمة المرور"
+    "signUp": "إنشاء حساب"
   },
   "shared": {
     "notifications": "الإشعارات",
