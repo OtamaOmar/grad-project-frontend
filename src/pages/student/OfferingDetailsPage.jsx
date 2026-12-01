@@ -27,7 +27,7 @@ const TONES = {
   not_open: "danger",
   not_decided: "warning",
   not_forecast: "neutral",
-  passed: "primary",
+  passed: "info",
   eligible: "success",
   not_eligible: "danger",
   unresolved: "warning",

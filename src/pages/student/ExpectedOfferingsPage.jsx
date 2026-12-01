@@ -37,7 +37,7 @@ const TONES = {
   not_open: "danger",
   not_decided: "warning",
   not_forecast: "neutral",
-  passed: "primary",
+  passed: "info",
   eligible: "success",
   not_eligible: "danger",
   unresolved: "warning",
@@ -390,7 +390,7 @@ export default function ExpectedOfferingsPage() {
                   value={Number(row.predicted_headcount)}
                   max={demandMax}
                   label={row.code}
-                  tone={row.expected_for_me ? "success" : "primary"}
+                  tone={row.expected_for_me ? "success" : "info"}
                 />
               </li>
             ))}

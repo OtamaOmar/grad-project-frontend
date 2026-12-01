@@ -40,7 +40,7 @@ const DEFAULTS = Object.fromEntries(Object.keys(FILTERS).map((key) => [key, ""])
 
 // Display tones only: the values themselves come from the API.
 const TONES = {
-  plan_status: { behind: "danger", this_term: "primary", later: "neutral" },
+  plan_status: { behind: "warning", this_term: "info", later: "neutral" },
   eligibility: { eligible: "success", not_eligible: "danger", unresolved: "warning" },
   decision_status: {
     open: "success",
@@ -333,7 +333,7 @@ export default function MyCoursesPage() {
               icon="speed"
               value={formatNumber(limit?.max_credits)}
               badge={
-                limit?.graduating ? <Badge tone="primary">{t("summary.graduating")}</Badge> : null
+                limit?.graduating ? <Badge tone="info">{t("summary.graduating")}</Badge> : null
               }
               hint={
                 limit?.matched_row
