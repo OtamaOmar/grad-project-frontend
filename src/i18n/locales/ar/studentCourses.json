@@ -1,75 +1,128 @@
 {
-  "title": "مقرراتي الدراسية",
-  "subtitle": "عرض ومتابعة المقررات الدراسية في خطتك الأكاديمية ومحطات التسلسل وتوقعات المقررات المطروحة.",
-  "notice": "تنبيه:",
-  "noticeText": "هذه هي مقررات الخطة الدراسية المستخدمة في التنبؤ، وليست شاشة تسجيل المقررات.",
-  "planningWindow": "فترة التخطيط: العام الأكاديمي {{year}}",
-  "curriculumVersion": "اللائحة {{version}}",
-  "cohortLabel": "دفعة {{cohort}}",
-  "summary": {
-    "degreeMatrixTitle": "مصفوفة الدرجة العلمية",
-    "degreeMatrixDesc": "مقررات علوم الحاسب الإجبارية",
-    "completedOfTotal": "تم اجتياز {{completed}} من أصل {{total}}",
-    "percentPlan": "{{percent}}% من الخطة",
-    "loadForecastTitle": "توقع العبء الدراسي",
-    "loadForecastDesc": "الساعات المخططة للدورة الأكاديمية",
-    "creditUnits": "{{credits}} ساعات معتمدة",
-    "optimalLoad": "عبء دراسي مثالي",
-    "cycleDetail": "خريف السنة الثانية: {{fallCredits}} س.م (متوقع) • ربيع السنة الثانية: {{springCredits}} س.م (لاحقاً)",
-    "auditValidationTitle": "التحقق والتدقيق الأكاديمي",
-    "auditValidationDesc": "محرك استيفاء المتطلبات",
-    "unmetBlocks": "{{count}} متطلبات سابقة غير مستوفاة",
-    "passingStatus": "مستوفٍ للشروط",
-    "noHolds": "لا توجد عوائق في المتطلبات السابقة للمراحل الدراسية للدفعة."
+  "title": "مقرراتي",
+  "subtitle": "مقررات خطتك الدراسية التي لم تجتزها بعد، مع ما يقوله التنبؤ والمنسق عن كل منها.",
+  "notice": "ليست شاشة تسجيل",
+  "noticeText": "هذه هي مقررات الخطة التي استخدمها التنبؤ. يتم التسجيل في نظام الجامعة.",
+  "loadError": "تعذر تحميل مقررات خطتك",
+  "planningTerm": "فصل التخطيط: {{term}}",
+  "termLabel": "{{term}} {{year}}",
+  "planTerm": "السنة {{year}} · {{term}}",
+  "position": "موقعك: السنة {{year}} · {{term}} (الفصل {{ordinal}})",
+  "runFinished": "اكتمل تشغيل التنبؤ {{date}}",
+  "noRun": "لا يوجد تشغيل تنبؤ لهذا الفصل بعد",
+  "credits": "الساعات المعتمدة: {{value}}",
+  "attempts": "المحاولات: {{value}}",
+  "lastAttempt": "الأخيرة: {{result}} ({{term}})",
+  "blockedBy": "يعيقه",
+  "headcount": "العدد المتوقع {{value}}",
+  "incomplete": "تنبؤ غير مكتمل",
+  "termType": {
+    "fall": "الخريف",
+    "spring": "الربيع",
+    "summer": "الصيف"
   },
-  "controls": {
-    "matrixTitle": "مصفوفة التنبؤ بالخطة الدراسية",
-    "indexedCount": "{{count}} مقررات مدرجة",
-    "allTerms": "جميع فصول التنبؤ",
-    "fallExpected": "خريف السنة 2 (متوقع)",
-    "springLater": "ربيع السنة 2 (لاحقاً)",
-    "allStatuses": "جميع الحالات",
-    "expected": "متوقع",
-    "later": "لاحقاً",
+  "attemptState": {
+    "passed": "ناجح",
+    "failed": "راسب",
+    "withdrawn": "منسحب",
+    "unresolved": "غير محسوم",
+    "active": "قيد الدراسة"
+  },
+  "plan_status": {
     "behind": "متأخر",
-    "printForecast": "طباعة التقرير",
-    "searchPlaceholder": "البحث برمز المقرر أو اسمه...",
-    "resetFilters": "إعادة تعيين التصفية"
+    "this_term": "هذا الفصل",
+    "later": "لاحقاً"
+  },
+  "eligibility": {
+    "eligible": "مؤهل",
+    "not_eligible": "غير مؤهل",
+    "unresolved": "غير محسوم"
+  },
+  "decision_status": {
+    "open": "مطروح",
+    "not_open": "غير مطروح",
+    "not_decided": "لم يُحسم",
+    "not_forecast": "خارج التنبؤ"
+  },
+  "expected_for_me": {
+    "true": "متوقع لي",
+    "false": "غير متوقع لي"
+  },
+  "population": {
+    "default": "الفئة العامة",
+    "past_first_year": "بعد السنة الأولى",
+    "first_semester": "الفصل الأول",
+    "graduating": "الطلاب المتوقع تخرجهم",
+    "credits_remaining_below_minimum": "الساعات المتبقية أقل من الحد الأدنى"
+  },
+  "standing": {
+    "freshman": "سنة أولى",
+    "sophomore": "سنة ثانية",
+    "junior": "سنة ثالثة",
+    "senior": "سنة رابعة"
+  },
+  "noSheet": {
+    "title": "لم تتم مطابقة خطتك الدراسية بعد",
+    "description": "مسارك أو مسار دراستك (الإنجليزية أو الرياضيات) غير معروف بعد، لذا لا يمكن مطابقة خطة دراسية رسمية ولا عرض مقرراتها. اسأل مرشدك إذا بدا ذلك خطأ."
+  },
+  "summary": {
+    "remaining": "مقررات الخطة المتبقية",
+    "remainingCredits": "{{value}} ساعة معتمدة متبقية",
+    "electiveSlots": "خانات اختيارية مفتوحة: {{value}} (تُعد ولا تُعرض)",
+    "thisTerm": "مقررات الخطة هذا الفصل",
+    "expectedForMe": "متوقع لي: {{value}}",
+    "behind": "متأخر: {{value}}",
+    "later": "لاحقاً: {{value}}",
+    "eligible": "مؤهل الآن",
+    "ofRemaining": "من أصل {{value}} متبقية",
+    "notEligible": "غير مؤهل: {{notEligible}} · غير محسوم: {{unresolved}}",
+    "creditLimit": "الحد الأقصى للساعات هذا الفصل",
+    "graduating": "متوقع تخرجه",
+    "noLimitRow": "لا توجد قاعدة حد ساعات مطابقة"
+  },
+  "unresolved": {
+    "title": "بعض فحوص الأهلية غير محسومة",
+    "description": "السجل لا يحتوي على ما يكفي للحكم على هذه المقررات، مثل درجة غير مكتملة. تظهر كغير محسومة، لا كمؤهلة ولا كمعاقة."
+  },
+  "filters": {
+    "all": "الكل",
+    "search": "بحث",
+    "searchPlaceholder": "رمز المقرر أو اسمه",
+    "plan_status": "حالة الخطة",
+    "eligibility": "الأهلية",
+    "decision_status": "قرار الطرح",
+    "expected_for_me": "متوقع لي",
+    "reset": "إعادة ضبط الفلاتر"
   },
   "table": {
-    "course": "المقرر",
+    "heading": "مقررات الخطة المتبقية",
+    "count": "{{value}} مقرر",
+    "code": "المقرر",
     "title": "اسم المقرر",
     "planTerm": "فصل الخطة",
-    "state": "الحالة",
-    "action": "الإجراء",
-    "viewOfferingDetails": "عرض تفاصيل الطرح",
-    "viewDegreeRule": "عرض قواعد الدرجة",
-    "creditsCore": "{{credits}} ساعات معتمدة • {{area}}"
+    "planStatus": "حالة الخطة",
+    "eligibility": "الأهلية",
+    "offering": "الطرح",
+    "action": "إجراء",
+    "requisites": "المتطلبات",
+    "footer": "الأهلية وحالة الخطة والطرح مصدرها محرك القواعد في الخادم وقرارات المنسق."
   },
-  "modal": {
-    "courseDetails": "تفاصيل المقرر",
-    "courseCode": "رمز المقرر",
-    "credits": "الساعات المعتمدة",
-    "area": "مجال الخطة",
-    "term": "الفصل المحدد",
-    "eligibility": "حالة الأهلية",
-    "prerequisites": "المتطلبات السابقة",
-    "noPrereqs": "لا توجد متطلبات سابقة (تسجيل مباشر)",
-    "description": "وصف المقرر",
-    "openOfferingPage": "الانتقال إلى صفحة تفاصيل الطرح"
-  },
-  "cards": {
-    "policyTitle": "سياسة التنبؤ بالمقررات §7.1",
-    "policyDesc": "تُحدد المقررات المتوقعة لتقدير تعيين أعضاء هيئة التدريس وسعة المعامل المتاحة. أما المقررات المصنفة كـ 'لاحقاً' فمجدولة وفق تقدم الدفعة ومعدل السير الأكاديمي المعتاد.",
-    "readBylaws": "قراءة اللائحة الأكاديمية لجامعة النيل",
-    "sequenceMilestoneTitle": "المحطة المتتابعة القادمة",
-    "semesterTransition": "الانتقال للفصل الدراسي الرابع",
-    "chainVerification": "التحقق من التسلسل: جميع المتطلبات السابقة مستوفاة بالكامل",
-    "verifyAllNodes": "التحقق من كافة المحطات"
+  "requisites": {
+    "logic": "كل مجموعة طريقة واحدة للتأهل: يجب استيفاء كل متطلبات مجموعة واحدة.",
+    "group": "المجموعة {{number}}",
+    "met": "مستوفى",
+    "unmet": "غير مستوفى",
+    "unknown": "غير محسوم",
+    "credits": "{{value}} ساعة معتمدة مجتازة",
+    "standing": "مستوى {{level}}",
+    "placement": "اختبار تحديد المستوى {{code}}",
+    "none": "لا توجد متطلبات لهذا المقرر.",
+    "offeringDetails": "تفاصيل الطرح"
   },
   "empty": {
-    "noCoursesFound": "لم يتم العثور على مقررات",
-    "noCoursesMatching": "لا توجد مقررات تطابق البحث والتصفية الحالية. يرجى تجربة تعديل معايير البحث."
+    "filteredTitle": "لا توجد مقررات مطابقة",
+    "filteredDescription": "لا توجد مقررات في الخطة تطابق البحث أو الفلاتر الحالية.",
+    "noneTitle": "لا توجد مقررات متبقية في الخطة",
+    "noneDescription": "اجتزت كل مقررات خطتك الدراسية."
   }
 }
-
