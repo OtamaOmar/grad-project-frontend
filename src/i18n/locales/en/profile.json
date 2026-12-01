@@ -4,11 +4,15 @@
     "academicYear": "AY 2026–2027",
     "title": "Account & Profile Settings",
     "subtitle": "Manage your personal profile and application preferences.",
+    "accountActive": "Account session active",
+    "accountSource": "Signed-in account",
     "ssoActive": "Nile Single Sign-On Active",
     "ssoSync": "Credential verified with Registrar directory"
   },
   "identity": {
     "faculty": "Faculty of Computer Science",
+    "department": "Department of Computer Science",
+    "memberAccount": "University account",
     "tenured": "Tenured Faculty",
     "registered": "Active Student",
     "adminScope": "Faculty Administration"
@@ -25,6 +29,8 @@
     "officeHoursHint": "Student consultation availability and advisory office hours.",
     "identifier": "Institutional Identifier",
     "studentId": "Student University ID",
+    "username": "Username",
+    "usernameHint": "Your account username cannot be changed here.",
     "staffCode": "Faculty / Staff Code",
     "identifierHint": "Assigned by Registrar directory. Read-only institutional credential.",
     "department": "Academic Department / Unit",
@@ -50,15 +56,29 @@
     "student": {
       "title": "Academic Degree Progression",
       "standing": "Academic Status",
-      "standingVal": "Good Standing · Regular",
+      "standings": {
+        "freshman": "Freshman",
+        "sophomore": "Sophomore",
+        "junior": "Junior",
+        "senior": "Senior"
+      },
+      "bylaws": {
+        "bylaw_2025": "2025 CS Bylaw",
+        "old_cs": "Legacy CS Bylaw"
+      },
+      "paths": {
+        "english_1": "English I",
+        "intensive": "Intensive English",
+        "calculus_1": "Calculus I",
+        "precalculus": "Precalculus"
+      },
+      "notAvailable": "Not available",
+      "academicDataError": "Academic details could not be loaded.",
       "cohort": "Academic Cohort",
-      "cohortVal": "Cohort 2025 · 2025 Bylaw",
       "creditHours": "Completed Credits",
-      "creditHoursVal": "34 Credit Hours (132 Total Required)",
+      "creditHoursValue": "{{passed}} of {{total}} credits",
       "program": "Program Enrollment",
-      "programVal": "B.Sc. in Computer Science (General Track)",
-      "path": "Foundation Paths",
-      "pathVal": "English I · Calculus I"
+      "path": "Foundation Paths"
     },
     "coordinator": {
       "title": "Departmental Offering Coordination",
@@ -96,12 +116,14 @@
   },
   "compliance": {
     "title": "Curriculum Access & Compliance Auditing",
-    "text": "Course offerings, degree progressions, and bylaw variance submissions are subject to University Bylaw 2025 §4.2 oversight. Active session secured via Nile University SSO."
+    "text": "This profile displays account information and preferences supported by the ACOPS backend."
   },
   "actions": {
     "save": "Save Changes",
     "saving": "Saving...",
     "cancel": "Cancel",
+    "retry": "Retry",
+    "fullNameRequired": "Enter a full name.",
     "edit": "Edit Profile",
     "changePassword": "Change Password",
     "signOut": "Sign out",

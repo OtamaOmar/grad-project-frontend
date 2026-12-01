@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { Badge, Button, Dialog, Icon } from "@/components/ui";
@@ -6,35 +6,38 @@ import { ROLE_HOME } from "@/config/roles";
 import { useAuth } from "@/hooks/useAuth";
 import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { PreferenceControls } from "@/layouts/shell/PreferenceControls";
-import { gsap, MEDIA, ScrollTrigger, useGSAP } from "@/motion/gsap";
 import { PATHS } from "@/routes/paths";
 import nuLogo from "@/assets/nu-logo.png";
 
+const SECTIONS = ["overview", "planning", "progress", "decisions", "getStarted"];
+
+const PLANNING_TOOLS = [
+  { key: "courses", icon: "menu_book" },
+  { key: "programs", icon: "account_tree" },
+  { key: "studyPlans", icon: "schema" },
+  { key: "bylaws", icon: "gavel" },
+  { key: "terms", icon: "calendar_month" },
+  { key: "gradeScales", icon: "grading" },
+];
+
+const PROGRESS_ITEMS = [
+  { key: "transcript", icon: "receipt_long" },
+  { key: "gpa", icon: "functions" },
+  { key: "credits", icon: "school" },
+  { key: "standing", icon: "verified_user" },
+];
+
+const DECISION_STEPS = [
+  { key: "term", icon: "calendar_month" },
+  { key: "review", icon: "manage_search" },
+  { key: "record", icon: "fact_check" },
+];
+
 const ROLE_CARDS = [
-  {
-    key: "admin",
-    icon: "admin_panel_settings",
-    badgeTone: "primary",
-    loginRole: "admin",
-  },
-  {
-    key: "coordinator",
-    icon: "hub",
-    badgeTone: "warning",
-    loginRole: "coordinator",
-  },
-  {
-    key: "student",
-    icon: "school",
-    badgeTone: "success",
-    loginRole: "student",
-  },
-  {
-    key: "advisor",
-    icon: "assignment_ind",
-    badgeTone: "neutral",
-    loginRole: "advisor",
-  },
+  { key: "admin", icon: "admin_panel_settings", badgeTone: "primary" },
+  { key: "coordinator", icon: "hub", badgeTone: "warning" },
+  { key: "student", icon: "school", badgeTone: "success" },
+  { key: "advisor", icon: "assignment_ind", badgeTone: "neutral" },
 ];
 
 export default function LandingPage() {
@@ -44,71 +47,47 @@ export default function LandingPage() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [contactModalOpen, setContactModalOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState("overview");
+  const scrollAreaRef = useRef(null);
 
-  const rows = t("matrix.rows", { returnObjects: true }) || [];
-  const scope = useRef(null);
+  useEffect(() => {
+    const root = scrollAreaRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return undefined;
 
-  // Intro: one timeline so the header, headline, preview table and its status chips read
-  // as a single gesture. The headline leads and travels furthest; table rows overlap in a
-  // shrinking stagger; status chips land last, as the rows settle. Role cards reveal as
-  // they scroll into view, and the hero drifts slightly slower than the page on desktop.
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add({ ok: MEDIA.motionOk, desktop: MEDIA.desktop }, (ctx) => {
-        if (!ctx.conditions.ok) return;
-        const tl = gsap.timeline({ defaults: { ease: "expo.out", duration: 0.8 } });
-        tl.from("[data-intro=header]", { autoAlpha: 0, y: -10, duration: 0.5 })
-          .from("[data-intro=badge]", { autoAlpha: 0, duration: 0.5 }, 0.1)
-          .from("[data-intro=title]", { autoAlpha: 0, y: 26 }, 0.12)
-          .from("[data-intro=desc]", { autoAlpha: 0, y: 14 }, 0.24)
-          .from("[data-intro=matrix-head]", { autoAlpha: 0, y: 10, duration: 0.6 }, 0.36)
-          .from("[data-intro=matrix]", { autoAlpha: 0, y: 18 }, 0.4)
-          .from(
-            "[data-intro=row]",
-            { autoAlpha: 0, y: 8, duration: 0.6, stagger: { each: 0.06, ease: "power1.in" } },
-            0.5,
-          )
-          .from(
-            "[data-intro=status]",
-            { autoAlpha: 0, scale: 0.85, duration: 0.45, ease: "back.out(2)", stagger: 0.05 },
-            ">-0.35",
-          );
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const current = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+        if (current) setActiveSection(current.target.id);
+      },
+      { root, rootMargin: "-44% 0px -44% 0px" },
+    );
 
-        const cards = gsap.utils.toArray("[data-reveal]");
-        gsap.set(cards, { autoAlpha: 0, y: 24 });
-        ScrollTrigger.batch(cards, {
-          start: "top 92%",
-          once: true,
-          onEnter: (batch) =>
-            gsap.to(batch, {
-              autoAlpha: 1,
-              y: 0,
-              duration: 0.7,
-              stagger: { each: 0.08, ease: "power1.in" },
-              delay: tl.isActive() ? 0.6 : 0,
-              clearProps: "transform",
-            }),
-        });
+    root.querySelectorAll("main section[id]").forEach((section) => observer.observe(section));
 
-        if (ctx.conditions.desktop) {
-          // Position only, never opacity: the hero is often still fully on screen.
-          gsap.to("[data-parallax]", {
-            y: 36,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "[data-parallax]",
-              start: "top 15%",
-              end: "bottom top",
-              scrub: 0.6,
-            },
-          });
-        }
-      });
-      return () => mm.revert();
-    },
-    { scope },
-  );
+    return () => observer.disconnect();
+  }, []);
+
+  const scrollToSection = (id, event) => {
+    event.preventDefault();
+    const root = scrollAreaRef.current;
+    const section = root?.querySelector(`#${id}`);
+    if (!root || !section) return;
+
+    const headerHeight = root.querySelector("header")?.getBoundingClientRect().height ?? 0;
+    const top =
+      section.getBoundingClientRect().top -
+      root.getBoundingClientRect().top +
+      root.scrollTop -
+      headerHeight;
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      ? "instant"
+      : "smooth";
+
+    root.scrollTo({ top: Math.max(0, top), behavior });
+    setActiveSection(id);
+  };
 
   const handleRoleAction = (roleKey) => {
     if (user && user.role === roleKey) {
@@ -120,265 +99,371 @@ export default function LandingPage() {
 
   return (
     <div
-      ref={scope}
-      className="min-h-screen w-full overflow-x-hidden flex flex-col justify-between bg-[#f9f9ff] dark:bg-[#080D1F] text-[#141b2c] dark:text-[#F5F7FF] transition-colors selection:bg-[#021F94]/20 dark:selection:bg-[#6B8CFF]/30"
+      className="fixed inset-0 overflow-hidden bg-blue-50 p-2 dark:bg-[#080d1f] sm:p-4 lg:p-5"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgb(59 130 246 / 0.08) 1px, transparent 1px), linear-gradient(90deg, rgb(59 130 246 / 0.08) 1px, transparent 1px), radial-gradient(ellipse at 50% 20%, rgb(59 130 246 / 0.14), transparent 58%)",
+        backgroundSize: "32px 32px, 32px 32px, 100% 100%",
+      }}
     >
-      {/* Full-Width Top Header */}
-      <header
-        data-intro="header"
-        className="sticky top-0 z-30 w-full border-b border-[#D0D5DD] dark:border-[#293451] bg-white/95 dark:bg-[#10172D]/95 backdrop-blur-md transition-colors shadow-2xs"
-      >
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-3.5 flex items-center justify-between gap-4">
-          {/* University & Faculty Branding */}
-          <div className="flex items-center gap-3 min-w-0">
-            <img
-              src={nuLogo}
-              alt={t("branding")}
-              className="h-9 w-9 sm:h-10 sm:w-10 object-contain rounded-md shrink-0"
-            />
-            <div className="flex flex-col min-w-0">
-              <span className="font-serif text-sm sm:text-base md:text-lg font-semibold tracking-tight text-[#101828] dark:text-[#F5F7FF] truncate">
-                {t("branding")}
-              </span>
-              <span className="text-[11px] sm:text-xs text-[#475467] dark:text-[#B8C0D9] truncate">
-                {t("systemTitle")}
-              </span>
-            </div>
-          </div>
-
-          {/* Quick Actions & Preferences */}
-          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            <PreferenceControls className="rounded-lg bg-[#F0EEF0] dark:bg-[#171F3A] border border-[#D0D5DD] dark:border-[#293451] px-1 py-0.5 text-xs text-[#101828] dark:text-[#F5F7FF]" />
-
-            {user ? (
-              <div className="flex items-center gap-2">
-                <Badge tone="primary" className="hidden sm:inline-flex text-xs py-0.5">
-                  {t(`common:roles.${user.role}`, user.role)}
-                </Badge>
-                <Link
-                  to={ROLE_HOME[user.role] ?? PATHS.login}
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-[#021F94] hover:bg-[#1436C4] dark:bg-[#6B8CFF] dark:hover:bg-[#8DA5FF] px-3.5 py-1.5 text-xs sm:text-label-md font-semibold text-white dark:text-[#07102E] pressable shadow-xs"
-                >
-                  <Icon name="dashboard" size={16} />
-                  <span>{t("actions.goToDashboard")}</span>
-                </Link>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2">
-                <Link
-                  to={PATHS.login}
-                  className="rounded-lg border border-[#D0D5DD] dark:border-[#293451] px-3.5 py-1.5 text-xs sm:text-label-md font-semibold text-[#101828] dark:text-[#F5F7FF] pressable hover:bg-[#F0EEF0] dark:hover:bg-[#171F3A]"
-                >
-                  {t("actions.signIn")}
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => setContactModalOpen(true)}
-                  className="rounded-lg bg-[#021F94] hover:bg-[#1436C4] dark:bg-[#6B8CFF] dark:hover:bg-[#8DA5FF] px-3.5 py-1.5 text-xs sm:text-label-md font-semibold text-white dark:text-[#07102E] pressable shadow-xs"
-                >
-                  {t("actions.createAccount")}
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      {/* Main Full-Width Content Container */}
-      <main className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 lg:py-10 flex-1 flex flex-col gap-8 lg:gap-10">
-        {/* Hero Section */}
-        <section className="w-full">
-          <div data-parallax className="max-w-4xl">
-            <div
-              data-intro="badge"
-              className="mb-2 font-body-xs text-xs font-semibold uppercase tracking-wider text-[#475467] dark:text-[#B8C0D9]"
-            >
-              {t("hero.badge")}
-            </div>
-            <h1
-              data-intro="title"
-              className="mb-3 font-serif text-2xl sm:text-3xl md:text-4xl lg:text-[42px] font-semibold tracking-tight text-[#101828] dark:text-[#F5F7FF] leading-tight"
-            >
-              {t("hero.headline")}
-            </h1>
-            <p
-              data-intro="desc"
-              className="font-body-md text-sm sm:text-base md:text-lg text-[#475467] dark:text-[#B8C0D9] leading-relaxed"
-            >
-              {t("hero.description")}
-            </p>
-          </div>
-        </section>
-
-        {/* Academic Planning Preview (Preliminary Load Matrix) */}
-        <section className="w-full" aria-label={t("matrix.title")}>
-          <div
-            data-intro="matrix-head"
-            className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3"
-          >
-            <div className="flex items-center gap-2.5">
-              <span className="font-label-md text-sm sm:text-base font-semibold text-[#101828] dark:text-[#F5F7FF]">
-                {t("matrix.title")}
-              </span>
-              <span className="font-body-xs text-xs px-2.5 py-0.5 rounded text-[#475467] dark:text-[#B8C0D9] bg-[#F0EEF0] dark:bg-[#171F3A] border border-[#D0D5DD] dark:border-[#293451]">
-                {t("matrix.badge")}
-              </span>
-            </div>
-            <div className="font-body-xs text-xs sm:text-sm text-[#475467] dark:text-[#B8C0D9]">
-              {t("matrix.counter")}
-            </div>
-          </div>
-
-          <div
-            data-intro="matrix"
-            className="w-full overflow-x-auto rounded-xl border border-[#D0D5DD] dark:border-[#293451] bg-white dark:bg-[#10172D] shadow-xs"
-          >
-            <table className="w-full text-start border-collapse">
-              <thead className="bg-[#F0EEF0] dark:bg-[#171F3A]">
-                <tr className="border-b border-[#D0D5DD] dark:border-[#293451]">
-                  <th className="font-label-sm text-xs font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase py-3 px-3.5 sm:px-4 text-start">
-                    {t("matrix.columns.course")}
-                  </th>
-                  <th className="font-label-sm text-xs font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase py-3 px-3 text-end">
-                    {t("matrix.columns.headcount")}
-                  </th>
-                  <th className="font-label-sm text-xs font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase py-3 px-3 text-end">
-                    {t("matrix.columns.lecture")}
-                  </th>
-                  <th className="font-label-sm text-xs font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase py-3 px-3 text-end">
-                    {t("matrix.columns.tutorial")}
-                  </th>
-                  <th className="font-label-sm text-xs font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase py-3 px-3 text-end">
-                    {t("matrix.columns.lab")}
-                  </th>
-                  <th className="font-label-sm text-xs font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase py-3 px-3.5 sm:px-4 text-end">
-                    {t("matrix.columns.status")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-[#D0D5DD] dark:divide-[#293451]">
-                {Array.isArray(rows) &&
-                  rows.map((row, idx) => (
-                    <tr
-                      key={idx}
-                      data-intro="row"
-                      className="transition-colors duration-150 hover:bg-[#F0EEF0]/60 dark:hover:bg-[#171F3A]/60"
-                    >
-                      <td className="py-2.5 sm:py-3 px-3.5 sm:px-4 whitespace-nowrap">
-                        <span className="font-label-md text-xs sm:text-sm font-semibold text-[#101828] dark:text-[#F5F7FF]">
-                          {row.code}
-                        </span>
-                        <span className="font-body-sm text-xs sm:text-sm text-[#475467] dark:text-[#B8C0D9] ms-2">
-                          {row.name}
-                        </span>
-                      </td>
-                      <td className="py-2.5 sm:py-3 px-3 text-end font-body-sm text-xs sm:text-sm tabular-nums text-[#101828] dark:text-[#F5F7FF] whitespace-nowrap">
-                        {row.headcount}
-                      </td>
-                      <td className="py-2.5 sm:py-3 px-3 text-end font-body-sm text-xs sm:text-sm tabular-nums text-[#101828] dark:text-[#F5F7FF] whitespace-nowrap">
-                        {row.lecture}
-                      </td>
-                      <td className="py-2.5 sm:py-3 px-3 text-end font-body-sm text-xs sm:text-sm tabular-nums text-[#101828] dark:text-[#F5F7FF] whitespace-nowrap">
-                        {row.tutorial}
-                      </td>
-                      <td className="py-2.5 sm:py-3 px-3 text-end font-body-sm text-xs sm:text-sm tabular-nums text-[#101828] dark:text-[#F5F7FF] whitespace-nowrap">
-                        {row.lab}
-                      </td>
-                      <td className="py-2.5 sm:py-3 px-3.5 sm:px-4 text-end whitespace-nowrap">
-                        {row.status === "clear" && (
-                          <span
-                            data-intro="status"
-                            className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold text-[#067647] bg-[#E7F6EF] border border-[#A6F4C5] dark:border-transparent dark:text-[#42E09A] dark:bg-[#00331E]"
-                          >
-                            {t("matrix.statuses.clear")}
-                          </span>
-                        )}
-                        {row.status === "pendingAudit" && (
-                          <span
-                            data-intro="status"
-                            className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold text-[#B54708] bg-[#FFF6E8] border border-[#FEDF89] dark:border-transparent dark:text-[#FFB74D] dark:bg-[#3E2723]/60"
-                          >
-                            {t("matrix.statuses.pendingAudit")}
-                          </span>
-                        )}
-                        {row.status === "prereqFlag" && (
-                          <span
-                            data-intro="status"
-                            className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold text-[#B42318] bg-[#FDECEC] border border-[#FECDCA] dark:border-transparent dark:text-[#FF8A80] dark:bg-[#4E1014]/60"
-                          >
-                            {t("matrix.statuses.prereqFlag")}
-                          </span>
-                        )}
-                      </td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        {/* Suitable for All Four User Roles */}
-        <section className="w-full pt-4 sm:pt-6 border-t border-[#D0D5DD] dark:border-[#293451]">
-          <div className="flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 mb-4">
-            <h2 className="font-serif text-lg sm:text-xl font-semibold text-[#101828] dark:text-[#F5F7FF]">
-              {t("roles.title")}
-            </h2>
-            <p className="text-xs sm:text-sm text-[#475467] dark:text-[#B8C0D9]">
-              {t("roles.subtitle")}
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {ROLE_CARDS.map(({ key, icon }) => (
-              <div
-                key={key}
-                data-reveal
-                className="lift group flex flex-col justify-between rounded-xl border border-[#D0D5DD] dark:border-[#293451] bg-white dark:bg-[#10172D] p-4 sm:p-5 hover:border-[#021F94]/30 dark:hover:border-[#6B8CFF]/50"
+      <div className="relative mx-auto h-full w-full max-w-[1480px] overflow-hidden rounded-3xl border border-outline-variant bg-background text-on-background shadow-overlay sm:rounded-[2rem]">
+        <div
+          ref={scrollAreaRef}
+          className="absolute inset-0 overflow-x-hidden overflow-y-auto overscroll-contain scroll-smooth scrollbar-none motion-reduce:scroll-auto"
+        >
+          <header className="sticky top-0 z-30 border-b border-outline-variant/70 bg-background/85 backdrop-blur-xl">
+            <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-3 px-4 py-3 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)]">
+              <Link
+                to={PATHS.landing}
+                className="flex min-w-0 items-center gap-2.5"
+                aria-label={t("branding")}
               >
-                <div>
-                  <div className="mb-3 flex items-center justify-between">
-                    <span className="grid size-8 place-items-center rounded-lg bg-slate-100 dark:bg-[#171F3A] border border-[#D0D5DD] dark:border-[#293451] text-[#021F94] dark:text-[#6B8CFF] transition-transform duration-300 ease-[var(--ease-out)] group-hover:-translate-y-0.5 group-hover:scale-105">
-                      <Icon name={icon} size={18} />
-                    </span>
-                    <span className="text-[11px] font-semibold text-[#475467] dark:text-[#B8C0D9] uppercase tracking-wider">
-                      {t(`common:roles.${key}`, key)}
-                    </span>
+                <img
+                  src={nuLogo}
+                  alt=""
+                  className="size-9 shrink-0 rounded-lg object-contain sm:size-10"
+                />
+                <span className="min-w-0">
+                  <span className="block truncate font-serif text-sm font-semibold tracking-tight sm:text-base">
+                    {t("branding")}
+                  </span>
+                  <span className="block truncate text-xs text-on-surface-variant">
+                    {t("systemTitle")}
+                  </span>
+                </span>
+              </Link>
+
+              <div className="col-start-2 row-start-1 flex items-center justify-end gap-1 sm:gap-2 lg:col-start-3">
+                <PreferenceControls className="rounded-full border border-outline-variant bg-surface-container-low px-1" />
+                {user ? (
+                  <Button
+                    as={Link}
+                    to={ROLE_HOME[user.role] ?? PATHS.login}
+                    size="sm"
+                    icon="dashboard"
+                    className="hidden sm:inline-flex"
+                  >
+                    {t("actions.goToDashboard")}
+                  </Button>
+                ) : (
+                  <>
+                    <Button as={Link} to={PATHS.login} variant="secondary" size="sm">
+                      {t("actions.signIn")}
+                    </Button>
+                    <Button
+                      size="sm"
+                      className="hidden sm:inline-flex"
+                      onClick={() => setContactModalOpen(true)}
+                    >
+                      {t("actions.createAccount")}
+                    </Button>
+                  </>
+                )}
+              </div>
+
+              <nav
+                aria-label={t("nav.label")}
+                className="col-span-2 row-start-2 flex max-w-full items-center gap-1 overflow-x-auto rounded-full border border-outline-variant/70 bg-surface-container-low/80 p-1 scrollbar-none lg:col-span-1 lg:col-start-2 lg:row-start-1"
+              >
+                {SECTIONS.map((id) => (
+                  <a
+                    key={id}
+                    href={`#${id}`}
+                    aria-current={activeSection === id ? "location" : undefined}
+                    onClick={(event) => scrollToSection(id, event)}
+                    className={`shrink-0 rounded-full px-3 py-2 text-xs font-semibold transition-colors sm:px-4 ${
+                      activeSection === id
+                        ? "bg-primary text-on-primary shadow-card"
+                        : "text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface"
+                    }`}
+                  >
+                    {t(`nav.${id}`)}
+                  </a>
+                ))}
+              </nav>
+            </div>
+          </header>
+
+          <main>
+            <section
+              id="overview"
+              aria-labelledby="overview-title"
+              className="mx-auto flex min-h-[calc(100vh-8rem)] max-w-6xl scroll-mt-24 flex-col items-center justify-center px-5 py-16 text-center sm:px-8 sm:py-20"
+            >
+              <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/15 bg-primary-fixed/60 px-4 py-2 text-label-md font-semibold text-primary">
+                <Icon name="school" size={18} />
+                {t("hero.badge")}
+              </div>
+              <h1
+                id="overview-title"
+                className="max-w-4xl font-serif text-4xl font-semibold leading-tight tracking-tight text-on-surface sm:text-5xl lg:text-6xl"
+              >
+                {t("hero.headline")}
+              </h1>
+              <p className="mt-6 max-w-2xl text-base leading-relaxed text-on-surface-variant sm:text-lg">
+                {t("hero.description")}
+              </p>
+              <div className="mt-8 flex flex-wrap justify-center gap-3">
+                <Button
+                  as="a"
+                  href="#planning"
+                  iconEnd="arrow_forward"
+                  onClick={(event) => scrollToSection("planning", event)}
+                >
+                  {t("actions.explore")}
+                </Button>
+                <Button as={Link} to={PATHS.signUp} variant="secondary">
+                  {t("actions.studentSignUp")}
+                </Button>
+              </div>
+              <div className="mt-14 grid w-full max-w-4xl gap-3 sm:grid-cols-3">
+                {["records", "decisions", "languages"].map((key) => (
+                  <div
+                    key={key}
+                    className="flex items-center justify-center gap-2 rounded-2xl border border-outline-variant/70 bg-surface-container-lowest/80 px-4 py-4 text-sm font-semibold text-on-surface shadow-card"
+                  >
+                    <Icon
+                      name={
+                        key === "records"
+                          ? "description"
+                          : key === "decisions"
+                            ? "fact_check"
+                            : "translate"
+                      }
+                      size={19}
+                      className="text-primary"
+                    />
+                    {t(`features.${key}`)}
                   </div>
-                  <h3 className="font-serif text-sm sm:text-base font-semibold text-[#101828] dark:text-[#F5F7FF] mb-1.5">
-                    {t(`roles.${key}.title`)}
-                  </h3>
-                  <p className="text-xs sm:text-sm text-[#475467] dark:text-[#B8C0D9] leading-relaxed">
-                    {t(`roles.${key}.desc`)}
+                ))}
+              </div>
+            </section>
+
+            <section
+              id="planning"
+              aria-labelledby="planning-title"
+              className="scroll-mt-24 border-y border-outline-variant/70 bg-surface-container-low/55"
+            >
+              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+                <div className="max-w-3xl">
+                  <p className="mb-3 text-label-md font-bold uppercase tracking-wider text-primary">
+                    {t("planning.eyebrow")}
+                  </p>
+                  <h2
+                    id="planning-title"
+                    className="font-serif text-3xl font-semibold leading-tight tracking-tight text-on-surface sm:text-4xl"
+                  >
+                    {t("planning.title")}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-on-surface-variant">
+                    {t("planning.description")}
                   </p>
                 </div>
-
-                <div className="mt-4 pt-3 border-t border-[#D0D5DD]/60 dark:border-[#293451]/60">
-                  <button
-                    type="button"
-                    onClick={() => handleRoleAction(key)}
-                    className="pressable group/cta inline-flex w-full items-center justify-between rounded-lg bg-slate-50 dark:bg-[#171F3A] border border-[#D0D5DD] dark:border-[#293451] px-3 py-1.5 text-xs font-semibold text-[#021F94] dark:text-[#6B8CFF] hover:bg-[#021F94] hover:text-white dark:hover:bg-[#6B8CFF] dark:hover:text-[#07102E]"
-                  >
-                    <span>{t(`roles.${key}.action`)}</span>
-                    <span className="inline-flex transition-transform duration-200 ease-[var(--ease-out)] group-hover/cta:translate-x-0.5 rtl:group-hover/cta:-translate-x-0.5">
-                      <Icon name="arrow_forward" size={14} flipRtl />
-                    </span>
-                  </button>
+                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                  {PLANNING_TOOLS.map(({ key, icon }) => (
+                    <article
+                      key={key}
+                      className="rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-5 shadow-card transition-transform duration-200 hover:-translate-y-1"
+                    >
+                      <span className="mb-4 grid size-11 place-items-center rounded-xl bg-primary-fixed text-primary">
+                        <Icon name={icon} size={22} />
+                      </span>
+                      <h3 className="font-semibold text-on-surface">
+                        {t(`planning.items.${key}.title`)}
+                      </h3>
+                      <p className="mt-2 text-sm leading-relaxed text-on-surface-variant">
+                        {t(`planning.items.${key}.description`)}
+                      </p>
+                    </article>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </section>
-      </main>
+            </section>
 
-      {/* Full-Width Footer */}
-      <footer className="w-full border-t border-[#D0D5DD] dark:border-[#293451] bg-white dark:bg-[#10172D] py-4 sm:py-5 transition-colors">
-        <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs sm:text-sm text-[#475467] dark:text-[#B8C0D9]">
-          <p>{t("footer.university")}</p>
-          <p>{t("footer.tagline")}</p>
+            <section id="progress" aria-labelledby="progress-title" className="scroll-mt-24">
+              <div className="mx-auto grid max-w-6xl gap-10 px-5 py-16 sm:px-8 sm:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
+                <div>
+                  <p className="mb-3 text-label-md font-bold uppercase tracking-wider text-primary">
+                    {t("progress.eyebrow")}
+                  </p>
+                  <h2
+                    id="progress-title"
+                    className="font-serif text-3xl font-semibold leading-tight tracking-tight text-on-surface sm:text-4xl"
+                  >
+                    {t("progress.title")}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-on-surface-variant">
+                    {t("progress.description")}
+                  </p>
+                  <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-4 py-2 text-sm text-on-surface-variant">
+                    <Icon name="lock" size={17} className="text-primary" />
+                    {t("progress.privacy")}
+                  </div>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  {PROGRESS_ITEMS.map(({ key, icon }) => (
+                    <article
+                      key={key}
+                      className="flex min-h-36 flex-col justify-between rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-5 shadow-card"
+                    >
+                      <Icon name={icon} size={23} className="text-primary" />
+                      <h3 className="mt-6 font-semibold text-on-surface">
+                        {t(`progress.items.${key}`)}
+                      </h3>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section
+              id="decisions"
+              aria-labelledby="decisions-title"
+              className="scroll-mt-24 border-y border-outline-variant/70 bg-surface-container-low/55"
+            >
+              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+                <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+                  <div>
+                    <p className="mb-3 text-label-md font-bold uppercase tracking-wider text-primary">
+                      {t("decisions.eyebrow")}
+                    </p>
+                    <h2
+                      id="decisions-title"
+                      className="font-serif text-3xl font-semibold leading-tight tracking-tight text-on-surface sm:text-4xl"
+                    >
+                      {t("decisions.title")}
+                    </h2>
+                    <p className="mt-4 text-base leading-relaxed text-on-surface-variant">
+                      {t("decisions.description")}
+                    </p>
+                  </div>
+                  <div className="rounded-3xl border border-outline-variant/70 bg-surface-container-lowest p-5 shadow-card sm:p-7">
+                    <ol className="space-y-5">
+                      {DECISION_STEPS.map(({ key, icon }, index) => (
+                        <li key={key} className="flex items-start gap-4">
+                          <span className="grid size-11 shrink-0 place-items-center rounded-2xl bg-primary-fixed text-primary">
+                            <Icon name={icon} size={21} />
+                          </span>
+                          <div>
+                            <p className="text-xs font-bold uppercase tracking-wider text-primary">
+                              {t("decisions.step", { number: index + 1 })}
+                            </p>
+                            <h3 className="mt-1 font-semibold text-on-surface">
+                              {t(`decisions.steps.${key}.title`)}
+                            </h3>
+                            <p className="mt-1 text-sm leading-relaxed text-on-surface-variant">
+                              {t(`decisions.steps.${key}.description`)}
+                            </p>
+                          </div>
+                        </li>
+                      ))}
+                    </ol>
+                    <div className="mt-6 flex flex-wrap items-center gap-2 border-t border-outline-variant/70 pt-5">
+                      <span className="text-sm font-semibold text-on-surface">
+                        {t("decisions.componentsLabel")}
+                      </span>
+                      {["lecture", "tutorial", "lab"].map((key) => (
+                        <Badge key={key} tone="outline">
+                          {t(`decisions.components.${key}`)}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="getStarted" aria-labelledby="get-started-title" className="scroll-mt-24">
+              <div className="mx-auto max-w-6xl px-5 py-16 sm:px-8 sm:py-24">
+                <div className="mx-auto max-w-3xl text-center">
+                  <p className="mb-3 text-label-md font-bold uppercase tracking-wider text-primary">
+                    {t("getStarted.eyebrow")}
+                  </p>
+                  <h2
+                    id="get-started-title"
+                    className="font-serif text-3xl font-semibold leading-tight tracking-tight text-on-surface sm:text-4xl"
+                  >
+                    {t("getStarted.title")}
+                  </h2>
+                  <p className="mt-4 text-base leading-relaxed text-on-surface-variant">
+                    {t("getStarted.description")}
+                  </p>
+                </div>
+                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                  {ROLE_CARDS.map(({ key, icon, badgeTone }) => (
+                    <article
+                      key={key}
+                      className="flex flex-col rounded-2xl border border-outline-variant/70 bg-surface-container-lowest p-5 shadow-card"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="grid size-10 place-items-center rounded-xl bg-primary-fixed text-primary">
+                          <Icon name={icon} size={21} />
+                        </span>
+                        <Badge tone={badgeTone}>{t(`common:roles.${key}`, key)}</Badge>
+                      </div>
+                      <h3 className="mt-5 font-semibold text-on-surface">
+                        {t(`roles.title.${key}`)}
+                      </h3>
+                      <p className="mt-2 flex-1 text-sm leading-relaxed text-on-surface-variant">
+                        {t(`roles.desc.${key}`)}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => handleRoleAction(key)}
+                        className="mt-5 inline-flex items-center justify-between rounded-xl border border-outline-variant px-3 py-2 text-sm font-semibold text-primary transition-colors hover:bg-primary hover:text-on-primary"
+                      >
+                        <span>{t(`roles.action.${key}`)}</span>
+                        <Icon name="arrow_forward" size={17} flipRtl />
+                      </button>
+                    </article>
+                  ))}
+                </div>
+                <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
+                  <Button as={Link} to={PATHS.login} icon="login">
+                    {t("actions.signIn")}
+                  </Button>
+                  <Button as={Link} to={PATHS.signUp} variant="secondary">
+                    {t("actions.studentSignUp")}
+                  </Button>
+                </div>
+              </div>
+            </section>
+          </main>
+
+          <footer className="border-t border-outline-variant/70 bg-surface-container-low/60">
+            <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-5 text-center text-sm text-on-surface-variant sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:text-start">
+              <p>{t("footer.university")}</p>
+              <p>{t("footer.tagline")}</p>
+            </div>
+          </footer>
         </div>
-      </footer>
 
-      {/* Account Provisioning Modal */}
+        <nav
+          aria-label={t("nav.sectionsLabel")}
+          className="pointer-events-none absolute end-4 top-1/2 z-20 hidden -translate-y-1/2 lg:block"
+        >
+          <ul className="pointer-events-auto flex flex-col items-center gap-3 rounded-full border border-outline-variant/70 bg-background/85 px-2.5 py-3 shadow-card backdrop-blur">
+            {SECTIONS.map((id) => (
+              <li key={id}>
+                <a
+                  href={`#${id}`}
+                  aria-label={t("nav.goTo", { section: t(`nav.${id}`) })}
+                  aria-current={activeSection === id ? "location" : undefined}
+                  onClick={(event) => scrollToSection(id, event)}
+                  className="grid size-4 place-items-center rounded-full focus-visible:outline-offset-2"
+                >
+                  <span
+                    className={`rounded-full transition-all ${
+                      activeSection === id ? "h-5 w-1.5 bg-primary" : "size-1.5 bg-outline"
+                    }`}
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
       <Dialog
         open={contactModalOpen}
         onClose={() => setContactModalOpen(false)}
@@ -388,13 +473,13 @@ export default function LandingPage() {
           <div className="flex flex-wrap gap-2">
             <Link
               to={PATHS.signUp}
-              className="inline-flex h-9 items-center justify-center rounded-md border border-[#D0D5DD] dark:border-[#293451] px-4 text-xs font-semibold text-[#101828] dark:text-[#F5F7FF] transition-colors hover:bg-[#F0EEF0] dark:hover:bg-[#171F3A]"
+              className="inline-flex h-9 items-center justify-center rounded-md border border-outline-variant px-4 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-low"
             >
               {t("contactModal.studentSignUp")}
             </Link>
             <a
               href={`mailto:${t("contactModal.email")}?subject=ACOPS%20Account%20Request`}
-              className="inline-flex h-9 items-center justify-center rounded-md bg-[#021F94] hover:bg-[#1436C4] dark:bg-[#6B8CFF] dark:hover:bg-[#8DA5FF] px-4 text-xs font-semibold text-white dark:text-[#07102E] transition-colors"
+              className="inline-flex h-9 items-center justify-center rounded-md bg-primary px-4 text-xs font-semibold text-on-primary transition-colors hover:bg-primary/90"
             >
               <Icon name="mail" size={16} className="me-1.5" />
               <span>{t("contactModal.email")}</span>
@@ -405,19 +490,19 @@ export default function LandingPage() {
           </div>
         }
       >
-        <div className="space-y-3 text-body-sm text-slate-600 dark:text-slate-300">
+        <div className="space-y-3 text-body-sm text-on-surface-variant">
           <p className="leading-relaxed">{t("contactModal.desc")}</p>
-          <div className="rounded-lg bg-slate-50 dark:bg-slate-800/80 p-3 text-xs space-y-1.5 border border-slate-200 dark:border-slate-700">
-            <div className="flex items-center gap-2 text-slate-800 dark:text-slate-100 font-medium">
+          <div className="space-y-1.5 rounded-lg border border-outline-variant bg-surface-container-low p-3 text-xs">
+            <div className="flex items-center gap-2 font-medium text-on-surface">
               <Icon name="domain" size={16} className="text-primary" />
               <span>{t("branding")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon name="location_on" size={16} className="text-slate-400 dark:text-slate-500" />
+              <Icon name="location_on" size={16} />
               <span>{t("contactModal.office")}</span>
             </div>
             <div className="flex items-center gap-2">
-              <Icon name="email" size={16} className="text-slate-400 dark:text-slate-500" />
+              <Icon name="email" size={16} />
               <span>{t("contactModal.email")}</span>
             </div>
           </div>

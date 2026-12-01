@@ -18,3 +18,29 @@ export function toSessionUser(apiUser) {
 }
 
 export const SESSION_QUERY_KEY = ["session"];
+
+const SIGNED_OUT_KEY = "acops_signed_out";
+
+export function markSignedOut() {
+  try {
+    sessionStorage.setItem(SIGNED_OUT_KEY, "true");
+  } catch {
+    // Storage can be blocked; the auth guard still prevents access to protected routes.
+  }
+}
+
+export function clearSignedOut() {
+  try {
+    sessionStorage.removeItem(SIGNED_OUT_KEY);
+  } catch {
+    // Storage can be blocked; login still establishes a fresh session.
+  }
+}
+
+export function wasSignedOut() {
+  try {
+    return sessionStorage.getItem(SIGNED_OUT_KEY) === "true";
+  } catch {
+    return false;
+  }
+}

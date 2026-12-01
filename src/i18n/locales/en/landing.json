@@ -5,115 +5,127 @@
   "branding": "Nile University · Computer Science",
   "actions": {
     "signIn": "Sign in",
-    "createAccount": "Request Account",
-    "goToDashboard": "Go to Dashboard",
-    "accessPortal": "Access Portal"
+    "createAccount": "Request account",
+    "goToDashboard": "Go to dashboard",
+    "studentSignUp": "Create student account",
+    "explore": "Explore ACOPS"
+  },
+  "nav": {
+    "label": "Main navigation",
+    "sectionsLabel": "Page sections",
+    "goTo": "Go to {{section}}",
+    "overview": "Overview",
+    "planning": "Planning",
+    "progress": "Progress",
+    "decisions": "Decisions",
+    "getStarted": "Get started"
   },
   "hero": {
-    "badge": "Academic Course Offering Planning System",
-    "headline": "Plan the term before students register.",
-    "description": "ACOPS helps academic teams organize course offerings, review projected demand, and coordinate academic planning before students register. Cohort demand projections synthesize graduation requirements across the 2019 and 2025 bylaws while departmental coordinators confirm final section offerings."
+    "badge": "Nile University · Faculty of Computer Science",
+    "headline": "Course offerings and student progress, clearly organized.",
+    "description": "ACOPS brings academic reference tools, course-offering decisions, and student academic records into one role-based workspace."
   },
-  "matrix": {
-    "title": "Fall 2026 Preliminary Load Matrix",
-    "badge": "Term Draft v3",
-    "counter": "Displaying 6 active requirements",
-    "columns": {
-      "course": "Course",
-      "headcount": "Headcount",
+  "features": {
+    "records": "Official student academic records",
+    "decisions": "Course-offering decisions",
+    "languages": "Arabic and English"
+  },
+  "planning": {
+    "eyebrow": "Academic planning",
+    "title": "Keep academic structures aligned.",
+    "description": "The administrator workspace provides tools for maintaining the academic records used across ACOPS.",
+    "items": {
+      "courses": {
+        "title": "Course catalog",
+        "description": "Maintain course information used by academic workflows."
+      },
+      "programs": {
+        "title": "Programs",
+        "description": "Manage academic program records."
+      },
+      "studyPlans": {
+        "title": "Study plans",
+        "description": "Maintain study-plan structures and course slots."
+      },
+      "bylaws": {
+        "title": "Bylaws",
+        "description": "Manage academic bylaw records."
+      },
+      "terms": {
+        "title": "Academic terms",
+        "description": "Maintain academic-term records."
+      },
+      "gradeScales": {
+        "title": "Grade scales",
+        "description": "Manage the grade scales used for academic records."
+      }
+    }
+  },
+  "progress": {
+    "eyebrow": "Student academic data",
+    "title": "A clear view of academic progress.",
+    "description": "Students can review their official academic data, including transcript history, CGPA, completed credits, and academic standing.",
+    "privacy": "Your academic data is shown after sign-in.",
+    "items": {
+      "transcript": "Transcript by academic term",
+      "gpa": "Cumulative GPA",
+      "credits": "Earned credits",
+      "standing": "Academic standing"
+    }
+  },
+  "decisions": {
+    "eyebrow": "Coordinator workspace",
+    "title": "Course-offering decisions, by term.",
+    "description": "Coordinators can review course decisions for an academic term and record whether lecture, tutorial, and lab components will be offered. Approval details appear when available.",
+    "step": "Step {{number}}",
+    "componentsLabel": "Offering components",
+    "components": {
       "lecture": "Lecture",
       "tutorial": "Tutorial",
-      "lab": "Lab",
-      "status": "Audit Status"
+      "lab": "Lab"
     },
-    "statuses": {
-      "clear": "Clear",
-      "pendingAudit": "Pending Audit",
-      "prereqFlag": "Prereq Flag"
-    },
-    "rows": [
-      {
-        "code": "CS 101",
-        "name": "Intro to Computer Science",
-        "headcount": 240,
-        "lecture": 2,
-        "tutorial": 8,
-        "lab": 8,
-        "status": "clear"
+    "steps": {
+      "term": {
+        "title": "Choose an academic term",
+        "description": "Load decisions for the term being reviewed."
       },
-      {
-        "code": "CS 212",
-        "name": "Data Structures & Algorithms",
-        "headcount": 185,
-        "lecture": 2,
-        "tutorial": 6,
-        "lab": 6,
-        "status": "pendingAudit"
+      "review": {
+        "title": "Review course decisions",
+        "description": "Search and filter the term's course decision records."
       },
-      {
-        "code": "CS 311",
-        "name": "Operating Systems",
-        "headcount": 142,
-        "lecture": 1,
-        "tutorial": 4,
-        "lab": 4,
-        "status": "clear"
-      },
-      {
-        "code": "CS 340",
-        "name": "Database Systems",
-        "headcount": 160,
-        "lecture": 2,
-        "tutorial": 5,
-        "lab": 5,
-        "status": "pendingAudit"
-      },
-      {
-        "code": "CS 401",
-        "name": "Senior Capstone Project I",
-        "headcount": 94,
-        "lecture": 1,
-        "tutorial": 0,
-        "lab": 3,
-        "status": "clear"
-      },
-      {
-        "code": "MATH 112",
-        "name": "Calculus for Computer Science",
-        "headcount": 210,
-        "lecture": 2,
-        "tutorial": 7,
-        "lab": 0,
-        "status": "prereqFlag"
+      "record": {
+        "title": "Record component decisions",
+        "description": "Set offering choices and save the decision for the course."
       }
-    ]
+    }
+  },
+  "getStarted": {
+    "eyebrow": "Get started",
+    "title": "Choose your ACOPS workspace.",
+    "description": "Sign in to open the workspace assigned to your role. Student account registration is available through the signup flow."
   },
   "roles": {
-    "title": "A Unified Planning System for All Four Roles",
-    "subtitle": "ACOPS connects institutional administration, departmental coordination, student planning, and academic advising into one unified workflow.",
-    "admin": {
-      "title": "System Administration",
-      "desc": "Oversee degree bylaws, verify grade scales, manage data imports, and monitor departmental audit logs.",
-      "action": "Sign in as Admin"
+    "title": {
+      "admin": "Academic administration",
+      "coordinator": "Course-offering coordination",
+      "student": "Student academic record",
+      "advisor": "Advisor workspace"
     },
-    "coordinator": {
-      "title": "Course Offering Coordination",
-      "desc": "Review cohort demand forecasts, calculate lecture and lab sections, and record binding opening decisions.",
-      "action": "Sign in as Coordinator"
+    "desc": {
+      "admin": "Manage academic reference data, including courses, programs, bylaws, and terms.",
+      "coordinator": "Review course and term decisions for lecture, tutorial, and lab offerings.",
+      "student": "View academic history, cumulative GPA, earned credits, and academic standing.",
+      "advisor": "Sign in to access the advisor workspace."
     },
-    "student": {
-      "title": "Student Degree Progression",
-      "desc": "View upcoming course offerings, verify prerequisite eligibility, and plan remaining degree requirements.",
-      "action": "Sign in as Student"
-    },
-    "advisor": {
-      "title": "Academic Advising",
-      "desc": "Track advisee academic progress, identify graduation roadblocks, and inspect projected course availability.",
-      "action": "Sign in as Advisor"
+    "action": {
+      "admin": "Sign in as Admin",
+      "coordinator": "Sign in as Coordinator",
+      "student": "Sign in as Student",
+      "advisor": "Sign in as Advisor"
     }
   },
   "contactModal": {
-    "title": "Institutional Account Provisioning",
+    "title": "Institutional account provisioning",
     "desc": "Faculty and staff accounts are managed by Nile University Faculty of Computer Science administration. Students can create an account directly.",
     "studentSignUp": "Student sign up",
     "office": "Faculty of CS Administration, Building B - 2nd Floor",
@@ -122,6 +134,6 @@
   },
   "footer": {
     "university": "Nile University · Faculty of Computer Science",
-    "tagline": "Academic Course Offering Planning System (ACOPS) · All rights reserved."
+    "tagline": "Academic Course Offering Planning System (ACOPS)"
   }
 }

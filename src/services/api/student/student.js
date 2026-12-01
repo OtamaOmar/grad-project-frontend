@@ -1,13 +1,9 @@
 import { http } from "@/services/http";
 
-/**
- * Student self-service views (PROPOSED endpoints; not in the Phase 1 contract). The
- * student is taken from the session cookie, so no function takes a student id.
- * Enum fields are codes; the UI translates them.
- */
+/** Student self-service API wrappers. The student is resolved from the session cookie. */
 export const studentApi = {
   /**
-   * GET /student/dashboard
+   * GET /student/dashboard (mock-only; no backend endpoint)
    * @returns {Promise<{
    *   profile: object, summary: object, credits_by_area: Array<{area: string, credits_passed: number, required_credits: null}>,
    *   planning_term: object, planning_position: {study_year: number, term_type: string, ordinal: number},
@@ -21,16 +17,14 @@ export const studentApi = {
   /**
    * GET /student/academic-data
    * @returns {Promise<{
-   *   profile: object,
+   *   profile: {university_id: string, cohort_year: number, bylaw_code: string, program_code: string|null,
+   *     program_name: string|null, track_code: string|null, track_name: string|null,
+   *     english_path: string|null, math_path: string|null},
    *   summary: {credits_passed: number, cgpa: string|null, standing: string|null, standing_band: object|null,
    *     attempts: number, unresolved_count: number, graduation_credits: number, credits_remaining: number,
    *     progress_percent: number},
-   *   credits_by_area: object[],
    *   terms: Array<{term: object, courses: object[], credits_attempted: number, credits_passed: number, term_gpa: string|null}>,
-   *   in_progress: object[], planning_term: object,
-   *   credit_limit: {academic_term_id: number, term_type: string, cgpa: string|null, matched_row: object|null,
-   *     floor_row: object|null, max_credits: number|null, min_credits: number|null,
-   *     unevaluated_populations: string[], data_gap_ids: number[]}
+   *   in_progress: object[]
    * }>}
    */
   academicData: () => http.get("/student/academic-data"),
