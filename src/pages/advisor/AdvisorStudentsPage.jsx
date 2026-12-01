@@ -12,7 +12,6 @@ import {
   AdvisorState,
   AdvisorStatus,
   DegreeProgress,
-  MockDataBadge,
 } from "./AdvisorControls";
 import {
   advisorUrl,
@@ -112,11 +111,7 @@ export default function AdvisorStudentsPage() {
   ];
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <PageHeader
-        title={t("students")}
-        description={t("studentsIntro")}
-        meta={data && <MockDataBadge />}
-      />
+      <PageHeader title={t("students")} description={t("studentsIntro")} />
       <Card className="min-w-0">
         <CardHeader
           title={t("roster")}

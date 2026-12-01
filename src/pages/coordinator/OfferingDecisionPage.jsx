@@ -18,7 +18,6 @@ import {
   StatCard,
   Textarea,
 } from "@/components/ui";
-import { env } from "@/config/env";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useListParams } from "@/hooks/useListParams";
 import {
@@ -115,11 +114,9 @@ export default function OfferingDecisionPage() {
   } = params;
   const [editor, setEditor] = useState(null);
   const [savedTerm, setSavedTerm] = useState(null);
-  const mockMode = env.useMocks && !env.realApiPaths.includes("/offering-decisions");
   const terms = useQuery({
     queryKey: ["coordinator", "terms"],
     queryFn: listCoordinatorTerms,
-    enabled: mockMode,
   });
   const termId = termParam ? positiveId(termParam) : terms.data?.planning_term_id;
   const search = useDebouncedValue(q);
@@ -206,7 +203,6 @@ export default function OfferingDecisionPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      {mockMode && <Alert tone="warning">{t("mockNotice")}</Alert>}
       <PageHeader
         title={t("title")}
         description={t("intro")}

@@ -40,8 +40,7 @@ export default [
       const availableCategories = FAQ_CATEGORIES.filter((category) => {
         if (category === "all") return true;
         return faqs.some(
-          (row) =>
-            row.category === category && (!row.roles.length || row.roles.includes(role)),
+          (row) => row.category === category && (!row.roles.length || row.roles.includes(role)),
         );
       });
 

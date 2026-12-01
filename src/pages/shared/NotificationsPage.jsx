@@ -151,7 +151,7 @@ export default function NotificationsPage() {
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
   // Fetch all notifications for this user
-  const { data, isLoading, isError, refetch } = useNotifications();
+  const { data, isLoading, isError, error, refetch } = useNotifications();
   const markReadMutation = useMarkNotificationRead();
   const markAllReadMutation = useMarkAllNotificationsRead();
   const dismissMutation = useDismissNotification();
@@ -173,7 +173,7 @@ export default function NotificationsPage() {
 
     if (role === "admin") {
       const dataGaps = allItems.filter((i) => i.type === "data_gap").length;
-      thirdStat = dataGaps > 0 ? "99.4%" : "100%";
+      thirdStat = String(dataGaps);
       thirdStatIcon = "verified";
     } else if (role === "coordinator") {
       const conflicts = allItems.filter(
@@ -323,52 +323,54 @@ export default function NotificationsPage() {
       </div>
 
       {/* Metrics Strip */}
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-        {/* Card 1: Unread */}
-        <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
-          <div className="flex flex-col">
-            <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
-              {t(`notifications:roles.${role}.card1`)}
-            </span>
-            <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
-              {isLoading ? <Skeleton className="h-7 w-10" /> : stats.unread}
-            </span>
+      {!isError && (
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          {/* Card 1: Unread */}
+          <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
+            <div className="flex flex-col">
+              <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+                {t(`notifications:roles.${role}.card1`)}
+              </span>
+              <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
+                {isLoading ? <Skeleton className="h-7 w-10" /> : stats.unread}
+              </span>
+            </div>
+            <div className="grid size-9 place-items-center rounded-lg bg-secondary-container text-on-secondary-container">
+              <Icon name="notifications_active" size={20} />
+            </div>
           </div>
-          <div className="grid size-9 place-items-center rounded-lg bg-secondary-container text-on-secondary-container">
-            <Icon name="notifications_active" size={20} />
-          </div>
-        </div>
 
-        {/* Card 2: Action Required / Pending */}
-        <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
-          <div className="flex flex-col">
-            <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
-              {t(`notifications:roles.${role}.card2`)}
-            </span>
-            <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
-              {isLoading ? <Skeleton className="h-7 w-10" /> : stats.actionRequired}
-            </span>
+          {/* Card 2: Action Required / Pending */}
+          <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
+            <div className="flex flex-col">
+              <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+                {t(`notifications:roles.${role}.card2`)}
+              </span>
+              <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
+                {isLoading ? <Skeleton className="h-7 w-10" /> : stats.actionRequired}
+              </span>
+            </div>
+            <div className="grid size-9 place-items-center rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
+              <Icon name="schedule" size={20} />
+            </div>
           </div>
-          <div className="grid size-9 place-items-center rounded-lg bg-amber-500/10 text-amber-600 dark:bg-amber-500/20 dark:text-amber-400">
-            <Icon name="schedule" size={20} />
-          </div>
-        </div>
 
-        {/* Card 3: Role Specific Metric */}
-        <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
-          <div className="flex flex-col">
-            <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
-              {t(`notifications:roles.${role}.card3`)}
-            </span>
-            <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
-              {isLoading ? <Skeleton className="h-7 w-10" /> : stats.thirdStat}
-            </span>
-          </div>
-          <div className="grid size-9 place-items-center rounded-lg bg-secondary-container text-on-secondary-container">
-            <Icon name={stats.thirdStatIcon} size={20} />
+          {/* Card 3: Role Specific Metric */}
+          <div className="flex items-center justify-between rounded-xl border border-outline-variant/60 bg-surface-container-lowest p-3.5 shadow-sm">
+            <div className="flex flex-col">
+              <span className="text-label-sm tracking-wider text-on-surface-variant uppercase">
+                {t(`notifications:roles.${role}.card3`)}
+              </span>
+              <span className="mt-0.5 font-serif text-headline-md font-semibold text-on-surface">
+                {isLoading ? <Skeleton className="h-7 w-10" /> : stats.thirdStat}
+              </span>
+            </div>
+            <div className="grid size-9 place-items-center rounded-lg bg-secondary-container text-on-secondary-container">
+              <Icon name={stats.thirdStatIcon} size={20} />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       {/* Notifications Card */}
       <div className="flex flex-col overflow-hidden rounded-xl border border-outline-variant/60 bg-surface-container-lowest shadow-sm">
@@ -453,7 +455,7 @@ export default function NotificationsPage() {
           </div>
         ) : isError ? (
           <div className="p-6">
-            <ErrorState onRetry={refetch} />
+            <ErrorState error={error} onRetry={refetch} />
           </div>
         ) : filteredItems.length === 0 ? (
           <div className="p-8">

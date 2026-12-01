@@ -5,8 +5,8 @@ import { ApiError } from "./ApiError";
  * Single HTTP entry point. Pages never call fetch directly: they call a function in
  * services/api/*, which calls http.get/post/... here.
  *
- * With VITE_USE_MOCKS=true the request is answered by src/mocks instead of the network,
- * through the exact same interface, so switching to the real backend is a config change.
+ * Every call goes to the real backend. There is no mock data in the app: tests fake this
+ * module (src/test/setup.js).
  */
 
 function buildQuery(query) {
@@ -67,50 +67,29 @@ async function networkRequest(method, path, { query, body, signal } = {}) {
   return data;
 }
 
-// Paths the backend serves for every page that uses them. They always use the real API,
-// even with mocks on (their mock handlers are deleted). Sign-in stays switchable
-// (VITE_REAL_API_PATHS=/auth,/me) so mock-only work still runs without a backend; the admin
-// and coordinator data-gap pages need the real sign-in.
-const BUILT_ON_BACKEND = ["/admin", "/data-gaps"];
+// Calls the backend does not serve yet (backend docs/frontend-api-inventory.md). They fail
+// at once with NOT_WIRED, so the page says "not connected yet" instead of showing sample data.
+// Remove a line here when its route is built.
+const NOT_WIRED = [
+  /^\/auth\/(forgot-password|reset-password|verify-reset-token)$/, // email delivery not decided
+  /^\/help(\/|$)/,
+  /^\/notifications(\/|$)/,
+  /^\/profile$/, // the profile page uses /me and /me/onboarding
+  /^\/courses\/[^/]+\/rules$/, // Backend B (Ayman)
+  /^\/explanations$/, // waits for the FastAPI service
+];
 
-// True when this path should use the real backend even though mocks are on.
-// "/admin/users" matches "/admin/users" and "/admin/users/summary", not "/admin/users-x".
-export const usesRealApi = (path) =>
-  [...BUILT_ON_BACKEND, ...env.realApiPaths].some(
-    (prefix) => path === prefix || path.startsWith(`${prefix}/`) || path.startsWith(`${prefix}?`),
-  );
-
-// While some pages are real and some are mocked, the mocks need their own signed-in user.
-// After a real login or signup, sign the mocks in as a mock user with the same role;
-// after a real logout, sign them out.
-// shortcut: mock pages see a stand-in user, not the real one; delete once every page is real.
-async function bridgeMockSession(path, data) {
-  if (!env.useMocks) return;
-  const { appUsers } = await import("@/mocks/data/people");
-  const { setSessionUser } = await import("@/mocks/session");
-  if (path === "/auth/logout") return setSessionUser(null);
-  const role = data?.user?.role;
-  if (role) setSessionUser(appUsers.find((user) => user.role === role && user.is_active) ?? null);
-}
+export const isNotWired = (path) => NOT_WIRED.some((pattern) => pattern.test(path));
 
 async function request(method, path, options) {
-  if (env.useMocks && !usesRealApi(path)) {
-    const { handleMockRequest } = await import("@/mocks/server");
-    return handleMockRequest(method, path, options);
+  if (isNotWired(path)) {
+    throw new ApiError({
+      status: 501,
+      code: "NOT_WIRED",
+      message: "This part is not connected to the backend yet.",
+    });
   }
-  const data = await networkRequest(method, path, options);
-  if (
-    [
-      "/auth/login",
-      "/auth/student-login",
-      "/auth/signup",
-      "/auth/signup/advisor",
-      "/auth/logout",
-    ].includes(path)
-  ) {
-    await bridgeMockSession(path, data);
-  }
-  return data;
+  return networkRequest(method, path, options);
 }
 
 export const http = {

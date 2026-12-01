@@ -7,8 +7,8 @@
     "signIn": "Sign in",
     "createAccount": "Request account",
     "goToDashboard": "Go to dashboard",
-    "studentSignUp": "Create student account",
-    "explore": "Explore ACOPS"
+    "explore": "Explore ACOPS",
+    "studentSignIn": "Student sign in"
   },
   "nav": {
     "label": "Main navigation",
@@ -126,11 +126,11 @@
   },
   "contactModal": {
     "title": "Institutional account provisioning",
-    "desc": "Faculty and staff accounts are managed by Nile University Faculty of Computer Science administration. Students can create an account directly.",
-    "studentSignUp": "Student sign up",
+    "desc": "Nile University's Computer Science office manages faculty and staff accounts. Students sign in with their university ID.",
     "office": "Faculty of CS Administration, Building B - 2nd Floor",
     "email": "it-support@nu.edu.eg",
-    "close": "Close"
+    "close": "Close",
+    "studentSignIn": "Student sign in"
   },
   "footer": {
     "university": "Nile University · Faculty of Computer Science",

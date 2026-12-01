@@ -141,8 +141,7 @@ export default function ProfilePage() {
       })
     : null;
   const cohortValue =
-    [studentProfile?.cohort_year, bylaw].filter(Boolean).join(" · ") ||
-    unavailable;
+    [studentProfile?.cohort_year, bylaw].filter(Boolean).join(" · ") || unavailable;
   const creditsValue =
     studentAcademicData?.summary?.credits_passed != null &&
     studentAcademicData?.summary?.graduation_credits != null
@@ -157,11 +156,8 @@ export default function ProfilePage() {
   const pathsValue =
     [studentProfile?.english_path, studentProfile?.math_path]
       .filter(Boolean)
-      .map((path) =>
-        t(`roles.student.paths.${path}`, { defaultValue: path.replaceAll("_", " ") }),
-      )
-      .join(" · ") ||
-    unavailable;
+      .map((path) => t(`roles.student.paths.${path}`, { defaultValue: path.replaceAll("_", " ") }))
+      .join(" · ") || unavailable;
 
   return (
     <div className="mx-auto w-full max-w-4xl space-y-6 pb-12">
@@ -563,7 +559,10 @@ export default function ProfilePage() {
                   </div>
                 </div>
                 {isStudentAcademicError && (
-                  <p role="alert" className="flex items-center justify-between gap-3 text-body-sm text-error">
+                  <p
+                    role="alert"
+                    className="flex items-center justify-between gap-3 text-body-sm text-error"
+                  >
                     <span>{t("roles.student.academicDataError")}</span>
                     <button
                       type="button"
@@ -574,135 +573,6 @@ export default function ProfilePage() {
                     </button>
                   </p>
                 )}
-              </div>
-            )}
-
-            {role === "coordinator" && (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-label-lg font-semibold text-on-surface">
-                  <Icon name="tune" size={20} className="text-primary" />
-                  <span>{t("roles.coordinator.title")}</span>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.coordinator.scope")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.coordinator.scopeVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.coordinator.load")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.coordinator.loadVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3 sm:col-span-2">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.coordinator.supervision")}
-                    </div>
-                    <div className="mt-0.5 font-mono text-label-md font-semibold text-primary">
-                      {t("roles.coordinator.supervisionVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3 sm:col-span-2">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.coordinator.committee")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.coordinator.committeeVal")}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {role === "advisor" && (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-label-lg font-semibold text-on-surface">
-                  <Icon name="supervised_user_circle" size={20} className="text-primary" />
-                  <span>{t("roles.advisor.title")}</span>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.advisor.caseload")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.advisor.caseloadVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.advisor.unit")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.advisor.unitVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.advisor.office")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.advisor.officeVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.advisor.hours")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.advisor.hoursVal")}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {role === "admin" && (
-              <div className="space-y-4">
-                <div className="flex items-center gap-2 text-label-lg font-semibold text-on-surface">
-                  <Icon name="admin_panel_settings" size={20} className="text-primary" />
-                  <span>{t("roles.admin.title")}</span>
-                </div>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.admin.level")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-error">
-                      {t("roles.admin.levelVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.admin.audit")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.admin.auditVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3 sm:col-span-2">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.admin.scope")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.admin.scopeVal")}
-                    </div>
-                  </div>
-                  <div className="rounded-lg border border-outline-variant/60 bg-surface-container-lowest p-3 sm:col-span-2">
-                    <div className="text-body-xs text-on-surface-variant">
-                      {t("roles.admin.bylawAdmin")}
-                    </div>
-                    <div className="mt-0.5 text-label-md font-semibold text-on-surface">
-                      {t("roles.admin.bylawAdminVal")}
-                    </div>
-                  </div>
-                </div>
               </div>
             )}
           </div>
