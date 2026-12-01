@@ -1,175 +1,147 @@
 {
   "header": {
-    "breadcrumb": "Curriculum Workspace / Undergraduate Computer Science",
+    "breadcrumb": "Curriculum Workspace",
     "title": "Student Dashboard",
-    "welcome": "Welcome back, {{name}}",
-    "subtitle": "Here is a snapshot of your official academic record. Planning sections are marked as demo data.",
-    "activeTerm": "Term: {{term}}",
-    "auditCycle": "Active Audit Cycle #{{cycle}}",
-    "exportAudit": "Export Degree Audit"
+    "signedInAs": "Your academic record and planning for the coming term. Student ID:",
+    "planningTerm": "Planning term: {{term}}",
+    "position": "Plan position: Year {{year}} · {{term}} (term {{ordinal}})"
   },
   "terms": {
     "fall": "Fall",
-    "spring": "Spring"
+    "spring": "Spring",
+    "summer": "Summer"
   },
   "bylaws": {
     "bylaw_2025": "2025 CS Bylaw",
     "old_cs": "Legacy CS Bylaw"
   },
-  "notificationBanner": {
-    "title": "Degree Audit & Offering Forecast",
-    "pendingReview": "Pending Review",
-    "description": "Forecasts, schedules, and audit details below are demonstration data, not official academic records.",
-    "inspectQueue": "Inspect Queue"
+  "englishPath": {
+    "intensive": "Intensive English",
+    "english_1": "English 1"
   },
-  "demoLabel": "Demo data",
-  "dataNotice": "Official identity and academic metrics come from your records. Planning, forecast, and timetable sections are mock data.",
-  "auditQueue": {
-    "demoDescription": "Planning and audit data are not supplied by the student academic records API.",
-    "demoNotice": "This page does not yet have a planning or audit API. The forecast and audit views are placeholders.",
-    "close": "Close",
-    "explore": "Explore Forecasts"
+  "mathPath": {
+    "precalculus": "Precalculus",
+    "calculus_1": "Calculus 1"
   },
-  "schedule": {
-    "title": "Provisional Section Timetable Matrix",
-    "openSlot": "Open Slot",
-    "timeDay": "Time / Day",
-    "days": {
-      "sunday": "Sunday",
-      "monday": "Monday",
-      "tuesday": "Tuesday",
-      "wednesday": "Wednesday",
-      "thursday": "Thursday"
-    }
+  "standing": {
+    "freshman": "Freshman",
+    "sophomore": "Sophomore",
+    "junior": "Junior",
+    "senior": "Senior"
   },
-  "summaryCards": {
-    "gpa": {
+  "population": {
+    "default": "Standard load",
+    "first_semester": "First semester",
+    "past_first_year": "After first year",
+    "graduating": "Graduating",
+    "summer": "Summer"
+  },
+  "eligibility": {
+    "eligible": "Eligible",
+    "unresolved": "Awaiting grades",
+    "not_eligible": "Not eligible"
+  },
+  "planStatus": {
+    "behind": "Behind plan",
+    "this_term": "This term",
+    "later": "Later"
+  },
+  "decision": {
+    "open": "Open",
+    "not_open": "Not open",
+    "not_decided": "Not decided",
+    "not_forecast": "No forecast"
+  },
+  "forecast": {
+    "title": "Offering forecast for {{term}}",
+    "finished": "Latest forecast run finished {{date}}. Course decisions by the coordinator:",
+    "noneTitle": "No forecast yet",
+    "noneBody": "There is no offering forecast for {{term}} yet. Offering decisions appear here once the coordinator runs one."
+  },
+  "noSheet": {
+    "title": "Your plan sheet isn't matched yet",
+    "body": "Your track or study path is not known yet, so the system cannot match you to an official study-plan sheet. Remaining courses and expected courses will appear once it is matched.",
+    "short": "Your track or study path is not known yet."
+  },
+  "cards": {
+    "cgpa": {
       "label": "Cumulative GPA",
-      "scale": "/ 4.00",
-      "honors": "Good Academic Standing",
-      "hint": "Current cumulative grade point average"
+      "hint": "From your official academic record",
+      "none": "No graded courses yet"
     },
     "credits": {
-      "label": "Degree Progress",
-      "total": "/ {{total}} total credits",
-      "progress": "{{percent}}% Completed",
-      "completed": "{{count}} cr completed",
-      "remaining": "{{count}} cr remaining",
-      "hint": "Foundational & core credit allocation"
-    },
-    "courses": {
-      "label": "Unresolved Attempts",
-      "count": "{{count}} attempts",
-      "credits": "{{count}} Credit Hours",
-      "active": "Active this semester",
-      "hint": "Currently enrolled courses",
-      "pending": "Attempts awaiting final grades"
+      "label": "Credits passed",
+      "of": "of {{total}} credits for graduation",
+      "remaining": "{{value}} credits to go"
     },
     "standing": {
-      "label": "Academic Standing",
-      "levels": {
-        "freshman": "Freshman",
-        "sophomore": "Sophomore",
-        "junior": "Junior",
-        "senior": "Senior"
-      },
-      "good": "Good Standing",
-      "activeRegular": "Active Regular",
-      "probation": "Academic Warning",
-      "notScored": "Not yet scored",
-      "minimumCredits": "Standing begins at {{min}} credits passed",
-      "bylawCompliance": "In Full Bylaw Compliance",
-      "hint": "Official standing verification"
+      "label": "Academic standing",
+      "band": "Starts at {{min}} credits passed",
+      "unresolved": "Attempts awaiting grades"
+    },
+    "limit": {
+      "label": "Credit limit",
+      "hint": "Maximum credits for {{term}}",
+      "graduating": "Graduating",
+      "rule": "Rule"
     }
   },
-  "currentCourses": {
-    "title": "Attempts Awaiting Grades",
-    "subtitle": "Academic attempts without final grades",
-    "viewAll": "View All Courses",
-    "code": "Course Code",
-    "courseTitle": "Course Title",
+  "profile": {
+    "noTrack": "No track yet",
+    "cohort": "Cohort",
+    "bylaw": "Bylaw",
+    "english": "English path",
+    "math": "Math path",
+    "advisor": "Advisor:",
+    "noAdvisor": "No advisor assigned yet",
+    "source": "Values come from your official academic record."
+  },
+  "plan": {
+    "title": "Remaining plan",
+    "subtitle": "Courses left on your official study-plan sheet",
+    "remaining": "Courses left",
+    "remainingCredits": "Credits left",
+    "electiveSlots": "Open elective slots",
+    "eligible": "Eligible now",
+    "unresolved": "Awaiting grades",
+    "notEligible": "Not eligible yet",
+    "behind": "Behind plan",
+    "thisTerm": "This term",
+    "later": "Later terms",
+    "footer": "Eligibility comes from the rules engine."
+  },
+  "expected": {
+    "title": "Expected for {{term}}",
+    "subtitle": "Plan courses for this term, your eligibility, and the coordinator's offering decision.",
+    "count": "{{value}} courses",
+    "empty": "No plan courses are expected for you this term.",
+    "code": "Course code",
+    "courseTitle": "Course title",
     "credits": "Credits",
+    "planTerm": "Plan term",
+    "planYear": "Year {{year}} · {{term}}",
+    "eligibility": "Eligibility",
+    "decision": "Offering decision",
+    "headcount": "Forecast demand"
+  },
+  "awaiting": {
+    "title": "Attempts awaiting grades",
+    "subtitle": "Course attempts recorded without a final grade.",
+    "empty": "You have no course attempts awaiting grades.",
     "term": "Term",
-    "section": "Section",
     "status": "Status",
-    "enrolled": "Enrolled",
-    "inProgress": "In Progress",
-    "empty": "You have no unresolved course attempts.",
-    "pendingGrade": "Grade pending"
+    "pending": "Grade pending"
   },
-  "academicProgress": {
-    "title": "Academic Progress",
-    "subtitle": "Illustrative breakdown only; this data is not returned by the academic-record API.",
-    "source": "Official metrics from your academic record.",
-    "domainUnavailable": "Demo breakdown unavailable.",
-    "viewAcademicData": "View Academic Data",
-    "totalPace": "Total Pace",
-    "completed": "Completed",
-    "domainBreakdown": "Curriculum Domain Breakdown",
-    "core": "Core Computer Science",
-    "math": "Mathematics & Basic Sci.",
-    "breadth": "Institutional Breadth",
-    "year1": "Year 1 Foundation",
-    "year2": "Year 2 Specialization",
-    "remaining": "Remaining Requirement",
-    "milestonePassed": "Curriculum milestone check passed for current standing",
-    "viewBylawMatrix": "View full bylaw matrix"
+  "links": {
+    "academicData": "Academic data",
+    "academicDataDesc": "Your transcript, passed terms and summary.",
+    "myCourses": "My courses",
+    "myCoursesDesc": "Your remaining plan courses and their eligibility.",
+    "expectedOfferings": "Expected offerings",
+    "expectedOfferingsDesc": "Forecast demand and offering decisions for the coming term."
   },
-  "expectedOfferings": {
-    "title": "Expected Offerings",
-    "subtitle": "Demonstration forecast only; it is not computed from official student records.",
-    "exploreOfferings": "Explore Expected Offerings",
-    "recommended": "{{count}} Courses Recommended",
-    "filterCohort": "Filter cohort:",
-    "code": "Course Code",
-    "courseTitle": "Course Title",
-    "credits": "Credits",
-    "structure": "Structure",
-    "prerequisites": "Prerequisite Satisfaction",
-    "status": "Forecast Status",
-    "standardCohort": "Standard",
-    "honorsCohort": "Honors",
-    "actions": "Action",
-    "eligible": "Eligible & Projected",
-    "eligibility": {
-      "eligible": "Eligible",
-      "unresolved": "Awaiting grades",
-      "not_eligible": "Not eligible"
-    },
-    "sectionSlots": "Section slots",
-    "details": "Offering Details",
-    "empty": "No projected offerings calculated for the upcoming term.",
-    "notAuthoritative": "Demonstration only; not an official course forecast.",
-    "footnote1": "* Mandatory core prerequisite for Junior-level software tracks.",
-    "footnote2": "** Counts towards 32-credit Basic Science mandate.",
-    "engineVersion": "Engine Ver: v4.8.1-Bylaw2025"
-  },
-  "quickActions": {
-    "title": "Quick Actions",
-    "subtitle": "Direct access to key academic tools and planning resources",
-    "academicData": "Academic Data",
-    "academicDataDesc": "Inspect transcripts, passed terms, and bylaw requirements",
-    "myCourses": "My Courses",
-    "myCoursesDesc": "Review your degree roadmap and remaining graduation courses",
-    "expectedOfferings": "Expected Offerings",
-    "expectedOfferingsDesc": "Discover projected course offerings for upcoming semesters",
-    "notifications": "Notifications",
-    "notificationsDesc": "Review academic announcements and registration updates",
-    "help": "Help & Bylaw Guide",
-    "helpDesc": "Consult curriculum bylaws, FAQs, and advisor contacts"
-  },
-  "alerts": {
-    "title": "Academic Alerts & Advising",
-    "advisorPin": "Academic Advisory Pin:",
-    "advisorUnavailable": "Not available",
-    "advisorName": "{{advisor}}",
-    "viewAllNotifications": "View All Notifications"
-  },
-  "loading": "Loading your academic dashboard...",
   "error": {
     "title": "Failed to load student dashboard",
-    "description": "An error occurred while fetching your student records. Please try again.",
-    "retry": "Retry"
+    "description": "An error occurred while fetching your student records. Please try again."
   }
 }
-
