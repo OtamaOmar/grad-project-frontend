@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Outlet, useLocation, useSearchParams } from "react-router";
 import { PageLoader } from "@/components/common/PageLoader";
 import { postLoginPath } from "@/features/auth/redirect";
+import { wasSignedOut } from "@/features/auth/session";
 import { useAuth } from "@/hooks/useAuth";
 import { AppLayout } from "@/layouts/AppLayout";
 import ForbiddenPage from "@/pages/errors/ForbiddenPage";
@@ -20,6 +21,7 @@ export function RequireAuth() {
 
   if (status === "loading") return <PageLoader fullScreen />;
   if (status === "anonymous") {
+    if (wasSignedOut()) return <Navigate to={PATHS.landing} replace />;
     const redirect = `${location.pathname}${location.search}`;
     return <Navigate to={`${PATHS.login}?redirect=${encodeURIComponent(redirect)}`} replace />;
   }

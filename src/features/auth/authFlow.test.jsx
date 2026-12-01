@@ -38,7 +38,7 @@ function AdminPage({ name }) {
   );
 }
 
-function renderApp(path) {
+function renderApp(path, initialEntries = [path]) {
   const router = createMemoryRouter(
     [
       {
@@ -48,6 +48,7 @@ function renderApp(path) {
           </AuthProvider>
         ),
         children: [
+          { path: PATHS.landing, element: <p>Landing page</p> },
           { path: PATHS.login, element: <p>Login page</p> },
           { path: PATHS.sessionExpired, element: <SessionExpiredPage /> },
           {
@@ -60,7 +61,7 @@ function renderApp(path) {
         ],
       },
     ],
-    { initialEntries: [path] },
+    { initialEntries, initialIndex: initialEntries.length - 1 },
   );
   render(
     <ThemeProvider>
@@ -85,6 +86,7 @@ afterEach(() => {
   // cache is cleared, and that answer would land in the next test (signed out at random).
   cleanup();
   queryClient.clear();
+  sessionStorage.clear();
   vi.clearAllMocks();
   vi.unstubAllGlobals();
 });
@@ -119,6 +121,22 @@ describe("sign out", () => {
 
     await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.login));
     expect(queryClient.getQueryData(SESSION_QUERY_KEY)).toBeNull();
+  });
+
+  it("returns browser back navigation to Landing instead of a protected page", async () => {
+    const replace = vi.fn();
+    vi.stubGlobal("location", { ...window.location, replace });
+    const router = renderApp("/admin/users", ["/admin/courses", "/admin/users"]);
+    await screen.findByRole("heading", { name: "Users" });
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+
+    await waitFor(() => expect(replace).toHaveBeenCalledWith(PATHS.login));
+    await act(async () => router.navigate(PATHS.login, { replace: true }));
+    await act(async () => router.navigate(-1));
+
+    await screen.findByText("Landing page");
+    expect(where(router)).toBe(PATHS.landing);
+    expect(screen.queryByRole("heading", { name: "Courses" })).toBeNull();
   });
 });
 

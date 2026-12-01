@@ -2,71 +2,15 @@ import { useMemo } from "react";
 import { useNavigate } from "react-router";
 import { useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
-import { Button, ErrorState, Icon, Skeleton } from "@/components/ui";
+import { Button, EmptyState, ErrorState, Icon, Skeleton } from "@/components/ui";
+import { useDocumentTitle } from "@/hooks/useDocumentTitle";
 import { useAuth } from "@/hooks/useAuth";
 import { PATHS } from "@/routes/paths";
 import { studentApi } from "@/services/api/student/student";
 
-// Fallback course datasets matching the reference design and student mock rules
-const DEFAULT_IN_PROGRESS_COURSES = [
-  {
-    code: "CSCI 201",
-    title: "Data Structures & Algorithms",
-    credits: 3,
-    termLabel: "Spring 2025",
-    section: "Sec 01",
-    status: "active",
-  },
-  {
-    code: "MATH 112",
-    title: "Calculus II: Multivariable Foundations",
-    credits: 3,
-    termLabel: "Spring 2025",
-    section: "Sec 03",
-    status: "active",
-  },
-  {
-    code: "CSCI 220",
-    title: "Discrete Mathematics for Computing",
-    credits: 3,
-    termLabel: "Spring 2025",
-    section: "Sec 02",
-    status: "active",
-  },
-];
-
-const DEFAULT_COMPLETED_COURSES = [
-  {
-    code: "MATH 111",
-    title: "Calculus I",
-    credits: 3,
-    termLabel: "Fall 2024",
-    letter: "A-",
-    gradePoints: "3.70",
-    status: "passed",
-  },
-  {
-    code: "ENGL 101",
-    title: "Academic Writing & Research",
-    credits: 3,
-    termLabel: "Fall 2024",
-    letter: "A",
-    gradePoints: "4.00",
-    status: "passed",
-  },
-  {
-    code: "CSCI 101",
-    title: "Introduction to Computer Science & Python",
-    credits: 3,
-    termLabel: "Fall 2024",
-    letter: "B+",
-    gradePoints: "3.30",
-    status: "passed",
-  },
-];
-
 export default function AcademicDataPage() {
   const { t } = useTranslation(["studentAcademicData", "common"]);
+  useDocumentTitle(t("title"));
   const navigate = useNavigate();
   const { user } = useAuth();
 
@@ -78,7 +22,7 @@ export default function AcademicDataPage() {
   // Derived student profile
   const profile = useMemo(() => {
     const raw = data?.profile ?? {};
-    const fullName = raw.full_name || user?.full_name || "Karim Ahmed Mansour";
+    const fullName = user?.displayName || user?.username || "—";
     const initials =
       fullName
         .split(" ")
@@ -86,115 +30,102 @@ export default function AcademicDataPage() {
         .slice(0, 2)
         .map((w) => w[0])
         .join("")
-        .toUpperCase() || "KA";
+        .toUpperCase() || "NU";
 
     return {
       fullName,
       initials,
-      studentId: raw.university_id || "2025-0142",
-      department: raw.program_name || "Computer Science",
-      bylaw: raw.bylaw_code || "Regulations 2025",
-      cohort: raw.cohort_year ? `Fall ${raw.cohort_year}` : "Fall 2025",
-      majorTrack: raw.track_name || "Software Systems",
+      studentId: raw.university_id || "—",
+      program: raw.program_name || "—",
+      bylaw: raw.bylaw_code
+        ? t(`studentInfo.bylaws.${raw.bylaw_code}`, { defaultValue: raw.bylaw_code })
+        : "—",
+      cohort: raw.cohort_year == null ? "—" : String(raw.cohort_year),
+      majorTrack: raw.track_name || "—",
     };
-  }, [data, user?.full_name]);
-
-  // Derived academic year badge
-  const planningYear = useMemo(() => {
-    return data?.planning_term?.academic_year || "2024–2025";
-  }, [data]);
+  }, [data, t, user?.displayName, user?.username]);
 
   // Derived standing & progress metrics
   const standingMetrics = useMemo(() => {
     const summary = data?.summary ?? {};
-    const passed = summary.credits_passed ?? 42;
-    const total = summary.graduation_credits ?? 138;
-    const pct = summary.progress_percent ?? (total ? Math.round((passed / total) * 1000) / 10 : 30.4);
-    const cgpa = summary.cgpa ? Number(summary.cgpa).toFixed(2) : "3.67";
-    const standing = summary.standing;
-
-    // Breakdown from credits_by_area or standards
-    const coreArea = data?.credits_by_area?.find((a) =>
-      a.area?.toLowerCase().includes("core"),
+    const progress = summary.progress_percent == null ? null : Number(summary.progress_percent);
+    const coreArea = data?.credits_by_area?.find((area) =>
+      area.area?.toLowerCase().includes("core"),
     );
-    const elecArea = data?.credits_by_area?.find((a) =>
-      a.area?.toLowerCase().includes("elective"),
+    const elecArea = data?.credits_by_area?.find((area) =>
+      area.area?.toLowerCase().includes("elective"),
     );
-
-    const corePassed = coreArea?.credits_passed ?? 33;
-    const coreTotal = coreArea?.required_credits ?? 96;
-    const elecPassed = elecArea?.credits_passed ?? 9;
-    const elecTotal = elecArea?.required_credits ?? 42;
 
     return {
-      standing,
-      cgpa,
-      creditsPassed: passed,
-      graduationCredits: total,
-      progressPercent: pct,
-      corePassed,
-      coreTotal,
-      elecPassed,
-      elecTotal,
+      standing: summary.standing ?? null,
+      standingBand: summary.standing_band ?? null,
+      cgpa: summary.cgpa ?? null,
+      creditsPassed: summary.credits_passed ?? null,
+      graduationCredits: summary.graduation_credits ?? null,
+      progressPercent: progress != null && Number.isFinite(progress) ? progress : null,
+      corePassed: coreArea?.credits_passed ?? null,
+      coreTotal: coreArea?.required_credits ?? null,
+      elecPassed: elecArea?.credits_passed ?? null,
+      elecTotal: elecArea?.required_credits ?? null,
     };
   }, [data]);
 
-  // Derived current courses (in-flight)
+  // The backend's in_progress list contains unresolved attempts, not active enrollments.
   const currentCourses = useMemo(() => {
-    if (data?.in_progress && data.in_progress.length > 0) {
-      return data.in_progress.map((item, idx) => {
-        const termName = item.term
-          ? `${item.term.term_type ? item.term.term_type.charAt(0).toUpperCase() + item.term.term_type.slice(1) : ""} ${item.term.academic_year || ""}`.trim()
-          : "Spring 2025";
-        return {
-          code: item.code || `CSCI ${200 + idx}`,
-          title: item.title || "Course Title",
-          credits: item.credits ?? 3,
-          termLabel: termName || "Spring 2025",
-          section: item.section || `Sec 0${(idx % 3) + 1}`,
-          status: "active",
-        };
-      });
-    }
-    return DEFAULT_IN_PROGRESS_COURSES;
-  }, [data]);
+    return (data?.in_progress ?? []).map((item) => {
+      const termType = item.term?.term_type;
+      const termName = [
+        termType
+          ? t(`terms.${termType}`, {
+              defaultValue: termType.charAt(0).toUpperCase() + termType.slice(1),
+            })
+          : null,
+        item.term?.academic_year,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return {
+        code: item.code,
+        title: item.title,
+        credits: item.credits,
+        termLabel: termName || "—",
+      };
+    });
+  }, [data?.in_progress, t]);
 
   const totalCurrentCredits = useMemo(
-    () => currentCourses.reduce((sum, c) => sum + (Number(c.credits) || 0), 0),
+    () => currentCourses.reduce((sum, course) => sum + (Number(course.credits) || 0), 0),
     [currentCourses],
   );
 
   // Derived completed courses
   const completedCourses = useMemo(() => {
-    const list = [];
-    if (data?.terms && data.terms.length > 0) {
-      for (const tRow of data.terms) {
-        const termName = tRow.term
-          ? `${tRow.term.term_type ? tRow.term.term_type.charAt(0).toUpperCase() + tRow.term.term_type.slice(1) : ""} ${tRow.term.academic_year || ""}`.trim()
-          : "Fall 2024";
-        for (const c of tRow.courses ?? []) {
-          if (c.attempt_state === "passed" || c.status === "passed") {
-            list.push({
-              code: c.code,
-              title: c.title,
-              credits: c.credits ?? 3,
-              termLabel: termName,
-              letter: c.letter || "A",
-              gradePoints: c.grade_points ? Number(c.grade_points).toFixed(2) : "4.00",
-              status: "passed",
-            });
-          }
-        }
-      }
-    }
-    if (list.length > 0) return list;
-    return DEFAULT_COMPLETED_COURSES;
-  }, [data]);
+    return (data?.terms ?? []).flatMap((termRow) => {
+      const termType = termRow.term?.term_type;
+      const termName = [
+        termType
+          ? t(`terms.${termType}`, {
+              defaultValue: termType.charAt(0).toUpperCase() + termType.slice(1),
+            })
+          : null,
+        termRow.term?.academic_year,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      return (termRow.courses ?? [])
+        .filter((course) => course.attempt_state === "passed")
+        .map((course) => ({
+          code: course.code,
+          title: course.title,
+          credits: course.credits,
+          termLabel: termName || "—",
+          letter: course.letter,
+          gradePoints: course.grade_points,
+        }));
+    });
+  }, [data?.terms, t]);
 
-  const totalCompletedCredits = useMemo(
-    () => completedCourses.reduce((sum, c) => sum + (Number(c.credits) || 0), 0),
-    [completedCourses],
-  );
+  const totalCompletedCredits = standingMetrics.creditsPassed;
 
   if (isLoading) {
     return (
@@ -245,10 +176,12 @@ export default function AcademicDataPage() {
             </h1>
           </div>
           <div className="flex items-center gap-3 self-start md:self-auto">
-            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-semibold border border-outline-variant/40">
-              <span className="w-2 h-2 rounded-full bg-surface-tint" />
-              {t("academicYear", { year: planningYear, defaultValue: `Academic Year ${planningYear}` })}
-            </span>
+            {data?.planning_term?.academic_year && (
+              <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container text-on-surface-variant text-label-sm font-semibold border border-outline-variant/40">
+                <span className="w-2 h-2 rounded-full bg-surface-tint" />
+                {t("academicYear", { year: data.planning_term.academic_year })}
+              </span>
+            )}
             <Button
               variant="secondary"
               onClick={() => window.print()}
@@ -280,18 +213,15 @@ export default function AcademicDataPage() {
                   </span>
                 </div>
               </div>
-              <span className="px-2.5 py-1 rounded text-[11px] font-semibold bg-surface-container-high text-primary uppercase tracking-wider shrink-0">
-                {t("studentInfo.activeRegular", { defaultValue: "Active Regular" })}
-              </span>
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-2 bg-surface-container-low rounded-xl p-4 border border-outline-variant/40">
               <div className="flex flex-col min-w-0">
                 <span className="text-[11px] text-secondary font-semibold uppercase tracking-wider">
-                  {t("studentInfo.department", { defaultValue: "Department" })}
+                  {t("studentInfo.program", { defaultValue: "Program" })}
                 </span>
-                <span className="font-semibold text-label-md text-on-surface mt-0.5 truncate" title={profile.department}>
-                  {profile.department}
+                <span className="font-semibold text-label-md text-on-surface mt-0.5 truncate" title={profile.program}>
+                  {profile.program}
                 </span>
               </div>
               <div className="flex flex-col min-w-0">
@@ -334,7 +264,9 @@ export default function AcademicDataPage() {
                 <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
                 <span>
                   {standingMetrics.standing
-                    ? t(`standingProgress.${standingMetrics.standing}`, { defaultValue: "Good Standing" })
+                    ? t(`standingProgress.levels.${standingMetrics.standing}`, {
+                        defaultValue: standingMetrics.standing.replaceAll("_", " "),
+                      })
                     : t("standingProgress.statusPending", { defaultValue: "Status Pending" })}
                 </span>
               </div>
@@ -347,11 +279,17 @@ export default function AcademicDataPage() {
                 </span>
                 <span className="font-semibold text-label-md text-on-surface mt-1">
                   {standingMetrics.standing
-                    ? standingMetrics.standing.charAt(0).toUpperCase() + standingMetrics.standing.slice(1)
+                    ? t(`standingProgress.levels.${standingMetrics.standing}`, {
+                        defaultValue: standingMetrics.standing.replaceAll("_", " "),
+                      })
                     : t("standingProgress.notYetScored", { defaultValue: "Not yet scored" })}
                 </span>
                 <span className="text-[11px] text-outline mt-0.5">
-                  {t("standingProgress.requiresGraded", { defaultValue: "Requires ≥ 12 graded cr." })}
+                  {standingMetrics.standingBand
+                    ? t("standingProgress.minimumCredits", {
+                        min: standingMetrics.standingBand.min_credits_passed,
+                      })
+                    : "—"}
                 </span>
               </div>
               <div className="p-3 rounded-xl bg-surface-container-low flex flex-col border border-outline-variant/30">
@@ -359,10 +297,7 @@ export default function AcademicDataPage() {
                   {t("standingProgress.cumulativeGpa", { defaultValue: "Cumulative GPA" })}
                 </span>
                 <span className="font-semibold text-label-md text-on-surface mt-1">
-                  {standingMetrics.cgpa} / 4.00
-                </span>
-                <span className="text-[11px] text-secondary mt-0.5">
-                  {t("standingProgress.termEvaluation", { defaultValue: "Term evaluation" })}
+                  {standingMetrics.cgpa ?? "—"} / 4.00
                 </span>
               </div>
             </div>
@@ -373,11 +308,13 @@ export default function AcademicDataPage() {
                   {t("standingProgress.degreeCreditCompletion", { defaultValue: "Degree Credit Completion" })}
                 </span>
                 <span className="text-on-surface">
-                  {t("standingProgress.creditsCount", {
-                    passed: standingMetrics.creditsPassed,
-                    total: standingMetrics.graduationCredits,
-                    defaultValue: `${standingMetrics.creditsPassed} of ${standingMetrics.graduationCredits} Credits`,
-                  })}
+                  {standingMetrics.creditsPassed != null &&
+                  standingMetrics.graduationCredits != null
+                    ? t("standingProgress.creditsCount", {
+                        passed: standingMetrics.creditsPassed,
+                        total: standingMetrics.graduationCredits,
+                      })
+                    : "—"}
                 </span>
               </div>
 
@@ -385,30 +322,35 @@ export default function AcademicDataPage() {
               <div className="w-full h-2.5 rounded-full bg-surface-container overflow-hidden">
                 <div
                   className="grow-x h-full bg-surface-tint rounded-full transition-all duration-500"
-                  style={{ width: `${Math.min(100, Math.max(0, standingMetrics.progressPercent))}%` }}
+                  style={{
+                    width: `${Math.min(100, Math.max(0, standingMetrics.progressPercent ?? 0))}%`,
+                  }}
                 />
               </div>
 
               <div className="flex justify-between items-center text-[10px] text-secondary font-medium pt-0.5">
+                {standingMetrics.corePassed != null && standingMetrics.coreTotal != null && (
+                  <span>
+                    {t("standingProgress.coreBreakdown", {
+                      passed: standingMetrics.corePassed,
+                      total: standingMetrics.coreTotal,
+                    })}
+                  </span>
+                )}
+                {standingMetrics.elecPassed != null && standingMetrics.elecTotal != null && (
+                  <span>
+                    {t("standingProgress.electivesBreakdown", {
+                      passed: standingMetrics.elecPassed,
+                      total: standingMetrics.elecTotal,
+                    })}
+                  </span>
+                )}
                 <span>
-                  {t("standingProgress.coreBreakdown", {
-                    passed: standingMetrics.corePassed,
-                    total: standingMetrics.coreTotal,
-                    defaultValue: `Core: ${standingMetrics.corePassed}/${standingMetrics.coreTotal} cr.`,
-                  })}
-                </span>
-                <span>
-                  {t("standingProgress.electivesBreakdown", {
-                    passed: standingMetrics.elecPassed,
-                    total: standingMetrics.elecTotal,
-                    defaultValue: `Electives: ${standingMetrics.elecPassed}/${standingMetrics.elecTotal} cr.`,
-                  })}
-                </span>
-                <span>
-                  {t("standingProgress.completedPercent", {
-                    percent: standingMetrics.progressPercent,
-                    defaultValue: `${standingMetrics.progressPercent}% Completed`,
-                  })}
+                  {standingMetrics.progressPercent != null
+                    ? t("standingProgress.completedPercent", {
+                        percent: standingMetrics.progressPercent,
+                      })
+                    : "—"}
                 </span>
               </div>
             </div>
@@ -423,14 +365,14 @@ export default function AcademicDataPage() {
                 {t("currentCourses.title", { defaultValue: "Current Courses" })}
               </h2>
               <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-secondary-container">
-                {currentCourses[0]?.termLabel || "Spring 2025"}
+                {currentCourses[0]?.termLabel || "—"}
               </span>
             </div>
             <span className="text-body-xs text-secondary font-medium">
-              {t("currentCourses.enrollmentSummary", {
+              {t("currentCourses.unresolvedSummary", {
                 count: currentCourses.length,
                 credits: totalCurrentCredits,
-                defaultValue: `${currentCourses.length} active enrollments (${totalCurrentCredits} Registered Credits)`,
+                defaultValue: `${currentCourses.length} unresolved attempts (${totalCurrentCredits} credits)`,
               })}
             </span>
           </div>
@@ -452,45 +394,48 @@ export default function AcademicDataPage() {
                     <th className="py-3 px-5 text-start">
                       {t("currentCourses.term", { defaultValue: "Term" })}
                     </th>
-                    <th className="py-3 px-5 text-start">
-                      {t("currentCourses.section", { defaultValue: "Section" })}
-                    </th>
                     <th className="py-3 px-5 text-end">
                       {t("currentCourses.status", { defaultValue: "Status" })}
                     </th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-surface-container text-body-sm text-on-surface">
-                  {currentCourses.map((course, idx) => (
-                    <tr key={`${course.code}-${idx}`} className="hover:bg-surface-container-low/70 transition-colors">
-                      <td className="py-3 px-5 font-semibold text-label-md text-primary">
-                        {course.code}
-                      </td>
-                      <td className="py-3 px-5 font-semibold text-label-md text-on-surface">
-                        {course.title}
-                      </td>
-                      <td className="py-3 px-5 text-secondary">
-                        {t("currentCourses.creditsUnit", {
-                          credits: course.credits,
-                          defaultValue: `${course.credits} Credits`,
-                        })}
-                      </td>
-                      <td className="py-3 px-5 text-secondary">
-                        {course.termLabel}
-                      </td>
-                      <td className="py-3 px-5">
-                        <span className="text-label-sm font-semibold text-on-surface px-2 py-0.5 rounded bg-surface-container border border-outline-variant/40">
-                          {course.section}
-                        </span>
-                      </td>
-                      <td className="py-3 px-5 text-end">
-                        <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-[#FFF6E8] text-[#B54708]">
-                          <span className="w-1.5 h-1.5 rounded-full bg-[#B54708]" />
-                          {t("currentCourses.active", { defaultValue: "Active" })}
-                        </span>
+                  {currentCourses.length ? (
+                    currentCourses.map((course) => (
+                      <tr
+                        key={`${course.code}-${course.termLabel}`}
+                        className="hover:bg-surface-container-low/70 transition-colors"
+                      >
+                        <td className="py-3 px-5 font-semibold text-label-md text-primary">
+                          {course.code}
+                        </td>
+                        <td className="py-3 px-5 font-semibold text-label-md text-on-surface">
+                          {course.title}
+                        </td>
+                        <td className="py-3 px-5 text-secondary">
+                          {course.credits == null
+                            ? "—"
+                            : t("currentCourses.creditsUnit", { credits: course.credits })}
+                        </td>
+                        <td className="py-3 px-5 text-secondary">{course.termLabel}</td>
+                        <td className="py-3 px-5 text-end">
+                          <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+                            {t("currentCourses.pendingGrade", { defaultValue: "Grade pending" })}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={5} className="py-4">
+                        <EmptyState
+                          title={t("currentCourses.empty", {
+                            defaultValue: "No unresolved course attempts.",
+                          })}
+                        />
                       </td>
                     </tr>
-                  ))}
+                  )}
                 </tbody>
               </table>
             </div>
@@ -504,9 +449,6 @@ export default function AcademicDataPage() {
               <h2 className="font-serif text-headline-md font-semibold text-on-surface">
                 {t("completedCourses.title", { defaultValue: "Completed Courses" })}
               </h2>
-              <span className="px-2 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-secondary-container">
-                {completedCourses[0]?.termLabel || "Fall 2024"}
-              </span>
             </div>
             <span className="text-body-xs text-secondary font-medium">
               {t("completedCourses.passedSummary", {
@@ -543,39 +485,51 @@ export default function AcademicDataPage() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-surface-container text-body-sm text-on-surface">
-                  {completedCourses.map((course, idx) => (
-                    <tr key={`${course.code}-${idx}`} className="hover:bg-surface-container-low/70 transition-colors">
-                      <td className="py-3 px-5 font-semibold text-label-md text-primary">
-                        {course.code}
-                      </td>
-                      <td className="py-3 px-5 font-semibold text-label-md text-on-surface">
-                        {course.title}
-                      </td>
-                      <td className="py-3 px-5 text-secondary">
-                        {t("currentCourses.creditsUnit", {
-                          credits: course.credits,
-                          defaultValue: `${course.credits} Credits`,
-                        })}
-                      </td>
-                      <td className="py-3 px-5 text-secondary">
-                        {course.termLabel}
-                      </td>
-                      <td className="py-3 px-5">
-                        <span className="font-semibold text-label-md text-on-surface">
-                          {course.letter}
-                        </span>
-                        <span className="text-[11px] text-secondary font-medium ml-1">
-                          ({course.gradePoints})
-                        </span>
-                      </td>
-                      <td className="py-3 px-5 text-end">
-                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-[#E7F6EF] text-[#067647]">
-                          <Icon name="check" size={13} />
-                          {t("completedCourses.passed", { defaultValue: "Passed" })}
-                        </span>
+                  {completedCourses.length ? (
+                    completedCourses.map((course) => (
+                      <tr
+                        key={`${course.code}-${course.termLabel}`}
+                        className="hover:bg-surface-container-low/70 transition-colors"
+                      >
+                        <td className="py-3 px-5 font-semibold text-label-md text-primary">
+                          {course.code}
+                        </td>
+                        <td className="py-3 px-5 font-semibold text-label-md text-on-surface">
+                          {course.title}
+                        </td>
+                        <td className="py-3 px-5 text-secondary">
+                          {course.credits == null
+                            ? "—"
+                            : t("currentCourses.creditsUnit", { credits: course.credits })}
+                        </td>
+                        <td className="py-3 px-5 text-secondary">{course.termLabel}</td>
+                        <td className="py-3 px-5">
+                          <span className="font-semibold text-label-md text-on-surface">
+                            {course.letter ?? "—"}
+                          </span>
+                          <span className="text-[11px] text-secondary font-medium ms-1">
+                            ({course.gradePoints ?? "—"})
+                          </span>
+                        </td>
+                        <td className="py-3 px-5 text-end">
+                          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded text-[11px] font-semibold bg-surface-container text-on-surface-variant">
+                            <Icon name="check" size={13} />
+                            {t("completedCourses.passed", { defaultValue: "Passed" })}
+                          </span>
+                        </td>
+                      </tr>
+                    ))
+                  ) : (
+                    <tr>
+                      <td colSpan={6} className="py-4">
+                        <EmptyState
+                          title={t("completedCourses.empty", {
+                            defaultValue: "No passed courses are recorded.",
+                          })}
+                        />
                       </td>
                     </tr>
-                  ))}
+                  )}
                 </tbody>
               </table>
             </div>
@@ -593,9 +547,8 @@ export default function AcademicDataPage() {
                 {t("prerequisiteAlert.title", { defaultValue: "Departmental Prerequisite Rule Alert" })}
               </span>
               <p className="text-body-sm text-secondary mt-0.5 max-w-2xl leading-relaxed">
-                {t("prerequisiteAlert.description", {
-                  defaultValue:
-                    "Passing CSCI 201 (C or higher) satisfies prerequisites for CSCI 310 (Operating Systems) and CSCI 321 (Database Systems) for Expected Offerings in Fall 2025.",
+                {t("prerequisiteAlert.unavailableDescription", {
+                  defaultValue: "Prerequisite evaluations are not included in this academic record.",
                 })}
               </p>
             </div>
