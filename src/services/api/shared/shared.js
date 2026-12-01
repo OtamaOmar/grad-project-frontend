@@ -1,18 +1,18 @@
 import { http } from "@/services/http";
 
 /**
- * Pages every signed-in role shares (PROPOSED endpoints; not in the Phase 1 contract).
- * All of them act on the session user only.
+ * Shared page APIs. User-specific operations act on the session user only.
  */
 export const notificationsApi = {
   /**
    * GET /notifications — newest first.
-   * @param {{q?: string, type?: string, severity?: "info"|"success"|"warning"|"action_required",
+   * @param {{q?: string, type?: string, severity?: string,
    *   is_read?: boolean, page?: number, page_size?: number}} [query]
    * @returns {Promise<{items: Array<{id: number, user_id: number, type: string, severity: string,
    *   title: string, body: string, link: string|null, params: object, is_read: boolean,
    *   read_at: string|null, created_at: string}>, total: number, page: number, page_size: number,
-   *   unread_count: number, types: string[]}>}
+   *   unread_count: number, action_required_count: number, conflict_count: number,
+   *   counts_by_type: Record<string, number>, types: string[]}>}
    */
   list: (query) => http.get("/notifications", { query }),
 
@@ -28,6 +28,12 @@ export const notificationsApi = {
    * @returns {Promise<{updated: number, unread_count: number}>}
    */
   markAllRead: () => http.post("/notifications/read-all"),
+
+  /**
+   * POST /notifications/:id/dismiss — hides only the session user's notification.
+   * @param {number|string} id
+   */
+  dismiss: (id) => http.post(`/notifications/${id}/dismiss`),
 };
 
 export const profileApi = {
@@ -46,16 +52,4 @@ export const profileApi = {
    * @returns {Promise<{profile: object}>} same shape as get()
    */
   update: (changes) => http.patch("/profile", changes),
-};
-
-export const helpApi = {
-  /**
-   * GET /help — content filtered to the session user's role.
-   * @param {{q?: string, category?: string}} [query]
-   * @returns {Promise<{principle: string, categories: string[],
-   *   faqs: Array<{id: number, category: string, question: string, answer: string}>,
-   *   quick_guide: Array<{step: number, title: string, body: string, route: string}>,
-   *   contacts: Array<{kind: string, label: string, email: string, location: string}>}>}
-   */
-  get: (query) => http.get("/help", { query }),
 };

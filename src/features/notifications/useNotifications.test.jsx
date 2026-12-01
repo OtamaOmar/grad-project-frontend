@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { renderHook } from "@testing-library/react";
+import { renderHook, waitFor } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { useUnreadNotifications } from "./useNotifications";
+import { useNotifications, useUnreadNotifications } from "./useNotifications";
 
 const mocks = vi.hoisted(() => ({ list: vi.fn() }));
 
@@ -21,16 +21,33 @@ afterEach(() => {
 });
 
 describe("useUnreadNotifications", () => {
-  it("does not poll while notifications have no backend", async () => {
+  it("loads the same recent notifications query used by the bell", async () => {
     mocks.list.mockResolvedValue({ unread_count: 3 });
 
     const { result } = renderHook(() => useUnreadNotifications(), {
       wrapper: createWrapper(),
     });
 
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(result.current.data).toBeUndefined();
-    expect(result.current.fetchStatus).toBe("idle");
-    expect(mocks.list).not.toHaveBeenCalled();
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(mocks.list).toHaveBeenCalledWith({ page: 1, page_size: 7 });
+    expect(result.current.data.unread_count).toBe(3);
+  });
+
+  it("sends server-side filters and pagination to the API", async () => {
+    mocks.list.mockResolvedValue({ items: [], total: 0 });
+    const query = {
+      q: "CSC 302",
+      is_read: false,
+      severity: "warning,action_required",
+      page: 2,
+      page_size: 10,
+    };
+
+    const { result } = renderHook(() => useNotifications(query), {
+      wrapper: createWrapper(),
+    });
+
+    await waitFor(() => expect(result.current.isSuccess).toBe(true));
+    expect(mocks.list).toHaveBeenCalledWith(query);
   });
 });

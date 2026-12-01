@@ -33,7 +33,13 @@
   "meta": {
     "batch": "Batch",
     "unmapped": "Unmapped",
-    "role": "Role"
+    "role": "Role",
+    "course": "Course",
+    "term": "Term",
+    "studentCount": "Students",
+    "universityId": "University ID",
+    "student": "Student",
+    "advisor": "Advisor"
   },
   "roles": {
     "admin": {
@@ -99,6 +105,61 @@
     "parameters": "System Parameters",
     "action": "Proceed to Page",
     "close": "Close"
+  },
+  "pagination": {
+    "label": "Notifications pagination",
+    "previous": "Previous",
+    "next": "Next",
+    "page": "Page {{page}} of {{total}}"
+  },
+  "termTypes": {
+    "spring": "Spring",
+    "summer": "Summer",
+    "fall": "Fall"
+  },
+  "events": {
+    "advisor_assignment": {
+      "student_assigned": {
+        "title": "Academic advisor assigned",
+        "body": "{{advisor_name}} was assigned as your academic advisor."
+      },
+      "student_transferred": {
+        "title": "Academic advisor changed",
+        "body": "Your academic advisor is now {{advisor_name}}."
+      },
+      "student_assigned_to_caseload": {
+        "title": "Student assigned to your caseload",
+        "body": "{{student_name}} ({{university_id}}) was assigned to your caseload."
+      },
+      "student_transferred_in": {
+        "title": "Student transferred to your caseload",
+        "body": "{{student_name}} ({{university_id}}) was transferred to your caseload."
+      },
+      "student_transferred_out": {
+        "title": "Student transferred from your caseload",
+        "body": "{{student_name}} ({{university_id}}) is no longer assigned to your caseload."
+      }
+    },
+    "forecast_ready": {
+      "completed": {
+        "title": "Forecast run completed",
+        "body": "The forecast for {{term_type}} {{academic_year}} is ready."
+      }
+    },
+    "offering_decision": {
+      "coordinator": {
+        "title": "Offering decision saved",
+        "body": "The opening decision for {{course_code}}, {{term}}, was saved."
+      },
+      "student": {
+        "title": "Course opening decision updated",
+        "body": "The opening decision for {{course_code}}, {{term}}, was updated."
+      },
+      "advisor": {
+        "title": "Advisee course decision updated",
+        "body": "An opening decision for {{course_code}}, {{term}}, affects {{student_count}} of your advisees."
+      }
+    }
   },
   "items": {
     "import_finished_warnings": {

@@ -33,7 +33,13 @@
   "meta": {
     "batch": "الدفعة",
     "unmapped": "غير معين",
-    "role": "الدور"
+    "role": "الدور",
+    "course": "المقرر",
+    "term": "الفصل الدراسي",
+    "studentCount": "الطلاب",
+    "universityId": "الرقم الجامعي",
+    "student": "الطالب",
+    "advisor": "المرشد الأكاديمي"
   },
   "roles": {
     "admin": {
@@ -99,6 +105,61 @@
     "parameters": "معلمات النظام",
     "action": "الانتقال إلى الصفحة",
     "close": "إغلاق"
+  },
+  "pagination": {
+    "label": "التنقل بين صفحات الإشعارات",
+    "previous": "السابق",
+    "next": "التالي",
+    "page": "الصفحة {{page}} من {{total}}"
+  },
+  "termTypes": {
+    "spring": "الربيع",
+    "summer": "الصيف",
+    "fall": "الخريف"
+  },
+  "events": {
+    "advisor_assignment": {
+      "student_assigned": {
+        "title": "تم تعيين مرشد أكاديمي",
+        "body": "تم تعيين {{advisor_name}} مرشداً أكاديمياً لك."
+      },
+      "student_transferred": {
+        "title": "تم تغيير المرشد الأكاديمي",
+        "body": "مرشدك الأكاديمي الآن {{advisor_name}}."
+      },
+      "student_assigned_to_caseload": {
+        "title": "تمت إضافة طالب إلى قائمة إرشادك",
+        "body": "تمت إضافة {{student_name}} ({{university_id}}) إلى قائمة إرشادك."
+      },
+      "student_transferred_in": {
+        "title": "انتقل طالب إلى قائمة إرشادك",
+        "body": "انتقل {{student_name}} ({{university_id}}) إلى قائمة إرشادك."
+      },
+      "student_transferred_out": {
+        "title": "انتقل طالب من قائمة إرشادك",
+        "body": "لم يعد {{student_name}} ({{university_id}}) ضمن قائمة إرشادك."
+      }
+    },
+    "forecast_ready": {
+      "completed": {
+        "title": "اكتمل تشغيل التوقع",
+        "body": "أصبح توقع {{term_type}} {{academic_year}} جاهزاً."
+      }
+    },
+    "offering_decision": {
+      "coordinator": {
+        "title": "تم حفظ قرار الطرح",
+        "body": "تم حفظ قرار طرح {{course_code}}، {{term}}."
+      },
+      "student": {
+        "title": "تم تحديث قرار طرح المقرر",
+        "body": "تم تحديث قرار طرح {{course_code}}، {{term}}."
+      },
+      "advisor": {
+        "title": "تم تحديث قرار مقرر للطلاب الذين ترشدهم",
+        "body": "يؤثر قرار طرح {{course_code}}، {{term}}، على {{student_count}} من الطلاب الذين ترشدهم."
+      }
+    }
   },
   "items": {
     "import_finished_warnings": {

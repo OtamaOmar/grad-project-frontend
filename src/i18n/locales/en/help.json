@@ -318,7 +318,7 @@
   },
   "empty": {
     "title": "No matching help topics",
-    "description": "We couldn't find any guidelines or questions matching \"{{query}}\". Try adjusting your search keywords or switching categories.",
+    "description": "We couldn't find any guidelines or questions matching \"{{query}}\". Try different search keywords.",
     "clear": "Clear search filter"
   },
   "footnote": {
