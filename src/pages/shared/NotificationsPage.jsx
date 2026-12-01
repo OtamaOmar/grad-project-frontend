@@ -618,19 +618,6 @@ export default function NotificationsPage() {
         )}
       </div>
 
-      {/* Historical Reference / Automatic Purge Protocol Banner */}
-      <div className="flex items-start gap-3 rounded-xl border border-outline-variant/60 bg-surface-container-low p-4 shadow-sm">
-        <Icon name="info" size={20} className="mt-0.5 shrink-0 text-primary-container" />
-        <div className="flex-1">
-          <div className="text-label-md font-semibold text-on-surface">
-            {t("notifications:purge.title")}
-          </div>
-          <p className="mt-0.5 text-body-xs leading-relaxed text-on-surface-variant">
-            {t("notifications:purge.body")}
-          </p>
-        </div>
-      </div>
-
       {/* Notification Detail Dialog */}
       <Dialog
         open={Boolean(selectedNotification)}
