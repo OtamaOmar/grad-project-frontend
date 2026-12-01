@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { useTranslation } from "react-i18next";
 import { AnimatePresence } from "motion/react";
 import * as m from "motion/react-m";
-import { Icon, Skeleton } from "@/components/ui";
+import { ErrorState, Icon, Skeleton } from "@/components/ui";
 import { popover } from "@/motion/variants";
 import {
   useMarkAllNotificationsRead,
@@ -11,6 +11,8 @@ import {
   useNotifications,
 } from "@/features/notifications/useNotifications";
 import { PATHS } from "@/routes/paths";
+import { useToast } from "@/hooks/useToast";
+import { getLocalizedNotification } from "@/features/notifications/localizeNotification";
 import { cn } from "@/utils/cn";
 import { formatRelativeTime } from "@/utils/format";
 
@@ -51,49 +53,18 @@ function getNotificationIcon(item) {
   };
 }
 
-const NOTIFICATION_KEY_MAP = {
-  "Import finished with warnings": "import_finished_warnings",
-  "Open data gap: 2025 credit cap for CGPA 3.0–3.3": "open_data_gap_credit_cap",
-  "Account deactivated: h.salem": "account_deactivated_salem",
-  "Grade scale updated": "grade_scale_updated",
-  "Forecast for Fall 2026 is ready": "forecast_fall_2026_ready",
-  "Opening decision saved for CSC 302": "opening_decision_csc_302",
-  "Forecast run failed": "forecast_run_failed",
-  "Old-bylaw senior standing has no credit threshold": "old_bylaw_senior_standing",
-  "Fall 2026 offering information updated": "fall_2026_offering_updated",
-  "Opening decision saved for CSC 202": "opening_decision_csc_202",
-  "Advising workflow arrives in Phase 2": "advising_workflow_phase_2",
-  "Expected offerings for Fall 2026 are updated": "expected_offerings_updated",
-  "Courses on your plan are expected in Fall 2026": "courses_on_plan_expected",
-  "CSC 302 Database Systems: no separate lab this term": "csc_302_no_separate_lab",
-  "Import finished": "import_finished",
-};
-
-function getLocalizedNotification(item, t) {
-  if (!item) return { title: "", body: "" };
-  let slug = NOTIFICATION_KEY_MAP[item.title];
-  if (!slug && item.title === "Welcome to the CS planning system") {
-    slug = item.body?.includes("Help") ? "welcome_cs_planning_help" : "welcome_cs_planning_account";
-  }
-  if (slug) {
-    const locTitle = t(`notifications:items.${slug}.title`, { defaultValue: item.title });
-    const locBody = t(`notifications:items.${slug}.body`, { defaultValue: item.body });
-    return { title: locTitle, body: locBody };
-  }
-  return { title: item.title, body: item.body };
-}
-
 /**
  * Bell button with popup dropdown preview of recent notifications.
  */
 export function NotificationMenu({ unreadCount: passedUnreadCount }) {
   const { t } = useTranslation(["notifications", "nav", "common"]);
   const navigate = useNavigate();
+  const toast = useToast();
   const [open, setOpen] = useState(false);
   const rootRef = useRef(null);
   const menuId = useId();
 
-  const { data, isLoading } = useNotifications();
+  const { data, isLoading, isError, error, refetch } = useNotifications({ page: 1, page_size: 7 });
   const markReadMutation = useMarkNotificationRead();
   const markAllReadMutation = useMarkAllNotificationsRead();
 
@@ -123,13 +94,17 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
     try {
       await markAllReadMutation.mutateAsync();
     } catch {
-      // silently handle
+      toast.error(t("common:error", "An error occurred"));
     }
   };
 
-  const handleItemClick = (item) => {
+  const handleItemClick = async (item) => {
     if (!item.is_read) {
-      markReadMutation.mutate(item.id);
+      try {
+        await markReadMutation.mutateAsync(item.id);
+      } catch {
+        toast.error(t("common:error", "An error occurred"));
+      }
     }
     setOpen(false);
     if (item.link) {
@@ -220,6 +195,10 @@ export function NotificationMenu({ unreadCount: passedUnreadCount }) {
                       </div>
                     </div>
                   ))}
+                </div>
+              ) : isError ? (
+                <div className="p-4">
+                  <ErrorState error={error} onRetry={refetch} />
                 </div>
               ) : recentItems.length === 0 ? (
                 <div className="flex flex-col items-center justify-center p-6 text-center">
