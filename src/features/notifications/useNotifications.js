@@ -1,11 +1,9 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { notificationsApi } from "@/services/api/shared/shared";
-import { isNotWired } from "@/services/http";
 
 export const notificationKeys = {
   all: ["notifications"],
   list: (query) => [...notificationKeys.all, "list", query],
-  unreadCount: () => [...notificationKeys.all, "unread-count"],
 };
 
 /**
@@ -24,11 +22,11 @@ export function useNotifications(query = {}) {
  * Lightweight hook to get and track unread count for the top bar badge.
  */
 export function useUnreadNotifications() {
+  const query = { page: 1, page_size: 7 };
   return useQuery({
-    queryKey: notificationKeys.unreadCount(),
-    queryFn: () => notificationsApi.list({ page: 1, page_size: 1 }),
-    // Notifications have no backend yet: no badge until they do.
-    enabled: !isNotWired("/notifications"),
+    queryKey: notificationKeys.list(query),
+    queryFn: () => notificationsApi.list(query),
+    placeholderData: keepPreviousData,
     refetchInterval: 30000,
   });
 }

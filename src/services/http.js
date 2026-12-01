@@ -71,8 +71,6 @@ async function networkRequest(method, path, { query, body, signal } = {}) {
 // at once with NOT_WIRED, so the page says "not connected yet" instead of showing sample data.
 // Remove a line here when its route is built.
 const NOT_WIRED = [
-  /^\/help(\/|$)/,
-  /^\/notifications(\/|$)/,
   /^\/profile$/, // the profile page uses /me and /me/onboarding
   /^\/courses\/[^/]+\/rules$/, // Backend B (Ayman)
   /^\/explanations$/, // waits for the FastAPI service

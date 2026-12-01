@@ -20,9 +20,16 @@ import {
 } from "@/features/notifications/useNotifications";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/useToast";
+import {
+  getNotificationParamLabel,
+  getLocalizedNotification,
+  getVisibleNotificationParams,
+} from "@/features/notifications/localizeNotification";
 import { SPRING } from "@/motion/tokens";
 import { cn } from "@/utils/cn";
 import { formatRelativeTime } from "@/utils/format";
+
+const PAGE_SIZE = 10;
 
 /**
  * Returns icon name and color classes based on notification type and severity.
@@ -96,47 +103,13 @@ function getActionLabel(item, t) {
     case "offering_update":
       return t("notifications:actions.offering_update");
     case "decision_saved":
+    case "offering_decision":
       return t("notifications:actions.decision_saved");
     default:
       return item.link
         ? t("notifications:actions.openRecord")
         : t("notifications:actions.viewDetails");
   }
-}
-
-const NOTIFICATION_KEY_MAP = {
-  "Import finished with warnings": "import_finished_warnings",
-  "Open data gap: 2025 credit cap for CGPA 3.0–3.3": "open_data_gap_credit_cap",
-  "Account deactivated: h.salem": "account_deactivated_salem",
-  "Grade scale updated": "grade_scale_updated",
-  "Forecast for Fall 2026 is ready": "forecast_fall_2026_ready",
-  "Opening decision saved for CSC 302": "opening_decision_csc_302",
-  "Forecast run failed": "forecast_run_failed",
-  "Old-bylaw senior standing has no credit threshold": "old_bylaw_senior_standing",
-  "Fall 2026 offering information updated": "fall_2026_offering_updated",
-  "Opening decision saved for CSC 202": "opening_decision_csc_202",
-  "Advising workflow arrives in Phase 2": "advising_workflow_phase_2",
-  "Expected offerings for Fall 2026 are updated": "expected_offerings_updated",
-  "Courses on your plan are expected in Fall 2026": "courses_on_plan_expected",
-  "CSC 302 Database Systems: no separate lab this term": "csc_302_no_separate_lab",
-  "Import finished": "import_finished",
-};
-
-/**
- * Returns localized title and body for notification item
- */
-function getLocalizedNotification(item, t) {
-  if (!item) return { title: "", body: "" };
-  let slug = NOTIFICATION_KEY_MAP[item.title];
-  if (!slug && item.title === "Welcome to the CS planning system") {
-    slug = item.body?.includes("Help") ? "welcome_cs_planning_help" : "welcome_cs_planning_account";
-  }
-  if (slug) {
-    const locTitle = t(`notifications:items.${slug}.title`, { defaultValue: item.title });
-    const locBody = t(`notifications:items.${slug}.body`, { defaultValue: item.body });
-    return { title: locTitle, body: locBody };
-  }
-  return { title: item.title, body: item.body };
 }
 
 export default function NotificationsPage() {
@@ -147,51 +120,55 @@ export default function NotificationsPage() {
 
   const [activeFilter, setActiveFilter] = useState("all"); // 'all', 'unread', 'action_required', 'read'
   const [searchQuery, setSearchQuery] = useState("");
+  const [page, setPage] = useState(1);
   const [selectedNotification, setSelectedNotification] = useState(null);
   const [preferencesOpen, setPreferencesOpen] = useState(false);
 
-  // Fetch all notifications for this user
-  const { data, isLoading, isError, error, refetch } = useNotifications();
+  const query = useMemo(
+    () => ({
+      q: searchQuery.trim() || undefined,
+      severity: activeFilter === "action_required" ? "warning,action_required" : undefined,
+      is_read: activeFilter === "unread" ? false : activeFilter === "read" ? true : undefined,
+      page,
+      page_size: PAGE_SIZE,
+    }),
+    [activeFilter, page, searchQuery],
+  );
+  const { data, isLoading, isError, error, refetch } = useNotifications(query);
   const markReadMutation = useMarkNotificationRead();
   const markAllReadMutation = useMarkAllNotificationsRead();
   const dismissMutation = useDismissNotification();
 
-  const allItems = useMemo(() => data?.items ?? [], [data?.items]);
-  const unreadCount = data?.unread_count ?? allItems.filter((i) => !i.is_read).length;
-
+  const filteredItems = data?.items ?? [];
+  const total = data?.total ?? 0;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  const unreadCount = data?.unread_count ?? 0;
   const role = user?.role ?? "student";
 
-  // Calculate stats from actual notifications
   const stats = useMemo(() => {
     const unread = unreadCount;
-    const actionRequired = allItems.filter(
-      (i) => i.severity === "action_required" || i.severity === "warning",
-    ).length;
+    const actionRequired = data?.action_required_count ?? 0;
+    const countsByType = data?.counts_by_type ?? {};
 
     let thirdStat;
     let thirdStatIcon;
 
     if (role === "admin") {
-      const dataGaps = allItems.filter((i) => i.type === "data_gap").length;
+      const dataGaps = countsByType.data_gap ?? 0;
       thirdStat = String(dataGaps);
       thirdStatIcon = "verified";
     } else if (role === "coordinator") {
-      const conflicts = allItems.filter(
-        (i) =>
-          i.title.toLowerCase().includes("conflict") ||
-          (i.body && i.body.toLowerCase().includes("conflict")),
-      ).length;
-      thirdStat = String(conflicts);
+      thirdStat = String(data?.conflict_count ?? 0);
       thirdStatIcon = "rule";
     } else if (role === "advisor") {
-      const followUps = allItems.filter((i) => i.type === "student_alert").length;
+      const followUps = countsByType.student_alert ?? 0;
       thirdStat = String(followUps);
       thirdStatIcon = "assignment_ind";
     } else {
-      // student
-      const courseUpdates = allItems.filter(
-        (i) => i.type === "offering_update" || i.type === "course_update",
-      ).length;
+      const courseUpdates =
+        (countsByType.offering_update ?? 0) +
+        (countsByType.course_update ?? 0) +
+        (countsByType.offering_decision ?? 0);
       thirdStat = String(courseUpdates);
       thirdStatIcon = "school";
     }
@@ -202,43 +179,16 @@ export default function NotificationsPage() {
       thirdStat,
       thirdStatIcon,
     };
-  }, [allItems, unreadCount, role]);
+  }, [data?.action_required_count, data?.conflict_count, data?.counts_by_type, role, unreadCount]);
 
-  // Filter and search items
-  const filteredItems = useMemo(() => {
-    return allItems.filter((item) => {
-      // Filter tab
-      if (activeFilter === "unread" && item.is_read) return false;
-      if (activeFilter === "read" && !item.is_read) return false;
-      if (
-        activeFilter === "action_required" &&
-        item.severity !== "action_required" &&
-        item.severity !== "warning"
-      ) {
-        return false;
-      }
-
-      // Search query
-      if (searchQuery.trim()) {
-        const q = searchQuery.toLowerCase();
-        const { title: locTitle, body: locBody } = getLocalizedNotification(item, t);
-        const matchesTitle =
-          item.title?.toLowerCase().includes(q) || locTitle.toLowerCase().includes(q);
-        const matchesBody =
-          item.body?.toLowerCase().includes(q) || locBody.toLowerCase().includes(q);
-        const matchesParams = item.params
-          ? Object.values(item.params).some((val) => String(val).toLowerCase().includes(q))
-          : false;
-        return matchesTitle || matchesBody || matchesParams;
-      }
-
-      return true;
-    });
-  }, [allItems, activeFilter, searchQuery, t]);
+  const returnToPreviousPageIfLastItem = () => {
+    if (page > 1 && filteredItems.length === 1) setPage(page - 1);
+  };
 
   const handleMarkAllRead = async () => {
     try {
       await markAllReadMutation.mutateAsync();
+      setPage(1);
       toast.success(t("notifications:allRead"));
     } catch {
       toast.error(t("common:error", "An error occurred"));
@@ -250,6 +200,7 @@ export default function NotificationsPage() {
     if (item.is_read) return;
     try {
       await markReadMutation.mutateAsync(item.id);
+      if (activeFilter === "unread") returnToPreviousPageIfLastItem();
     } catch {
       toast.error(t("common:error", "An error occurred"));
     }
@@ -259,6 +210,7 @@ export default function NotificationsPage() {
     e?.stopPropagation?.();
     try {
       await dismissMutation.mutateAsync(item.id);
+      returnToPreviousPageIfLastItem();
       if (selectedNotification?.id === item.id) {
         setSelectedNotification(null);
       }
@@ -268,15 +220,33 @@ export default function NotificationsPage() {
     }
   };
 
-  const handleItemClick = (item) => {
+  const handleItemClick = async (item) => {
     if (!item.is_read) {
-      markReadMutation.mutate(item.id);
+      try {
+        await markReadMutation.mutateAsync(item.id);
+        if (activeFilter === "unread") returnToPreviousPageIfLastItem();
+      } catch {
+        toast.error(t("common:error", "An error occurred"));
+      }
     }
     if (item.link) {
       navigate(item.link);
     } else {
       setSelectedNotification(item);
     }
+  };
+
+  const handleOpenLink = async (item, event) => {
+    event.stopPropagation();
+    if (!item.is_read) {
+      try {
+        await markReadMutation.mutateAsync(item.id);
+        if (activeFilter === "unread") returnToPreviousPageIfLastItem();
+      } catch {
+        toast.error(t("common:error", "An error occurred"));
+      }
+    }
+    navigate(item.link);
   };
 
   return (
@@ -378,7 +348,7 @@ export default function NotificationsPage() {
         <div className="flex flex-col justify-between gap-3 border-b border-outline-variant/60 bg-surface-container/60 px-4 py-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-2">
             <span className="text-label-sm font-bold tracking-wider text-secondary uppercase">
-              {t("notifications:recentEntries")} ({filteredItems.length})
+              {t("notifications:recentEntries")} ({total})
             </span>
             {unreadCount > 0 && (
               <span className="size-2 animate-pulse rounded-full bg-primary-container" />
@@ -392,7 +362,10 @@ export default function NotificationsPage() {
                 <button
                   key={tab}
                   type="button"
-                  onClick={() => setActiveFilter(tab)}
+                  onClick={() => {
+                    setActiveFilter(tab);
+                    setPage(1);
+                  }}
                   className={cn(
                     "relative isolate rounded-md px-2.5 py-1 text-xs transition-colors duration-150",
                     activeFilter === tab
@@ -423,14 +396,20 @@ export default function NotificationsPage() {
               <input
                 type="text"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setPage(1);
+                }}
                 placeholder={t("notifications:searchPlaceholder")}
                 className="h-7 w-36 rounded-md border border-outline-variant/60 bg-surface-container-lowest ps-7 pe-2 text-xs text-on-surface placeholder:text-on-surface-variant/70 transition-[width,border-color] duration-200 ease-[var(--ease-out)] focus:w-48 focus:border-primary focus:outline-none sm:w-44"
               />
               {searchQuery && (
                 <button
                   type="button"
-                  onClick={() => setSearchQuery("")}
+                  onClick={() => {
+                    setSearchQuery("");
+                    setPage(1);
+                  }}
                   className="absolute end-1.5 text-on-surface-variant hover:text-on-surface"
                 >
                   <Icon name="close" size={14} />
@@ -479,6 +458,7 @@ export default function NotificationsPage() {
                     onClick={() => {
                       setActiveFilter("all");
                       setSearchQuery("");
+                      setPage(1);
                     }}
                   >
                     {t("notifications:empty.reset")}
@@ -493,6 +473,7 @@ export default function NotificationsPage() {
               const visuals = getNotificationVisuals(item);
               const actionLabel = getActionLabel(item, t);
               const { title: locTitle, body: locBody } = getLocalizedNotification(item, t);
+              const visibleParams = getVisibleNotificationParams(item.params);
 
               return (
                 <div
@@ -542,22 +523,16 @@ export default function NotificationsPage() {
                     </p>
 
                     {/* Metadata chips */}
-                    {item.params && Object.keys(item.params).length > 0 && (
+                    {Object.keys(visibleParams).length > 0 && (
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        {Object.entries(item.params).map(([key, value]) => (
+                        {Object.entries(visibleParams).map(([key, value]) => (
                           <span
                             key={key}
                             className="rounded bg-surface-container px-2 py-0.5 font-mono text-body-xs text-on-surface-variant"
                           >
-                            {key === "batch"
-                              ? `${t("notifications:meta.batch")}: ${value}`
-                              : key === "unmapped"
-                                ? `${t("notifications:meta.unmapped")}: ${value}`
-                                : key === "role"
-                                  ? `${t("notifications:meta.role")}: ${value}`
-                                  : key === "code" || key === "course"
-                                    ? String(value)
-                                    : `${key}: ${value}`}
+                            {["code", "course"].includes(key)
+                              ? String(value)
+                              : `${getNotificationParamLabel(key, t)}: ${value}`}
                           </span>
                         ))}
                       </div>
@@ -568,11 +543,7 @@ export default function NotificationsPage() {
                       {item.link ? (
                         <button
                           type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            if (!item.is_read) markReadMutation.mutate(item.id);
-                            navigate(item.link);
-                          }}
+                          onClick={(event) => handleOpenLink(item, event)}
                           className="inline-flex items-center gap-1 rounded bg-primary-container px-2.5 py-1 text-label-sm font-semibold text-on-primary transition-colors hover:bg-tertiary-container"
                         >
                           <span>{actionLabel}</span>
@@ -616,6 +587,32 @@ export default function NotificationsPage() {
             })}
           </div>
         )}
+        {pageCount > 1 && !isLoading && !isError && (
+          <nav
+            aria-label={t("notifications:pagination.label")}
+            className="flex items-center justify-between border-t border-outline-variant/60 px-4 py-3"
+          >
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={page <= 1}
+              onClick={() => setPage((current) => Math.max(1, current - 1))}
+            >
+              {t("notifications:pagination.previous")}
+            </Button>
+            <span className="text-label-sm text-on-surface-variant">
+              {t("notifications:pagination.page", { page, total: pageCount })}
+            </span>
+            <Button
+              variant="ghost"
+              size="sm"
+              disabled={page >= pageCount}
+              onClick={() => setPage((current) => Math.min(pageCount, current + 1))}
+            >
+              {t("notifications:pagination.next")}
+            </Button>
+          </nav>
+        )}
       </div>
 
       {/* Notification Detail Dialog */}
@@ -643,14 +640,22 @@ export default function NotificationsPage() {
 
                 <p className="text-body-md leading-relaxed text-on-surface">{locBody}</p>
 
-                {selectedNotification.params && (
+                {Object.keys(getVisibleNotificationParams(selectedNotification.params)).length >
+                  0 && (
                   <div className="rounded-lg border border-outline-variant/60 bg-surface-container-low p-3">
                     <span className="text-label-sm font-semibold text-on-surface">
                       {t("notifications:details.parameters")}:
                     </span>
-                    <pre className="mt-1 font-mono text-body-xs text-on-surface-variant">
-                      {JSON.stringify(selectedNotification.params, null, 2)}
-                    </pre>
+                    <dl className="mt-2 space-y-1 text-body-xs text-on-surface-variant">
+                      {Object.entries(
+                        getVisibleNotificationParams(selectedNotification.params),
+                      ).map(([key, value]) => (
+                        <div key={key} className="flex flex-wrap gap-2">
+                          <dt className="font-semibold">{getNotificationParamLabel(key, t)}:</dt>
+                          <dd>{String(value)}</dd>
+                        </div>
+                      ))}
+                    </dl>
                   </div>
                 )}
 
