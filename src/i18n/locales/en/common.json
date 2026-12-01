@@ -125,6 +125,11 @@
         "title": "This page stopped working",
         "body": "Something in the page failed while loading. Reloading usually fixes it.",
         "prerequisite": "A fresh reload"
+      },
+      "notWired": {
+        "title": "Not connected yet",
+        "body": "This part of ACOPS has no backend yet, so there is nothing real to show here. It will fill in once it is built.",
+        "prerequisite": "A backend route for this page"
       }
     }
   },

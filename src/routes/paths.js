@@ -6,7 +6,6 @@ export const PATHS = Object.freeze({
   // Public
   landing: "/",
   login: "/login",
-  signUp: "/signup",
   advisorSignUp: "/signup/advisor",
   forgotPassword: "/forgot-password",
   resetPassword: "/reset-password",

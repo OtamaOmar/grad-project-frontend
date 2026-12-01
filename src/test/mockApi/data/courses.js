@@ -220,5 +220,7 @@ export const findCourse = (id) =>
       course.id === Number(id) ||
       course.code?.toLowerCase() === String(id).toLowerCase() ||
       course.code?.replace(/[\s-_]+/g, "").toLowerCase() ===
-        String(id).replace(/[\s-_]+/g, "").toLowerCase(),
+        String(id)
+          .replace(/[\s-_]+/g, "")
+          .toLowerCase(),
   );

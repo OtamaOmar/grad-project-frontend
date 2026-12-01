@@ -9,6 +9,9 @@ import { PreferenceControls } from "@/layouts/shell/PreferenceControls";
 import { PATHS } from "@/routes/paths";
 import nuLogo from "@/assets/nu-logo.png";
 
+// Students sign in with their university ID only; there is no student password signup.
+const STUDENT_SIGN_IN = `${PATHS.login}?as=student`;
+
 const SECTIONS = ["overview", "planning", "progress", "decisions", "getStarted"];
 
 const PLANNING_TOOLS = [
@@ -212,8 +215,8 @@ export default function LandingPage() {
                 >
                   {t("actions.explore")}
                 </Button>
-                <Button as={Link} to={PATHS.signUp} variant="secondary">
-                  {t("actions.studentSignUp")}
+                <Button as={Link} to={STUDENT_SIGN_IN} variant="secondary">
+                  {t("actions.studentSignIn")}
                 </Button>
               </div>
               <div className="mt-14 grid w-full max-w-4xl gap-3 sm:grid-cols-3">
@@ -422,8 +425,8 @@ export default function LandingPage() {
                   <Button as={Link} to={PATHS.login} icon="login">
                     {t("actions.signIn")}
                   </Button>
-                  <Button as={Link} to={PATHS.signUp} variant="secondary">
-                    {t("actions.studentSignUp")}
+                  <Button as={Link} to={STUDENT_SIGN_IN} variant="secondary">
+                    {t("actions.studentSignIn")}
                   </Button>
                 </div>
               </div>
@@ -472,10 +475,10 @@ export default function LandingPage() {
         footer={
           <div className="flex flex-wrap gap-2">
             <Link
-              to={PATHS.signUp}
+              to={STUDENT_SIGN_IN}
               className="inline-flex h-9 items-center justify-center rounded-md border border-outline-variant px-4 text-xs font-semibold text-on-surface transition-colors hover:bg-surface-container-low"
             >
-              {t("contactModal.studentSignUp")}
+              {t("contactModal.studentSignIn")}
             </Link>
             <a
               href={`mailto:${t("contactModal.email")}?subject=ACOPS%20Account%20Request`}

@@ -9,7 +9,6 @@ export const publicRoutes = [
 /** Signed-out only: a signed-in user is sent to their home page. */
 export const guestRoutes = [
   { path: PATHS.login, ...lazyPage(() => import("@/pages/public/LoginPage")) },
-  { path: PATHS.signUp, ...lazyPage(() => import("@/pages/public/SignUpPage")) },
   {
     path: PATHS.advisorSignUp,
     ...lazyPage(() => import("@/pages/public/AdvisorSignUpPage")),

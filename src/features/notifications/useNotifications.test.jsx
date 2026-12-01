@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { renderHook, waitFor } from "@testing-library/react";
+import { renderHook } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { useUnreadNotifications } from "./useNotifications";
 
@@ -21,14 +21,16 @@ afterEach(() => {
 });
 
 describe("useUnreadNotifications", () => {
-  it("uses the notifications list response to read the unread count", async () => {
+  it("does not poll while notifications have no backend", async () => {
     mocks.list.mockResolvedValue({ unread_count: 3 });
 
     const { result } = renderHook(() => useUnreadNotifications(), {
       wrapper: createWrapper(),
     });
 
-    await waitFor(() => expect(result.current.data?.unread_count).toBe(3));
-    expect(mocks.list).toHaveBeenCalledWith({ page: 1, page_size: 1 });
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(result.current.data).toBeUndefined();
+    expect(result.current.fetchStatus).toBe("idle");
+    expect(mocks.list).not.toHaveBeenCalled();
   });
 });
