@@ -3,8 +3,8 @@ import { cleanup, configure, fireEvent, render, screen, within } from "@testing-
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { env } from "@/config/env";
-import { appUsers } from "@/mocks/data/people";
-import { setSessionUser } from "@/mocks/session";
+import { appUsers } from "@/test/mockApi/data/people";
+import { setSessionUser } from "@/test/mockApi/session";
 
 configure({ asyncUtilTimeout: 5000 });
 const priorEnv = { ...env };

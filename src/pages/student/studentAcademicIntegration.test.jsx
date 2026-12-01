@@ -89,6 +89,65 @@ const academicRecord = () => ({
   ],
 });
 
+const dashboardRecord = () => ({
+  profile: {
+    university_id: "2025-0001",
+    cohort_year: 2025,
+    bylaw_code: "bylaw_2025",
+    program_name: "Computer Science",
+    track_name: "Big Data",
+    english_path: "english_1",
+    math_path: "calculus_1",
+    full_name: null,
+  },
+  summary: {
+    cgpa: "3.70",
+    credits_passed: 36,
+    graduation_credits: 138,
+    credits_remaining: 102,
+    progress_percent: 26.1,
+    standing: "sophomore",
+    standing_band: { min_credits_passed: 27 },
+    unresolved_count: 1,
+  },
+  planning_term: { id: 9, academic_year: 2026, term_type: "fall" },
+  planning_position: { study_year: 2, term_type: "fall", ordinal: 3 },
+  has_template: true,
+  run: { id: "run-1", finished_at: "2026-11-30T11:49:45.143Z", status: "completed" },
+  decision_counts: { open: 1, not_open: 0, not_decided: 2 },
+  credit_limit: {
+    max_credits: 21,
+    min_credits: null,
+    graduating: false,
+    matched_row: { population: "past_first_year", source_reference: "Art. 10" },
+  },
+  expected_this_term: [
+    {
+      course_id: 117,
+      code: "CSCI 311",
+      title: "Computer Architecture",
+      credits: 3,
+      plan_study_year: 2,
+      plan_term_type: "fall",
+      plan_status: "this_term",
+      eligibility: "eligible",
+      offering: { decision_status: "open", predicted_headcount: "4.00" },
+    },
+  ],
+  remaining_counts: {
+    remaining: 30,
+    remaining_credits: 90,
+    open_elective_slots: 4,
+    eligible: 6,
+    unresolved: 1,
+    not_eligible: 23,
+    behind: 0,
+    this_term: 5,
+    later: 25,
+    expected_for_me: 5,
+  },
+});
+
 function renderPage(page) {
   const queryClient = new QueryClient({
     defaultOptions: { queries: { retry: false } },
@@ -117,10 +176,7 @@ beforeEach(async () => {
     setTheme: vi.fn(),
   });
   mocks.useToast.mockReturnValue({ success: vi.fn(), error: vi.fn() });
-  mocks.dashboard.mockResolvedValue({
-    summary: { cgpa: "0.00", credits_passed: 0 },
-    profile: { university_id: "FAKE-ID" },
-  });
+  mocks.dashboard.mockResolvedValue(dashboardRecord());
   mocks.academicData.mockResolvedValue(academicRecord());
   mocks.saveOnboarding.mockResolvedValue({
     user: {
@@ -138,14 +194,39 @@ afterEach(() => {
 });
 
 describe("student academic integration", () => {
-  it("uses official academic summary and identity instead of dashboard mock values", async () => {
+  it("renders the dashboard from the real API values with no demo blocks", async () => {
     renderPage(<StudentDashboardPage />);
 
     await waitFor(() => expect(document.title).toBe("Student Dashboard · CS Planning"));
     expect(await screen.findByText("3.70")).toBeTruthy();
-    expect(screen.getByText("2025-0001")).toBeTruthy();
-    expect(screen.queryByText("0.00")).toBeNull();
-    expect(screen.getAllByText("Demo data").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("2025-0001").length).toBeGreaterThan(0);
+    expect(screen.getByText("Planning term: Fall 2026")).toBeTruthy();
+    expect(screen.getByText("CSCI 311")).toBeTruthy();
+    expect(screen.getByText("Computer Architecture")).toBeTruthy();
+    expect(screen.getByText("4.00")).toBeTruthy();
+    expect(screen.getAllByText("Eligible").length).toBeGreaterThan(0);
+    expect(screen.getByText("Open")).toBeTruthy();
+    expect(screen.getByText("21")).toBeTruthy();
+    expect(screen.getByText("After first year")).toBeTruthy();
+    expect(screen.getByText("No advisor assigned yet")).toBeTruthy();
+    expect(screen.getByText("CS102")).toBeTruthy();
+    expect(screen.queryByText(/Demo data/i)).toBeNull();
+    expect(screen.queryByText(/Hall 301|Dr\. Tarek|Timetable/)).toBeNull();
+  });
+
+  it("explains a missing plan sheet and a missing forecast instead of showing zeros", async () => {
+    mocks.dashboard.mockResolvedValue({
+      ...dashboardRecord(),
+      has_template: false,
+      run: null,
+      expected_this_term: [],
+    });
+    renderPage(<StudentDashboardPage />);
+
+    expect(await screen.findByText("No forecast yet")).toBeTruthy();
+    expect(screen.getAllByText("Your plan sheet isn't matched yet").length).toBeGreaterThan(0);
+    expect(screen.queryByText("CSCI 311")).toBeNull();
+    expect(screen.queryByText("Courses left")).toBeNull();
   });
 
   it("renders transcript and unresolved attempts from the academic-data response", async () => {

@@ -20,7 +20,9 @@ export const queryClient = new QueryClient({
       refetchOnWindowFocus: false,
       // Retrying a 4xx never helps; retry network blips and 5xx once.
       retry: (failureCount, error) =>
-        failureCount < 1 && !(error?.status >= 400 && error?.status < 500),
+        failureCount < 1 &&
+        error?.code !== "NOT_WIRED" &&
+        !(error?.status >= 400 && error?.status < 500),
     },
   },
 });

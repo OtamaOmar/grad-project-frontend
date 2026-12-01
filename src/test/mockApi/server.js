@@ -1,7 +1,7 @@
 import { mockError } from "./errors";
 
 /**
- * In-browser mock API. Each file in ./handlers exports an array of
+ * Test-only fake API (never loaded by the app; src/test/setup.js routes tests here). Each file in ./handlers exports an array of
  * { method, path, handler } where path uses ":param" segments, e.g. "/admin/users/:id".
  * handler({ params, query, body }) returns the response body or throws mockError(...).
  * Data lives in memory, so edits persist until the page reloads.
@@ -33,6 +33,12 @@ const delay = () =>
   new Promise((resolve) =>
     setTimeout(resolve, LATENCY_MS.min + Math.random() * (LATENCY_MS.max - LATENCY_MS.min)),
   );
+
+/** True when a fixture handler answers this method and path. */
+export function hasMockRoute(method, rawPath) {
+  const path = rawPath.split("?")[0];
+  return routes.some((route) => route.method === method && route.matcher(path));
+}
 
 export async function handleMockRequest(method, rawPath, { query = {}, body } = {}) {
   await delay();

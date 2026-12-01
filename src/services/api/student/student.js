@@ -1,66 +1,67 @@
 import { http } from "@/services/http";
 
-/** Student self-service API wrappers. The student is resolved from the session cookie. */
+/**
+ * The signed-in student's own views (backend /api/student/*, docs/api-contract.md).
+ * The student comes from the session cookie, so no function takes a student id.
+ * Students have no stored name: pages label them by university ID.
+ * Enum fields are codes; the UI translates them.
+ *   decision_status: open | not_open | not_decided | not_forecast
+ *   eligibility:     eligible | not_eligible | unresolved (plus passed on offerings)
+ *   plan_status:     behind | this_term | later
+ */
 export const studentApi = {
   /**
-   * GET /student/dashboard (mock-only; no backend endpoint)
-   * @returns {Promise<{
-   *   profile: object, summary: object, credits_by_area: Array<{area: string, credits_passed: number, required_credits: null}>,
-   *   planning_term: object, planning_position: {study_year: number, term_type: string, ordinal: number},
-   *   run: object|null, decision_counts: {open: number, not_open: number, not_decided: number},
-   *   credit_limit: object, expected_this_term: object[], remaining_counts: object,
-   *   unread_notifications: number
-   * }>}
+   * GET /student/dashboard (the planning term is the newest run's target term)
+   * @returns {Promise<{ profile: object, summary: object, planning_term: object,
+   *   planning_position: { study_year: number, term_type: string, ordinal: number },
+   *   has_template: boolean, run: object|null,
+   *   decision_counts: { open: number, not_open: number, not_decided: number },
+   *   credit_limit: { max_credits: number|null, min_credits: number|null, graduating: boolean,
+   *     matched_row: object|null },
+   *   expected_this_term: object[], remaining_counts: object }>}
    */
+  // No arguments: React Query passes its own context object to queryFn.
   dashboard: () => http.get("/student/dashboard"),
 
   /**
    * GET /student/academic-data
-   * @returns {Promise<{
-   *   profile: {university_id: string, cohort_year: number, bylaw_code: string, program_code: string|null,
-   *     program_name: string|null, track_code: string|null, track_name: string|null,
-   *     english_path: string|null, math_path: string|null},
-   *   summary: {credits_passed: number, cgpa: string|null, standing: string|null, standing_band: object|null,
-   *     attempts: number, unresolved_count: number, graduation_credits: number, credits_remaining: number,
-   *     progress_percent: number},
-   *   terms: Array<{term: object, courses: object[], credits_attempted: number, credits_passed: number, term_gpa: string|null}>,
-   *   in_progress: object[]
-   * }>}
+   * @returns {Promise<{ profile: object (incl. advisor_name, null when none is assigned),
+   *   summary: { credits_passed, cgpa, standing, standing_band, attempts, unresolved_count,
+   *     graduation_credits, credits_remaining, progress_percent },
+   *   terms: Array<{ term: object, courses: object[], credits_attempted: number,
+   *     credits_passed: number, term_gpa: string|null }>, in_progress: object[] }>}
    */
   academicData: () => http.get("/student/academic-data"),
 
   /**
    * GET /student/expected-offerings
-   * @param {{q?: string, decision_status?: "open"|"not_open"|"not_decided", eligibility?: "passed"|"eligible"|"not_eligible"|"unresolved",
-   *   plan_status?: "behind"|"this_term"|"later", on_my_plan?: boolean, expected_for_me?: boolean,
-   *   sort?: string, page?: number, page_size?: number}} [query]
-   * @returns {Promise<{term: object, run: object|null, summary: object,
-   *   items: object[], total: number, page: number, page_size: number}>}
-   *   Each item: course_id, code, title, credits, area, lecture/tutorial/lab_hours, lab_kind,
-   *   predicted_headcount, implied_*_sections, is_incomplete, decision_status, *_open,
-   *   on_my_plan, plan_study_year, plan_term_type, plan_status, eligibility, blocked_by[], expected_for_me.
+   * @param {{ academic_term_id?: number, q?: string, decision_status?: string,
+   *   eligibility?: string, plan_status?: string, on_my_plan?: boolean,
+   *   expected_for_me?: boolean, sort?: string, page?: number, page_size?: number }} [query]
+   * @returns {Promise<{ term: object, run: object|null, summary: object, items: object[],
+   *   total: number, page: number, page_size: number }>}
    */
   expectedOfferings: (query) => http.get("/student/expected-offerings", { query }),
 
   /**
    * GET /student/expected-offerings/:courseId (404 for a course outside the student's bylaw)
    * @param {number|string} courseId
-   * @returns {Promise<{term: object, run: object|null, course: object, components: object[],
-   *   offering: object, eligibility: string, requisite_groups: Array<{group_number: number, satisfied: boolean|null, requirements: object[]}>,
-   *   blocked_by: object[], plan: object|null, planning_position: object, expected_for_me: boolean,
-   *   reasons: Array<{code: string, ok: boolean|null, detail: string}>,
-   *   same_plan_term_courses: object[], offering_history: Array<{term: object, had_enrollments: boolean}>}>}
+   * @returns {Promise<{ term: object, run: object|null, course: object, components: object[],
+   *   offering: object, eligibility: string, requisite_groups: object[], blocked_by: object[],
+   *   plan: object|null, planning_position: object, expected_for_me: boolean,
+   *   reasons: Array<{ code: string, ok: boolean|null, detail: string }>,
+   *   same_plan_term_courses: object[], offering_history: object[] }>}
    */
   expectedOffering: (courseId) => http.get(`/student/expected-offerings/${courseId}`),
 
   /**
-   * GET /student/my-courses — plan courses not yet passed.
-   * @param {{q?: string, plan_status?: "behind"|"this_term"|"later", eligibility?: string,
-   *   decision_status?: string, expected_for_me?: boolean, sort?: string, page?: number, page_size?: number}} [query]
-   * @returns {Promise<{term: object, run: object|null, planning_position: object, has_template: boolean,
-   *   source_sheet: string|null, summary: object, credit_limit: object,
-   *   items: object[], total: number, page: number, page_size: number}>}
-   *   Items are expected-offering rows plus plan_order, attempts, last_attempt.
+   * GET /student/my-courses: plan courses not yet passed.
+   * @param {{ academic_term_id?: number, q?: string, plan_status?: string,
+   *   eligibility?: string, decision_status?: string, expected_for_me?: boolean,
+   *   sort?: string, page?: number, page_size?: number }} [query]
+   * @returns {Promise<{ term: object, run: object|null, planning_position: object,
+   *   has_template: boolean, source_sheet: string|null, summary: object,
+   *   credit_limit: object, items: object[], total: number, page: number, page_size: number }>}
    */
   myCourses: (query) => http.get("/student/my-courses", { query }),
 };
