@@ -2,9 +2,7 @@
   "public": {
     "landing": "Welcome",
     "login": "Sign in",
-    "signUp": "Create account",
-    "forgotPassword": "Forgot password",
-    "resetPassword": "Reset password"
+    "signUp": "Create account"
   },
   "shared": {
     "notifications": "Notifications",
