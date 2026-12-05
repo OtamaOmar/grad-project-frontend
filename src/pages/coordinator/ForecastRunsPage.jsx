@@ -24,6 +24,7 @@ import { createForecastRun } from "@/services/api/coordinator/forecastRuns";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState, TermField } from "./ForecastControls";
 import {
+  defaultCutoffId,
   defaultTermId,
   downloadForecastCsv,
   useForecastRuns,
@@ -270,10 +271,10 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
   const client = useQueryClient();
   const [target, setTarget] = useState(initialTarget ?? terms[0]?.id);
   const targetTerm = terms.find((term) => term.id === Number(target));
-  // The cutoff must come before the target; the newest such term is the usual choice.
+  // The cutoff must come before the target; the newest finalised such term is the default.
   const cutoffs = targetTerm ? terms.filter((term) => termOrder(term) < termOrder(targetTerm)) : [];
-  const [cutoff, setCutoff] = useState(cutoffs[0]?.id);
-  const cutoffValue = cutoffs.some((term) => term.id === Number(cutoff)) ? cutoff : cutoffs[0]?.id;
+  const [cutoff, setCutoff] = useState(defaultCutoffId(cutoffs));
+  const cutoffValue = cutoffs.some((term) => term.id === Number(cutoff)) ? cutoff : defaultCutoffId(cutoffs);
   const mutation = useMutation({
     mutationFn: () =>
       createForecastRun({
