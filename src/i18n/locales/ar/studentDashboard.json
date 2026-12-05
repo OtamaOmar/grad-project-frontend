@@ -138,7 +138,7 @@
     "myCourses": "مقرراتي",
     "myCoursesDesc": "مقررات خطتك المتبقية وأهليتك لها.",
     "expectedOfferings": "المقررات المتوقع طرحها",
-    "expectedOfferingsDesc": "الطلب المتوقع وقرارات الطرح للفصل القادم."
+    "expectedOfferingsDesc": "قرارات الطرح للفصل القادم."
   },
   "error": {
     "title": "تعذر تحميل لوحة تحكم الطالب",

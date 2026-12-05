@@ -138,7 +138,7 @@
     "myCourses": "My courses",
     "myCoursesDesc": "Your remaining plan courses and their eligibility.",
     "expectedOfferings": "Expected offerings",
-    "expectedOfferingsDesc": "Forecast demand and offering decisions for the coming term."
+    "expectedOfferingsDesc": "Offering decisions for the coming term."
   },
   "error": {
     "title": "Failed to load student dashboard",

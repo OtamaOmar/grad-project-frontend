@@ -131,7 +131,7 @@ const dashboardRecord = () => ({
       plan_term_type: "fall",
       plan_status: "this_term",
       eligibility: "eligible",
-      offering: { decision_status: "open", predicted_headcount: "4.00" },
+      offering: { decision_status: "open" },
     },
   ],
   remaining_counts: {
@@ -203,7 +203,7 @@ describe("student academic integration", () => {
     expect(screen.getByText("Planning term: Fall 2026")).toBeTruthy();
     expect(screen.getByText("CSCI 311")).toBeTruthy();
     expect(screen.getByText("Computer Architecture")).toBeTruthy();
-    expect(screen.getByText("4.00")).toBeTruthy();
+    expect(screen.queryByText(/headcount|forecast demand/i)).toBeNull();
     expect(screen.getAllByText("Eligible").length).toBeGreaterThan(0);
     expect(screen.getByText("Open")).toBeTruthy();
     expect(screen.getByText("21")).toBeTruthy();
