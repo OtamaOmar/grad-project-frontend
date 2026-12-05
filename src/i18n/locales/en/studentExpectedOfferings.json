@@ -18,7 +18,7 @@
   "run": {
     "label": "Forecast {{method}}",
     "finished": "Run finished {{date}}",
-    "none": "No forecast has been run for this term yet. Headcounts and sections show “—” until the coordinator runs one.",
+    "none": "No forecast has been run for this term yet. Courses appear once the coordinator runs one.",
     "incomplete": "{{count}} courses in this run have incomplete inputs."
   },
   "stats": {
@@ -110,8 +110,8 @@
     "targetTerm": "Target term",
     "headcount": "Expected headcount",
     "impliedTotal": "Implied sections",
-    "sectionsTitle": "Implied sections by component",
-    "sectionsSubtitle": "Sections the forecast implies; the coordinator decides what opens.",
+    "sectionsTitle": "Components and openings",
+    "sectionsSubtitle": "Each part of the course and whether the coordinator opened it.",
     "component": "Component",
     "weeklyHours": "Weekly hours",
     "implied": "Implied sections",
