@@ -128,3 +128,9 @@ export function bylawTotals(rows) {
 }
 
 export const BYLAW_CODES = ["old_cs", "bylaw_2025"];
+
+// The usual information cutoff for a run: the newest finalised term (results, no blank
+// grades) among `cutoffs` (newest first), else the newest term before the target.
+export function defaultCutoffId(cutoffs) {
+  return (cutoffs.find((term) => term.is_finalised) ?? cutoffs[0])?.id;
+}
