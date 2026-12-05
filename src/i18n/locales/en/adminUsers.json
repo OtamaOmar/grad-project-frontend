@@ -25,6 +25,7 @@
     "role": "System role",
     "scope": "Bylaw affiliation",
     "status": "Account status",
+    "studentStatus": "Student status",
     "lastLogin": "Last sign-in",
     "actions": "Actions"
   },
@@ -35,10 +36,30 @@
     "systemwide": "Systemwide"
   },
   "never": "Never",
+  "studentStatus": {
+    "active": "Active",
+    "graduated": "Graduated",
+    "transferred": "Transferred"
+  },
   "rowActions": {
     "edit": "Edit details",
     "deactivate": "Deactivate",
-    "activate": "Reactivate"
+    "activate": "Reactivate",
+    "changeStudentStatus": "Change student status"
+  },
+  "studentStatusDialog": {
+    "title": "Change student status for {{name}}",
+    "description": "Use the official university record. The reference is saved in the audit log.",
+    "status": "Student status",
+    "evidenceReference": "Official record reference",
+    "evidenceHint": {
+      "active": "Reference the written approval for reactivation.",
+      "graduated": "Use the official university record confirming degree completion.",
+      "transferred": "Use official transfer-out confirmation from the Registrar or Student Affairs."
+    },
+    "reactivationTitle": "Reactivation requires approval",
+    "reactivationBody": "Use written confirmation from the Registrar or Student Affairs Office.",
+    "save": "Save status"
   },
   "form": {
     "createTitle": "Provision staff identity",
@@ -62,7 +83,9 @@
     "created": "{{name}} was provisioned.",
     "updated": "{{name}} was updated.",
     "deactivated": "{{name}} was deactivated.",
-    "activated": "{{name}} was reactivated."
+    "activated": "{{name}} was reactivated.",
+    "studentStatusUpdated": "{{name}} status was set to {{status}}.",
+    "studentStatusUnchanged": "{{name}} is already {{status}}."
   },
   "policyTitle": "Departmental separation of concerns",
   "policyBody": "Administrative accounts operate on reference data (bylaws, grade bounds, course catalog). Offering decisions remain with coordinator identities.",

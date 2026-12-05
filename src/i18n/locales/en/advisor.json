@@ -10,6 +10,12 @@
   "studentOverviewNamed": "Student Academic Overview: {{name}}",
   "studentCoursesNamed": "Student Offering-Relevant Courses: {{name}}",
   "readOnly": "Read only",
+  "studentStatus": {
+    "graduated": "Graduated",
+    "transferred": "Transferred"
+  },
+  "historicalOnlyTitle": "Historical records only",
+  "historicalOnlyBody": "This student is no longer active. Planned courses, forecasts, and future academic data are unavailable.",
   "mockData": "Mock data",
   "governance": "Opening decisions belong to the Coordinator. Forecasts describe projected demand and do not guarantee registration.",
   "forbidden": "You do not have access to this record.",

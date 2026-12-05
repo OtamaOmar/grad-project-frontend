@@ -25,6 +25,7 @@
     "role": "دور النظام",
     "scope": "اللائحة التابع لها",
     "status": "حالة الحساب",
+    "studentStatus": "حالة الطالب",
     "lastLogin": "آخر تسجيل دخول",
     "actions": "الإجراءات"
   },
@@ -35,10 +36,30 @@
     "systemwide": "على مستوى النظام"
   },
   "never": "لم يسجل الدخول",
+  "studentStatus": {
+    "active": "نشط",
+    "graduated": "متخرج",
+    "transferred": "منتقل"
+  },
   "rowActions": {
     "edit": "تعديل البيانات",
     "deactivate": "إيقاف الحساب",
-    "activate": "إعادة التفعيل"
+    "activate": "إعادة التفعيل",
+    "changeStudentStatus": "تغيير حالة الطالب"
+  },
+  "studentStatusDialog": {
+    "title": "تغيير حالة الطالب {{name}}",
+    "description": "استخدم السجل الجامعي الرسمي. سيُحفظ المرجع في سجل التدقيق.",
+    "status": "حالة الطالب",
+    "evidenceReference": "مرجع السجل الرسمي",
+    "evidenceHint": {
+      "active": "أدخل مرجع الموافقة الخطية على إعادة التفعيل.",
+      "graduated": "استخدم السجل الجامعي الرسمي الذي يؤكد إتمام الدرجة.",
+      "transferred": "استخدم تأكيد الانتقال الرسمي من مكتب التسجيل أو شؤون الطلاب."
+    },
+    "reactivationTitle": "إعادة التفعيل تتطلب موافقة",
+    "reactivationBody": "استخدم تأكيدًا خطيًا من مكتب التسجيل أو شؤون الطلاب.",
+    "save": "حفظ الحالة"
   },
   "form": {
     "createTitle": "إضافة هوية موظف",
@@ -62,7 +83,9 @@
     "created": "تمت إضافة {{name}}.",
     "updated": "تم تحديث {{name}}.",
     "deactivated": "تم إيقاف حساب {{name}}.",
-    "activated": "تمت إعادة تفعيل {{name}}."
+    "activated": "تمت إعادة تفعيل {{name}}.",
+    "studentStatusUpdated": "تم تغيير حالة {{name}} إلى {{status}}.",
+    "studentStatusUnchanged": "حالة {{name}} هي {{status}} بالفعل."
   },
   "policyTitle": "الفصل بين المسؤوليات",
   "policyBody": "تعمل حسابات المسؤولين على البيانات المرجعية (اللوائح وحدود التقديرات وكتالوج المقررات). وتبقى قرارات الطرح من اختصاص المنسقين.",

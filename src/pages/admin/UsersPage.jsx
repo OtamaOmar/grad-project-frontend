@@ -19,9 +19,11 @@ import {
 } from "@/components/ui";
 import { ROLES } from "@/config/roles";
 import { TemporaryPasswordDialog } from "@/features/admin/users/TemporaryPasswordDialog";
+import { StudentStatusDialog } from "@/features/admin/users/StudentStatusDialog";
 import { UserFormDialog } from "@/features/admin/users/UserFormDialog";
 import {
   useCreateUser,
+  useUpdateStudentStatus,
   useUpdateUser,
   useUsersList,
   useUsersSummary,
@@ -59,9 +61,12 @@ export default function UsersPage() {
   const list = useUsersList(params);
   const createUser = useCreateUser();
   const updateUser = useUpdateUser();
+  const updateStudentStatus = useUpdateStudentStatus();
 
   const [dialog, setDialog] = useState(null); // { mode: "create" } | { mode: "edit", user }
   const [confirmUser, setConfirmUser] = useState(null);
+  const [studentStatusUser, setStudentStatusUser] = useState(null);
+  const [studentStatusDialogKey, setStudentStatusDialogKey] = useState(0);
   const [createdUser, setCreatedUser] = useState(null); // shows its one-time password
 
   const closeDialog = () => {
@@ -106,6 +111,39 @@ export default function UsersPage() {
       },
     );
 
+  const closeStudentStatusDialog = () => {
+    setStudentStatusUser(null);
+    updateStudentStatus.reset();
+  };
+
+  const openStudentStatusDialog = (user) => {
+    updateStudentStatus.reset();
+    setStudentStatusUser(user);
+    setStudentStatusDialogKey((key) => key + 1);
+  };
+
+  const submitStudentStatus = (values) =>
+    updateStudentStatus.mutate(
+      { id: studentStatusUser.student_id, ...values },
+      {
+        onSuccess: (result) => {
+          toast.success(
+            t(
+              result.unchanged
+                ? "toast.studentStatusUnchanged"
+                : "toast.studentStatusUpdated",
+              {
+                name: studentStatusUser.full_name,
+                status: t(`studentStatus.${result.status}`),
+              },
+            ),
+          );
+          closeStudentStatusDialog();
+        },
+        onError: (error) => toast.error(error.message),
+      },
+    );
+
   const s = summary.data;
   const columns = [
     {
@@ -145,6 +183,21 @@ export default function UsersPage() {
       ),
     },
     {
+      key: "student_status",
+      header: t("columns.studentStatus"),
+      render: (user) =>
+        user.role === ROLES.STUDENT ? (
+          <Badge
+            tone={user.student_status === "active" ? "success" : "neutral"}
+            dot
+          >
+            {t(`studentStatus.${user.student_status}`)}
+          </Badge>
+        ) : (
+          "—"
+        ),
+    },
+    {
       key: "last_login_at",
       header: t("columns.lastLogin"),
       sortable: true,
@@ -178,6 +231,15 @@ export default function UsersPage() {
                   icon: "check_circle",
                   onSelect: () => setActive(user, true),
                 },
+            ...(user.role === ROLES.STUDENT
+              ? [
+                  {
+                    label: t("rowActions.changeStudentStatus"),
+                    icon: "manage_accounts",
+                    onSelect: () => openStudentStatusDialog(user),
+                  },
+                ]
+              : []),
           ]}
           trigger={({ props }) => (
             <IconButton
@@ -289,7 +351,7 @@ export default function UsersPage() {
               sort={sort}
               onSortChange={setSort}
               empty={t("common:states.noResults")}
-              minWidth={880}
+              minWidth={980}
               className={list.isPlaceholderData ? "opacity-60 transition-opacity" : undefined}
             />
             {list.data && list.data.total > 0 && (
@@ -332,6 +394,16 @@ export default function UsersPage() {
         title={confirmUser ? t("confirm.deactivateTitle", { name: confirmUser.full_name }) : ""}
         description={t("confirm.deactivateBody")}
         confirmLabel={t("confirm.deactivate")}
+      />
+
+      <StudentStatusDialog
+        key={studentStatusDialogKey}
+        user={studentStatusUser}
+        open={Boolean(studentStatusUser)}
+        onClose={closeStudentStatusDialog}
+        onSubmit={submitStudentStatus}
+        submitting={updateStudentStatus.isPending}
+        error={updateStudentStatus.error}
       />
 
       <TemporaryPasswordDialog user={createdUser} onClose={() => setCreatedUser(null)} />

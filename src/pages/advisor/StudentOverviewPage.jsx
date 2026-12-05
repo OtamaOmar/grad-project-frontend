@@ -36,13 +36,15 @@ export default function StudentOverviewPage() {
     );
 
   const {
+    student_status: studentStatus,
     profile,
     summary,
     transcript,
     credit_limit: limits,
     information_cutoff_term: cutoff,
-    flags,
+    flags = [],
   } = data;
+  const nonActive = ["graduated", "transferred"].includes(studentStatus);
   const displayName = profile.full_name ?? profile.university_id;
   // Courses registered this term with no grade yet (attempt_state "active").
   const current = transcript.flatMap((term) =>
@@ -91,10 +93,13 @@ export default function StudentOverviewPage() {
             <Badge tone="outline">
               <bdi>{profile.university_id}</bdi>
             </Badge>
+            {nonActive && (
+              <Badge tone="neutral">{t(`studentStatus.${studentStatus}`)}</Badge>
+            )}
             <Badge>{t("readOnly")}</Badge>
           </>
         }
-        actions={
+        actions={!nonActive && (
           <Button
             as={Link}
             icon="list_alt"
@@ -102,8 +107,13 @@ export default function StudentOverviewPage() {
           >
             {t("remainingCourses")}
           </Button>
-        }
+        )}
       />
+      {nonActive && (
+        <Alert tone="policy" title={t("historicalOnlyTitle")}>
+          {t("historicalOnlyBody")}
+        </Alert>
+      )}
       <Card className="min-w-0">
         <CardHeader
           title={t("academicProfile")}
@@ -140,17 +150,19 @@ export default function StudentOverviewPage() {
               />
             </div>
             <DegreeProgress row={summary} />
-            <div className="flex flex-wrap gap-1.5">
-              {flags.map((flag) => (
-                <Badge key={flag} tone="warning">
-                  {codeLabel(t, "flags", flag)}
-                </Badge>
-              ))}
-            </div>
+            {!nonActive && (
+              <div className="flex flex-wrap gap-1.5">
+                {flags.map((flag) => (
+                  <Badge key={flag} tone="warning">
+                    {codeLabel(t, "flags", flag)}
+                  </Badge>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </Card>
-      <Card>
+      {!nonActive && <Card>
         <CardHeader
           title={t("creditLimits")}
           subtitle={limits?.term_type ? codeLabel(t, "terms", limits.term_type) : undefined}
@@ -176,8 +188,8 @@ export default function StudentOverviewPage() {
             </Alert>
           )}
         </div>
-      </Card>
-      <Card className="min-w-0">
+      </Card>}
+      {!nonActive && <Card className="min-w-0">
         <CardHeader
           title={t("currentTerm")}
           subtitle={t("currentTermHint")}
@@ -197,7 +209,7 @@ export default function StudentOverviewPage() {
           caption={t("currentTerm")}
           empty={t("noCurrentTerm")}
         />
-      </Card>
+      </Card>}
       <Card className="min-w-0">
         <CardHeader title={t("transcript")} subtitle={t("transcriptHint")} />
         {transcript.length ? (
