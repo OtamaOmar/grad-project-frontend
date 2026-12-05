@@ -39,7 +39,7 @@ grad-project-frontend/
 │   ├── hooks/                  # Shared hooks (useTheme, useLanguage, useDocumentTitle)
 │   ├── i18n/
 │   │   ├── index.js            # i18next setup, auto-loads every locale file
-│   │   └── locales/{en,ar}/    # One JSON per namespace; same file name in both languages
+│   │   └── locales/{en,ar}.json  # One JSON per language; top-level keys are namespaces
 │   ├── layouts/                # RootLayout, PublicLayout, AppLayout (role shell)
 │   ├── pages/                  # One file per routed screen
 │   │   ├── public/             # Landing, login, advisor sign up
@@ -110,7 +110,7 @@ stubbed `fetch` with `env.useMocks = false` or `env.realApiPaths`.
 
 ### Language and theme
 
-* Every user-facing string goes through `t()` with a key in `src/i18n/locales/en/*.json` **and**
+* Every user-facing string goes through `t()` with a key in `src/i18n/locales/en.json` **and**
   the same key in `ar/*.json`.
 * Arabic switches the document to `dir="rtl"`. Use logical Tailwind classes (`ms-*`, `me-*`,
   `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`) instead of `ml/mr/pl/pr/left/right`.

@@ -208,7 +208,7 @@ describe("student academic integration", () => {
     expect(screen.getByText("Open")).toBeTruthy();
     expect(screen.getByText("21")).toBeTruthy();
     expect(screen.getByText("After first year")).toBeTruthy();
-    expect(screen.getByText("No advisor assigned yet")).toBeTruthy();
+    expect(screen.getByText("No advisor yet")).toBeTruthy();
     expect(screen.getByText("CS102")).toBeTruthy();
     expect(screen.queryByText(/Demo data/i)).toBeNull();
     expect(screen.queryByText(/Hall 301|Dr\. Tarek|Timetable/)).toBeNull();
@@ -224,7 +224,7 @@ describe("student academic integration", () => {
     renderPage(<StudentDashboardPage />);
 
     expect(await screen.findByText("No forecast yet")).toBeTruthy();
-    expect(screen.getAllByText("Your plan sheet isn't matched yet").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("We haven't matched your plan sheet yet").length).toBeGreaterThan(0);
     expect(screen.queryByText("CSCI 311")).toBeNull();
     expect(screen.queryByText("Courses left")).toBeNull();
   });
@@ -257,7 +257,7 @@ describe("student academic integration", () => {
     });
     renderPage(<AcademicDataPage />);
 
-    expect(await screen.findByText("لا توجد مقررات مجتازة مسجلة.")).toBeTruthy();
+    expect(await screen.findByText("لا توجد مواد ناجح فيها بعد.")).toBeTruthy();
     expect(document.documentElement.dir).toBe("rtl");
   });
 });
@@ -266,11 +266,11 @@ describe("profile onboarding payload", () => {
   it("sends only supported profile preferences and a trimmed full name", async () => {
     renderPage(<ProfilePage />);
 
-    await waitFor(() => expect(document.title).toBe("Account & Profile Settings · CS Planning"));
-    fireEvent.change(await screen.findByLabelText("Full Name"), {
+    await waitFor(() => expect(document.title).toBe("Account and Profile Settings · CS Planning"));
+    fireEvent.change(await screen.findByLabelText("Full name"), {
       target: { value: "  Updated Student  " },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Save Changes" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
     await waitFor(() =>
       expect(mocks.saveOnboarding).toHaveBeenCalledWith({

@@ -205,7 +205,7 @@ describe("Offering Decisions API page", () => {
     fireEvent.click(within(editor).getByRole("button", { name: "Save decision" }));
     expect(puts()).toHaveLength(0);
     expect(
-      within(editor).getByText("Enter a reason when a decision differs from the forecast."),
+      within(editor).getByText("Add a reason when your decision is different from the forecast."),
     ).toBeTruthy();
   });
 
@@ -226,7 +226,7 @@ describe("Offering Decisions API page", () => {
     open();
     const editor = await openEditor();
     fireEvent.click(within(editor).getByRole("button", { name: "Save decision" }));
-    await within(editor).findByText("Enter a reason when a decision differs from the forecast.");
+    await within(editor).findByText("Add a reason when your decision is different from the forecast.");
     fireEvent.change(within(editor).getByRole("textbox", { name: "Decision notes" }), {
       target: { value: "Schedule conflict" },
     });

@@ -336,15 +336,15 @@ function CourseTable({ rows, route }) {
               onClick={() =>
                 downloadForecastCsv(`forecast-run-${route.runId}`, [
                   [
-                    "course_code",
-                    "course_title",
-                    "bylaw",
-                    "predicted_headcount",
-                    "lecture_sections",
-                    "tutorial_sections",
-                    "lab_sections",
-                    "method",
-                    "is_incomplete",
+                    "Course code",
+                    "Course title",
+                    "Bylaw",
+                    "Expected students",
+                    "Lecture sections needed",
+                    "Tutorial sections needed",
+                    "Lab sections needed",
+                    "How it was estimated",
+                    "Needs a data check",
                   ],
                   ...matching.map((row) => [
                     row.course_code,
@@ -355,7 +355,7 @@ function CourseTable({ rows, route }) {
                     row.implied_tutorial_sections,
                     row.implied_lab_sections,
                     row.method,
-                    row.is_incomplete,
+                    row.is_incomplete ? "Yes" : "No",
                   ]),
                 ])
               }

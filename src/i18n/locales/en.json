@@ -1,0 +1,4934 @@
+{
+  "adminAudit": {
+    "eyebrow": [
+      "System activity"
+    ],
+    "description": "A read-only log of sign-ins, reference data changes, imports, forecast runs and offering decisions.",
+    "ledger": "Log is complete · {{value}} entries",
+    "export": "Export CSV",
+    "exportFiltered": "Export filtered CSV",
+    "notice": {
+      "title": "Add-only log",
+      "body": "The server records each event. You can't edit or delete events on this page. IP addresses are saved partly hidden."
+    },
+    "stats": {
+      "events": "Events (last {{days}} days)",
+      "today": "+{{value}} today",
+      "eventsHint": "Recorded in the last {{days}} days",
+      "actors": "Active people",
+      "actorsHint": "{{value}} known people in the log",
+      "attention": "Warnings and errors",
+      "attentionHint": "{{warnings}} warnings · {{errors}} errors · {{failed}} failed sign-ins",
+      "last": "Last event"
+    },
+    "readOnly": "Read-only log",
+    "filters": {
+      "search": "Search by summary, item, user or request ID…",
+      "actor": "Person",
+      "allActors": "Everyone",
+      "category": "Category",
+      "allCategories": "All categories",
+      "action": "Action",
+      "allActions": "All actions",
+      "severity": "Level",
+      "allSeverities": "All levels",
+      "outcome": "Outcome",
+      "allOutcomes": "All outcomes",
+      "from": "From date",
+      "to": "To date"
+    },
+    "tableCaption": "Log entries",
+    "columns": {
+      "when": "When",
+      "who": "Who",
+      "action": "Action",
+      "verification": "Result"
+    },
+    "anonymous": "Anonymous",
+    "anonymousAttempt": "Anonymous (tried {{username}})",
+    "attempted": "Tried: {{username}}",
+    "severity": {
+      "info": "Info",
+      "warning": "Warning",
+      "error": "Error"
+    },
+    "outcome": {
+      "success": "Done",
+      "failure": "Failed"
+    },
+    "category": {
+      "auth": "Sign-in",
+      "user_management": "User management",
+      "catalog": "Catalog",
+      "import": "Import",
+      "forecast": "Forecast",
+      "offering": "Offering decision",
+      "data_quality": "Data quality",
+      "system": "System"
+    },
+    "entityType": {
+      "app_user": "User",
+      "credit_limit": "Credit limit",
+      "bylaw": "Bylaw",
+      "course": "Course",
+      "plan_template": "Plan template",
+      "import_batch": "Import batch",
+      "forecast_run": "Forecast run",
+      "offering_decision": "Offering decision",
+      "data_gap": "Data gap",
+      "audit_event": "Log"
+    },
+    "actions": {
+      "auth": {
+        "login": "Signed in",
+        "login_failed": "Sign-in failed",
+        "logout": "Signed out"
+      },
+      "user": {
+        "created": "User created",
+        "updated": "User updated",
+        "deactivated": "User deactivated"
+      },
+      "credit_limit": {
+        "updated": "Credit limit updated"
+      },
+      "bylaw": {
+        "updated": "Bylaw updated"
+      },
+      "course": {
+        "updated": "Course updated"
+      },
+      "study_plan": {
+        "updated": "Study plan updated"
+      },
+      "import": {
+        "started": "Import started",
+        "completed": "Import completed",
+        "failed": "Import failed",
+        "issue_reviewed": "Import issue reviewed"
+      },
+      "forecast_run": {
+        "started": "Forecast run started",
+        "completed": "Forecast run completed",
+        "failed": "Forecast run failed"
+      },
+      "offering_decision": {
+        "saved": "Offering decision saved"
+      },
+      "data_gap": {
+        "created": "Data gap recorded",
+        "updated": "Data gap updated",
+        "resolved": "Data gap resolved"
+      },
+      "audit": {
+        "exported": "Log exported"
+      }
+    },
+    "drawer": {
+      "title": "Log entry",
+      "occurredAt": "When it happened",
+      "actor": "Person",
+      "role": "Role",
+      "username": "Username",
+      "entity": "Item",
+      "entityType": "Item type",
+      "ipAddress": "IP address",
+      "requestId": "Request ID",
+      "details": "Saved details",
+      "noDetails": "No extra details were saved.",
+      "related": "Related events (same item)",
+      "noRelated": "No other events for this item."
+    },
+    "toast": {
+      "exported": "Exported {{value}} log entries as CSV."
+    },
+    "policyTitle": "How to read this log",
+    "policyBody": "Each log entry shows who did something, what changed and which record it touched. Use the Explain panel to trace a rule change back to its bylaw. You can't change anything here."
+  },
+  "adminBylaws": {
+    "eyebrow": [
+      "Academic rules",
+      "Bylaws"
+    ],
+    "description": "The official bylaws that set pass marks, credit limits and graduation rules.",
+    "scope": "Scope: reference only",
+    "newBylaw": "New bylaw",
+    "isolation": {
+      "title": "Bylaws stay separate",
+      "badge": "Strictly separate",
+      "body": "The old bylaw and the 2025 bylaw are kept fully apart. Each student follows the bylaw of their cohort. Rules are never merged, converted or carried over from one bylaw to another.",
+      "noMerge": "Merging bylaws is turned off",
+      "counts": "{{total}} bylaws · {{active}} active"
+    },
+    "listTitle": "Stored bylaws",
+    "filters": {
+      "status": "Filter by status",
+      "all": "All"
+    },
+    "status": {
+      "active": "Active",
+      "draft": "Draft",
+      "retired": "Retired"
+    },
+    "empty": {
+      "title": "No bylaws match",
+      "body": "Change the status filter, or add a bylaw from its PDF."
+    },
+    "toast": {
+      "created": "{{name}} was created.",
+      "updated": "{{name}} was updated.",
+      "deleted": "{{name}} was deleted.",
+      "retired": "{{name}} was retired."
+    },
+    "units": {
+      "creditsShort": "{{value}} CH",
+      "creditHours": "Credit hours"
+    },
+    "cohorts": {
+      "onward": "Cohort {{from}} onward",
+      "range": "Cohorts {{from}} – {{to}}"
+    },
+    "card": {
+      "governedCohorts": "Governed cohorts",
+      "passMark": "Pass mark",
+      "passGrade": "(Grade {{letter}} · {{points}} QP)",
+      "passMarkHint": "Lowest course percentage that counts as a pass",
+      "finalExamFloor": "Minimum final exam mark",
+      "ofFinalExam": "of the final exam",
+      "finalExamNotStated": "Not stated in this bylaw",
+      "finalExamHint": "Needed in addition to the pass mark",
+      "graduationCredits": "Graduation credits",
+      "trainingNotStated": "Training credits in GPA: not stated",
+      "trainingExcluded_one": "{{value}} training credit not counted in the GPA",
+      "trainingExcluded_other": "{{value}} training credits not counted in the GPA",
+      "creditCap": "Credit limit per term",
+      "defaultTermMax": "Usual term limit",
+      "highestTermMax": "Highest term limit",
+      "summerCap": "Summer {{value}} CH",
+      "minLoad": "Minimum {{value}} CH",
+      "ruleCount_one": "{{value}} rule",
+      "ruleCount_other": "{{value}} rules",
+      "unstatedRows_one": "{{value}} band not stated",
+      "unstatedRows_other": "{{value}} bands not stated",
+      "updated": "Updated {{date}}",
+      "counts": {
+        "students_one": "{{value}} student",
+        "students_other": "{{value}} students",
+        "programs_one": "{{value}} program",
+        "programs_other": "{{value}} programs",
+        "tracks_one": "{{value}} track",
+        "tracks_other": "{{value}} tracks",
+        "courses_one": "{{value}} course",
+        "courses_other": "{{value}} courses",
+        "letters_one": "{{value}} grade letter",
+        "letters_other": "{{value}} grade letters"
+      },
+      "details": "Programs and standing",
+      "editLabel": "Edit {{name}}",
+      "deleteLabel": "Delete {{name}}"
+    },
+    "detail": {
+      "title": "Bylaw details",
+      "overview": "Overview",
+      "notStated": "Not stated",
+      "trainingExcluded": "Training not counted in GPA",
+      "updated": "Last updated",
+      "students": "Students on this bylaw",
+      "source": "Source",
+      "programs": "Programs and tracks",
+      "noPrograms": "No programs are saved for this bylaw.",
+      "noTracks": "No tracks saved.",
+      "standingBands": "Standing ranges",
+      "noBands": "No standing ranges are saved for this bylaw.",
+      "level": "Level",
+      "creditsPassed": "Credits passed",
+      "bandFrom": "{{min}} and above",
+      "bandRange": "{{min}} to below {{max}}",
+      "bandRule": "The lower number is included and the upper number is not. A missing number stays empty until the source gives it.",
+      "edit": "Edit bylaw"
+    },
+    "levels": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
+    },
+    "compare": {
+      "title": "Bylaws side by side",
+      "subtitle": "Compare the saved rules of each bylaw. The bylaws are independent.",
+      "matrix": "Comparison table",
+      "dimension": "Rule",
+      "isolation": "How they are kept apart",
+      "rows": {
+        "passGrade": "Passing grade and quality points",
+        "finalExam": "Minimum final exam mark",
+        "graduation": "Total credits to graduate",
+        "training": "Training credits not counted in GPA",
+        "termCap": "Fall and spring credit limit",
+        "summerCap": "Summer credit limit",
+        "minLoad": "Minimum term load",
+        "programs": "Programs & tracks",
+        "standing": "Standing ranges"
+      },
+      "passGradeValue": "Grade {{letter}} ({{pct}}, {{points}} QP)",
+      "creditHours": "{{value}} credit hours",
+      "defaultCap": "{{value}} (default)",
+      "highestCap": "{{value}} (highest)",
+      "programsValue": "{{programs}} · {{tracks}}",
+      "bandsValue_one": "{{value}} band",
+      "bandsValue_other": "{{value}} bands",
+      "isolationTags": {
+        "independentScale": "Own grade scale",
+        "separatePassRule": "Own pass rule",
+        "nonTransferable": "Courses don't transfer between bylaws",
+        "separateGpa": "Own GPA rules",
+        "distinctLoadRules": "Own credit load rules",
+        "segregatedPrograms": "Own programs",
+        "separateStanding": "Own standing rules"
+      },
+      "crossMerge": "Merging bylaws",
+      "mergeProhibited": "Not allowed (bylaws stay separate)",
+      "mergeAllowed": "Allowed",
+      "footnote": "Values come from the saved bylaw rows. \"Not stated\" means the bylaw gives no number. We never treat it as zero."
+    },
+    "form": {
+      "createTitle": "New bylaw",
+      "editTitle": "Edit {{name}}",
+      "description": "Enter the numbers exactly as the bylaw PDF shows them. Leave optional fields empty if the bylaw doesn't state them.",
+      "code": "Code",
+      "codeHint": "Use lower-case letters, digits and underscores, for example bylaw_2025.",
+      "status": "Status",
+      "name": "Name",
+      "descriptionField": "Scope note",
+      "graduationCredits": "Graduation credits",
+      "trainingCredits": "Training credits not counted in GPA",
+      "optionalNullHint": "Leave empty if the bylaw doesn't state it.",
+      "passPercentage": "Pass percentage",
+      "finalExamMin": "Minimum final exam %",
+      "effectiveFromCohort": "Starts with cohort",
+      "effectiveFromCohortHint": "The first intake year that follows this bylaw.",
+      "sourceReference": "Source",
+      "sourceReferencePlaceholder": "e.g. 2025 bylaw PDF, Art. 13",
+      "create": "Create bylaw",
+      "save": "Save changes"
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalid": "This value doesn't look right.",
+      "invalid_code": "Use 2 to 32 lower-case letters, digits or underscores.",
+      "taken": "Another bylaw already uses this code. Choose a different one.",
+      "must_be_positive": "Enter a whole number above zero.",
+      "must_be_zero_or_more": "Enter a whole number, 0 or higher.",
+      "between_0_and_100": "Enter a number from 0 to 100.",
+      "between_1990_and_2100": "Enter a year from 1990 to 2100."
+    },
+    "delete": {
+      "title": "Delete {{name}}?",
+      "body": "This removes the bylaw for good. You can only delete a bylaw that has no courses, programs, rules or students.",
+      "confirm": "Delete bylaw",
+      "retireInstead": "Retire instead",
+      "inUseTitle": "This bylaw is still in use",
+      "inUseBody": "Other records still use this bylaw, so you can't delete it. Retire it instead to keep the history."
+    },
+    "related": {
+      "course_count": "Courses",
+      "program_count": "Programs",
+      "track_count": "Tracks",
+      "credit_limit_count": "Credit limits",
+      "grade_letter_count": "Grade letters",
+      "standing_band_count": "Standing bands",
+      "plan_template_count": "Study plans",
+      "student_count": "Students"
+    }
+  },
+  "adminCourses": {
+    "eyebrow": [
+      "Course list",
+      "Course management"
+    ],
+    "description": "See every course in the catalog and the prerequisites for each bylaw.",
+    "define": "Add course",
+    "freeze": {
+      "enforced": "Catalog locked since {{date}}",
+      "open": "Catalog open for edits"
+    },
+    "bylaw": {
+      "short": {
+        "old_cs": "Old",
+        "bylaw_2025": "2025"
+      },
+      "long": {
+        "old_cs": "Old bylaw",
+        "bylaw_2025": "2025 bylaw"
+      }
+    },
+    "stats": {
+      "total": "Catalog courses",
+      "totalHint": "{{count}} active",
+      "withoutComponents": "Without weekly hours",
+      "withoutComponentsHint": "No lecture, tutorial or lab saved",
+      "requisiteRules": "Prerequisite rules",
+      "openGaps": "Open catalog gaps",
+      "openGapsHint": "Missing data for courses, parts and prerequisites",
+      "needsReview": "Review"
+    },
+    "directive": {
+      "title": "One bylaw per course",
+      "badge": "Built-in rule",
+      "body": "If two bylaws use the same course code, each one gets its own row. This way, prerequisites never mix between bylaws.",
+      "notice": "Old and 2025 courses stay in separate rows."
+    },
+    "filters": {
+      "search": "Search by code (e.g. CSCI 207) or title…",
+      "bylaw": "Bylaw",
+      "allBylaws": "All bylaws",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "components": "Parts",
+      "allComponents": "All parts",
+      "component": {
+        "lecture": "Has lecture",
+        "tutorial": "Has tutorial",
+        "lab": "Has lab",
+        "none": "No weekly hours"
+      }
+    },
+    "catalog": {
+      "title": "Course catalog",
+      "badge": "Main list",
+      "displaying_one": "Showing {{value}} course",
+      "displaying_other": "Showing {{value}} courses",
+      "reload": "Reload catalog",
+      "synced": "Catalog rows match {{reference}}"
+    },
+    "columns": {
+      "code": "Code",
+      "bylaw": "Bylaw",
+      "credits": "Credits",
+      "components": "Parts",
+      "title": "Title",
+      "department": "Department",
+      "requisites": "Needs / Needed by",
+      "requisitesTitle": "Needs {{requires}} rules, needed by {{requiredBy}}",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "components": {
+      "none": "No weekly hours",
+      "type": {
+        "lecture": "Lecture",
+        "tutorial": "Tutorial",
+        "lab": "Lab"
+      },
+      "typeLower": {
+        "lecture": "lecture",
+        "tutorial": "tutorial",
+        "lab": "lab"
+      }
+    },
+    "labKind": {
+      "computing": "Computing lab",
+      "physics_circuits": "Physics / circuits lab"
+    },
+    "department": {
+      "computer_science": "Computer Science",
+      "basic_sciences": "Basic Sciences",
+      "electrical_engineering": "Electrical Engineering",
+      "humanities": "Humanities",
+      "ai_data": "AI & Data",
+      "unknown": "Not set"
+    },
+    "flags": {
+      "counts_toward_degree": "Counts toward the degree",
+      "counts_in_gpa": "Counts in GPA",
+      "counts_toward_registration_cap": "Counts toward the credit limit",
+      "unstated": "Not set",
+      "yes": "Yes",
+      "no": "No"
+    },
+    "standing": {
+      "freshman": "Freshman level",
+      "sophomore": "Sophomore level",
+      "junior": "Junior level",
+      "senior": "Senior level",
+      "minCredits_one": "At least {{value}} passed credit",
+      "minCredits_other": "At least {{value}} passed credits"
+    },
+    "requisiteType": {
+      "course": "Course",
+      "standing": "Level",
+      "placement": "Placement"
+    },
+    "requisiteTypeLong": {
+      "course": "Course (prerequisite)",
+      "standing": "Student level",
+      "placement": "Placement test"
+    },
+    "requisites": {
+      "title": "Saved prerequisite rules",
+      "badge": "Fixed rules",
+      "subtitle": "Rules in the same group are all required (AND). Different groups are choices (OR).",
+      "append": "Add rule",
+      "empty": "No prerequisite rules match this filter.",
+      "unresolved": "Course not found",
+      "remove": "Remove {{name}} from {{course}}",
+      "columns": {
+        "course": "Course code",
+        "required": "Required course or condition",
+        "type": "Type",
+        "group": "Group",
+        "enforcement": "How it is applied"
+      },
+      "enforcement": {
+        "hard": "Always required"
+      }
+    },
+    "rowActions": {
+      "label": "Actions for {{code}}",
+      "view": "View details",
+      "edit": "Edit course",
+      "addRequisite": "Add prerequisite",
+      "deactivate": "Deactivate",
+      "activate": "Reactivate"
+    },
+    "detail": {
+      "title": "Course details",
+      "edit": "Edit course",
+      "addRequisite": "Add prerequisite",
+      "updated": "Last updated",
+      "components": "Weekly parts",
+      "totalHours_one": "{{value}} contact hour per week",
+      "totalHours_other": "{{value}} contact hours per week",
+      "hoursPerWeek_one": "{{value}} h / week",
+      "hoursPerWeek_other": "{{value}} h / week",
+      "noComponents": "This course has no weekly parts saved yet.",
+      "requisites": "Prerequisite groups",
+      "groupsExplain": "Students need every item in a group (AND). Meeting any one group is enough (OR).",
+      "group": "Group {{number}}",
+      "groupShort": "group {{number}}",
+      "and": "AND",
+      "or": "OR",
+      "noRequisites": "No prerequisites",
+      "noRequisitesBody": "Students can register without any earlier course or level.",
+      "removeRequisite": "Remove prerequisite {{name}}",
+      "requiredBy": "Needed by",
+      "requiredByNone": "No course needs this one as a prerequisite."
+    },
+    "form": {
+      "createTitle": "Add course",
+      "createDescription": "Each course belongs to one bylaw. If two bylaws share a code, add one row for each.",
+      "editTitle": "Edit course",
+      "bylaw": "Bylaw",
+      "bylawImmutable": "You can't change the bylaw after you create the course.",
+      "code": "Course code",
+      "codeHint": "Must be unique in the bylaw, e.g. CSCI 207.",
+      "title": "Title",
+      "credits": "Credit hours",
+      "creditsInvalid": "Enter a whole number, 0 or higher.",
+      "sourceReference": "Source",
+      "sourceReferenceHint": "Where this comes from, e.g. 2025 bylaw course table.",
+      "flags": "Counting rules",
+      "components": "Weekly parts",
+      "componentsHint": "Tick each part the course has. Then enter its hours per week.",
+      "weeklyHours": "Hours / week",
+      "weeklyHoursFor": "{{type}} hours per week",
+      "hoursInvalid": "Enter a whole number above 0.",
+      "labKind": "Lab type",
+      "labKindUnstated": "Lab type not set",
+      "isActive": "Active in the catalog",
+      "create": "Create course",
+      "save": "Save changes"
+    },
+    "requisiteForm": {
+      "title": "Add rule",
+      "description": "Add a prerequisite to a course. It must be from the same bylaw.",
+      "descriptionFor": "Add a prerequisite to {{code}}.",
+      "course": "Course",
+      "chooseCourse": "Choose a course…",
+      "type": "Prerequisite type",
+      "target": {
+        "course": "Required course",
+        "standing": "Required level"
+      },
+      "chooseTarget": "Choose…",
+      "sameBylaw": "You only see items from this course's bylaw.",
+      "group": "Group",
+      "groupHint": "Same group = AND. A new group gives students another way to qualify (OR).",
+      "existingGroup_one": "Group {{number}} ({{count}} item, AND)",
+      "existingGroup_other": "Group {{number}} ({{count}} items, AND)",
+      "newGroup": "New group {{number}} (OR)",
+      "firstGroup": "Group 1",
+      "submit": "Add rule"
+    },
+    "confirm": {
+      "removeTitle": "Remove {{name}}?",
+      "removeBody": "{{code}} will no longer need it. Forecasts and eligibility checks use this change right away.",
+      "remove": "Remove prerequisite"
+    },
+    "toast": {
+      "created": "{{code}} was added to the catalog.",
+      "updated": "{{code}} was updated.",
+      "activated": "{{code}} was reactivated.",
+      "deactivated": "{{code}} was deactivated.",
+      "requisiteAdded": "Prerequisite added to {{code}}.",
+      "requisiteRemoved": "Prerequisite removed from {{code}}."
+    },
+    "policyTitle": "Admin limits",
+    "policyBody": "Reference data admins only manage catalog details. Faculty workload and section schedules are handled in other modules."
+  },
+  "adminCreditLimits": {
+    "eyebrow": [
+      "Credit rules",
+      "Registration limits"
+    ],
+    "description": "See the most and fewest credits a student can take in a term, and the CGPA ranges they apply to, for each bylaw. The system checks the rules in priority order. You can't edit one student's limit here.",
+    "addRule": "Add rule",
+    "protocol": {
+      "title": "Fixed credit rules",
+      "badge": "Set by bylaw",
+      "before": "Credit rules follow the bylaw of each cohort. Values marked",
+      "after": "are not stated in the bylaw. They stay empty, and we never fill them with a guess."
+    },
+    "stats": {
+      "stated": "Rules with a value",
+      "statedHint": "of {{total}} rules have a value in the bylaw",
+      "bylaws": "Bylaws in use",
+      "bylawsHint": "Each one has its own priority order",
+      "highest": "Highest credit limit",
+      "highestHint": "Largest maximum stated in any bylaw",
+      "unstated": "Ranges with no value",
+      "unstatedValue_one": "{{value}} range",
+      "unstatedValue_other": "{{value}} ranges",
+      "actionRequired": "Action needed: check the source",
+      "noGaps": "Every rule has a value"
+    },
+    "gapAlert": {
+      "title": "Missing data in credit limits",
+      "open": "Open data gaps"
+    },
+    "gap": {
+      "notStated": "Not stated",
+      "link": "Gap #{{id}}"
+    },
+    "scopeLabel": "Bylaw",
+    "legend": "Rule types",
+    "tableCaption": "Credit-limit rules of the {{bylaw}}, in priority order",
+    "bylawNames": {
+      "old_cs": "Old bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "columns": {
+      "priority": "Priority",
+      "who": "Who / term",
+      "cgpa": "CGPA range",
+      "maxCredits": "Maximum",
+      "minCredits": "Minimum",
+      "status": "Type / source",
+      "actions": "Actions"
+    },
+    "populations": {
+      "default": "All students",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Students about to graduate",
+      "credits_remaining_below_minimum": "Credits left are below the minimum"
+    },
+    "terms": {
+      "fall_spring": "Fall / spring",
+      "summer": "Summer"
+    },
+    "cgpa": {
+      "label": "CGPA",
+      "any": "Any CGPA",
+      "minInclusive": "{{value}} included",
+      "minExclusive": "{{value}} not included",
+      "maxInclusive": "{{value}} included",
+      "maxExclusive": "{{value}} not included"
+    },
+    "categories": {
+      "standard": "Standard limit",
+      "honor": "Honors limit",
+      "remedial": "Low-CGPA limit",
+      "population": "Group rule",
+      "minimum_load": "Minimum load",
+      "unknown": "Waiting for source"
+    },
+    "floorWaived": "No minimum applies",
+    "units": {
+      "creditsShort": "{{value}} CH"
+    },
+    "rowActions": {
+      "edit": "Edit rule",
+      "delete": "Delete rule",
+      "moveUp": "Move priority {{priority}} up",
+      "moveDown": "Move priority {{priority}} down"
+    },
+    "empty": {
+      "title": "No rules for this bylaw",
+      "body": "Add the credit-limit rules from the bylaw article. Keep them in the order the system checks them.",
+      "noBylaws": "No bylaws saved yet"
+    },
+    "footer": {
+      "order": "When several rules match a student, the lowest priority number wins.",
+      "rows": "Rows shown: {{shown}} of {{total}}"
+    },
+    "chart": {
+      "eyebrow": "{{bylaw}} · fall/spring and summer",
+      "title": "Credit limits by student level",
+      "caption": "Maximum credits for each rule, in priority order",
+      "priority": "P{{value}}",
+      "empty": "This bylaw has no maximum-credit rules.",
+      "note": "Each bar shows the maximum stated in a rule. A dashed bar is a range where the bylaw doesn't state a maximum. The forecast treats those students as having no known limit."
+    },
+    "authority": {
+      "eyebrow": "Who can do what",
+      "title": "Admin limits",
+      "scopeTitle": "What department admins can do",
+      "scopeBody": "Keep the bylaw limits, their CGPA ranges and the order they are checked in. Add the source article for each rule.",
+      "prohibitedTitle": "What you can't do",
+      "prohibitedBody": "Change one student's limit, give exceptions, or fill a missing value with a guess.",
+      "footer": "Reference data only",
+      "link": "View bylaws"
+    },
+    "form": {
+      "createTitle": "Add credit-limit rule",
+      "editTitle": "Edit priority {{priority}} · {{bylaw}}",
+      "description": "Copy the rule exactly as the bylaw article states it. If the article doesn't state a value, leave it empty.",
+      "bylaw": "Bylaw",
+      "priority": "Priority",
+      "priorityHint": "Must be unique in the bylaw. The system checks lower numbers first.",
+      "termType": "Term type",
+      "population": "Applies to",
+      "cgpaBand": "CGPA range",
+      "minCgpa": "Lowest CGPA",
+      "maxCgpa": "Highest CGPA",
+      "emptyNoBound": "Leave empty for no limit.",
+      "inclusive": "Include this exact value",
+      "maxCredits": "Maximum credits",
+      "maxCreditsHint": "Leave empty if the source doesn't state it. Don't enter 0 for an unknown value.",
+      "minCredits": "Minimum credits",
+      "minCreditsHint": "Leave empty if this rule sets no minimum.",
+      "unstatedNote": "If you set no maximum and no minimum, we save this rule as \"not stated\" and mark it as a data gap.",
+      "floorWaivedNote": "If you set no minimum, students with fewer credits left than the fixed minimum can take what they need.",
+      "sourceReference": "Source",
+      "sourceReferencePlaceholder": "e.g. 2025 bylaw, Art. 10",
+      "create": "Add rule",
+      "save": "Save changes"
+    },
+    "fieldErrors": {
+      "required": "This field is required.",
+      "invalid": "This value doesn't look right.",
+      "not_found": "This bylaw no longer exists.",
+      "taken": "Another rule in this bylaw already has this priority.",
+      "must_be_positive": "Enter a whole number, 1 or higher.",
+      "must_be_zero_or_more": "Enter a whole number, 0 or higher.",
+      "between_0_and_4": "Enter a CGPA between 0 and 4.",
+      "must_exceed_min_cgpa": "The highest CGPA must be more than the lowest.",
+      "must_not_exceed_max_credits": "The minimum can't be more than the maximum."
+    },
+    "toast": {
+      "created": "Rule {{priority}} was added to the {{bylaw}}.",
+      "updated": "Rule {{priority}} of the {{bylaw}} was updated.",
+      "deleted": "Rule {{priority}} was deleted.",
+      "reordered": "Priority {{from}} moved to {{to}}."
+    },
+    "confirm": {
+      "deleteTitle": "Delete rule {{priority}} of the {{bylaw}}?",
+      "deleteBody": "The other rules keep their priority numbers. Students this rule matched will use the next rule that matches them.",
+      "delete": "Delete rule"
+    }
+  },
+  "adminDashboard": {
+    "eyebrow": [
+      "Data checks",
+      "Reference data"
+    ],
+    "description": "Check that your reference data is correct, up to date and complete.",
+    "syncState": "Catalog last updated {{date}}",
+    "listSeparator": ", ",
+    "bylaw": {
+      "old_cs": "Old bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "stats": {
+      "users": "Users",
+      "usersHint": "Active in 4 roles: {{students}} students, {{advisors}} advisors, {{coordinators}} coordinators, {{admins}} admins",
+      "courses": "Courses",
+      "coursesPerBylaw": "{{bylaw}}: {{count}} active",
+      "openGaps": "Open gaps",
+      "highSeverity": "{{count}} high severity",
+      "openGapsHint": "Rules that are missing or unclear and still need a decision",
+      "lastImport": "Last import",
+      "noImport": "None yet"
+    },
+    "gaps": {
+      "title": "Open gaps by category",
+      "subtitle": "How {{total}} open data gaps are split up",
+      "total": "{{total}} total",
+      "count_one": "{{value}} gap",
+      "count_other": "{{value}} gaps",
+      "emptyTitle": "No open gaps",
+      "emptyBody": "Every gap on record has a confirmed decision.",
+      "more_one": "View {{value}} more category",
+      "more_other": "View {{value}} more categories"
+    },
+    "policy": "Rule: admin pages never make enrollment decisions, change capacity limits or guess answers for open gaps.",
+    "status": {
+      "title": "Reference data status",
+      "subtitle": "Main tables, where their data comes from and whether it was checked",
+      "auditLedger": "Log",
+      "noImport": "Maintained in the app",
+      "footer_one": "Showing {{value}} data area",
+      "footer_other": "Showing {{value}} data areas",
+      "columns": {
+        "domain": "Area",
+        "items": "Items",
+        "authority": "Source",
+        "state": "Check status"
+      }
+    },
+    "domains": {
+      "bylaws": "Degree bylaws",
+      "grade_scales": "Grade scales",
+      "credit_limits": "Credit limits",
+      "courses": "Course catalog",
+      "study_plans": "Study plans",
+      "terms": "Term calendar"
+    },
+    "authority": {
+      "bylaw_document": "Bylaw document",
+      "cs_department": "CS department",
+      "registrar": "Registrar"
+    },
+    "items": {
+      "bylaws": "{{active}} active of {{total}} ({{codes}})",
+      "gradeScales": "{{total}} scales, {{verified}} checked against the PDF",
+      "creditLimits": "{{total}} credit limit rows ({{split}})",
+      "courses": "{{active}} active of {{total}} ({{split}})",
+      "studyPlans": "{{templates}} plan templates ({{split}})",
+      "terms": "{{open}} open of {{total}} terms"
+    },
+    "state": {
+      "validated": "Checked",
+      "unverified": "Not checked",
+      "published": "Published",
+      "open_gaps_one": "{{value}} open gap",
+      "open_gaps_other": "{{value}} open gaps"
+    }
+  },
+  "adminDataGaps": {
+    "eyebrow": [
+      "Reference data",
+      "Gap register"
+    ],
+    "description": "Unclear catalog items and rules that still need an official decision from the department or the bylaw.",
+    "unresolved_one": "{{value}} open gap",
+    "unresolved_other": "{{value}} open gaps",
+    "lastUpdated": "Last updated {{date}}",
+    "record": "Record gap",
+    "policyTitle": "No guessing",
+    "policyBody": "The system never guesses a missing value or fills in a default. A gap stays open until someone records a confirmed decision. The real fix is a change to the data in the table it belongs to.",
+    "stats": {
+      "open": "Open gaps",
+      "openHint": "{{total}} recorded in total",
+      "high": "High severity",
+      "highHint": "{{medium}} medium and {{low}} low are still open",
+      "cohorts": "Affected bylaws",
+      "cohortsHint": "Bylaws with at least one open gap",
+      "linked": "Linked import problems",
+      "linkedHint": "Import report rows on open gaps · {{resolved}} gaps resolved"
+    },
+    "register": "Gap register",
+    "registerBadge": "Log",
+    "empty": "No data gaps recorded yet.",
+    "failClosed": "The system never makes up replacement values. Rules with open gaps stop until the gap is closed.",
+    "openDetail": "Open {{code}}",
+    "filters": {
+      "search": "Search by code, description or source…",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "category": "Category",
+      "allCategories": "All categories",
+      "severity": "Severity",
+      "allSeverities": "All severities"
+    },
+    "columns": {
+      "gap": "Gap",
+      "affects": "Affects",
+      "severity": "Severity",
+      "issues": "Import problems",
+      "updated": "Updated",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "open": "Open",
+      "resolved": "Resolved"
+    },
+    "severity": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "issueSeverity": {
+      "error": "Error",
+      "warning": "Warning",
+      "info": "Info"
+    },
+    "scope": {
+      "old_cs": "Old bylaw (2019)",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "scopeShort": {
+      "old_cs": "2019",
+      "bylaw_2025": "2025"
+    },
+    "categories": {
+      "class_size": "Official class size",
+      "course_components": "Course parts",
+      "credit_cap": "Credit limits",
+      "enrollment": "Enrollment records",
+      "equivalence": "Equivalent courses",
+      "registration_cap": "Registration limits",
+      "retake_policy": "Retake rules",
+      "standing": "Standing rules",
+      "study_plan": "Study plans"
+    },
+    "entities": {
+      "bylaw": "Bylaw",
+      "standing_band": "Standing range",
+      "credit_limit": "Credit limit",
+      "grade_scale": "Grade scale",
+      "grade_scale_entry": "Grade scale entry",
+      "course": "Course",
+      "course_component": "Course part",
+      "requisite": "Prerequisite",
+      "course_equivalence": "Equivalent course",
+      "plan_template": "Plan template",
+      "plan_slot": "Plan slot",
+      "elective_pool": "Elective group",
+      "elective_pool_course": "Elective group course",
+      "academic_term": "Term",
+      "enrollment": "Enrollment"
+    },
+    "protocol": {
+      "title": "How to close a gap",
+      "subtitle": "To close a gap, you need a confirmed decision from the bylaw or the department. Write it in the gap's notes.",
+      "noFallbacks": {
+        "title": "No guessed answers",
+        "body": "If the bylaw doesn't state a class size, credit limit or prerequisite, the system doesn't use past averages or estimates instead."
+      },
+      "failClosed": {
+        "title": "Safe stop",
+        "body": "If a student's progress depends on an open rule, the student shows as undecided. The system doesn't guess an answer."
+      }
+    },
+    "byCategory": {
+      "title": "Gaps by category",
+      "subtitle": "Open and resolved gaps in each category",
+      "counts": "{{open}} open · {{resolved}} resolved"
+    },
+    "detail": {
+      "title": "Data gap",
+      "entity": "Affected table",
+      "source": "Source reference",
+      "created": "Recorded",
+      "updated": "Last updated",
+      "linkedIssues": "Linked import problems",
+      "noIssuesTitle": "No linked import problems",
+      "noIssuesBody": "No import report row points to this gap.",
+      "issueRow": "Row {{row}}",
+      "decisionTitle": "Decision",
+      "notes": "Confirmed decision and notes",
+      "notesHint": "Required to resolve the gap. Say what was decided and where it was confirmed.",
+      "notesRequired": "Write the confirmed decision before you resolve the gap.",
+      "save": "Save changes",
+      "resolve": "Mark resolved",
+      "reopen": "Reopen gap"
+    },
+    "form": {
+      "createTitle": "Record a data gap",
+      "createDescription": "Describe the rule that is missing or unclear. Don't enter a guessed value.",
+      "category": "Category",
+      "entity": "Affected table",
+      "description": "Description",
+      "descriptionHint": "What is missing or unclear, and who it affects.",
+      "severity": "Severity",
+      "sourceReference": "Source reference",
+      "sourceReferenceHint": "For example: 2025 bylaw, Art. 10.",
+      "bylawScope": "Affected bylaws",
+      "notes": "Notes",
+      "notesHint": "Extra details for the person who will resolve it. Optional.",
+      "create": "Record gap"
+    },
+    "toast": {
+      "created": "{{code}} was saved.",
+      "updated": "{{code}} was updated.",
+      "resolved": "{{code}} was resolved.",
+      "reopened": "{{code}} is open again."
+    }
+  },
+  "adminGradeScales": {
+    "eyebrow": [
+      "Grading rules",
+      "Official grade scales"
+    ],
+    "description": "See the letter grades, grade points and percentage ranges for each bylaw. Each scale belongs to one bylaw. The bylaw's pass mark decides who passes or fails.",
+    "alert": {
+      "badge": "Check against the bylaw",
+      "quote": "“Check the letters against the bylaw PDF before you rely on them.”",
+      "body": "Some percentage lines are split across lines in the PDF text. If the PDF and a saved range don't match, the PDF is right. When you save new letters, the scale shows as not checked until you check it again.",
+      "unverified_one": "{{value}} scale still to check against the PDF",
+      "unverified_other": "{{value}} scales still to check against the PDF",
+      "allVerified": "All scales checked against the PDF"
+    },
+    "stats": {
+      "frameworks": "Active scales",
+      "frameworksValue_one": "{{value}} scale",
+      "frameworksValue_other": "{{value}} scales",
+      "frameworksHint": "One letter scale for each bylaw",
+      "floor": "Pass mark · {{name}}",
+      "floorLoading": "Pass mark",
+      "floorValue": "{{pct}}",
+      "floorLetter": "Grade {{letter}} = {{points}} QP",
+      "finalExam": "final exam ≥ {{pct}}",
+      "variance": "Change in pass mark",
+      "varianceValue": "{{value}} pts",
+      "varianceHint": "From the {{from}} to the {{to}}"
+    },
+    "columns": {
+      "letter": "Letter",
+      "band": "Percentage range",
+      "points": "Grade points",
+      "status": "Status"
+    },
+    "band": {
+      "range": "{{min}} to below {{max}}",
+      "rangeOpenStart": "above {{min}} to below {{max}}",
+      "rangeInclusive": "{{min}} to {{max}}",
+      "rangeInclusiveOpenStart": "above {{min}} to {{max}}",
+      "below": "below {{max}}",
+      "upTo": "up to {{max}}",
+      "from": "{{min}} and above",
+      "above": "above {{min}}"
+    },
+    "roles": {
+      "pass": "Pass",
+      "passing_floor": "Lowest pass",
+      "fail": "Fail"
+    },
+    "scale": {
+      "title": "{{name}} grade scale",
+      "subtitle": "From cohort {{cohort}} · {{source}}",
+      "verified": "Checked against PDF",
+      "unverified": "Not checked",
+      "verifiedToggle": "Checked against the bylaw PDF",
+      "editLetters": "Edit letters",
+      "noLetters": "This scale has no letters saved.",
+      "passRule": "Pass: course ≥ {{pass}}",
+      "passRuleFinal": "Pass: course ≥ {{pass}} and final exam ≥ {{final}}",
+      "letters_one": "{{value}} letter set",
+      "letters_other": "{{value}} letters set",
+      "updated": "updated {{date}}"
+    },
+    "compare": {
+      "title": "Lowest score for each letter",
+      "subtitle": "The lowest score for each letter in both bylaws. The pass mark changes by {{delta}} percentage points.",
+      "letter": "Grade {{letter}}",
+      "letterFloor": "Grade {{letter}} (lowest pass)",
+      "delta": "{{value}} pts",
+      "qpTitle": "Grade points match",
+      "qpConsistent": "Each letter has the same grade points in both bylaws (4.00 at most).",
+      "qpDiffers": "Some letters have different grade points in the two bylaws."
+    },
+    "empty": {
+      "title": "No grade scales saved",
+      "body": "A scale is created together with its bylaw. Add the bylaw first, then enter its letters."
+    },
+    "editor": {
+      "title": "Edit letters · {{name}}",
+      "description": "Enter the ranges exactly as the grading article states them. When you save, all letters of this scale are replaced.",
+      "fields": {
+        "letter": "Letter",
+        "grade_points": "Points",
+        "min_percentage": "Lower %",
+        "max_percentage": "Upper %",
+        "source_reference": "Source"
+      },
+      "cellLabel": "{{field}}, row {{row}}",
+      "included": "Included",
+      "remove": "Remove",
+      "removeRow": "Remove letter {{letter}}",
+      "addLetter": "Add letter",
+      "bandRule": "Usually the lower limit is included and the upper limit is not. The top range includes 100, and F has no lower limit.",
+      "verified": "I checked these letters against the bylaw PDF",
+      "verifiedHint": "Leave this unticked if you haven't compared them with the original PDF. The scale will then show as not checked.",
+      "overlapTitle": "Some ranges overlap",
+      "errorTitle": "We couldn't save the letters",
+      "save": "Save letters"
+    },
+    "fieldErrors": {
+      "required": "required",
+      "invalid": "doesn't look right (1–4 characters)",
+      "duplicate": "used in another row",
+      "between_0_and_4": "must be between 0 and 4",
+      "between_0_and_100": "must be between 0 and 100",
+      "must_exceed_min_percentage": "must be higher than the lower limit",
+      "one_bound_required": "set at least one limit"
+    },
+    "toast": {
+      "verified": "The {{name}} scale is marked as checked.",
+      "unverified": "The {{name}} scale is marked as not checked.",
+      "saved_one": "{{value}} letter saved for the {{name}} scale.",
+      "saved_other": "{{value}} letters saved for the {{name}} scale."
+    }
+  },
+  "adminImports": {
+    "eyebrow": [
+      "Data loading",
+      "Import batches"
+    ],
+    "description": "We check files from the bylaw documents, the CS department and the registrar. Each row is accepted, flagged or rejected. We never guess.",
+    "auditSnapshots": "Log snapshots",
+    "uploadAction": "Upload file",
+    "termLabel": "{{type}} {{year}}",
+    "termTypes": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "bylaw": {
+      "old_cs": "Old bylaw (2019)",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "units": {
+      "bytes": "{{value}} B",
+      "kb": "{{value}} KB",
+      "mb": "{{value}} MB",
+      "ms": "{{value}} ms"
+    },
+    "kinds": {
+      "bylaw_tables": "Bylaw tables",
+      "course_table": "Course table",
+      "study_plan_workbook": "Study plan workbook",
+      "student_roster": "Student roster",
+      "registration_export": "Registration export"
+    },
+    "sources": {
+      "bylaw_document": "Bylaw document",
+      "cs_department": "CS department",
+      "registrar": "Registrar"
+    },
+    "status": {
+      "validating": "Validating",
+      "completed": "Completed",
+      "failed": "Failed"
+    },
+    "outcomes": {
+      "accepted": "Accepted",
+      "inserted": "Inserted",
+      "flagged": "Flagged",
+      "rejected": "Rejected"
+    },
+    "checkStatus": {
+      "passed": "Passed",
+      "flagged": "Flagged",
+      "failed": "Failed",
+      "pending": "Pending"
+    },
+    "checks": {
+      "schema_columns": "Column headers are as expected",
+      "bylaw_code_known": "Bylaw code is known",
+      "grade_band_coverage": "Grade ranges cover 0–100%",
+      "credit_limit_priority_unique": "Credit limit rows don't conflict",
+      "source_reference_present": "Source is given",
+      "course_code_unique": "Course codes are unique",
+      "credits_non_negative": "Credits are 0 or more",
+      "component_hours_present": "Course part hours are given",
+      "same_bylaw_requisites": "Prerequisites stay in one bylaw",
+      "course_code_known": "Course code exists",
+      "plan_grid_aligned": "Plan grid lines up",
+      "elective_pool_consistent": "Elective groups are consistent",
+      "university_id_unique": "University IDs are unique",
+      "program_track_match": "Program and track match",
+      "placement_present": "Plan position is given",
+      "student_known": "Student exists",
+      "course_known": "Course exists",
+      "attempt_unique": "One row per attempt",
+      "percentage_in_range": "Percentage is between 0 and 100",
+      "pass_test_inputs_present": "Pass test inputs are given",
+      "label_matches_pass_test": "Grade matches the pass test",
+      "attempt_state_derived": "Attempt state can be worked out"
+    },
+    "banner": {
+      "session": "Import session:",
+      "cutoff": "Data up to: {{term}}",
+      "source": "Source: {{source}}",
+      "finished": "{{name}} · completed {{date}}",
+      "started": "{{name}} · started {{date}}",
+      "latency": "Processing time",
+      "passRate": "Pass rate"
+    },
+    "validating": {
+      "title": "Checking your file",
+      "body": "Checking {{rows}} rows against {{checks}} rules. This page updates by itself."
+    },
+    "failed": {
+      "title": "This batch was rejected",
+      "body": "No rows were loaded. Fix the file and upload it again."
+    },
+    "outcome": {
+      "passStatus": "Accepted",
+      "accepted": "Accepted records",
+      "compliant": "All good",
+      "acceptedShare": "{{share}} of rows",
+      "acceptedFooter": "Added with no findings",
+      "ofTotal": "{{value}} / {{total}}",
+      "discrepancyStatus": "Warnings",
+      "flagged": "Flagged records",
+      "attention": "Check these",
+      "flaggedShare": "{{share}} flagged",
+      "flaggedFooter": "Added with a warning",
+      "pendingReview": "{{count}} pending review",
+      "fatalStatus": "Errors",
+      "rejected": "Rejected records",
+      "quarantined": "Held back",
+      "rejectedShare": "{{share}} rejected",
+      "rejectedFooter": "Not added",
+      "errors_one": "{{value}} error",
+      "errors_other": "{{value}} errors"
+    },
+    "issues": {
+      "title": "Validation report",
+      "subtitle": "Report rows for batch {{code}}",
+      "shown": "Showing {{shown}} of {{total}} rows",
+      "search": "Search by record, code or message…",
+      "severityFilter": "Severity",
+      "reviewFilter": "Review status",
+      "tabs": {
+        "all": "All",
+        "error": "Errors",
+        "warning": "Warnings",
+        "info": "Info"
+      },
+      "review": {
+        "all": "Any review status",
+        "open": "Needs review",
+        "acknowledged": "Reviewed"
+      },
+      "columns": {
+        "row": "Row",
+        "entity": "Source record",
+        "status": "Status",
+        "diagnostics": "What we found",
+        "action": "Action"
+      },
+      "raw": "Value:",
+      "gapLink": "Data gap {{code}}",
+      "noted": "For information",
+      "reviewed": "Reviewed",
+      "reopen": "Reopen review of row {{row}}",
+      "markReviewed": "Mark reviewed",
+      "toastReviewed": "Row {{row}} marked as reviewed.",
+      "toastReopened": "Row {{row}} needs review again.",
+      "emptyValidating": "Rows appear here once validation finishes.",
+      "emptyClean": "Nothing found. Every row passed all checks."
+    },
+    "checksCard": {
+      "title": "Rules we check",
+      "passed": "{{passed}} of {{total}} passed",
+      "withIssues": "{{status}} · {{count}}",
+      "footer": "Checks run on {{code}}"
+    },
+    "reviewCard": {
+      "title": "Review queue",
+      "open": "{{count}} open",
+      "body": "Rejected rows never reach the planning tables. Flagged rows are loaded, but an admin needs to review them. Totals for all completed batches:",
+      "rejectedHere": "{{count}} rejected in this batch",
+      "showRejected": "Show errors"
+    },
+    "feedsCard": {
+      "title": "Source feeds",
+      "batches": "{{count}} batches",
+      "lastImport": "Last upload {{date}}",
+      "never": "Never"
+    },
+    "history": {
+      "title": "Import history",
+      "subtitle": "Every uploaded file, newest first. Select one to see its details.",
+      "search": "Search by file, batch code or uploader…",
+      "kind": "Import type",
+      "allKinds": "All import types",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "viewing": "Viewing",
+      "inserted": "{{count}} inserted",
+      "empty": "No files uploaded yet.",
+      "columns": {
+        "batch": "Batch",
+        "kind": "Type & source",
+        "rows": "Rows",
+        "issues": "Findings",
+        "uploaded": "Uploaded",
+        "status": "Status"
+      },
+      "errors_one": "{{value}} error",
+      "errors_other": "{{value}} errors",
+      "warnings_one": "{{value}} warning",
+      "warnings_other": "{{value}} warnings"
+    },
+    "empty": {
+      "title": "No imports yet",
+      "body": "To start, upload a bylaw table, course table, study plan, student list or registration export."
+    },
+    "upload": {
+      "title": "Upload a file to check",
+      "description": "We check the file row by row. Rows that break a rule are rejected or flagged. We never fix them for you.",
+      "kind": "Import type",
+      "file": "File",
+      "fileHint": "A .csv or .xlsx file.",
+      "choose": "Choose a .csv or .xlsx file",
+      "unsupported": "Upload a .csv or .xlsx file.",
+      "bylaw": "Bylaw",
+      "bylawHint": "The bylaw this catalog file belongs to.",
+      "noBylaw": "Not bylaw-specific",
+      "term": "Data cutoff term",
+      "termHint": "The last term that the export has results for.",
+      "chooseTerm": "Choose a term",
+      "termRequired": "Registration exports need a data cutoff term.",
+      "notes": "Notes",
+      "optionsError": "We couldn't load the bylaws and terms. Close this window and try again.",
+      "submit": "Upload and check",
+      "success": "{{file}} was uploaded. We are checking it now."
+    }
+  },
+  "adminPrograms": {
+    "eyebrow": [
+      "Programs",
+      "Degree definitions"
+    ],
+    "description": "See the degree programs, their tracks, and the bylaws that decide when a student can graduate.",
+    "ch": "CH",
+    "bylaw": {
+      "long": {
+        "old_cs": "Old bylaw (2019)",
+        "bylaw_2025": "2025 bylaw"
+      },
+      "charter": {
+        "old_cs": "Old bylaw (2019)",
+        "bylaw_2025": "2025 bylaw (new)"
+      }
+    },
+    "bylawStatus": {
+      "draft": "Draft",
+      "active": "Active",
+      "retired": "Retired"
+    },
+    "degree": {
+      "bsc": "B.Sc."
+    },
+    "trackStatus": {
+      "active": "Active",
+      "planned": "Planned",
+      "inactive": "Inactive"
+    },
+    "category": {
+      "university_requirements": "University requirements",
+      "faculty_core": "Faculty core requirements",
+      "track_mandatory": "Required track courses",
+      "electives": "Free and track electives"
+    },
+    "stats": {
+      "degrees": "Degrees",
+      "degreesHint_one": "{{value}} program row",
+      "degreesHint_other": "{{value}} program rows",
+      "degreesBadge": "Degree bylaws",
+      "tracks": "Active tracks",
+      "tracksHint": "{{planned}} planned · {{inactive}} inactive",
+      "tracksBadge_one": "{{value}} track",
+      "tracksBadge_other": "{{value}} tracks",
+      "frameworks": "Bylaws in use",
+      "frameworksBadge": "Bylaws"
+    },
+    "directive": {
+      "title": "Each bylaw stands alone",
+      "badge": "Bylaw separation",
+      "body": "Tracks under different bylaws have their own prerequisites and graduation rules. A course swap never carries over from one bylaw to another."
+    },
+    "filters": {
+      "search": "Search by program name or code…",
+      "bylaw": "Bylaw",
+      "allBylaws": "All bylaws"
+    },
+    "catalog": {
+      "title": "Track catalog",
+      "badge_one": "{{value}} program",
+      "badge_other": "{{value}} programs",
+      "subtitle": "Programs are grouped by bylaw. Each one shows its tracks.",
+      "emptyTitle": "No programs",
+      "emptyBody": "Create a program under a bylaw, then you can add tracks.",
+      "footerNote": "Graduation credits come from each program's bylaw.",
+      "footerCount": "{{tracks}} tracks in {{programs}} program rows",
+      "groupMeta_one": "{{credits}} CH to graduate · {{programs}} program",
+      "groupMeta_other": "{{credits}} CH to graduate · {{programs}} programs"
+    },
+    "program": {
+      "withoutTrack_one": "{{value}} student without a track",
+      "withoutTrack_other": "{{value}} students without a track",
+      "tracksCaption": "Tracks of {{name}}",
+      "noTracks": "This program has no tracks yet.",
+      "trackCount_one": "{{value}} track ({{active}} active)",
+      "trackCount_other": "{{value}} tracks ({{active}} active)",
+      "studentCount_one": "{{value}} student",
+      "studentCount_other": "{{value}} students"
+    },
+    "columns": {
+      "track": "Track",
+      "code": "Code",
+      "totalCredits": "Total credits",
+      "status": "Status",
+      "students": "Students",
+      "plans": "Plans / pools",
+      "plansTitle": "{{plans}} plan templates, {{pools}} elective pools",
+      "actions": "Actions"
+    },
+    "actions": {
+      "newProgram": "New program",
+      "registerTrack": "Add track",
+      "edit": "Edit",
+      "editProgram": "Edit program {{name}}",
+      "addTrack": "Add track",
+      "editTrack": "Edit track {{name}}"
+    },
+    "charters": {
+      "title": "Bylaw comparison",
+      "subtitle": "Credits needed under each bylaw. Differences are compared with the previous bylaw.",
+      "total": "{{value}} CH total",
+      "credits": "{{value}} CH",
+      "diff": "{{value}} CH",
+      "effective": "From cohort {{cohort}}",
+      "unverified": "We haven't checked this split against the bylaw text",
+      "noBreakdown": "No credit breakdown is saved for this bylaw.",
+      "appliesTo": "Applies to: {{tracks}}",
+      "noTracks": "no tracks yet",
+      "separator": ", ",
+      "phaseOut": "Ends with cohort {{cohort}}",
+      "current": "Current bylaw",
+      "empty": "No bylaws yet"
+    },
+    "form": {
+      "bylaw": "Bylaw",
+      "sourceReference": "Source",
+      "sourceReferenceHint": "Where this comes from, e.g. 2025 bylaw, Art. 4.",
+      "save": "Save changes"
+    },
+    "programForm": {
+      "createTitle": "New degree program",
+      "createDescription": "Each program belongs to one bylaw. The same degree under two bylaws is two rows.",
+      "editTitle": "Edit program",
+      "bylawImmutable": "You can't change the bylaw after you create the program.",
+      "code": "Program code",
+      "codeHint": "Must be unique in the bylaw, e.g. CS.",
+      "name": "Program name",
+      "create": "Create program"
+    },
+    "trackForm": {
+      "createTitle": "Add track",
+      "createDescription": "A new track starts as planned until you open it to students.",
+      "editTitle": "Edit track",
+      "program": "Program",
+      "name": "Track name",
+      "code": "Track code",
+      "codeHint": "Use lower case. Must be unique in the program, e.g. big_data.",
+      "description": "Description",
+      "descriptionHint": "Optional. One line shown under the track name.",
+      "status": "Status",
+      "create": "Add track"
+    },
+    "toast": {
+      "programCreated": "Program {{name}} was created.",
+      "programUpdated": "Program {{name}} was updated.",
+      "trackCreated": "Track {{name}} was added.",
+      "trackUpdated": "Track {{name}} was updated."
+    }
+  },
+  "adminStudyPlans": {
+    "eyebrow": [
+      "Course catalog",
+      "Study plan templates"
+    ],
+    "description": "The official study plan sheets, term by term. Each slot holds one course or one elective group, copied from the workbook.",
+    "bylawTemplates": "{{bylaw}}: {{value}} templates",
+    "bylawBlocked": "{{bylaw}}: not available",
+    "notice": {
+      "title": "Templates follow the official workbook",
+      "badge": "Fixed rule",
+      "body": "Slots come only from the source sheets. Parts we couldn't read stay empty and are saved as data gaps. We never add made-up slots.",
+      "pill": "Empty cells were not guessed."
+    },
+    "stats": {
+      "templates": "Plan templates",
+      "templatesHint": "{{complete}} complete · {{gaps}} with data gaps",
+      "slots": "Plan slots",
+      "slotsHint": "{{value}} elective groups",
+      "courses": "Distinct courses",
+      "coursesHint": "Fixed slots plus the courses in elective groups",
+      "approximate": "Unclear cells",
+      "approximateHint": "{{value}} unreadable parts left empty"
+    },
+    "blocked": {
+      "title": "{{bylaw}} templates are not available",
+      "reason": {
+        "nile_ask_3": "We haven't received the term-by-term study plans for this bylaw from Nile University (request 3). There are no templates yet, and we won't guess them. They will appear when the official sheets arrive.",
+        "default": "There are no templates for this bylaw yet. We won't guess them."
+      }
+    },
+    "bylaw": {
+      "old_cs": "Old bylaw (2019)",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "tracks": {
+      "media": "Media",
+      "big_data": "Big Data",
+      "general": "General Computer Science"
+    },
+    "englishPath": {
+      "intensive": "Intensive English",
+      "english_1": "English 1"
+    },
+    "mathPath": {
+      "precalculus": "Precalculus",
+      "calculus_1": "Calculus I"
+    },
+    "termType": {
+      "fall": "Fall",
+      "spring": "Spring"
+    },
+    "status": {
+      "complete": "Complete",
+      "has_gaps": "Has gaps ({{value}})",
+      "has_gaps_short": "Has data gaps"
+    },
+    "list": {
+      "title": "Registered study plan templates",
+      "badge": "CS department",
+      "emptyTitle": "No templates",
+      "emptyBlocked": "This bylaw has no templates because we haven't received its study plans."
+    },
+    "filters": {
+      "search": "Search by sheet or track…",
+      "bylaw": "Bylaw",
+      "allBylaws": "All bylaws",
+      "track": "Track",
+      "allTracks": "All tracks",
+      "english": "English path",
+      "allEnglish": "All English paths",
+      "math": "Math path",
+      "allMath": "All math paths",
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "focus": "Term shown in Slots column"
+    },
+    "columns": {
+      "sheet": "Sheet",
+      "track": "Track",
+      "english": "English",
+      "math": "Math",
+      "slots": "Slots",
+      "credits": "Credits",
+      "bylaw": "Bylaw",
+      "status": "Status"
+    },
+    "focusLabel": "Year {{year}} {{term}}",
+    "focusSlots": "{{value}} in {{focus}}",
+    "totalSlots": "{{value}} slots in total",
+    "credits": "{{value}} credits",
+    "creditsShort": "{{value}} CH",
+    "creditsUnknown": "CH varies",
+    "creditsUnknownSlots": "{{value}} slots with varying credits",
+    "detail": {
+      "title": "Plan by term",
+      "subtitle": "Slots for",
+      "slotsLoaded": "{{value}} slots",
+      "creditsTotal": "{{value}} credit hours in total",
+      "addSlot": "Add slot",
+      "creditsUnknown": "{{value}} elective slots hold courses with different credits, so they are not in the totals.",
+      "gapTitle": "Data gap #{{id}}: not guessed",
+      "gapSource": "Source: {{source}}",
+      "source": "Source: {{source}}"
+    },
+    "yearN": "Year {{n}}",
+    "yearCredits": "{{value}} credit hours",
+    "yearCreditsPartial": "{{value}} credit hours (readable terms only)",
+    "yearNotGuessed": "Credits unknown: not guessed",
+    "termTitle": "Year {{year}} · {{term}}",
+    "slotsCount": "{{value}} slots",
+    "slotN": "Slot #{{n}}",
+    "addSlotTo": "Add a slot to {{term}}",
+    "addVerifiedSlot": "Add a slot from a verified source",
+    "termEmpty": "No slots in this term.",
+    "notGuessed": "Not guessed",
+    "notGuessedTitle": "Part of the sheet can't be read",
+    "notGuessedGap": "Recorded as data gap #{{id}}: {{description}}",
+    "notGuessedGapId": "Recorded as data gap #{{id}}.",
+    "notGuessedBody": "We didn't guess any slots for this term.",
+    "slotKind": {
+      "course": "Course",
+      "elective_pool": "Elective group"
+    },
+    "pool": {
+      "choose": "choose {{value}}",
+      "chooseFrom": "Choose {{value}} of {{total}} courses"
+    },
+    "prereq": "Prerequisite",
+    "prereqNone": "None",
+    "or": "or",
+    "placement": "Placement test {{code}}",
+    "standing": {
+      "freshman": "Freshman standing",
+      "sophomore": "Sophomore standing",
+      "junior": "Junior standing",
+      "senior": "Senior standing"
+    },
+    "slotActions": {
+      "label": "Actions for {{name}}",
+      "edit": "Edit slot",
+      "remove": "Remove slot"
+    },
+    "form": {
+      "createTitle": "Add plan slot",
+      "editTitle": "Edit plan slot",
+      "description": "Template {{sheet}}. Enter only what the source sheet shows.",
+      "year": "Study year",
+      "term": "Term",
+      "position": "Position",
+      "kind": "Slot holds",
+      "kindHint": "A slot holds one course or one elective group, never both.",
+      "course": "Course",
+      "pickCourse": "Choose a course…",
+      "pool": "Elective group",
+      "pickPool": "Choose an elective group…",
+      "sourceReference": "Source",
+      "sourceReferenceHint": "Sheet and cell, for example Math_ENGL1_Media, year 2 fall, row 3.",
+      "create": "Add slot",
+      "save": "Save changes",
+      "errors": {
+        "taken": "This position in the term is already used. Choose another one.",
+        "must_be_positive": "Position must be a whole number, 1 or higher.",
+        "between_1_and_6": "Study year must be between 1 and 6.",
+        "invalid": "This value isn't allowed.",
+        "course_xor_pool": "Choose one course or one elective group, not both.",
+        "not_found": "This item doesn't exist anymore.",
+        "bylaw_mismatch": "It belongs to a different bylaw than this template.",
+        "required": "This field is required."
+      }
+    },
+    "confirm": {
+      "removeTitle": "Remove {{name}} from the plan?",
+      "removeBody": "Year {{year}} {{term}}, position {{position}} will be emptied. Forecasts that use this template will stop counting it.",
+      "remove": "Remove slot"
+    },
+    "toast": {
+      "created": "{{name}} was added to the plan.",
+      "updated": "{{name}} slot was updated.",
+      "removed": "{{name}} was removed from the plan."
+    },
+    "policyTitle": "What admins can do here",
+    "policyBody": "Templates are the starting data for demand forecasts. Coordinators still decide which sections to open and set the timetable."
+  },
+  "adminTerms": {
+    "eyebrow": [
+      "University calendar",
+      "Registrar records"
+    ],
+    "description": "See the terms and their order in each academic year. Enrollments, forecasts and decisions use terms, so you can't delete a term.",
+    "cycle": "Academic year",
+    "allYears": "All academic years",
+    "ayOption": "AY {{label}} ({{value}} terms)",
+    "newTerm": "New term",
+    "termLabel": "{{type}} {{year}}",
+    "termType": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "status": {
+      "draft": "Draft",
+      "upcoming": "Upcoming",
+      "active": "Active",
+      "closed": "Closed"
+    },
+    "registration": {
+      "locked": "Locked",
+      "open": "Open"
+    },
+    "weeks": "{{value}} weeks",
+    "noDates": "Dates not set",
+    "stats": {
+      "total": "All terms",
+      "current": "Current term",
+      "next": "Next term",
+      "registrationOpen": "Registration open",
+      "noneActive": "No active term",
+      "noneUpcoming": "None planned",
+      "ay": "AY {{label}}",
+      "startsOn": "Starts {{date}}",
+      "allLocked": "Registration is locked for every term"
+    },
+    "list": {
+      "title": "Term order",
+      "badge": "Fixed order",
+      "order": "Newest first · fall 1, spring 2, summer 3",
+      "footer": "You can't delete terms. Once something uses a term, you can't change its year or type.",
+      "count": "{{value}} terms"
+    },
+    "filters": {
+      "status": "Status",
+      "allStatuses": "All",
+      "type": "Term type",
+      "allTypes": "All term types"
+    },
+    "columns": {
+      "year": "Academic year",
+      "term": "Term",
+      "order": "Order",
+      "status": "Status",
+      "dates": "Dates",
+      "registration": "Registration",
+      "usage": "Used by",
+      "actions": "Actions"
+    },
+    "usage": {
+      "inUse": "In use",
+      "none": "Not used",
+      "counts": "{{enrollments}} enrollments · {{forecasts}} forecasts · {{decisions}} decisions",
+      "title": "Where this term is used",
+      "enrollments": "Enrollments",
+      "forecasts": "Forecast runs",
+      "decisions": "Offering decisions"
+    },
+    "rowActions": {
+      "label": "Actions for {{term}}",
+      "edit": "Edit term",
+      "lock": "Lock registration",
+      "unlock": "Unlock registration"
+    },
+    "timeline": {
+      "eyebrow": "Year timeline",
+      "title": "AY {{label}} timeline",
+      "titleNone": "Timeline",
+      "badge": "One academic year",
+      "label": "Term dates across the academic year",
+      "noDates": "No term in this academic year has start and end dates yet.",
+      "noSpan": "dates not set",
+      "empty": "No terms in this academic year."
+    },
+    "rules": {
+      "title": "Calendar rules",
+      "body": "Enrollments, forecasts and offering decisions all point to terms. The system applies these rules for you.",
+      "noDelete": {
+        "title": "No deleting",
+        "body": "You can't delete a term because other records use it."
+      },
+      "unique": {
+        "title": "One term per year and type",
+        "body": "Each year can have one fall, one spring and one summer term."
+      },
+      "oneActive": {
+        "title": "One active term",
+        "body": "Close the active term before you activate another one."
+      },
+      "closedLocked": {
+        "title": "Closed terms stay locked",
+        "body": "Registration stays locked in a closed term."
+      },
+      "referenced": {
+        "title": "Used terms keep their year and type",
+        "body": "Once something uses a term, you can't change its year or type."
+      }
+    },
+    "form": {
+      "createTitle": "New academic term",
+      "createDescription": "A new term starts as a draft unless you pick another status.",
+      "editTitle": "Edit {{term}}",
+      "year": "Calendar year",
+      "yearHint": "Part of academic year {{label}}.",
+      "type": "Term type",
+      "status": "Status",
+      "statusHint": "Only one term can be active at a time.",
+      "startsOn": "Starts on",
+      "endsOn": "Ends on",
+      "registrationLocked": "Registration locked",
+      "registrationLockedHint": "Students can't register in a locked term.",
+      "closedLocked": "Registration always stays locked in a closed term.",
+      "identityFixed": "This term is used by {{enrollments}} enrollments, {{forecasts}} forecast runs and {{decisions}} decisions. You can't change its year or type.",
+      "create": "Create term",
+      "save": "Save changes",
+      "errors": {
+        "between_1990_and_2100": "Enter a year between 1990 and 2100.",
+        "invalid": "This value is not allowed.",
+        "invalid_date": "Enter a real date.",
+        "must_be_after_starts_on": "The end date must be after the start date.",
+        "closed_term_must_be_locked": "Registration must stay locked in a closed term.",
+        "taken": "This term already exists for that year.",
+        "active_term_exists": "Another term is already active. Close it first.",
+        "required": "This field is required.",
+        "term_in_use": "This term is used by {{enrollments}} enrollments, {{forecasts}} forecast runs and {{decisions}} decisions. You can't change its year or type."
+      }
+    },
+    "toast": {
+      "created": "{{term}} was created.",
+      "updated": "{{term}} was updated.",
+      "locked": "Registration for {{term}} is locked.",
+      "unlocked": "Registration for {{term}} is open."
+    }
+  },
+  "adminUniversityData": {
+    "eyebrow": [
+      "Reference data",
+      "University data management"
+    ],
+    "description": "Manage reference data imported from the Central Registrar and SIS. Check the import logs and the lists of staff and students.",
+    "actions": {
+      "auditLog": "Version log",
+      "ingest": "Import snapshot"
+    },
+    "stats": {
+      "year": "Active academic year",
+      "yearValue": "AY {{years}}",
+      "yearHint": "Planning term: {{term}} ({{status}})",
+      "faculty": "Checked faculty list",
+      "facultyHint": "{{total}} rows in the current list",
+      "active": "Active",
+      "flagged": "{{value}} flagged",
+      "records": "Student records imported",
+      "parsed": "Read",
+      "recordsHint": "{{students}} different students",
+      "lock": "Data status and lock",
+      "lockedHint": "Locked against {{scope}} since {{date}}",
+      "unlockedHint": "Open for new snapshots"
+    },
+    "lockState": {
+      "open": "Open",
+      "pre_forecast_freeze": "Frozen before forecast",
+      "frozen": "Frozen"
+    },
+    "lockScope": {
+      "unverified_writes": "unchecked changes",
+      "all_writes": "all changes"
+    },
+    "term": {
+      "label": "{{type}} {{year}}",
+      "fallback": "Term #{{id}}",
+      "type": {
+        "fall": "Fall",
+        "spring": "Spring",
+        "summer": "Summer"
+      },
+      "status": {
+        "draft": "draft",
+        "upcoming": "upcoming",
+        "active": "active",
+        "closed": "closed"
+      }
+    },
+    "tabs": {
+      "label": "University data sections",
+      "faculty": "Faculty list",
+      "registrations": "Registration import",
+      "snapshots": "Version log"
+    },
+    "filters": {
+      "search": {
+        "faculty": "Search by staff code or name…",
+        "registrations": "Search by student ID or course code…",
+        "snapshots": "Search by version or file name…"
+      },
+      "status": "Status",
+      "allStatuses": "All statuses",
+      "department": "Department",
+      "allDepartments": "All departments",
+      "flag": "Check result",
+      "allFlags": "All check results",
+      "flagged": "Records",
+      "allRecords": "All records",
+      "flaggedOnly": "Flagged only",
+      "acceptedOnly": "Accepted only",
+      "kind": "Snapshot type",
+      "allKinds": "All types"
+    },
+    "snapshot": {
+      "source": "Source: {{source}}",
+      "file": "File:",
+      "timestamp": "Time:",
+      "accepted": "accepted",
+      "flagged": "flagged",
+      "none": "No snapshot has been imported yet."
+    },
+    "source": {
+      "hr_academic_affairs": "Central HR & Academic Affairs",
+      "registrar_sis": "Registrar SIS list snapshot"
+    },
+    "kind": {
+      "faculty_roster": "Faculty list",
+      "registration": "Registration import"
+    },
+    "department": {
+      "computer_science": "Computer Science",
+      "ai_data": "AI & Data",
+      "basic_sciences": "Basic Sciences",
+      "humanities": "Humanities"
+    },
+    "rank": {
+      "full_professor": "Full Professor",
+      "associate_professor": "Associate Professor",
+      "assistant_professor": "Assistant Professor",
+      "lecturer": "Lecturer",
+      "assistant_lecturer": "Assistant Lecturer",
+      "teaching_assistant": "Teaching Assistant"
+    },
+    "facultyStatus": {
+      "verified_active": "Checked and active",
+      "quota_flag": "Quota flag",
+      "missing_rank": "Rank missing",
+      "inactive": "Inactive"
+    },
+    "flagReason": {
+      "dual_department_quota": "This person works in two departments. The senate needs to confirm the quota.",
+      "rank_not_in_hr": "The academic rank is missing from the HR file.",
+      "appointment_ended": "The appointment has ended. This account should not teach this term."
+    },
+    "appointment": {
+      "primary_appointment": "Main appointment",
+      "tenure_track": "Tenure track",
+      "ta_pool": "Full-time TA pool",
+      "none": "No note"
+    },
+    "faculty": {
+      "title": "Faculty list import",
+      "split": "{{primary}} ({{primaryShare}}) / {{secondary}} ({{secondaryShare}})",
+      "noFlag": "— None ({{note}})",
+      "inspect": "Inspect",
+      "resolve": "Resolve",
+      "inspectLabel": "Inspect {{name}}",
+      "resolveLabel": "Resolve flag for {{name}}",
+      "note": "You can't edit quotas for staff in two departments here. Send an approval request to Academic Affairs.",
+      "columns": {
+        "id": "Faculty ID",
+        "name": "Name",
+        "department": "Department",
+        "rank": "Academic rank",
+        "status": "Status",
+        "flag": "Flag reason",
+        "action": "Action"
+      }
+    },
+    "facultyDetail": {
+      "title": "Faculty record",
+      "resolveHint": "Fix this at the source (HR or Academic Affairs). Then import a new faculty snapshot.",
+      "primaryShare": "Main share",
+      "secondary": "Second department",
+      "appointment": "Appointment",
+      "account": "Linked account",
+      "noAccount": "No system account is linked to this row.",
+      "snapshot": "Source snapshot"
+    },
+    "program": {
+      "CS": "Computer Science",
+      "AI": "Artificial Intelligence",
+      "BMD": "Biomedical Informatics",
+      "CSEC": "Cybersecurity"
+    },
+    "fileStatus": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "withdrawn": "Withdrawn",
+      "incomplete": "Incomplete",
+      "in_progress": "In progress"
+    },
+    "attemptState": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "withdrawn": "Withdrawn",
+      "unresolved": "Still open",
+      "in_progress": "In progress"
+    },
+    "validationFlag": {
+      "consistent": "Matches",
+      "label_mismatch": "File says passed, saved result doesn't",
+      "unresolved_result": "Result not final yet",
+      "prerequisite_not_met": "Prerequisite was not met at the time"
+    },
+    "flagExplain": {
+      "label_mismatch": "The registrar file says “{{file}}”, but the saved attempt is “{{stored}}”. Eligibility checks treat the course as not passed until the registrar fixes the source.",
+      "unresolved_result": "The file says “{{file}}” and no final result is saved yet. The attempt counts as still open.",
+      "prerequisite_not_met": "The student didn't pass any prerequisite group in an earlier term. Missing: {{codes}}."
+    },
+    "registrations": {
+      "title": "Registration import",
+      "credits": "{{value}} Cr.",
+      "missing": "Missing: {{codes}}",
+      "mismatch": "File: {{file}} · saved: {{stored}} ({{letter}})",
+      "audit": "Log",
+      "compare": "Compare records",
+      "auditLabel": "Log for {{id}}, {{course}}",
+      "compareLabel": "Compare records for {{id}}, {{course}}",
+      "hash": "Snapshot hash:",
+      "columns": {
+        "student": "Student ID",
+        "cohort": "Cohort year",
+        "program": "Chosen program",
+        "credits": "Earned credits",
+        "course": "Course record",
+        "flag": "Check result",
+        "action": "Log details"
+      }
+    },
+    "registrationDetail": {
+      "title": "Log",
+      "compareTitle": "Compare records",
+      "student": "Student",
+      "discrepancy": "What doesn't match",
+      "fileSays": "Registrar file",
+      "stored": "Saved result",
+      "attempts_one": "{{value}} attempt of this course",
+      "attempts_other": "{{value}} attempts of this course"
+    },
+    "snapshots": {
+      "title": "Version log",
+      "subtitle": "Every snapshot we imported. A new version becomes the current one for its type. Older versions keep their counts.",
+      "current": "Current",
+      "pending": "Counting…",
+      "columns": {
+        "version": "Version",
+        "kind": "Type",
+        "file": "File and source",
+        "imported": "Imported",
+        "counts": "Accepted / flagged",
+        "hash": "Hash"
+      }
+    },
+    "snapshotForm": {
+      "title": "Import snapshot",
+      "description": "Record a new export from the registrar or HR. It becomes the current version for its type.",
+      "lockNote": "Data is locked against unchecked changes. We still record and check new snapshots before anyone uses them.",
+      "kind": "Snapshot type",
+      "version": "Version label",
+      "versionHint": "Must be unique for each type, e.g. AY2027_SPRING. We save it in capital letters.",
+      "file": "File name",
+      "fileHint": "The exported file, as you got it from the source system.",
+      "submit": "Import snapshot"
+    },
+    "toast": {
+      "snapshotCreated": "Snapshot {{label}} is now the current one."
+    },
+    "policyTitle": "How data stays in sync",
+    "policyBody": "Change student grades or faculty quotas in the Central SIS Registrar, not here. This portal keeps snapshots that can't be changed, so forecasts can be traced back. You can't edit or override grades here."
+  },
+  "adminUsers": {
+    "eyebrow": [
+      "Accounts",
+      "Access"
+    ],
+    "description": "Manage who can use the system, what each person can do and whether their account is on. Passwords are never shown.",
+    "export": "Export list",
+    "provision": "Add user",
+    "stats": {
+      "totalActive": "Active users",
+      "totalActiveHint": "{{total}} accounts in total",
+      "students": "Students",
+      "studentsHint": "{{count}} on the 2025 bylaw",
+      "advisors": "Faculty and advisors",
+      "advisorsHint": "Advise on both bylaws",
+      "coordinators": "Coordinators",
+      "coordinatorsHint": "{{count}} admins"
+    },
+    "filters": {
+      "search": "Search by name, username or ID…",
+      "role": "Role",
+      "allRoles": "All roles",
+      "status": "Status",
+      "allStatuses": "All statuses"
+    },
+    "columns": {
+      "user": "User and ID",
+      "role": "Role",
+      "scope": "Bylaw",
+      "status": "Account status",
+      "studentStatus": "Student status",
+      "lastLogin": "Last sign-in",
+      "actions": "Actions"
+    },
+    "scope": {
+      "old_cs": "Old bylaw (2019)",
+      "bylaw_2025": "2025 bylaw",
+      "both": "Both bylaws",
+      "systemwide": "Whole system"
+    },
+    "never": "Never",
+    "studentStatus": {
+      "active": "Active",
+      "graduated": "Graduated",
+      "transferred": "Transferred"
+    },
+    "rowActions": {
+      "edit": "Edit details",
+      "deactivate": "Deactivate",
+      "activate": "Reactivate",
+      "changeStudentStatus": "Change student status"
+    },
+    "studentStatusDialog": {
+      "title": "Change student status for {{name}}",
+      "description": "Use the official university record. The reference is saved in the log.",
+      "status": "Student status",
+      "evidenceReference": "Official record reference",
+      "evidenceHint": {
+        "active": "Give the reference of the written approval to reactivate.",
+        "graduated": "Use the official university record that confirms the student finished the degree.",
+        "transferred": "Use the official transfer confirmation from the Registrar or Student Affairs."
+      },
+      "reactivationTitle": "Reactivation needs approval",
+      "reactivationBody": "Get written confirmation from the Registrar or the Student Affairs Office.",
+      "save": "Save status"
+    },
+    "form": {
+      "createTitle": "Add staff member",
+      "createDescription": "Students create their own accounts with their university ID. Use this form for staff only.",
+      "editTitle": "Edit user",
+      "fullName": "Full name",
+      "username": "Username",
+      "usernameHint": "Lower-case letters. Used to sign in.",
+      "role": "Role",
+      "staffCode": "Staff code",
+      "staffCodeHint": "Optional, for example FAC-104.",
+      "create": "Add",
+      "save": "Save changes"
+    },
+    "confirm": {
+      "deactivateTitle": "Deactivate {{name}}?",
+      "deactivateBody": "They can't sign in or approve decisions until you reactivate them.",
+      "deactivate": "Deactivate"
+    },
+    "toast": {
+      "created": "{{name}} was added.",
+      "updated": "{{name}} was updated.",
+      "deactivated": "{{name}} was deactivated.",
+      "activated": "{{name}} was reactivated.",
+      "studentStatusUpdated": "{{name}} status was set to {{status}}.",
+      "studentStatusUnchanged": "{{name}} is already {{status}}."
+    },
+    "policyTitle": "Who does what",
+    "policyBody": "Admin accounts work on reference data, such as bylaws, grade ranges and the course catalog. Coordinators make the offering decisions.",
+    "tempPassword": {
+      "title": "Account created for {{name}}",
+      "body": "Give this temporary password to {{username}}. They use it to sign in.",
+      "copy": "Copy password",
+      "copied": "Copied",
+      "done": "Done",
+      "warning": "This password is shown only once. You can't read it again later."
+    }
+  },
+  "advisor": {
+    "dashboard": "Advisor Dashboard",
+    "dashboardIntro": "See your students' degree progress, who needs your help, and which courses are coming up.",
+    "students": "Your Students",
+    "studentsIntro": "Browse the students assigned to you.",
+    "offerings": "Offering Forecast",
+    "offeringDetail": "Course Offering Details",
+    "offeringDetailNamed": "Course Offering Details: {{code}}",
+    "studentOverview": "Student Overview",
+    "studentOverviewNamed": "Student Overview: {{name}}",
+    "studentCoursesNamed": "Courses Linked to Offerings: {{name}}",
+    "readOnly": "View only",
+    "studentStatus": {
+      "graduated": "Graduated",
+      "transferred": "Transferred"
+    },
+    "historicalOnlyTitle": "Historical records only",
+    "historicalOnlyBody": "This student is no longer active. You can only see past records. Planned courses and forecasts are not available.",
+    "mockData": "Sample data",
+    "governance": "The coordinator decides which courses open. A forecast shows expected demand. It does not guarantee a seat.",
+    "forbidden": "You can't open this record.",
+    "notFound": "We couldn't find this record.",
+    "invalidTerm": "Choose a term from the list.",
+    "loadError": "We couldn't load your advisor data. Please try again.",
+    "retry": "Try again",
+    "back": "Go back",
+    "unknown": "Not available",
+    "noRecords": "There are no records yet.",
+    "noStudents": "No students match these filters. Try clearing them.",
+    "noCourses": "No courses match these filters. Try clearing them.",
+    "search": "Search",
+    "all": "All",
+    "term": "Term",
+    "termLabel": "{{season}} {{year}}",
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer",
+      "fall_spring": "Fall or spring"
+    },
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "standing": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior",
+      "not_scored": "Not scored yet"
+    },
+    "flags": {
+      "low_cgpa": "Low CGPA",
+      "unresolved_attempt": "Attempt still open",
+      "failed_outstanding": "Failed course to retake",
+      "no_template": "No plan sheet matched",
+      "null_credit_cap": "No credit limit found"
+    },
+    "decision": {
+      "open": "Open",
+      "not_open": "Not open",
+      "not_decided": "Not decided",
+      "not_forecast": "No forecast"
+    },
+    "eligibility": {
+      "eligible": "Eligible",
+      "not_eligible": "Not eligible",
+      "unresolved": "Still open"
+    },
+    "projection": {
+      "expected": "Expected",
+      "unresolved": "Still open",
+      "later": "Later"
+    },
+    "attemptState": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "withdrawn": "Withdrawn",
+      "unresolved": "Still open",
+      "incomplete": "Incomplete",
+      "in_progress": "In progress",
+      "registered": "Registered",
+      "active": "Active"
+    },
+    "requirement": {
+      "met": "Met",
+      "unmet": "Not met",
+      "unresolved": "Still open"
+    },
+    "reasons": {
+      "prerequisite_attempt_unresolved": "A prerequisite attempt is still open.",
+      "standing_threshold_undefined": "The year level for this rule is not set.",
+      "placement_result_missing": "The placement test result is missing.",
+      "senior_standing_unscored": "We can't tell yet if the student is a senior.",
+      "repeat_intention_unknown": "We don't know if the student will retake this course."
+    },
+    "populations": {
+      "default": "Default",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Graduating students",
+      "credits_remaining_below_minimum": "Fewer credits left than the minimum"
+    },
+    "components": {
+      "lecture": "Lecture",
+      "tutorial": "Tutorial",
+      "lab": "Lab"
+    },
+    "labKinds": {
+      "computing": "Computing lab",
+      "physics_circuits": "Physics and circuits lab"
+    },
+    "methods": {
+      "rates": "Based on past rates",
+      "simple_count": "Simple count"
+    },
+    "assigned": "Your students",
+    "degreeCredits": "{{count}} credits to graduate",
+    "adviseeProgress": "Degree progress of your students",
+    "progressHint": "Credits passed toward the degree",
+    "degreeProgress": "Degree progress",
+    "attention": "Students who need attention",
+    "flaggedCount": "Flagged students · {{count}}",
+    "noAttention": "No students need attention right now.",
+    "upcoming": "Upcoming offerings",
+    "viewOfferings": "View offerings",
+    "relevantCourses": "Related courses",
+    "roster": "Your student list",
+    "recordCount": "Records · {{count}}",
+    "student": "Student",
+    "programTrack": "Program and track",
+    "program": "Program",
+    "track": "Track",
+    "bylaw": "Bylaw",
+    "cohort": "Cohort year",
+    "academicStanding": "Academic standing",
+    "academicStatus": "Academic status",
+    "cgpa": "Cumulative GPA",
+    "credits": "Credits",
+    "completedCredits": "Passed credits",
+    "academicProfile": "Academic profile",
+    "cutoff": "Data up to · {{term}}",
+    "creditLimits": "Credit limits for registration",
+    "minCredits": "Minimum credits",
+    "maxCredits": "Maximum credits",
+    "capSource": "Where the maximum comes from",
+    "floorSource": "Where the minimum comes from",
+    "noLimits": "No credit limits found.",
+    "unevaluatedCreditRules": "Credit limit rules not checked yet",
+    "transcript": "Academic transcript",
+    "transcriptHint": "Recorded courses, grouped by term",
+    "termGpa": "Term GPA · {{value}}",
+    "noTranscript": "No transcript entries yet.",
+    "grade": "Grade",
+    "attempt": "Attempt",
+    "course": "Course",
+    "remainingCourses": "Remaining courses",
+    "eligibleCourses": "Courses the student can take",
+    "planTerm": "{{term}} · Year {{year}}",
+    "planSequence": "Plan term",
+    "eligibilityLabel": "Eligibility",
+    "forecastState": "Forecast status",
+    "offeringStatus": "Offering status",
+    "requisites": "Prerequisites",
+    "inspect": "View",
+    "unresolvedEligibility": "We couldn't check some requirements with the saved records.",
+    "sequenceAudit": "Course Order and Term Forecast Check",
+    "standingRequirements": "Year level requirements",
+    "nextStanding": "Next year level",
+    "requisiteLogic": "A student must meet every requirement in one group. Each group is another way to qualify.",
+    "group": "Group {{number}}",
+    "noRequisites": "No prerequisites recorded.",
+    "placement": "Placement test",
+    "minimumStandingCredits": "Minimum passed credits · {{count}}",
+    "offeringsIntro": "See expected demand and opening status for each term.",
+    "offeringMatrix": "Course Offerings by Term",
+    "headcount": "Expected students",
+    "unresolvedPairs": "Pairs still open",
+    "impliedSections": "Sections needed",
+    "relevantAdvisees": "Your related students",
+    "noForecast": "No forecast has finished for this term. You can see the course list and any decisions below.",
+    "noCourseForecast": "There is no forecast for this course in this term.",
+    "forecastCourses": "Courses in the forecast",
+    "runDate": "Finished {{date}}",
+    "forecastMethod": "Forecast method",
+    "relevance": "Link to your students",
+    "adviseeRelevantOnly": "Only my students' courses",
+    "demandDistribution": "Spread of Expected Students",
+    "bylawTotalsHint": "Each bylaw is counted on its own.",
+    "component": "Component",
+    "weeklyHours": "Hours per week",
+    "classSize": "Maximum class size",
+    "capacity": "Sections and Seats",
+    "capacityHint": "We work out sections from the expected demand and the class size limit.",
+    "noComponents": "No seat details for this course.",
+    "offeringDecision": "Offering decision",
+    "approver": "Approved by",
+    "decisionDate": "Decision date",
+    "decisionNotes": "Notes",
+    "noDecision": "No opening decision yet.",
+    "ruleEvidence": "Forecast Evidence by Rule",
+    "rule": "Rule",
+    "evidenceLines": "Evidence lines",
+    "trimmed": "Cut by credit limit",
+    "reason": "Reason",
+    "noEvidence": "No rule evidence yet.",
+    "unresolvedReasons": "Why Some Pairs Are Still Open",
+    "noReasons": "No reasons recorded.",
+    "forecastAvailable": "Forecast available",
+    "viewOnly": "View only. The coordinator decides which courses open.",
+    "forecastNote": "A forecast shows expected demand. It does not guarantee a seat.",
+    "assignedHint": "Active CS students assigned to you",
+    "advisor": "Advisor",
+    "bylawHint": "Your students under this bylaw",
+    "graduationBaseline": "Credits needed to graduate",
+    "progressNote": "Based on passed credits. Courses in progress count once they are graded.",
+    "currentTerm": "Current term courses",
+    "currentTermHint": "Courses registered this term with no grade yet",
+    "creditLoad": "{{count}} credits this term",
+    "noCurrentTerm": "No courses are registered this term.",
+    "creditHours": "Credit hours: {{count}}",
+    "unresolvedMeaning": "Still open means we haven't checked this rule yet.",
+    "courseDemand": "Expected Students by Course",
+    "courseDemandHint": "Courses on this page that have demand. Navy bars are 2025 bylaw courses. Grey bars are old CS bylaw courses.",
+    "instructionalFormat": "Class format",
+    "labSession": "Lab session",
+    "none": "None",
+    "targetTerm": "Target term",
+    "titleWithCredits": "{{title}} ({{count}} credits)",
+    "weeklyHoursValue": "{{component}} ({{count}} hrs/wk)"
+  },
+  "advisorAssignments": {
+    "title": "Advisor Assignments",
+    "intro": "Give students to advisors, move them to another advisor, or remove them. Each student has one advisor.",
+    "advisors": "Advisors",
+    "advisorsHint": "Pick an advisor to see their students",
+    "allStudents": "All students",
+    "unassigned": "Unassigned",
+    "noAdvisors": "There are no active advisor accounts yet.",
+    "students": "Students",
+    "studentCount": "{{count}} students",
+    "search": "Search by university ID or name",
+    "bylaw": "Bylaw",
+    "allBylaws": "All bylaws",
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "cohort": "Cohort year",
+    "advisor": "Advisor",
+    "assignedAt": "Assigned",
+    "student": "Student",
+    "selected": "{{count}} selected",
+    "assignTo": "Assign to",
+    "chooseAdvisor": "Choose an advisor",
+    "assign": "Assign",
+    "unassign": "Remove from advisor",
+    "selectPage": "Select all students on this page",
+    "selectStudent": "Select {{id}}",
+    "assigned": "Done: {{added}} added, {{moved}} moved.",
+    "removed": "{{count}} removed from their advisor.",
+    "noStudents": "No students match these filters."
+  },
+  "auth": {
+    "signInTitle": "Sign in",
+    "signInSubtitle": "Academic Course Offering Planning System",
+    "welcomeSubtitle": "Welcome back! Sign in to continue.",
+    "username": "Username",
+    "institutionalEmail": "University email",
+    "usernameOrEmail": "Username or email",
+    "usernameOrEmailPlaceholder": "username or name@nu.edu.eg",
+    "institutionalEmailPlaceholder": "name@nu.edu.eg",
+    "emailInvalid": "That email doesn't look right. Use your university email.",
+    "password": "Password",
+    "passwordPlaceholder": "Enter your password",
+    "showPassword": "Show password",
+    "hidePassword": "Hide password",
+    "rememberMe": "Remember me",
+    "submit": "Sign in",
+    "or": "or",
+    "noAccount": "Don't have an account?",
+    "contactAdmin": "Contact your administrator",
+    "createAccount": "Create an account",
+    "invalidCredentials": "The details you entered don't match. Please try again.",
+    "studentStatusRestricted": "This student account can't sign in right now. Please ask an admin for help.",
+    "required": "This field is required.",
+    "demoAccounts": "Demo accounts (test mode)",
+    "demoHint": "The password for every demo account is: password",
+    "footer": "© Nile University, Computer Science",
+    "backToSignIn": "Back to sign in",
+    "checkEmailTitle": "Check your email",
+    "checkEmailDesc": "If there is an account for this email, we will send you steps to reset your password.",
+    "checkEmailSpam": "Look in your inbox and your spam folder.",
+    "resendLink": "Send another link",
+    "newPassword": "New password",
+    "newPasswordPlaceholder": "New password (at least 8 characters)",
+    "confirmPassword": "Confirm new password",
+    "confirmPasswordPlaceholder": "Type the new password again",
+    "passwordsDoNotMatch": "The passwords don't match.",
+    "passwordTooShort": "Your password needs at least 8 characters.",
+    "passwordRequirementsTitle": "Your password needs:",
+    "reqMinLength": "At least 8 characters",
+    "reqLettersNumbers": "Letters and numbers",
+    "returnToSignIn": "Back to sign in",
+    "tokenExpiredTitle": "This reset link doesn't work",
+    "tokenExpiredDesc": "The link has expired or isn't valid. Ask for a new one to continue.",
+    "requestNewLink": "Get a new link",
+    "branding": {
+      "acops": "ACOPS",
+      "acopsFull": "Academic Course Offering Planning System",
+      "slogan": "Plan smarter. Build a better academic future.",
+      "nuCs": "Nile University - Computer Science",
+      "feature1Title": "Smarter planning",
+      "feature1Desc": "Make better use of seats and classes.",
+      "feature2Title": "Decisions backed by data",
+      "feature2Desc": "Helped by AI and analytics.",
+      "feature3Title": "One shared place",
+      "feature3Desc": "For every academic role.",
+      "version": "v1.0.0"
+    },
+    "contactModal": {
+      "title": "Contact an admin",
+      "desc": "Need an ACOPS account or some help? Contact the Faculty of Computer Science administration.",
+      "email": "Email: it-support@nu.edu.eg",
+      "office": "Office: Building B - Room 204",
+      "close": "Close"
+    },
+    "signup": {
+      "stepCount": "Step {{current}} of {{total}}",
+      "progress": "Sign-up progress",
+      "titles": {
+        "1": "Check your university ID",
+        "2": "Create your account",
+        "3": "Finish your profile"
+      },
+      "descriptions": {
+        "1": "Enter the university ID on your student record.",
+        "2": "Your ID is confirmed. Now choose your sign-in details.",
+        "3": "Add a few optional details, then pick your language and theme."
+      },
+      "steps": {
+        "verification": "Check ID",
+        "account": "Account",
+        "onboarding": "Profile"
+      },
+      "fields": {
+        "universityId": "University ID",
+        "cohort": "Cohort year",
+        "fullName": "Full name",
+        "birthdate": "Date of birth",
+        "language": "Preferred language",
+        "theme": "Preferred theme"
+      },
+      "hints": {
+        "universityId": "Enter the ID that Nile University gave you.",
+        "username": "3 to 64 characters. You can use lowercase letters, numbers, dots, underscores and hyphens.",
+        "password": "Use 8 to 128 characters."
+      },
+      "languages": {
+        "en": "English",
+        "ar": "العربية"
+      },
+      "verified": "University ID confirmed",
+      "optional": "Optional",
+      "haveAccount": "Already have an account?",
+      "actions": {
+        "verify": "Check my ID",
+        "edit": "Edit",
+        "createAccount": "Create account",
+        "finish": "Save and continue"
+      },
+      "errors": {
+        "studentNotFound": "We can't find this university ID. Check it and try again.",
+        "alreadyLinked": "This university ID already has an account. Sign in, or ask for help.",
+        "usernameTaken": "Someone already uses this username. Try another one.",
+        "usernameFormat": "Use 3 to 64 lowercase letters, numbers, dots, underscores or hyphens.",
+        "passwordLength": "Your password needs 8 to 128 characters.",
+        "invalid": "This doesn't look right.",
+        "unexpected": "Something went wrong. Please try again."
+      }
+    },
+    "signInAs": "Sign in as",
+    "mode": {
+      "staff": "Staff",
+      "student": "Student"
+    },
+    "universityId": "University ID",
+    "universityIdPlaceholder": "e.g. 202312345",
+    "universityIdHint": "Students sign in with their university ID only.",
+    "unknownUniversityId": "We don't know this university ID. Check it and try again.",
+    "advisorPrompt": "Are you an academic advisor?",
+    "advisorSignUpLink": "Create an advisor account",
+    "advisorSignUp": {
+      "title": "Create an advisor account",
+      "subtitle": "You will see the students that a coordinator or admin assigns to you.",
+      "fullName": "Full name",
+      "username": "Username",
+      "usernameRule": "3 to 64 characters. You can use lowercase letters, digits, dots, dashes and underscores.",
+      "passwordRule": "At least 8 characters.",
+      "passwordMismatch": "The passwords don't match.",
+      "usernameTaken": "Someone already uses this username. Try another one.",
+      "confirm": "Confirm password",
+      "assignmentNote": "Your account starts with no students. A coordinator or admin will assign them to you.",
+      "submit": "Create account",
+      "haveAccount": "Already have an account?"
+    },
+    "forgotPasswordAskAdmin": "Forgot your password? Ask an admin to reset it."
+  },
+  "common": {
+    "app": {
+      "university": "Nile University",
+      "name": "CS Course Offering Planning System",
+      "shortName": "CS Planning"
+    },
+    "roles": {
+      "admin": "Admin",
+      "coordinator": "Coordinator",
+      "student": "Student",
+      "advisor": "Advisor"
+    },
+    "actions": {
+      "save": "Save",
+      "cancel": "Cancel",
+      "close": "Close",
+      "edit": "Edit",
+      "delete": "Delete",
+      "create": "Create",
+      "add": "Add",
+      "search": "Search",
+      "filter": "Filter",
+      "export": "Export",
+      "import": "Import",
+      "retry": "Try again",
+      "back": "Back",
+      "next": "Next",
+      "previous": "Previous",
+      "confirm": "Confirm",
+      "viewAll": "View all",
+      "viewDetails": "View details",
+      "signOut": "Sign out",
+      "goHome": "Go to home",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "moreActions": "More actions",
+      "clearFilters": "Clear filters",
+      "signIn": "Sign in"
+    },
+    "states": {
+      "loading": "Loading…",
+      "empty": "Nothing here yet.",
+      "noResults": "Nothing matches your filters.",
+      "error": "Something went wrong.",
+      "saved": "Saved",
+      "saving": "Saving…",
+      "required": "This field is required."
+    },
+    "status": {
+      "active": "Active",
+      "inactive": "Inactive",
+      "draft": "Draft",
+      "published": "Published",
+      "archived": "Archived",
+      "pending": "Pending",
+      "validated": "Checked",
+      "synced": "Up to date",
+      "failed": "Failed",
+      "open": "Open",
+      "resolved": "Resolved",
+      "running": "Running",
+      "completed": "Completed",
+      "locked": "Locked",
+      "upcoming": "Upcoming",
+      "warning": "Warning"
+    },
+    "preferences": {
+      "theme": "Theme",
+      "light": "Light",
+      "dark": "Dark",
+      "system": "Same as device",
+      "language": "Language",
+      "toggleTheme": "Switch theme",
+      "toggleLanguage": "Switch language"
+    },
+    "pagination": {
+      "showing": "Showing {{from}}–{{to}} of {{total}}",
+      "page": "Page {{page}} of {{pages}}",
+      "rowsPerPage": "Rows per page"
+    },
+    "errors": {
+      "network": "We can't reach the server. Check your connection and try again.",
+      "labels": {
+        "address": "Address",
+        "signedInAs": "Signed in as",
+        "prerequisite": "Prerequisite"
+      },
+      "kinds": {
+        "badRequest": {
+          "title": "We couldn't accept that",
+          "body": "Some details are missing or don't look right. Go back, check them and try again.",
+          "prerequisite": "Details that look right"
+        },
+        "unauthorized": {
+          "title": "Sign in to continue",
+          "body": "You are not signed in, or your session has ended. Sign in again and we will bring you back to this page.",
+          "prerequisite": "Being signed in"
+        },
+        "forbidden": {
+          "title": "You can't open this page",
+          "body": "This page is for another role. Go to your home page, or ask an admin if you need access.",
+          "prerequisite": "The right role for this page"
+        },
+        "notFound": {
+          "title": "We can't find this page",
+          "body": "The address may have a typo, or the page may have moved. Check the link or go back to your home page.",
+          "prerequisite": "A link that still works"
+        },
+        "tooMany": {
+          "title": "Too many tries",
+          "body": "Please wait a few minutes, then try again.",
+          "prerequisite": "A short wait"
+        },
+        "server": {
+          "title": "The server couldn't finish this",
+          "body": "Something went wrong on our side, not yours. Please try again in a moment.",
+          "prerequisite": "Nothing from you"
+        },
+        "offline": {
+          "title": "We can't reach ACOPS",
+          "body": "Your device can't connect to the server. Check your connection and try again.",
+          "prerequisite": "A connection to the server"
+        },
+        "crash": {
+          "title": "This page stopped working",
+          "body": "Something went wrong while the page was loading. Reloading usually fixes it.",
+          "prerequisite": "A fresh reload"
+        },
+        "notWired": {
+          "title": "Not connected yet",
+          "body": "This part of ACOPS isn't ready yet, so there is nothing to show. It will work once it is built.",
+          "prerequisite": "A finished server route for this page"
+        }
+      }
+    },
+    "placeholder": {
+      "title": "This page is coming soon",
+      "body": "The page is set up and ready to be built.",
+      "owner": "Owner",
+      "branch": "Branch",
+      "design": "Design reference"
+    }
+  },
+  "coordinatorDashboard": {
+    "title": "Coordinator Dashboard",
+    "description": "The latest forecast run for a term, and the courses that still need an opening decision.",
+    "noRun": "No forecast run for this term yet",
+    "noRunBody": "Start a run to see headcounts and implied sections for each course.",
+    "actions": {
+      "runs": "Forecast runs",
+      "decisions": "Decisions"
+    },
+    "stats": {
+      "courses": "Courses in run",
+      "coursesHint": "Courses from the official study plans",
+      "incomplete": "Incomplete",
+      "incompleteHint": "Some data is missing",
+      "decisions": "Decided",
+      "decisionsHint": "Courses with an opening decision",
+      "gaps": "Open data gaps",
+      "gapsHint": "Open the data gaps list"
+    },
+    "chart": {
+      "title": "Highest headcounts",
+      "subtitle": "Expected headcount for the busiest courses in this run. Each bylaw is counted separately.",
+      "noDemand": "No course in this run has demand yet. Students need a matching study plan (track, English path and math path), and these are not worked out yet."
+    },
+    "bylaws": {
+      "old_cs": "Old CS",
+      "bylaw_2025": "2025"
+    },
+    "table": {
+      "title": "Courses needing a decision",
+      "subtitle_one": "{{count}} course has no opening decision for this term",
+      "subtitle_other": "{{count}} courses have no opening decision for this term",
+      "course": "Course",
+      "bylaw": "Bylaw",
+      "headcount": "Headcount",
+      "sections": "Sections (L / T / Lab)",
+      "data": "Data",
+      "incomplete": "Incomplete",
+      "complete": "Complete",
+      "action": "Action",
+      "decide": "Decide",
+      "empty": "Every course has a decision",
+      "all": "All {{count}} courses"
+    }
+  },
+  "coordinatorForecastRunDetails": {
+    "title": "Forecast run",
+    "titleFor": "Forecast run · {{term}}",
+    "description": "Results of one run: headcount for each course, implied sections and what is still incomplete.",
+    "backToRuns": "All forecast runs",
+    "notFound": "We can't find a forecast run with this ID",
+    "openCourses": "Course forecasts",
+    "openSections": "Section calculation",
+    "openDecisions": "Decisions",
+    "facts": {
+      "target": "Target term",
+      "cutoff": "Data up to",
+      "started": "Started",
+      "method": "Method"
+    },
+    "stats": {
+      "courses": "Courses",
+      "coursesHint": "Courses from the official study plans in this run",
+      "incomplete": "Incomplete",
+      "incompleteHint": "Some data is missing",
+      "sections": "Implied sections",
+      "sectionsHint": "Lecture / tutorial / lab, all courses",
+      "decided": "Decided",
+      "decidedHint": "Courses with an opening decision for this term"
+    },
+    "byBylaw": {
+      "title": "Headcount by bylaw",
+      "subtitle": "We never add the two bylaws together.",
+      "courses_one": "{{count}} course",
+      "courses_other": "{{count}} courses"
+    },
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "methods": {
+      "rates": "Based on rates",
+      "simple_count": "Simple count"
+    },
+    "noDemand": "Every course in this run has a headcount of 0. This happens when no student matches a study plan (track, English path and math path are not worked out yet), so there is no demand from the plans.",
+    "table": {
+      "title": "Courses",
+      "search": "Search courses",
+      "bylaw": "Bylaw",
+      "allBylaws": "All bylaws",
+      "course": "Course",
+      "headcount": "Expected students",
+      "sections": "Sections needed (Lecture / Tutorial / Lab)",
+      "method": "How it was estimated",
+      "status": "Data check",
+      "incomplete": "Needs a check",
+      "complete": "OK",
+      "export": "Export CSV",
+      "empty": "No courses found"
+    }
+  },
+  "coordinatorForecastRuns": {
+    "title": "Forecast Runs",
+    "description": "See the forecast runs for a term. Start a new run and open its results.",
+    "engine": "PHASE1-BASELINE v1",
+    "newRun": "New run",
+    "stats": {
+      "runs": "Runs for this term",
+      "latest": "Latest completed run",
+      "latestCutoff": "Data up to: {{term}}",
+      "none": "No run yet",
+      "courses": "Courses forecast",
+      "coursesHint": "Courses from the official study plans in the latest run",
+      "incomplete": "Incomplete courses",
+      "incompleteHint": "Courses where some data is missing"
+    },
+    "log": {
+      "title": "Runs",
+      "run": "Started",
+      "cutoff": "Data up to",
+      "status": "Status",
+      "courses": "Courses",
+      "incomplete": "Incomplete",
+      "actions": "Actions",
+      "details": "View details",
+      "export": "Export CSV",
+      "emptyTitle": "No runs for this term",
+      "emptyBody": "Click New run to start one."
+    },
+    "info": {
+      "engineTitle": "Rules, in order",
+      "engineBody": "Each student and course pair gets a probability from the first rule that fits (Table 8). Rates are used only for old-bylaw courses with at least 30 past attempts. Otherwise we just count.",
+      "capacityTitle": "Sections",
+      "capacityBody": "Implied sections = headcount ÷ class size, rounded up (lecture 60, tutorial 30, labs 30 or 15). You decide what to open.",
+      "auditTitle": "Nothing is approved here",
+      "auditBody": "A run only saves the forecast. You save opening decisions separately on the Decisions page, and they are logged."
+    },
+    "dialog": {
+      "title": "Start a forecast run",
+      "description": "Pick the term to forecast and the last term the run can use data from.",
+      "target": "Target term",
+      "cutoff": "Use data up to",
+      "cutoffHint": "Must be before the target term. A spring run never uses grades from the fall just before it.",
+      "noCutoff": "There is no earlier term, so you can't forecast this term.",
+      "farCutoff": "This cutoff is more than a year before the target term, so the forecast will miss recent grades and most courses will show 0. Pick a newer term.",
+      "note": "The run uses the official study plans, prerequisites and credit limits. It takes a few seconds and doesn't approve anything.",
+      "cancel": "Cancel",
+      "submit": "Start run",
+      "failed": "We couldn't start the run. Please try again."
+    },
+    "toast": {
+      "created": "Run done: {{count}} courses forecast.",
+      "planningTermSet": "Planning term saved."
+    },
+    "setPlanningTerm": "Make planning term",
+    "planningTermIsSet": "This is the planning term"
+  },
+  "coordinatorForecasts": {
+    "retry": "Try again",
+    "loadError": "We couldn't load the forecast data. Please try again.",
+    "proposalUnavailable": "Forecast data only shows in mock mode until the backend is ready.",
+    "noRun": "No completed forecast for this term yet",
+    "runNotFound": "We can't find this forecast run",
+    "term": "Academic term",
+    "run": "Forecast run",
+    "latestRun": "Latest completed run",
+    "termName": "{{season}} {{year}}",
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "statuses": {
+      "completed": "Completed",
+      "running": "Running",
+      "failed": "Failed",
+      "pending": "Pending"
+    },
+    "unknown": "Unknown",
+    "courseNotFound": "This course isn't in this run"
+  },
+  "coordinatorManagement": {
+    "search": "Search records",
+    "inspect": "Inspect",
+    "course": "Course",
+    "termId": "Academic term ID",
+    "courseId": "Course ID",
+    "findCourse": "Find course",
+    "selectCourse": "Select a course",
+    "selectCourseHelp": "Pick a term and a course to see or record its opening decision. Use a course ID to find a course that isn't in the selected run.",
+    "open": "Open",
+    "closed": "Do not open",
+    "undecided": "Undecided",
+    "recorded": "Recorded",
+    "directive": "Opening choices",
+    "notes": "Decision notes",
+    "notesRequired": "Add a reason when your choice is different from the implied sections.",
+    "save": "Save decision",
+    "saved": "Offering decision saved.",
+    "saveError": "We couldn't save the decision. Check the fields and try again.",
+    "storedDecision": "Saved decision",
+    "override": "Override",
+    "projectionOnly": "Forecast demand",
+    "provisioning": "Components to open",
+    "decisionPolicy": "Choose whether to open each component. You can't change the implied section counts.",
+    "noComponentRecord": "No components are listed for this course. You can still choose whether to open courses that have no components.",
+    "decisionTitle": "Offering Decision",
+    "decisionIntro": "Check the forecast demand and record which lectures, tutorials and labs to open for a term.",
+    "historyTitle": "Offering Decision History",
+    "historyIntro": "See who approved each decision, when, and why.",
+    "auditTrail": "Decision log",
+    "courseFilter": "Filtered by course ID {{id}}",
+    "clearFilters": "Clear filters",
+    "approver": "Approver",
+    "timestamp": "Date and time",
+    "event": "Event",
+    "events": {
+      "created": "Created",
+      "updated": "Updated"
+    },
+    "noHistory": "No decisions match these filters.",
+    "eventDetails": "Decision event for {{code}}",
+    "decisionId": "Decision ID",
+    "rulesTitle": "Bylaw and Rule Reference",
+    "rulesIntro": "Compare the saved eligibility rules, credit limits, standing levels and grade scales.",
+    "readOnly": "Read only",
+    "comparison": "Bylaw comparison",
+    "registeredRules": "Registered rules",
+    "creditLimits": "Credit limits",
+    "standing": "Academic standing",
+    "grades": "Grade scale",
+    "cgpa": "CGPA conditions",
+    "population": "Applicable group",
+    "priority": "Priority",
+    "minCredits": "Minimum credits",
+    "maxCredits": "Maximum credits",
+    "earnedCredits": "Earned credits",
+    "grade": "Grade",
+    "points": "Grade points",
+    "percentage": "Percentage range",
+    "parameter": "Parameter",
+    "noRules": "No rules to show.",
+    "requisites": "Course requisites",
+    "requisiteLogic": "A group needs all of its conditions to be met. You only need to meet one group.",
+    "group": "Group {{group}}",
+    "yes": "Yes",
+    "no": "No",
+    "termTypes": {
+      "fall_spring": "Fall or spring",
+      "summer": "Summer"
+    },
+    "populations": {
+      "default": "Default",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Graduating students",
+      "credits_remaining_below_minimum": "Remaining credits are below the minimum"
+    },
+    "levels": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
+    },
+    "requisiteTypes": {
+      "course": "Prerequisite course",
+      "corequisite": "Corequisite",
+      "standing": "Standing requirement",
+      "placement": "Placement requirement"
+    },
+    "parameters": {
+      "graduation_credits": "Graduation credits",
+      "pass_percentage": "Passing percentage",
+      "final_exam_min_percentage": "Minimum final exam percentage",
+      "training_credits_excluded_from_gpa": "Training not counted in GPA",
+      "max_credits_low_cgpa": "Maximum credits at low CGPA",
+      "max_credits_default": "Default maximum credits",
+      "max_credits_high_cgpa": "Maximum credits at high CGPA",
+      "max_credits_summer": "Summer maximum credits",
+      "senior_standing_min_credits": "Minimum credits for senior standing"
+    },
+    "plansTitle": "Study Plan Baseline",
+    "plansIntro": "See the official plan sheets, how many students they cover, and the course slots for each semester.",
+    "templates": "Templates",
+    "newBylawWithoutSheet": "2025 students with no sheet",
+    "templateCoverage": "Template coverage",
+    "program": "Program",
+    "programNumber": "Program {{id}}",
+    "track": "Track",
+    "sheet": "Sheet name",
+    "englishPath": "English path",
+    "mathPath": "Math path",
+    "termsUsed": "Terms used",
+    "matchedStudents": "Matched students",
+    "partial": "Partial",
+    "noTemplates": "No templates match these filters.",
+    "no2025Templates": "There are no study plan templates for the 2025 bylaw.",
+    "sheetValidation": "Sheet checks",
+    "slots": "Course slots",
+    "credits": "Credits",
+    "unreadableSheet": "We couldn't read some parts of the source sheet.",
+    "noSlots": "No slots are saved for this template.",
+    "studySemester": "Year {{year}} · {{term}}",
+    "unavailableSlot": "Slot details aren't available",
+    "gapsTitle": "Cases Still Open",
+    "gapsIntro": "See the missing or unclear data that affects forecasts.",
+    "recordedCases": "Recorded cases",
+    "openCases": "Open cases",
+    "resolvedCases": "Resolved cases",
+    "registry": "Data Gaps & Unclear Data",
+    "case": "Case",
+    "caseDetails": "Case {{id}}",
+    "affected": "Affected item",
+    "affectedRecord": "Affected record ID",
+    "severity": "Severity",
+    "category": "Category",
+    "forecastEffect": "Effect on forecast",
+    "source": "Source",
+    "gapPolicy": "This list records data gaps. Until the source is confirmed, forecasts leave unsupported values open.",
+    "noCases": "No cases match these filters.",
+    "gapStatuses": {
+      "open": "Open",
+      "resolved": "Resolved"
+    },
+    "severities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "categories": {
+      "credit_cap": "Credit cap",
+      "standing": "Academic standing",
+      "course_components": "Course components",
+      "registration_cap": "Registration cap",
+      "enrollment": "Enrollment",
+      "equivalence": "Equivalence",
+      "class_size": "Class size",
+      "retake_policy": "Retake policy",
+      "study_plan": "Study plan"
+    },
+    "entities": {
+      "credit_limit": "Credit limit",
+      "standing_band": "Standing band",
+      "course_component": "Course component",
+      "course": "Course",
+      "enrollment": "Enrollment",
+      "course_equivalence": "Course equivalence",
+      "elective_pool_course": "Elective pool course",
+      "bylaw": "Bylaw",
+      "plan_slot": "Study plan slot"
+    },
+    "explainTitle": "Logs & Forecast Explanations",
+    "explainIntro": "See saved forecasts and opening decisions next to their explanations.",
+    "explainRecord": "Explain this record",
+    "explanationRecords": "Selected records",
+    "noExplanationRecord": "Pick a course with a forecast or a saved decision to ask about it.",
+    "mockExplanation": "Mock mode shows ready-made summaries of saved records.",
+    "contextUnavailable": "Explanations for this page aren't connected yet.",
+    "explanationTopic": "Explain",
+    "chooseCourses": "Courses to choose: {{count}}"
+  },
+  "coordinatorRuleReference": {
+    "rulesTitle": "Bylaw and Rule Reference",
+    "rulesIntro": "Compare the saved eligibility rules, credit limits, standing levels and grade scales.",
+    "readOnly": "Read only",
+    "comparison": "Bylaw comparison",
+    "registeredRules": "Registered rules",
+    "creditLimits": "Credit limits",
+    "standing": "Academic standing",
+    "grades": "Grade scale",
+    "cgpa": "CGPA conditions",
+    "population": "Applicable group",
+    "priority": "Priority",
+    "minCredits": "Minimum credits",
+    "maxCredits": "Maximum credits",
+    "earnedCredits": "Earned credits",
+    "grade": "Grade",
+    "points": "Grade points",
+    "percentage": "Percentage range",
+    "parameter": "Parameter",
+    "noRules": "No rules to show.",
+    "yes": "Yes",
+    "no": "No",
+    "termTypes": {
+      "fall_spring": "Fall or spring",
+      "summer": "Summer"
+    },
+    "populations": {
+      "default": "Default",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Graduating students",
+      "credits_remaining_below_minimum": "Remaining credits are below the minimum"
+    },
+    "levels": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
+    },
+    "parameters": {
+      "graduation_credits": "Graduation credits",
+      "pass_percentage": "Passing percentage",
+      "final_exam_min_percentage": "Minimum final exam percentage",
+      "training_credits_excluded_from_gpa": "Training not counted in GPA",
+      "max_credits_low_cgpa": "Maximum credits at low CGPA",
+      "max_credits_default": "Default maximum credits",
+      "max_credits_high_cgpa": "Maximum credits at high CGPA",
+      "max_credits_summer": "Summer maximum credits",
+      "senior_standing_min_credits": "Minimum credits for senior standing"
+    },
+    "source": "Source",
+    "category": "Category",
+    "clearFilters": "Clear filters",
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "term": "Academic term",
+    "bylaw": "Bylaw",
+    "allBylaws": "All bylaws",
+    "retry": "Try again",
+    "proposalUnavailable": "This draft reference only shows in mock mode.",
+    "loadError": "We couldn't load the bylaw reference. Please try again."
+  },
+  "coordinatorStudyPlanBaseline": {
+    "plansTitle": "Study Plan Baseline",
+    "plansIntro": "See the official plan sheets, how many students they cover, and the course slots for each semester.",
+    "readOnly": "Read only",
+    "templates": "Templates",
+    "newBylawWithoutSheet": "2025 students with no sheet",
+    "templateCoverage": "Template coverage",
+    "program": "Program",
+    "programNumber": "Program {{id}}",
+    "track": "Track",
+    "sheet": "Sheet name",
+    "englishPath": "English path",
+    "mathPath": "Math path",
+    "termsUsed": "Terms used",
+    "matchedStudents": "Matched students",
+    "partial": "Partial",
+    "noTemplates": "No templates match these filters.",
+    "no2025Templates": "There are no study plan templates for the 2025 bylaw.",
+    "sheetValidation": "Sheet checks",
+    "slots": "Course slots",
+    "credits": "Credits",
+    "unreadableSheet": "We couldn't read some parts of the source sheet.",
+    "noSlots": "No slots are saved for this template.",
+    "studySemester": "Year {{year}} · {{term}}",
+    "chooseCourses": "Courses to choose: {{count}}",
+    "unavailableSlot": "Slot details aren't available",
+    "search": "Search records",
+    "inspect": "Inspect",
+    "clearFilters": "Clear filters",
+    "source": "Source",
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "bylaw": "Bylaw",
+    "complete": "Complete",
+    "all": "All",
+    "allBylaws": "All bylaws",
+    "status": "Status",
+    "actions": "Actions",
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "missingTemplates": "Students without a template",
+    "recordNotFound": "We can't find this record.",
+    "retry": "Try again",
+    "proposalUnavailable": "This draft baseline only shows in mock mode.",
+    "loadError": "We couldn't load the study plan baseline. Please try again.",
+    "englishPaths": {
+      "intensive": "Intensive",
+      "english_1": "English 1"
+    },
+    "mathPaths": {
+      "precalculus": "Precalculus",
+      "calculus_1": "Calculus 1"
+    }
+  },
+  "courseForecastDetails": {
+    "courseDetails": "Course Forecast Details: {{code}}",
+    "courseNotFound": "This course isn't in this run",
+    "course": "Course",
+    "unknown": "Unknown",
+    "methods": {
+      "rates": "Based on rates",
+      "simple_count": "Simple count"
+    },
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "headcount": "Expected headcount",
+    "components": {
+      "lecture": "Lecture",
+      "tutorial": "Tutorial",
+      "lab": "Lab"
+    },
+    "implied": "Implied sections",
+    "complete": "Complete",
+    "incomplete": "Incomplete",
+    "rules": "Rules used",
+    "export": "Export CSV",
+    "ruleEvidence": "Evidence behind the forecast",
+    "noEvidence": "No evidence to show.",
+    "unresolvedReasons": "Why some pairs are still open",
+    "noReasons": "No reasons recorded.",
+    "reasons": {
+      "senior_standing_unscored": "We couldn't work out senior standing",
+      "repeat_intention_unknown": "We don't know if the student will retake it"
+    },
+    "reason": "Reason",
+    "evidenceLines": "Evidence lines",
+    "trimmed": "Cut by the credit limit",
+    "gaps": {
+      "null_cap_student_count": "Credit limit missing",
+      "first_year_undefined_student_count": "First-year status not set",
+      "cap_flag_unknown_student_count": "Not sure if the cap applies"
+    },
+    "unresolved": "Pairs still open",
+    "runFailed": "The forecast run didn't finish. Try starting it again.",
+    "resultsPending": "The forecast results aren't ready yet.",
+    "termName": "{{season}} {{year}}",
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "synthetic": "Sample forecast data for planning review.",
+    "dashboard": "Coordinator Dashboard",
+    "statuses": {
+      "completed": "Completed",
+      "running": "Running",
+      "failed": "Failed",
+      "pending": "Pending"
+    }
+  },
+  "courseForecasts": {
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "unknown": "Unknown",
+    "components": {
+      "lecture": "Lecture",
+      "tutorial": "Tutorial",
+      "lab": "Lab"
+    },
+    "headcount": "Expected headcount",
+    "course": "Course",
+    "bylaw": "Bylaw",
+    "status": "Status",
+    "runFailed": "The forecast run didn't finish. Try starting it again.",
+    "resultsPending": "The forecast results aren't ready yet.",
+    "incomplete": "Incomplete",
+    "complete": "Complete",
+    "allBylaws": "All bylaws",
+    "all": "All",
+    "export": "Export CSV",
+    "search": "Search by course code or title",
+    "noMatching": "No courses match these filters.",
+    "courseNotFound": "This course isn't in this run",
+    "courseForecasts": "Course Forecasts",
+    "courseForecastsIntro": "See the expected demand for each course in a forecast run, and the rules we used.",
+    "method": "Method",
+    "methods": {
+      "rates": "Based on rates",
+      "simple_count": "Simple count"
+    },
+    "rules": "Rules used",
+    "courseDetails": "Course Forecast Details: {{code}}",
+    "forecastMatrix": "Demand by Course",
+    "gaps": {
+      "null_cap_student_count": "Credit limit missing",
+      "first_year_undefined_student_count": "First-year status not set",
+      "cap_flag_unknown_student_count": "Not sure if the cap applies",
+      "unresolved_pair_count": "Pairs still open"
+    },
+    "synthetic": "Sample forecast data for planning review.",
+    "decision": "Opening decision",
+    "decided": "Decided"
+  },
+  "explain": {
+    "title": "Explain",
+    "tag": {
+      "admin": "Rules only",
+      "coordinator": "Reasoning check",
+      "student": "Rules check",
+      "advisor": "Rules check"
+    },
+    "subtitle": "Why the rules and the forecast say what they say",
+    "scopeTitle": "What this can explain",
+    "scope": {
+      "admin": "Explains the active curriculum rules, prerequisite checks, credit limits and data rules. It does not make academic decisions or give advice about a student.",
+      "coordinator": "Explains the saved rules and why a forecast number is what it is. It never decides whether to open a course or section.",
+      "student": "Explains prerequisites and how offerings work, using the saved bylaw rules.",
+      "advisor": "Explains prerequisites and how offerings work, using the saved bylaw rules."
+    },
+    "placeholder": "Ask about a rule",
+    "send": "Send",
+    "thinking": "Writing an answer…",
+    "disclaimer": "For information only. It doesn't make any decision.",
+    "refused": "Couldn't answer",
+    "tooLong": "Please keep your question under {{max}} characters.",
+    "you": "You",
+    "assistant": "Explain",
+    "requestError": "We couldn't load an answer. Please try again.",
+    "contextInvalid": "We couldn't find a saved record for this question.",
+    "contextBoundary": "Explanations summarize saved information. The coordinator decides which courses open.",
+    "contextForecast": "{{code}} has an expected headcount of {{headcount}} and {{unresolved}} pairs still open. These numbers come from the forecast row you selected.",
+    "contextDecision": "The current decision for {{code}} has {{open}} parts open and {{closed}} closed.",
+    "contextDecisionNotes": "The current decision for {{code}} has {{open}} parts open and {{closed}} closed. Reason on record: {{notes}}",
+    "decisionCitation": "Saved decision",
+    "forecastCitation": "Saved forecast"
+  },
+  "help": {
+    "title": "Help Center",
+    "defaultSubtitle": "Guidelines, limits of the forecast, and who decides what.",
+    "searchPlaceholder": "Search topics or questions…",
+    "clearSearch": "Clear search",
+    "guidingPrinciple": "Good to know",
+    "mechanismsTitle": "How ACOPS works",
+    "operationalFaqs": "Common questions",
+    "expandAll": "Expand all",
+    "collapseAll": "Collapse all",
+    "resultsCount": "{{count}} topic found",
+    "resultsCount_plural": "{{count}} topics found",
+    "categories": {
+      "all": "All topics",
+      "about": "About ACOPS",
+      "forecast": "Forecasting",
+      "sections": "Sections and sizes",
+      "decisions": "Decisions and who makes them",
+      "student_data": "Student records",
+      "advising": "Academic Advising",
+      "explanations": "Explain assistant",
+      "governance": "Admin and control",
+      "account": "Account and settings"
+    },
+    "roles": {
+      "admin": {
+        "subtitle": "Managing the system, access, rules and day-to-day admin work.",
+        "governance": "System administration • Reference guide",
+        "workflowTitle": "How admin work flows",
+        "workflowBadge": "An ongoing cycle of changes and checks"
+      },
+      "coordinator": {
+        "subtitle": "Planning, approvals and how to work with the forecast.",
+        "governance": "Curriculum planning • CS reference guide",
+        "workflowTitle": "How a forecast is made",
+        "workflowBadge": "Each run uses the latest data from the Registrar system"
+      },
+      "student": {
+        "subtitle": "Help with planning your studies, course information, registration and common questions.",
+        "governance": "Curriculum planning • Student planning guide",
+        "workflowTitle": "How to plan your progress",
+        "workflowBadge": "Your path through the program"
+      },
+      "advisor": {
+        "subtitle": "Helping students plan, choose courses and follow their progress.",
+        "governance": "Academic advising • Student guidance reference",
+        "workflowTitle": "How advising works",
+        "workflowBadge": "An ongoing cycle of guidance"
+      }
+    },
+    "principles": {
+      "admin": "Follow the permissions and university policies whenever you change access, settings or data.",
+      "coordinator": "ACOPS forecasts demand from the official study plans and the stored rules. You decide what opens. The explanation panel only quotes stored rules and results. It never decides anything.",
+      "student": "Use the information in ACOPS to understand your course options and what your plan needs. Confirm anything official through the university's usual channels.",
+      "advisor": "Use the records and planning information to support your students. Remember that the coordinator decides what opens."
+    },
+    "pillars": {
+      "admin": {
+        "admin-access": {
+          "num": "01 / Security",
+          "title": "Access and roles",
+          "description": "There are four roles: Admin, Coordinator, Student and Advisor. Each person gets only the access they need for the academic records.",
+          "badgeText": "Only the access you need"
+        },
+        "admin-reference": {
+          "num": "02 / Reference",
+          "title": "Reliable reference data",
+          "description": "You look after the official bylaws (2019 and 2025), study plan templates, credit limits and grade scales. Every forecast is built on them.",
+          "badgeText": "Bylaws and study plans"
+        },
+        "admin-audit": {
+          "num": "03 / Monitoring",
+          "title": "Checks and logs",
+          "description": "The log records new users, permission changes and import problems. Nothing is changed or lost without a trace.",
+          "badgeText": "Log that can't be edited"
+        }
+      },
+      "coordinator": {
+        "coord-forecast": {
+          "num": "01 / Engine",
+          "title": "Demand forecast",
+          "description": "The forecast is built on the official Nile University computer science study plans (2019 and 2025 bylaws). It looks at finished prerequisites, failed attempts and how each cohort is expected to move forward.",
+          "badgeText": "Bylaw §§ 2.1–4.8"
+        },
+        "coord-authority": {
+          "num": "02 / Authority",
+          "title": "Your authority",
+          "description": "The system suggests how many sections you need. You are the only one who can approve, merge or cancel a section.",
+          "badgeText": "A person decides"
+        },
+        "coord-explain": {
+          "num": "03 / Explanation",
+          "title": "The Explain assistant",
+          "description": "The side panel only reads. It looks up stored rules and past results and quotes the bylaws that apply. It can't make decisions on its own.",
+          "badgeText": "Quotes only, no guessing"
+        }
+      },
+      "student": {
+        "student-record": {
+          "num": "01 / Record",
+          "title": "Your record and standing",
+          "description": "See your verified transcript, earned credits, CGPA and standing. They come straight from the official Nile University records.",
+          "badgeText": "Matches the official transcript"
+        },
+        "student-offerings": {
+          "num": "02 / Offerings",
+          "title": "Courses you may see next term",
+          "description": "See which courses may be offered in the coming terms, so you can plan before registration opens.",
+          "badgeText": "Early look"
+        },
+        "student-requisites": {
+          "num": "03 / Requisites",
+          "title": "Prerequisites and your plan",
+          "description": "See the courses you finished, the prerequisites you still need and what you must reach to move toward graduation.",
+          "badgeText": "Bylaw prerequisite check"
+        }
+      },
+      "advisor": {
+        "advisor-roster": {
+          "num": "01 / Roster",
+          "title": "Your students",
+          "description": "See the computer science students assigned to you. Keep an eye on their standing, GPA and credits.",
+          "badgeText": "Your students only"
+        },
+        "advisor-planning": {
+          "num": "02 / Guidance",
+          "title": "Prerequisites and plan advice",
+          "description": "Check whether a student can take a course, and compare what students need with the courses expected to open.",
+          "badgeText": "Prerequisite check"
+        },
+        "advisor-governance": {
+          "num": "03 / Policy",
+          "title": "What advisors can and can't do",
+          "description": "You give students advice and suggestions. Section sizes, scheduling and registration stay with the coordinator.",
+          "badgeText": "Advice only"
+        }
+      }
+    },
+    "workflow": {
+      "admin": {
+        "1": {
+          "title": "Manage users",
+          "subtitle": "Set roles and permissions",
+          "source": "Admin console · /admin/users"
+        },
+        "2": {
+          "title": "Reference data",
+          "subtitle": "Bylaws, plans and grade scales",
+          "source": "Academic reference records"
+        },
+        "3": {
+          "title": "Import and check",
+          "subtitle": "Load Registrar data and find gaps",
+          "source": "Import checks · /admin/imports"
+        },
+        "4": {
+          "title": "Logs and health check",
+          "subtitle": "Watch the system and follow the rules",
+          "source": "Logs · /admin/audit"
+        }
+      },
+      "coordinator": {
+        "1": {
+          "title": "Load transcripts",
+          "subtitle": "Student history and results",
+          "source": "Registrar transcript data"
+        },
+        "2": {
+          "title": "Check eligibility",
+          "subtitle": "Prerequisites and standing",
+          "source": "Bylaw rules"
+        },
+        "3": {
+          "title": "Suggested sections",
+          "subtitle": "Demand and class sizes",
+          "source": "Planning numbers"
+        },
+        "4": {
+          "title": "Final decision",
+          "subtitle": "A person reviews and approves",
+          "source": "Your decision"
+        }
+      },
+      "student": {
+        "1": {
+          "title": "Check your record",
+          "subtitle": "Review your CGPA, credits and standing",
+          "source": "Transcript · /student/academic-data"
+        },
+        "2": {
+          "title": "Look at offerings",
+          "subtitle": "Browse the courses that may open",
+          "source": "Forecast list · /student/expected-offerings"
+        },
+        "3": {
+          "title": "Check prerequisites",
+          "subtitle": "See if you can take each course",
+          "source": "Study plan · /student/my-courses"
+        },
+        "4": {
+          "title": "Register officially",
+          "subtitle": "Talk to your advisor, then register",
+          "source": "University Registrar"
+        }
+      },
+      "advisor": {
+        "1": {
+          "title": "Review your students",
+          "subtitle": "Look at the students assigned to you",
+          "source": "Student list · /advisor/students"
+        },
+        "2": {
+          "title": "Check one student",
+          "subtitle": "Look at CGPA and academic standing",
+          "source": "Student overview · /advisor/students/:id"
+        },
+        "3": {
+          "title": "Match offerings",
+          "subtitle": "Compare student demand with planned sections",
+          "source": "Department offerings · /advisor/offerings"
+        },
+        "4": {
+          "title": "Advise and follow up",
+          "subtitle": "Give advice and step in when needed",
+          "source": "Your judgment as advisor"
+        }
+      }
+    },
+    "faqs": {
+      "1": {
+        "question": "What is the primary purpose of ACOPS?",
+        "answer": "ACOPS (Academic Course Offering Planning System) forecasts how many students will take each computer science course in the coming term. It uses the official Nile University study plans, student transcripts and the stored bylaw rules. It helps with planning, but it does not register students."
+      },
+      "2": {
+        "question": "Where does a course's expected headcount come from?",
+        "answer": "It comes from the official study plans, the students' pass and fail records up to the cutoff term, and the stored prerequisite and credit limit rules. The same inputs always give the same numbers."
+      },
+      "3": {
+        "question": "Why is a forecast marked incomplete or shown with data gaps?",
+        "answer": "A run is marked incomplete when some information couldn't be scored clearly. For example, a grade may still be open in a student's record, a course prerequisite may not be linked, or an older bylaw may not set a credit limit. The headcounts are still shown, together with the reasons."
+      },
+      "4": {
+        "question": "How are implied section counts calculated?",
+        "answer": "We divide the forecast headcount by the planning class size and round up. The sizes are 40 for a lecture, 25 for a tutorial, 20 for a computing lab and 15 for a physics or circuits lab. These are planning suggestions, not hard room limits."
+      },
+      "5": {
+        "question": "Who makes the final decision about course offerings?",
+        "answer": "Only the coordinator decides. The forecast just gives you information. After you review it, your choices to open a lecture, tutorial or lab are saved in the decision history."
+      },
+      "6": {
+        "question": "What can the Explain assistant answer?",
+        "answer": "It can tell you why a rule was applied, how a headcount was worked out, and which bylaw article sets a prerequisite. It only quotes stored rules and results. It doesn't chat about other things or take actions."
+      },
+      "7": {
+        "question": "What should I do if a scheduling conflict or capacity shortage arises?",
+        "answer": "Open the Sections page and look at the suggested section numbers and class sizes. Then change your opening choices or the section counts yourself. Every change is saved in the decision history."
+      },
+      "8": {
+        "question": "If a course is expected, will it definitely open?",
+        "answer": "No. A course opens only after the coordinator approves it and the university schedules it. \"Expected\" means the course is on your study plan, you meet the bylaw rules for it, and the latest forecast shows demand for it."
+      },
+      "9": {
+        "question": "Why does the system say I can't take a course on my plan?",
+        "answer": "This happens when you haven't met one or more of its prerequisites yet. When prerequisites come as one group, you need all of them. When there are alternative groups, finishing any one full group is enough. Open the course details page to see exactly what you need."
+      },
+      "10": {
+        "question": "Why does my academic standing say \"not yet scored\"?",
+        "answer": "Older bylaws did not set a credit limit that the system can use to work out standing. If your record falls under an older bylaw, the registrar has to check your standing by hand."
+      },
+      "11": {
+        "question": "Does ACOPS replace the university's registration system?",
+        "answer": "No. ACOPS helps plan which courses will be available. You still register, add or drop courses and pay fees in the university's official Student Information System (SIS)."
+      },
+      "12": {
+        "question": "How do I contact my advisor or report a mistake in my data?",
+        "answer": "You can find your advisor in your student profile or at the Computer Science department office. If something in your transcript is missing or wrong, write to the Academic Committee at registrar@nu.edu.eg."
+      },
+      "13": {
+        "question": "How do I find the students assigned to me?",
+        "answer": "Open the Students page (/advisor/students). It shows only the students assigned to you, with their CGPA, earned credits and standing."
+      },
+      "14": {
+        "question": "Can an advisor skip a prerequisite or open more sections?",
+        "answer": "No. Advisors give advice based on student records. Only the coordinator and the Academic Committee can approve sections, go over a class size or grant a bylaw exception."
+      },
+      "15": {
+        "question": "What should I do if a student has a prerequisite problem?",
+        "answer": "Open the student's course page (/advisor/students/:studentId/courses) and check their prerequisites. If the problem comes from a transfer credit that isn't recorded, or a late transcript update, ask the student to send a petition to the Registrar before registration starts."
+      },
+      "16": {
+        "question": "How can I tell a forecast from an approved offering?",
+        "answer": "Open the Offerings page (/advisor/offerings) and look at the decision badge. 'Decided: Open' means the coordinator confirmed the course. 'Pending Review' means it is only a first forecast."
+      },
+      "17": {
+        "question": "How do I create accounts and manage roles?",
+        "answer": "On the Users page (/admin/users), you can create staff accounts, give them a role (Admin, Coordinator or Advisor) and turn accounts on or off. Student accounts are linked to their official university ID."
+      },
+      "18": {
+        "question": "Where can I see import warnings and errors?",
+        "answer": "Open the Imports page (/admin/imports). You will see every past file import, its status, the rows that were flagged and any warnings from the Registrar data."
+      },
+      "19": {
+        "question": "How are bylaws and credit limits kept up to date?",
+        "answer": "Admins manage bylaws and the credit limit for each term on /admin/bylaws and /admin/credit-limits. The forecast rules use these tables."
+      },
+      "20": {
+        "question": "Where can I see the log of system actions?",
+        "answer": "Open /admin/audit to see a log of admin actions in time order. It can't be edited. It includes permission changes, reference data updates and import details."
+      },
+      "21": {
+        "question": "How do I change the language or theme?",
+        "answer": "Use the buttons in the header or the Profile page (/profile). You can switch between English and Arabic, or between Light and Dark, at any time. We remember your choice next time you sign in."
+      },
+      "22": {
+        "question": "What if my university ID isn't recognised when I sign in?",
+        "answer": "Your Nile University student ID must already be in the official Registrar list. If we can't find it, contact the Computer Science department administration so they can update the list."
+      }
+    },
+    "empty": {
+      "title": "No matching help topics",
+      "description": "We couldn't find any topics that match \"{{query}}\". Try other words.",
+      "clear": "Clear search"
+    },
+    "footnote": {
+      "contacts": "Who to contact:",
+      "committee": "Computer Science Academic Committee",
+      "location": "Nile University • Giza, Egypt"
+    }
+  },
+  "landing": {
+    "systemTitle": "Academic Course Offering Planning System",
+    "universityName": "Nile University",
+    "facultyName": "Computer Science",
+    "branding": "Nile University · Computer Science",
+    "actions": {
+      "signIn": "Sign in",
+      "createAccount": "Request account",
+      "goToDashboard": "Go to dashboard",
+      "explore": "Explore ACOPS",
+      "studentSignIn": "Student sign in"
+    },
+    "nav": {
+      "label": "Main navigation",
+      "sectionsLabel": "Page sections",
+      "goTo": "Go to {{section}}",
+      "overview": "Overview",
+      "planning": "Planning",
+      "progress": "Progress",
+      "decisions": "Decisions",
+      "getStarted": "Get started"
+    },
+    "hero": {
+      "badge": "Nile University · Faculty of Computer Science",
+      "headline": "Course offerings and student progress, all in one place.",
+      "description": "ACOPS puts reference data, course offering decisions and student records in one workspace. What you see depends on your role."
+    },
+    "features": {
+      "records": "Official student records",
+      "decisions": "Course offering decisions",
+      "languages": "Arabic and English"
+    },
+    "planning": {
+      "eyebrow": "Academic planning",
+      "title": "Keep academic data in order.",
+      "description": "Admins use these tools to keep the records that ACOPS relies on up to date.",
+      "items": {
+        "courses": {
+          "title": "Course catalog",
+          "description": "Keep course details up to date."
+        },
+        "programs": {
+          "title": "Programs",
+          "description": "Manage academic programs."
+        },
+        "studyPlans": {
+          "title": "Study plans",
+          "description": "Manage study plans and their course slots."
+        },
+        "bylaws": {
+          "title": "Bylaws",
+          "description": "Manage bylaw records."
+        },
+        "terms": {
+          "title": "Academic terms",
+          "description": "Manage academic terms."
+        },
+        "gradeScales": {
+          "title": "Grade scales",
+          "description": "Manage the grade scales used in student records."
+        }
+      }
+    },
+    "progress": {
+      "eyebrow": "Student academic data",
+      "title": "See your progress at a glance.",
+      "description": "Students can check their official record: transcript, CGPA, completed credits and academic standing.",
+      "privacy": "You will see your own data after you sign in.",
+      "items": {
+        "transcript": "Transcript by term",
+        "gpa": "Cumulative GPA",
+        "credits": "Earned credits",
+        "standing": "Academic standing"
+      }
+    },
+    "decisions": {
+      "eyebrow": "Coordinator workspace",
+      "title": "Offering decisions, term by term.",
+      "description": "Coordinators can review the courses for a term and choose whether to offer the lecture, tutorial and lab. You will also see approval details when they exist.",
+      "step": "Step {{number}}",
+      "componentsLabel": "What can be offered",
+      "components": {
+        "lecture": "Lecture",
+        "tutorial": "Tutorial",
+        "lab": "Lab"
+      },
+      "steps": {
+        "term": {
+          "title": "Pick a term",
+          "description": "Load the decisions for the term you want to review."
+        },
+        "review": {
+          "title": "Review the courses",
+          "description": "Search and filter the courses for that term."
+        },
+        "record": {
+          "title": "Record your decision",
+          "description": "Choose what to offer and save the decision for the course."
+        }
+      }
+    },
+    "getStarted": {
+      "eyebrow": "Get started",
+      "title": "Choose your workspace.",
+      "description": "Sign in to open the workspace for your role. Students sign in with their university ID."
+    },
+    "roles": {
+      "title": {
+        "admin": "Academic administration",
+        "coordinator": "Course offering coordination",
+        "student": "Student record",
+        "advisor": "Advisor workspace"
+      },
+      "desc": {
+        "admin": "Manage reference data such as courses, programs, bylaws and terms.",
+        "coordinator": "Review course decisions and choose which lectures, tutorials and labs to offer.",
+        "student": "See your academic history, CGPA, earned credits and academic standing.",
+        "advisor": "Sign in to see the students assigned to you."
+      },
+      "action": {
+        "admin": "Sign in as Admin",
+        "coordinator": "Sign in as Coordinator",
+        "student": "Sign in as Student",
+        "advisor": "Sign in as Advisor"
+      }
+    },
+    "contactModal": {
+      "title": "Need an account?",
+      "desc": "The Computer Science office creates accounts for faculty and staff. Students sign in with their university ID.",
+      "office": "Faculty of CS Administration, Building B, 2nd floor",
+      "email": "it-support@nu.edu.eg",
+      "close": "Close",
+      "studentSignIn": "Student sign in"
+    },
+    "footer": {
+      "university": "Nile University · Faculty of Computer Science",
+      "tagline": "Academic Course Offering Planning System (ACOPS)"
+    }
+  },
+  "nav": {
+    "primary": "Main navigation",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "universityData": "University data",
+    "courses": "Courses",
+    "programs": "Programs",
+    "studyPlans": "Study plans",
+    "bylaws": "Bylaws",
+    "creditLimits": "Credit limits",
+    "gradeScales": "Grade scales",
+    "terms": "Terms",
+    "imports": "Imports",
+    "dataGaps": "Data gaps",
+    "audit": "Logs",
+    "forecastRuns": "Forecast runs",
+    "courseForecasts": "Course forecasts",
+    "sections": "Sections",
+    "decisions": "Decisions",
+    "history": "History",
+    "rules": "Rules",
+    "explain": "Explain",
+    "academicData": "Academic data",
+    "expectedOfferings": "Expected offerings",
+    "myCourses": "My courses",
+    "students": "Students",
+    "offeringInformation": "Offering information",
+    "notifications": "Notifications",
+    "help": "Help",
+    "aiChat": "AI Chat",
+    "profile": "Profile",
+    "advisorAssignments": "Advisor assignments"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "markAllAsRead": "Mark all as read",
+    "allRead": "All read",
+    "preferences": "Notification settings",
+    "recentEntries": "Recent notifications",
+    "searchPlaceholder": "Search notifications…",
+    "dismiss": "Dismiss",
+    "markRead": "Mark read",
+    "viewDetails": "View details",
+    "viewAll": "View all notifications",
+    "unread": "Unread",
+    "caughtUp": "You're all caught up!",
+    "noRecent": "No new notifications right now",
+    "preferencesDesc": "Choose how you get notifications, {{username}} ({{role}}).",
+    "preferencesOptions": {
+      "audio": "Badges and a sound in the app",
+      "conflicts": "Alerts for important scheduling conflicts",
+      "digests": "Summaries when a batch finishes"
+    },
+    "actions": {
+      "forecast_ready": "See forecast",
+      "account": "Check account",
+      "import_finished": "Check import",
+      "data_gap": "Fix gap",
+      "advising_request": "Open request",
+      "student_alert": "View student",
+      "offering_update": "View offerings",
+      "decision_saved": "View decisions",
+      "openRecord": "Open record",
+      "viewDetails": "View details"
+    },
+    "meta": {
+      "batch": "Batch",
+      "unmapped": "Not linked",
+      "role": "Role",
+      "course": "Course",
+      "term": "Term",
+      "studentCount": "Students",
+      "universityId": "University ID",
+      "student": "Student",
+      "advisor": "Advisor"
+    },
+    "roles": {
+      "admin": {
+        "stream": "Log stream • Computer Science",
+        "engine": "Bylaw Engine v4.2",
+        "subtitle": "System activity, check results and admin updates.",
+        "card1": "Unread Alerts",
+        "card2": "Action Required",
+        "card3": "Checks passed"
+      },
+      "coordinator": {
+        "stream": "Academic coordination • Course offerings",
+        "engine": "Fall 2026 Planning",
+        "subtitle": "Planning updates, scheduling alerts and things waiting for you.",
+        "card1": "Unread Alerts",
+        "card2": "Waiting for approval",
+        "card3": "Scheduling conflicts"
+      },
+      "advisor": {
+        "stream": "Advising • Student support",
+        "engine": "Faculty of CS",
+        "subtitle": "Updates about your students, planning alerts and open requests.",
+        "card1": "Unread Alerts",
+        "card2": "Open advising requests",
+        "card3": "Students to follow up"
+      },
+      "student": {
+        "stream": "Student portal • Academic record",
+        "engine": "Degree progress",
+        "subtitle": "Academic updates, course news and reminders.",
+        "card1": "Unread Notifications",
+        "card2": "Deadlines coming up",
+        "card3": "Course updates"
+      }
+    },
+    "filters": {
+      "all": "All",
+      "unread": "Unread",
+      "action_required": "Needs action",
+      "read": "Read"
+    },
+    "status": {
+      "pendingReview": "Waiting for review",
+      "actionRequired": "Needs action",
+      "savedActive": "Saved",
+      "systemAlert": "System alert",
+      "information": "Info",
+      "resolved": "Done"
+    },
+    "empty": {
+      "title": "You're all caught up!",
+      "body": "You have no notifications right now.",
+      "filteredTitle": "Nothing matches",
+      "filteredBody": "No notifications match your filter or search.",
+      "reset": "Reset filters"
+    },
+    "details": {
+      "title": "Notification details",
+      "received": "Received",
+      "category": "Category",
+      "severity": "Severity",
+      "status": "Status",
+      "parameters": "System details",
+      "action": "Go to page",
+      "close": "Close"
+    },
+    "pagination": {
+      "label": "Notification pages",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {{page}} of {{total}}"
+    },
+    "termTypes": {
+      "spring": "Spring",
+      "summer": "Summer",
+      "fall": "Fall"
+    },
+    "events": {
+      "advisor_assignment": {
+        "student_assigned": {
+          "title": "You have an academic advisor",
+          "body": "{{advisor_name}} is now your academic advisor."
+        },
+        "student_transferred": {
+          "title": "Your academic advisor changed",
+          "body": "Your academic advisor is now {{advisor_name}}."
+        },
+        "student_assigned_to_caseload": {
+          "title": "A student was added to your list",
+          "body": "{{student_name}} ({{university_id}}) was added to your list of students."
+        },
+        "student_transferred_in": {
+          "title": "A student moved to your list",
+          "body": "{{student_name}} ({{university_id}}) moved to your list of students."
+        },
+        "student_transferred_out": {
+          "title": "A student left your list",
+          "body": "{{student_name}} ({{university_id}}) is no longer on your list of students."
+        }
+      },
+      "forecast_ready": {
+        "completed": {
+          "title": "Forecast is ready",
+          "body": "The forecast for {{term_type}} {{academic_year}} is ready."
+        }
+      },
+      "offering_decision": {
+        "coordinator": {
+          "title": "Offering decision saved",
+          "body": "Your decision about opening {{course_code}} for {{term}} was saved."
+        },
+        "student": {
+          "title": "A course opening decision changed",
+          "body": "The decision about opening {{course_code}} for {{term}} was updated."
+        },
+        "advisor": {
+          "title": "A course decision affects your students",
+          "body": "A decision about opening {{course_code}} for {{term}} affects {{student_count}} of your students."
+        }
+      }
+    },
+    "items": {
+      "import_finished_warnings": {
+        "title": "Import finished with warnings",
+        "body": "The Sep 2026 registration export is loaded. Some rows need a second look."
+      },
+      "open_data_gap_credit_cap": {
+        "title": "Open data gap: 2025 credit cap for CGPA 3.0 to 3.3",
+        "body": "The 2025 bylaw gives no maximum for a CGPA from 3.0 up to 3.3. Headcounts that depend on it are marked incomplete."
+      },
+      "account_deactivated_salem": {
+        "title": "Account turned off: h.salem",
+        "body": "The coordinator account h.salem was turned off."
+      },
+      "grade_scale_updated": {
+        "title": "Grade scale updated",
+        "body": "Someone edited the 2025 bylaw grade scale. It has not been checked against the PDF yet."
+      },
+      "forecast_fall_2026_ready": {
+        "title": "Forecast for Fall 2026 is ready",
+        "body": "Some headcounts are marked incomplete. Review the run, then record your opening decisions."
+      },
+      "opening_decision_csc_302": {
+        "title": "Opening decision saved for CSC 302",
+        "body": "The lecture and tutorial will open. The lab will not open this term."
+      },
+      "forecast_run_failed": {
+        "title": "Forecast run failed",
+        "body": "The cutoff term must come before the target term."
+      },
+      "old_bylaw_senior_standing": {
+        "title": "Old bylaw: senior standing has no credit limit",
+        "body": "We can't score senior-standing prerequisites on old bylaw courses, so those pairs are still open."
+      },
+      "fall_2026_offering_updated": {
+        "title": "Fall 2026 offering information updated",
+        "body": "A new forecast run finished. Offering details for your students are up to date."
+      },
+      "opening_decision_csc_202": {
+        "title": "Opening decision saved for CSC 202",
+        "body": "The lecture, tutorial and lab will open in Fall 2026."
+      },
+      "advising_workflow_phase_2": {
+        "title": "Advising tools come in Phase 2",
+        "body": "Advising cases and messages aren't available yet. For now, you can only view student pages."
+      },
+      "expected_offerings_updated": {
+        "title": "Expected offerings for Fall 2026 are updated",
+        "body": "A new forecast run finished. The coordinator decides what opens, so this is not a promise."
+      },
+      "courses_on_plan_expected": {
+        "title": "Courses on your plan may open in Fall 2026",
+        "body": "Open My courses to see if you can take each course and what is blocking you."
+      },
+      "csc_302_no_separate_lab": {
+        "title": "CSC 302 Database Systems: no separate lab this term",
+        "body": "The lecture and tutorial will open in Fall 2026. The lab will not open."
+      },
+      "welcome_cs_planning_account": {
+        "title": "Welcome to the CS planning system",
+        "body": "Your account is linked to university ID 2025-0142."
+      },
+      "welcome_cs_planning_help": {
+        "title": "Welcome to the CS planning system",
+        "body": "Open Help for a quick tour of your pages."
+      },
+      "import_finished": {
+        "title": "Import finished",
+        "body": "The Sep 2026 registration export is loaded."
+      }
+    }
+  },
+  "offeringDecisions": {
+    "title": "Offering Decisions",
+    "intro": "Record which course components to open in each term.",
+    "term": "Academic term",
+    "termId": "Academic term ID",
+    "chooseTerm": "Choose a term",
+    "loadTerm": "Load term",
+    "termLabel": "{{season}} {{year}}",
+    "seasons": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "termHelp": "Enter the term ID to see its offering decisions.",
+    "mockNotice": "Sample data. Decisions are saved in the demo session only.",
+    "add": "Add decision",
+    "register": "Term decisions",
+    "search": "Search by course code or title",
+    "bylaw": "Bylaw",
+    "allBylaws": "All bylaws",
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "course": "Course",
+    "courseId": "Course ID",
+    "courseFilter": "Filter by course ID",
+    "loadCourse": "Load course",
+    "sort": "Sort by",
+    "asc": "{{field}} · ascending",
+    "desc": "{{field}} · descending",
+    "sorts": {
+      "course_code": "Course code",
+      "course_title": "Course title",
+      "bylaw_code": "Bylaw",
+      "predicted_headcount": "Projected headcount",
+      "approved_by_name": "Approver",
+      "approved_at": "Approval date",
+      "updated_at": "Updated",
+      "created_at": "Created"
+    },
+    "headcount": "Expected headcount",
+    "sections": "Implied sections",
+    "approval": "Approval",
+    "actions": "Actions",
+    "edit": "Edit",
+    "editCourse": "Edit {{course}}",
+    "editorTitle": "Offering decision for {{course}}",
+    "provisioning": "Components to open",
+    "components": {
+      "lecture": "Lecture",
+      "tutorial": "Tutorial",
+      "lab": "Lab"
+    },
+    "implied": "Implied sections · {{value}}",
+    "open": "Open",
+    "closed": "Closed",
+    "undecided": "Not decided",
+    "noComponent": "This course doesn't have this component.",
+    "invalidComponent": "Check the choice for this component.",
+    "notes": "Decision notes",
+    "notesHint": "Say why your decision is different from the forecast.",
+    "notesRequired": "Add a reason when your decision is different from the forecast.",
+    "cancel": "Cancel",
+    "save": "Save decision",
+    "saved": "Offering decision saved.",
+    "retry": "Try again",
+    "loading": "Loading decision…",
+    "empty": "No decisions match these filters.",
+    "loadError": "We couldn't load the offering decisions. Please try again.",
+    "saveError": "We couldn't save the decision. Check the fields and try again.",
+    "invalidCourse": "This course ID doesn't look right.",
+    "forbidden": "You don't have permission to see offering decisions.",
+    "governance": "Policy",
+    "policy": "You record the opening choices. You can't change forecast demand or implied sections here.",
+    "assistantDraftTitle": "From the assistant",
+    "assistantDraft": "This draft isn't saved yet. Check it, change what you need, then press Save decision."
+  },
+  "pages": {
+    "public": {
+      "landing": "Welcome",
+      "login": "Sign in",
+      "signUp": "Create account"
+    },
+    "shared": {
+      "notifications": "Notifications",
+      "help": "Help",
+      "profile": "Profile"
+    },
+    "admin": {
+      "dashboard": "Admin Dashboard",
+      "users": "User Management",
+      "universityData": "University Data Management",
+      "courses": "Course Management",
+      "programs": "Programs and Tracks",
+      "studyPlans": "Study Plan Management",
+      "bylaws": "Bylaw Management",
+      "creditLimits": "Credit Limit Management",
+      "gradeScales": "Grade Scale Management",
+      "terms": "Academic Term Management",
+      "imports": "Data Imports and Checks",
+      "dataGaps": "Data Gaps",
+      "audit": "Logs"
+    },
+    "coordinator": {
+      "dashboard": "Coordinator Dashboard",
+      "forecastRuns": "Forecast Runs",
+      "forecastRunDetails": "Forecast Run Details",
+      "courseForecasts": "Course Forecasts",
+      "courseForecastDetails": "Course Forecast Details",
+      "sections": "Section Calculation",
+      "decisions": "Offering Decision",
+      "decisionHistory": "Offering Decision History",
+      "rules": "Bylaws and Rules",
+      "studyPlans": "Study Plan Baseline",
+      "dataGaps": "Open Cases",
+      "explain": "AI Explanation"
+    },
+    "student": {
+      "dashboard": "Student Dashboard",
+      "academicData": "My Academic Data",
+      "expectedOfferings": "Expected Course Offerings",
+      "offeringDetails": "Course Offering Details",
+      "myCourses": "My Courses"
+    },
+    "advisor": {
+      "dashboard": "Advisor Dashboard",
+      "students": "Students",
+      "studentOverview": "Student Academic Overview",
+      "studentCourses": "Student's Courses",
+      "offerings": "Course Offerings",
+      "offeringForecast": "Offering Forecast Details"
+    }
+  },
+  "profile": {
+    "meta": {
+      "directory": "Directory",
+      "academicYear": "AY 2026–2027",
+      "title": "Account and Profile Settings",
+      "subtitle": "Manage your profile and how the app looks and works for you.",
+      "accountActive": "You are signed in",
+      "accountSource": "Signed-in account",
+      "ssoActive": "Nile single sign-on is on",
+      "ssoSync": "Your sign-in was checked with the Registrar directory"
+    },
+    "identity": {
+      "faculty": "Faculty of Computer Science",
+      "department": "Department of Computer Science",
+      "memberAccount": "University account",
+      "tenured": "Faculty member",
+      "registered": "Active student",
+      "adminScope": "Faculty administration"
+    },
+    "fields": {
+      "fullName": "Full name",
+      "fullNameHint": "Your official name. It appears on course offerings and approvals.",
+      "email": "University email",
+      "emailHint": "We use this email for system notices and messages from the Registrar.",
+      "phone": "Phone number",
+      "phoneHint": "Optional. Your office or mobile number.",
+      "office": "Department office",
+      "officeHours": "Office Hours",
+      "officeHoursHint": "When students can meet you for advice.",
+      "identifier": "University identifier",
+      "studentId": "Student university ID",
+      "username": "Username",
+      "usernameHint": "Your account username cannot be changed here.",
+      "staffCode": "Faculty or staff code",
+      "identifierHint": "Given by the Registrar. You can't change it.",
+      "department": "Department or unit",
+      "program": "Degree program and track",
+      "role": "Role and permissions",
+      "roleDesc": "Your role is set by the Registrar directory. Contact Academic Affairs if you need a different role.",
+      "restricted": "Limited access",
+      "verified": "Verified access"
+    },
+    "preferences": {
+      "langTitle": "Language",
+      "enOption": "English (US)",
+      "enDesc": "English · left to right",
+      "arOption": "العربية (Arabic)",
+      "arDesc": "اللوائح والمقررات الدراسية · RTL",
+      "themeTitle": "Theme",
+      "themeLight": "Light",
+      "themeLightDesc": "Bright and high contrast. This is the default.",
+      "themeDark": "Dark",
+      "themeDarkDesc": "Deep navy, easier on the eyes in low light."
+    },
+    "roles": {
+      "student": {
+        "title": "Your degree progress",
+        "standing": "Academic standing",
+        "standings": {
+          "freshman": "Freshman",
+          "sophomore": "Sophomore",
+          "junior": "Junior",
+          "senior": "Senior"
+        },
+        "bylaws": {
+          "bylaw_2025": "2025 CS Bylaw",
+          "old_cs": "Old CS bylaw"
+        },
+        "paths": {
+          "english_1": "English I",
+          "intensive": "Intensive English",
+          "calculus_1": "Calculus I",
+          "precalculus": "Precalculus"
+        },
+        "notAvailable": "Not available",
+        "academicDataError": "We couldn't load your academic details.",
+        "cohort": "Cohort",
+        "creditHours": "Completed credits",
+        "creditHoursValue": "{{passed}} of {{total}} credits",
+        "program": "Program",
+        "path": "Foundation paths"
+      }
+    },
+    "compliance": {
+      "title": "What this page shows",
+      "text": "This page shows the account details and settings that ACOPS supports."
+    },
+    "actions": {
+      "save": "Save changes",
+      "saving": "Saving…",
+      "cancel": "Cancel",
+      "retry": "Retry",
+      "fullNameRequired": "Enter a full name.",
+      "edit": "Edit profile",
+      "changePassword": "Change password",
+      "signOut": "Sign out",
+      "successToast": "Your profile and settings are saved.",
+      "errorToast": "We couldn't save your profile. Check what you entered and try again."
+    },
+    "password": {
+      "title": "Change password",
+      "description": "We will sign you out on your other devices when you change it.",
+      "current": "Current password",
+      "new": "New password",
+      "newHint": "At least 8 characters.",
+      "confirm": "Repeat the new password",
+      "submit": "Change password",
+      "changed": "Your password was changed.",
+      "required": "Enter your current password.",
+      "tooShort": "Use at least 8 characters.",
+      "sameAsCurrent": "Choose a password that is different from your current one.",
+      "mismatch": "The two new passwords don't match.",
+      "incorrect": "Your current password isn't right."
+    }
+  },
+  "sectionCalculation": {
+    "bylaws": {
+      "old_cs": "Old CS bylaw",
+      "bylaw_2025": "2025 bylaw"
+    },
+    "unknown": "Unknown",
+    "components": {
+      "lecture": "Lecture",
+      "tutorial": "Tutorial",
+      "lab": "Lab"
+    },
+    "headcount": "Expected headcount",
+    "course": "Course",
+    "bylaw": "Bylaw",
+    "status": "Status",
+    "runFailed": "The forecast run didn't finish. Try starting it again.",
+    "resultsPending": "The forecast results aren't ready yet.",
+    "incomplete": "Incomplete",
+    "complete": "Complete",
+    "allBylaws": "All bylaws",
+    "all": "All",
+    "export": "Export CSV",
+    "search": "Search by course code or title",
+    "noMatching": "No courses match these filters.",
+    "courseNotFound": "This course isn't in this run",
+    "sections": "Section Calculation",
+    "sectionsIntro": "See the lecture, tutorial and lab calculations for each course.",
+    "component": "Component",
+    "capacity": "Class size limit",
+    "formula": "Formula",
+    "implied": "Implied sections",
+    "calculated": "Calculated",
+    "noComponent": "No component",
+    "unavailable": "Not available",
+    "available": "Has components",
+    "calculationPolicy": "How sections are calculated",
+    "calculationNote": "For each component, we divide the expected headcount by its saved class size and round up. If a component or class size is missing, or the course is under the old bylaw, there is no implied section count.",
+    "sectionMatrix": "Section calculation table",
+    "courseSections": "Sections for {{code}}",
+    "synthetic": "Sample forecast data for planning review.",
+    "componentDemand": "Demand by component"
+  },
+  "shell": {
+    "skipToContent": "Skip to main content",
+    "menu": "Menu",
+    "account": "Account",
+    "signedInAs": "Signed in as",
+    "openExplain": "Open the Explain panel",
+    "workspace": "Workspace"
+  },
+  "studentAcademicData": {
+    "breadcrumb": "Curriculum Record / Undergraduate Cohort",
+    "title": "My Academic Data",
+    "academicYear": "Academic Year {{year}}",
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring"
+    },
+    "exportAudit": "Export Log",
+    "studentInfo": {
+      "studentId": "Student ID: {{id}}",
+      "degreeCandidate": "Degree Candidate",
+      "activeRegular": "Active, regular student",
+      "program": "Program",
+      "bylaws": {
+        "bylaw_2025": "2025 CS Bylaw",
+        "old_cs": "Legacy CS Bylaw"
+      },
+      "department": "Department",
+      "bylaw": "Bylaw",
+      "cohort": "Cohort",
+      "majorTrack": "Major Track"
+    },
+    "standingProgress": {
+      "title": "Standing and Progress",
+      "statusPending": "Status pending",
+      "goodStanding": "Good Standing",
+      "academicStanding": "Academic Standing",
+      "notYetScored": "Not scored yet",
+      "levels": {
+        "freshman": "Freshman",
+        "sophomore": "Sophomore",
+        "junior": "Junior",
+        "senior": "Senior"
+      },
+      "minimumCredits": "Minimum credits passed: {{min}}",
+      "requiresGraded": "Needs at least 12 graded credits",
+      "cumulativeGpa": "Cumulative GPA",
+      "degreeCreditCompletion": "Degree Credit Completion",
+      "creditsCount": "{{passed}} of {{total}} credits",
+      "coreBreakdown": "Core: {{passed}}/{{total}} cr.",
+      "electivesBreakdown": "Electives: {{passed}}/{{total}} cr.",
+      "completedPercent": "{{percent}}% done"
+    },
+    "currentCourses": {
+      "title": "Courses Waiting for Grades",
+      "unresolvedSummary": "{{count}} courses waiting for grades ({{credits}} credits)",
+      "pendingGrade": "Grade pending",
+      "empty": "No courses are waiting for grades.",
+      "courseCode": "Course Code",
+      "courseTitle": "Course Title",
+      "credits": "Credits",
+      "term": "Term",
+      "section": "Section",
+      "status": "Status",
+      "active": "Active",
+      "creditsUnit": "{{credits}} Credits"
+    },
+    "completedCourses": {
+      "title": "Completed Courses",
+      "passedSummary": "{{count}} courses passed ({{credits}} credits earned)",
+      "empty": "No passed courses yet.",
+      "grade": "Grade",
+      "passed": "Passed"
+    },
+    "prerequisiteAlert": {
+      "title": "Prerequisite Alert",
+      "unavailableDescription": "There are no prerequisite alerts for your record right now.",
+      "viewDegreeTree": "View Degree Tree"
+    }
+  },
+  "studentCourses": {
+    "title": "My courses",
+    "subtitle": "Courses on your study plan that you haven't passed yet. See what the forecast and the coordinator say about each one.",
+    "notice": "This is not for registration",
+    "noticeText": "These are the plan courses the forecast looked at. You register in the university system.",
+    "loadError": "We couldn't load your plan courses. Please try again.",
+    "planningTerm": "Planning term: {{term}}",
+    "termLabel": "{{term}} {{year}}",
+    "planTerm": "Year {{year}} · {{term}}",
+    "position": "Your place in the plan: year {{year}} · {{term}} (semester {{ordinal}})",
+    "runFinished": "Forecast finished {{date}}",
+    "noRun": "No forecast for this term yet",
+    "credits": "Credits: {{value}}",
+    "attempts": "Attempts: {{value}}",
+    "lastAttempt": "last: {{result}} ({{term}})",
+    "blockedBy": "Blocked by",
+    "headcount": "Expected students {{value}}",
+    "incomplete": "Forecast not complete",
+    "termType": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "attemptState": {
+      "passed": "Passed",
+      "failed": "Failed",
+      "withdrawn": "Withdrawn",
+      "unresolved": "Still open",
+      "active": "In progress"
+    },
+    "plan_status": {
+      "behind": "Behind",
+      "this_term": "This term",
+      "later": "Later"
+    },
+    "eligibility": {
+      "eligible": "Eligible",
+      "not_eligible": "Not eligible",
+      "unresolved": "Still open"
+    },
+    "decision_status": {
+      "open": "Open",
+      "not_open": "Not open",
+      "not_decided": "Not decided",
+      "not_forecast": "Not in forecast"
+    },
+    "expected_for_me": {
+      "true": "Expected for me",
+      "false": "Not expected for me"
+    },
+    "population": {
+      "default": "Default",
+      "past_first_year": "After the first year",
+      "first_semester": "First semester",
+      "graduating": "Graduating students",
+      "credits_remaining_below_minimum": "Fewer credits left than the minimum"
+    },
+    "standing": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
+    },
+    "noSheet": {
+      "title": "We haven't matched your plan sheet yet",
+      "description": "We don't know your track or study path (English or math) yet, so we can't show your plan courses. Ask your advisor if this looks wrong."
+    },
+    "summary": {
+      "remaining": "Remaining plan courses",
+      "remainingCredits": "{{value}} credits remaining",
+      "electiveSlots": "Open elective boxes: {{value}} (counted, not listed)",
+      "thisTerm": "Plan courses this term",
+      "expectedForMe": "Expected for me: {{value}}",
+      "behind": "Behind: {{value}}",
+      "later": "Later: {{value}}",
+      "eligible": "Eligible now",
+      "ofRemaining": "of {{value}} remaining",
+      "notEligible": "Can't take: {{notEligible}} · Still open: {{unresolved}}",
+      "creditLimit": "Credit limit this term",
+      "graduating": "Graduating",
+      "noLimitRow": "No credit limit rule found"
+    },
+    "unresolved": {
+      "title": "Some checks are still open",
+      "description": "We don't have enough information to decide on these courses. For example, a grade may be missing. They show as still open, not as eligible or blocked."
+    },
+    "filters": {
+      "all": "All",
+      "search": "Search",
+      "searchPlaceholder": "Course code or title",
+      "plan_status": "Plan status",
+      "eligibility": "Eligibility",
+      "decision_status": "Offering decision",
+      "expected_for_me": "Expected for me",
+      "reset": "Clear filters"
+    },
+    "table": {
+      "heading": "Remaining plan courses",
+      "count": "{{value}} courses",
+      "code": "Course",
+      "title": "Course title",
+      "planTerm": "Plan term",
+      "planStatus": "Plan status",
+      "eligibility": "Eligibility",
+      "offering": "Offering",
+      "action": "Action",
+      "requisites": "Requisites",
+      "footer": "Eligibility, plan status and offering come from the university's rules and the coordinator's decisions."
+    },
+    "requisites": {
+      "logic": "Each group is one way to qualify. You need to meet every requirement in one group.",
+      "group": "Group {{number}}",
+      "met": "Met",
+      "unmet": "Not met",
+      "unknown": "Still open",
+      "credits": "{{value}} passed credits",
+      "standing": "{{level}} standing",
+      "placement": "Placement {{code}}",
+      "none": "This course has no prerequisites.",
+      "offeringDetails": "Offering details"
+    },
+    "empty": {
+      "filteredTitle": "No courses match",
+      "filteredDescription": "No plan courses match your search or filters.",
+      "noneTitle": "No remaining plan courses",
+      "noneDescription": "You have passed every course on your plan."
+    }
+  },
+  "studentDashboard": {
+    "header": {
+      "breadcrumb": "Study Plan Workspace",
+      "title": "Student Dashboard",
+      "signedInAs": "Your academic record and plan for the coming term. Student ID:",
+      "planningTerm": "Planning term: {{term}}",
+      "position": "Your place in the plan: Year {{year}} · {{term}} (term {{ordinal}})"
+    },
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "bylaws": {
+      "bylaw_2025": "2025 CS Bylaw",
+      "old_cs": "Old CS Bylaw"
+    },
+    "englishPath": {
+      "intensive": "Intensive English",
+      "english_1": "English 1"
+    },
+    "mathPath": {
+      "precalculus": "Precalculus",
+      "calculus_1": "Calculus 1"
+    },
+    "standing": {
+      "freshman": "Freshman",
+      "sophomore": "Sophomore",
+      "junior": "Junior",
+      "senior": "Senior"
+    },
+    "population": {
+      "default": "Normal load",
+      "first_semester": "First semester",
+      "past_first_year": "After first year",
+      "graduating": "Graduating",
+      "summer": "Summer"
+    },
+    "eligibility": {
+      "eligible": "Eligible",
+      "unresolved": "Waiting for grades",
+      "not_eligible": "Not eligible"
+    },
+    "planStatus": {
+      "behind": "Behind plan",
+      "this_term": "This term",
+      "later": "Later"
+    },
+    "decision": {
+      "open": "Open",
+      "not_open": "Not open",
+      "not_decided": "Not decided",
+      "not_forecast": "No forecast"
+    },
+    "forecast": {
+      "title": "Offering forecast for {{term}}",
+      "finished": "The latest forecast finished on {{date}}. Here is what the coordinator decided for each course:",
+      "noneTitle": "No forecast yet",
+      "noneBody": "There is no forecast for {{term}} yet. You will see the coordinator's decisions here after a forecast runs."
+    },
+    "noSheet": {
+      "title": "We haven't matched your plan sheet yet",
+      "body": "We don't know your track or study path yet, so we can't match you to an official study plan. Your remaining courses will show up once we do.",
+      "short": "We don't know your track or study path yet."
+    },
+    "cards": {
+      "cgpa": {
+        "label": "Cumulative GPA",
+        "hint": "From your official record",
+        "none": "No graded courses yet"
+      },
+      "credits": {
+        "label": "Credits passed",
+        "of": "of {{total}} credits to graduate",
+        "remaining": "{{value}} credits to go"
+      },
+      "standing": {
+        "label": "Academic standing",
+        "band": "Starts at {{min}} passed credits",
+        "unresolved": "Courses waiting for grades"
+      },
+      "limit": {
+        "label": "Credit limit",
+        "hint": "Most credits you can take in {{term}}",
+        "graduating": "Graduating",
+        "rule": "Rule"
+      }
+    },
+    "profile": {
+      "noTrack": "No track yet",
+      "cohort": "Cohort",
+      "bylaw": "Bylaw",
+      "english": "English path",
+      "math": "Math path",
+      "advisor": "Advisor:",
+      "noAdvisor": "No advisor yet",
+      "source": "These details come from your official record."
+    },
+    "plan": {
+      "title": "Remaining plan",
+      "subtitle": "Courses still left on your official study plan",
+      "remaining": "Courses left",
+      "remainingCredits": "Credits left",
+      "electiveSlots": "Open elective slots",
+      "eligible": "You can take now",
+      "unresolved": "Awaiting grades",
+      "notEligible": "Can't take yet",
+      "behind": "Behind plan",
+      "thisTerm": "This term",
+      "later": "Later terms",
+      "footer": "We check this using the university's rules."
+    },
+    "expected": {
+      "title": "Expected for {{term}}",
+      "subtitle": "Courses from your plan for this term, whether you can take them, and what the coordinator decided.",
+      "count": "{{value}} courses",
+      "empty": "We don't expect you to take any plan courses this term.",
+      "code": "Course code",
+      "courseTitle": "Course title",
+      "credits": "Credits",
+      "planTerm": "Plan term",
+      "planYear": "Year {{year}} · {{term}}",
+      "eligibility": "Eligibility",
+      "decision": "Offering decision",
+      "headcount": "Expected demand"
+    },
+    "awaiting": {
+      "title": "Courses waiting for grades",
+      "subtitle": "Courses you took that have no final grade yet.",
+      "empty": "No courses are waiting for grades.",
+      "term": "Term",
+      "status": "Status",
+      "pending": "Grade pending"
+    },
+    "links": {
+      "academicData": "Academic data",
+      "academicDataDesc": "Your transcript, passed terms and summary.",
+      "myCourses": "My courses",
+      "myCoursesDesc": "Your remaining plan courses and their eligibility.",
+      "expectedOfferings": "Expected offerings",
+      "expectedOfferingsDesc": "Offering decisions for next term."
+    },
+    "error": {
+      "title": "We couldn't load your dashboard",
+      "description": "Something went wrong while loading your records. Please try again."
+    }
+  },
+  "studentExpectedOfferings": {
+    "eyebrow": {
+      "planning": "Curriculum planning",
+      "offerings": "Expected offerings"
+    },
+    "title": "Expected course offerings — {{term}}",
+    "titleNoTerm": "Expected course offerings",
+    "availabilityNotice": "The coordinator decides which courses open. A forecast is not a promise.",
+    "termLabel": "{{season}} {{year}}",
+    "yes": "Yes",
+    "no": "No",
+    "terms": {
+      "fall": "Fall",
+      "spring": "Spring",
+      "summer": "Summer"
+    },
+    "planPosition": "Year {{year}} {{term}}",
+    "run": {
+      "label": "Forecast {{method}}",
+      "finished": "Forecast finished {{date}}",
+      "none": "No forecast has run for this term yet. Courses appear once the coordinator runs one.",
+      "incomplete": "{{count}} courses in this forecast are missing some data."
+    },
+    "stats": {
+      "courses": "Courses in your bylaw",
+      "onMyPlan": "On my plan",
+      "onMyPlanHint": "Courses from your official study plan",
+      "expectedForMe": "Expected for me",
+      "expectedForMeHint": "On your plan, due now, and prerequisites met",
+      "decisions": "Opened by coordinator",
+      "decisionsHint": "{{notOpen}} not opened · {{notDecided}} not decided"
+    },
+    "controls": {
+      "search": "Search by course code or title",
+      "decisionTabs": "Coordinator decision",
+      "all": "All",
+      "eligibility": "Eligibility",
+      "planStatus": "Plan timing",
+      "show": "Show",
+      "allCourses": "All courses",
+      "onMyPlanOnly": "On my plan only",
+      "expectedOnly": "Expected for me only",
+      "reset": "Clear filters"
+    },
+    "decision": {
+      "open": "Open",
+      "not_open": "Not opened",
+      "not_decided": "Not decided",
+      "not_forecast": "Not forecast"
+    },
+    "eligibility": {
+      "passed": "Passed",
+      "eligible": "Eligible",
+      "not_eligible": "Not eligible",
+      "unresolved": "Still open"
+    },
+    "planStatus": {
+      "behind": "Behind plan",
+      "this_term": "This term",
+      "later": "Later"
+    },
+    "components": {
+      "lecture": "Lecture",
+      "tutorial": "Tutorial",
+      "lab": "Lab"
+    },
+    "labKinds": {
+      "computing": "Computing lab",
+      "physics": "Physics lab",
+      "circuits": "Circuits lab",
+      "physics_circuits": "Physics and circuits lab"
+    },
+    "methods": {
+      "rates": "Past rates",
+      "simple_count": "Simple count"
+    },
+    "table": {
+      "caption": "Expected course offerings",
+      "course": "Course",
+      "credits": "Credits",
+      "headcount": "Expected students",
+      "sections": "Sections needed",
+      "eligibility": "My eligibility",
+      "availability": "Availability",
+      "details": "Details",
+      "offeringDetails": "Offering details",
+      "onPlan": "On my plan",
+      "expected": "Expected for me",
+      "incomplete": "Missing data",
+      "blockedBy": "Needs {{codes}}",
+      "empty": "No courses match these filters."
+    },
+    "demand": {
+      "title": "Expected students on this page",
+      "subtitle": "The total chance that each student takes the course, before the coordinator decides."
+    },
+    "notes": {
+      "headcount": "Expected students is the sum of each student's chance of taking the course, based on the official study plans. It isn't rounded. Sections needed = expected students ÷ class size, rounded up. “—” means no value, not zero."
+    },
+    "detail": {
+      "back": "Expected offerings",
+      "title": "Offering details: {{code}}",
+      "loading": "Course offering details",
+      "notFound": "This course isn't in your bylaw's course list.",
+      "credits": "Credits",
+      "creditsValue": "{{count}} credits",
+      "format": "Weekly format",
+      "hours": "{{component}} {{count}} h",
+      "noComponents": "No class parts recorded",
+      "targetTerm": "Target term",
+      "headcount": "Expected students",
+      "impliedTotal": "Sections needed",
+      "sectionsTitle": "Class parts and openings",
+      "sectionsSubtitle": "Each part of the course and whether the coordinator opened it.",
+      "component": "Component",
+      "weeklyHours": "Weekly hours",
+      "implied": "Sections needed",
+      "openFlag": "Coordinator decision",
+      "whyTitle": "Why this is expected",
+      "whySubtitle": "Checks we ran on your record",
+      "expectedYes": "We expect you to take this course this term.",
+      "expectedNo": "We don't expect you to take this course this term.",
+      "reasons": {
+        "on_my_plan": "On my study plan",
+        "requisites": "Prerequisites",
+        "plan_term": "Plan timing",
+        "decision": "Coordinator decision"
+      },
+      "notOnPlan": "Not on your study plan",
+      "check": {
+        "true": "Met",
+        "false": "Not met",
+        "null": "Still open"
+      },
+      "requisitesTitle": "Prerequisites",
+      "requisitesSubtitle": "Each group is another way to qualify. Meeting every requirement in any one group is enough.",
+      "noRequisites": "This course has no prerequisites recorded.",
+      "group": "Group {{number}}",
+      "groupSatisfied": "Met",
+      "groupNotSatisfied": "Not met",
+      "groupUnresolved": "Still open",
+      "blockedBy": "Blocked by",
+      "req": {
+        "standing": "{{level}} standing",
+        "credits": "{{count}} passed credits",
+        "placement": "Placement: {{code}}"
+      },
+      "standing": {
+        "freshman": "Freshman",
+        "sophomore": "Sophomore",
+        "junior": "Junior",
+        "senior": "Senior"
+      },
+      "planTitle": "My plan",
+      "planSlot": "Plan slot",
+      "planStatus": "Plan timing",
+      "planningPosition": "My planning position",
+      "attempts": "Attempts",
+      "lastAttempt": "Last attempt",
+      "lastAttemptValue": "{{term}} · {{state}}",
+      "attemptStates": {
+        "passed": "Passed",
+        "failed": "Failed",
+        "withdrawn": "Withdrawn",
+        "unresolved": "Still open",
+        "active": "In progress"
+      },
+      "courseTitle": "Course facts",
+      "countsTowardDegree": "Counts toward your degree",
+      "countsInGpa": "Counts in CGPA",
+      "countsTowardCap": "Counts toward credit limit",
+      "source": "Source",
+      "historyTitle": "Offering history",
+      "historySubtitle": "Past terms when students enrolled in this course",
+      "hadEnrollments": "Students enrolled",
+      "noEnrollments": "No students enrolled",
+      "noHistory": "No past enrollments for this course.",
+      "samePlanTitle": "Same plan term",
+      "samePlanSubtitle": "Other courses in the same slot of your study plan",
+      "noSamePlan": "No other courses are in this plan term."
+    }
+  },
+  "unresolvedCases": {
+    "search": "Search records",
+    "inspect": "Inspect",
+    "clearFilters": "Clear filters",
+    "timestamp": "Date and time",
+    "readOnly": "Read only",
+    "gapsTitle": "Cases Still Open",
+    "gapsIntro": "See the missing or unclear data that affects forecasts.",
+    "recordedCases": "Recorded cases",
+    "openCases": "Open cases",
+    "resolvedCases": "Resolved cases",
+    "registry": "Data Gaps & Unclear Data",
+    "case": "Case",
+    "caseDetails": "Case {{id}}",
+    "affected": "Affected item",
+    "severity": "Severity",
+    "category": "Category",
+    "forecastEffect": "Effect on forecast",
+    "source": "Source",
+    "gapPolicy": "This list records data gaps. Until the source is confirmed, forecasts leave unsupported values open.",
+    "noCases": "No cases match these filters.",
+    "gapStatuses": {
+      "open": "Open",
+      "resolved": "Resolved"
+    },
+    "severities": {
+      "high": "High",
+      "medium": "Medium",
+      "low": "Low"
+    },
+    "categories": {
+      "credit_cap": "Credit cap",
+      "standing": "Academic standing",
+      "course_components": "Course components",
+      "registration_cap": "Registration cap",
+      "enrollment": "Enrollment",
+      "equivalence": "Equivalence",
+      "class_size": "Class size",
+      "retake_policy": "Retake policy",
+      "study_plan": "Study plan"
+    },
+    "entities": {
+      "credit_limit": "Credit limit",
+      "standing_band": "Standing band",
+      "course_component": "Course component",
+      "course": "Course",
+      "enrollment": "Enrollment",
+      "course_equivalence": "Course equivalence",
+      "elective_pool_course": "Elective pool course",
+      "bylaw": "Bylaw",
+      "plan_slot": "Study plan slot"
+    },
+    "all": "All",
+    "actions": "Actions",
+    "status": "Status",
+    "retry": "Try again",
+    "loadError": "We couldn't load the cases list. Please try again.",
+    "forbidden": "You don't have permission to see the cases list.",
+    "sort": "Sort",
+    "descending": "{{field}} · descending",
+    "sortFields": {
+      "id": "ID",
+      "gap_code": "Gap code",
+      "category": "Category",
+      "status": "Status",
+      "affected_entity": "Affected entity",
+      "created_at": "Created",
+      "updated_at": "Updated"
+    }
+  }
+}
