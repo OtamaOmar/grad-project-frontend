@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useLocation, useNavigate } from "react-router";
 import {
   Alert,
   Badge,
@@ -25,6 +26,7 @@ import {
   saveOfferingDecision,
 } from "@/services/api/coordinator/offeringDecisions";
 import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
+import { readAssistantDraft } from "./assistantDraft";
 import { formatDate, formatNumber } from "@/utils/format";
 
 const COMPONENTS = ["lecture", "tutorial", "lab"];
@@ -112,8 +114,22 @@ export default function OfferingDecisionPage() {
     sort: rawSort,
     page,
   } = params;
-  const [editor, setEditor] = useState(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [assistantDraft] = useState(() => readAssistantDraft(location.state));
+  const [editor, setEditor] = useState(() =>
+    assistantDraft ? { record: null, assistant: assistantDraft } : null,
+  );
   const [savedTerm, setSavedTerm] = useState(null);
+  // Show the draft's term, and drop the router state so a reload or Back does not reopen it.
+  useEffect(() => {
+    if (!assistantDraft) return;
+    const search = new URLSearchParams(location.search);
+    search.set("termId", String(assistantDraft.termId));
+    navigate({ search: `?${search}` }, { replace: true, state: null });
+    // Runs once for the draft read on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const terms = useQuery({
     queryKey: ["coordinator", "terms"],
     queryFn: listCoordinatorTerms,
@@ -323,6 +339,7 @@ export default function OfferingDecisionPage() {
           key={termId}
           termId={termId}
           record={editor.record}
+          assistant={editor.assistant}
           onClose={() => setEditor(null)}
           onSaved={() => {
             setEditor((current) => (current === editor ? null : current));
@@ -334,10 +351,10 @@ export default function OfferingDecisionPage() {
   );
 }
 
-function DecisionDialog({ termId, record, onClose, onSaved }) {
+function DecisionDialog({ termId, record, assistant, onClose, onSaved }) {
   const { t } = useTranslation("offeringDecisions");
   const [input, setInput] = useState("");
-  const [courseId, setCourseId] = useState(positiveId(record?.course_id));
+  const [courseId, setCourseId] = useState(positiveId(record?.course_id) ?? assistant?.courseId);
   const lookup = useQuery({
     queryKey: [...decisionKey(termId), "course", courseId],
     enabled: Boolean(courseId && !record),
@@ -391,6 +408,7 @@ function DecisionDialog({ termId, record, onClose, onSaved }) {
           termId={termId}
           courseId={courseId}
           record={record ?? lookup.data?.items[0]}
+          assistant={assistant}
           onClose={onClose}
           onSaved={onSaved}
         />
@@ -399,11 +417,11 @@ function DecisionDialog({ termId, record, onClose, onSaved }) {
   );
 }
 
-function DecisionEditor({ termId, courseId, record, onClose, onSaved }) {
+function DecisionEditor({ termId, courseId, record, assistant, onClose, onSaved }) {
   const { t } = useTranslation("offeringDecisions");
   const client = useQueryClient();
-  const [draft, setDraft] = useState({});
-  const [notes, setNotes] = useState(record?.decision_notes ?? "");
+  const [draft, setDraft] = useState(() => assistant?.flags ?? {});
+  const [notes, setNotes] = useState(assistant?.notes ?? record?.decision_notes ?? "");
   const [attempted, setAttempted] = useState(false);
   const supported = record?.components?.length ? record.components : COMPONENTS;
   const values = Object.fromEntries(
@@ -449,6 +467,11 @@ function DecisionEditor({ termId, courseId, record, onClose, onSaved }) {
 
   return (
     <form className="space-y-5" onSubmit={submit} noValidate>
+      {assistant && (
+        <Alert tone="info" title={t("assistantDraftTitle")}>
+          {t("assistantDraft")}
+        </Alert>
+      )}
       <div className="grid gap-3 sm:grid-cols-2">
         <StatCard
           label={t("course")}
