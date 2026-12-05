@@ -11,10 +11,12 @@ import {
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { env } from "@/config/env";
+import { ToastProvider } from "@/components/ui";
 import { THEME_KEY } from "@/features/preferences/storage";
 import { ThemeProvider } from "@/features/preferences/ThemeProvider";
 import i18n from "@/i18n";
 import { appUsers } from "@/test/mockApi/data/people";
+import { academicTerms, PLANNING_TERM_ID } from "@/test/mockApi/data/reference";
 import { setSessionUser } from "@/test/mockApi/session";
 import { coordinatorRoutes } from "@/routes/coordinatorRoutes";
 import { listRunCourses } from "@/services/api/coordinator/forecastRuns";
@@ -36,7 +38,9 @@ function open(path) {
   render(
     <ThemeProvider>
       <QueryClientProvider client={client}>
-        <RouterProvider router={router} />
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
       </QueryClientProvider>
     </ThemeProvider>,
   );
@@ -69,6 +73,21 @@ afterEach(async () => {
 });
 
 describe("Coordinator management routes", { timeout: 16000 }, () => {
+  it("lets the coordinator set another term as the planning term", async () => {
+    const other = academicTerms.find((term) => term.id !== PLANNING_TERM_ID);
+    open(`/coordinator/forecast-runs?termId=${other.id}`);
+    const button = await screen.findByRole("button", { name: "Set as planning term" });
+    await waitFor(() => expect(button.disabled).toBe(false));
+    fireEvent.click(button);
+    await screen.findByText("Planning term set.");
+  });
+
+  it("shows that the planning term is already set", async () => {
+    open(`/coordinator/forecast-runs?termId=${PLANNING_TERM_ID}`);
+    const button = await screen.findByRole("button", { name: "This is the planning term" });
+    expect(button.disabled).toBe(true);
+  });
+
   it("filters decision history and restores a direct URL", async () => {
     open("/coordinator/decisions/history?q=no-such-record");
     await screen.findByText("No decision records match these filters.");

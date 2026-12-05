@@ -47,6 +47,9 @@
     "failed": "The run could not be started."
   },
   "toast": {
-    "created": "Run completed: {{count}} courses forecast."
-  }
+    "created": "Run completed: {{count}} courses forecast.",
+    "planningTermSet": "Planning term set."
+  },
+  "setPlanningTerm": "Set as planning term",
+  "planningTermIsSet": "This is the planning term"
 }
