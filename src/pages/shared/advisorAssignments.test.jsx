@@ -47,14 +47,14 @@ describe("advisor assignments", { timeout: 16000 }, () => {
   it("moves a selected student to another advisor", async () => {
     open();
     const table = await screen.findByRole("table");
-    const boxes = await within(table).findAllByRole("checkbox", { name: /^Select (?!every)/ });
+    const boxes = await within(table).findAllByRole("checkbox", { name: /^Select (?!all students)/ });
     const label = boxes[0].getAttribute("aria-label").replace("Select ", "");
     fireEvent.click(boxes[0]);
     expect(screen.getByText("1 selected")).toBeTruthy();
     // The advisors list loads on its own; pick advisor 9 only once its option exists.
     await screen.findByRole("option", { name: "Dr. Noha Ezzat" });
     fireEvent.change(screen.getByLabelText("Assign to"), { target: { value: "9" } });
-    fireEvent.click(screen.getByRole("button", { name: "Assign selected" }));
+    fireEvent.click(screen.getByRole("button", { name: "Assign" }));
     expect(await screen.findByText("Done: 0 added, 1 moved.")).toBeTruthy();
     // The list shows advisor 7's students, so the moved student leaves it.
     await waitFor(() => expect(within(table).queryByText(label)).toBeNull());

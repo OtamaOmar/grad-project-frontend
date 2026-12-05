@@ -79,7 +79,7 @@ describe("student sign-in", () => {
     fireEvent.change(screen.getByLabelText("University ID"), { target: { value: "000" } });
     fireEvent.click(screen.getByRole("button", { name: /Sign in/ }));
     await waitFor(() =>
-      expect(screen.getByText("This university ID is not recognised.")).toBeTruthy(),
+      expect(screen.getByText("We don't know this university ID. Check it and try again.")).toBeTruthy(),
     );
   });
 
@@ -95,7 +95,7 @@ describe("student sign-in", () => {
     fireEvent.click(screen.getByRole("button", { name: /Sign in/ }));
     expect(
       await screen.findByText(
-        "This student status does not allow sign-in. Contact an administrator.",
+        "This student account can't sign in right now. Please ask an admin for help.",
       ),
     ).toBeTruthy();
   });
