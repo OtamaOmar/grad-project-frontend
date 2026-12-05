@@ -186,12 +186,6 @@ export default function OfferingDetailsPage() {
       render: (row) => formatNumber(row.weekly_contact_hours),
     },
     {
-      key: "implied",
-      header: t("detail.implied"),
-      align: "end",
-      render: (row) => formatNumber(offering?.[`implied_${row.component_type}_sections`]),
-    },
-    {
       key: "open",
       header: t("detail.openFlag"),
       render: (row) => {
@@ -251,9 +245,8 @@ export default function OfferingDetailsPage() {
       />
 
       {!run && <Alert tone="info">{t("run.none")}</Alert>}
-      {offering?.is_incomplete && <Alert tone="warning">{t("table.incomplete")}</Alert>}
 
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
         <StatCard
           icon="school"
           label={t("detail.credits")}
@@ -274,18 +267,6 @@ export default function OfferingDetailsPage() {
           icon="calendar_month"
           label={t("detail.targetTerm")}
           value={termLabel(t, data.term)}
-        />
-        <StatCard
-          icon="groups"
-          label={t("detail.headcount")}
-          value={formatNumber(offering?.predicted_headcount, { maximumFractionDigits: 2 })}
-          hint={offering?.method && label(t, "methods", offering.method)}
-          footer={
-            <>
-              <span className="text-on-surface-variant">{t("detail.impliedTotal")}</span>
-              <strong>{formatNumber(offering?.implied_sections_total)}</strong>
-            </>
-          }
         />
       </div>
 

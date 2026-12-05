@@ -6,15 +6,12 @@ import {
   Badge,
   Button,
   Card,
-  CardFooter,
-  CardHeader,
   DataTable,
   ErrorState,
   Field,
   Icon,
   PageHeader,
   Pagination,
-  ProgressBar,
   SearchInput,
   Select,
   StatCard,
@@ -28,7 +25,6 @@ import { studentApi } from "@/services/api/student/student";
 import { formatDate, formatNumber } from "@/utils/format";
 
 const PAGE_SIZE = 20;
-const COMPONENTS = ["lecture", "tutorial", "lab"];
 const DECISIONS = ["open", "not_open", "not_decided", "not_forecast"];
 const ELIGIBILITY = ["passed", "eligible", "not_eligible", "unresolved"];
 const PLAN_STATUSES = ["behind", "this_term", "later"];
@@ -114,11 +110,6 @@ export default function ExpectedOfferingsPage() {
   const filtered = Boolean(
     params.q || params.decision_status || params.eligibility || params.plan_status || show,
   );
-  const demand = items
-    .filter((row) => Number(row.predicted_headcount) > 0)
-    .sort((a, b) => Number(b.predicted_headcount) - Number(a.predicted_headcount))
-    .slice(0, 6);
-  const demandMax = Math.max(1, ...demand.map((row) => Number(row.predicted_headcount)));
 
   const columns = [
     {
@@ -154,40 +145,6 @@ export default function ExpectedOfferingsPage() {
       sortable: true,
       align: "end",
       render: (row) => formatNumber(row.credits),
-    },
-    {
-      key: "predicted_headcount",
-      header: t("table.headcount"),
-      sortable: true,
-      align: "end",
-      render: (row) => (
-        <div className="flex flex-col items-end gap-1">
-          <span className="font-semibold tabular-nums">
-            {formatNumber(row.predicted_headcount, { maximumFractionDigits: 2 })}
-          </span>
-          {row.is_incomplete && (
-            <Badge tone="warning" icon="warning">
-              {t("table.incomplete")}
-            </Badge>
-          )}
-        </div>
-      ),
-    },
-    {
-      key: "sections",
-      header: t("table.sections"),
-      render: (row) =>
-        row.implied_sections_total == null ? (
-          "—"
-        ) : (
-          <div className="flex flex-wrap gap-1">
-            {COMPONENTS.filter((type) => row[`implied_${type}_sections`] != null).map((type) => (
-              <Badge key={type} tone="outline">
-                {t(`components.${type}`)} · {formatNumber(row[`implied_${type}_sections`])}
-              </Badge>
-            ))}
-          </div>
-        ),
     },
     {
       key: "eligibility",
@@ -253,11 +210,6 @@ export default function ExpectedOfferingsPage() {
       />
 
       {!run && <Alert tone="info">{t("run.none")}</Alert>}
-      {run?.incomplete_course_count > 0 && (
-        <Alert tone="warning">
-          {t("run.incomplete", { count: formatNumber(run.incomplete_course_count) })}
-        </Alert>
-      )}
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -363,40 +315,8 @@ export default function ExpectedOfferingsPage() {
           empty={t("table.empty")}
         />
         <Pagination page={page} pageSize={pageSize} total={total} onPageChange={setPage} />
-        <CardFooter>
-          <span className="inline-flex items-start gap-2">
-            <Icon name="info" size={16} className="mt-0.5 shrink-0" />
-            {t("notes.headcount")}
-          </span>
-        </CardFooter>
       </Card>
 
-      {demand.length > 0 && (
-        <Card className="min-w-0">
-          <CardHeader title={t("demand.title")} subtitle={t("demand.subtitle")} />
-          <ul className="flex flex-col gap-4 px-5 pb-5">
-            {demand.map((row) => (
-              <li key={row.course_id} className="flex flex-col gap-1.5">
-                <div className="flex items-center justify-between gap-3 text-body-sm">
-                  <span className="min-w-0 truncate">
-                    <bdi className="font-semibold">{row.code}</bdi>{" "}
-                    <span className="text-on-surface-variant">{row.title}</span>
-                  </span>
-                  <strong className="tabular-nums">
-                    {formatNumber(row.predicted_headcount, { maximumFractionDigits: 2 })}
-                  </strong>
-                </div>
-                <ProgressBar
-                  value={Number(row.predicted_headcount)}
-                  max={demandMax}
-                  label={row.code}
-                  tone={row.expected_for_me ? "success" : "info"}
-                />
-              </li>
-            ))}
-          </ul>
-        </Card>
-      )}
     </div>
   );
 }

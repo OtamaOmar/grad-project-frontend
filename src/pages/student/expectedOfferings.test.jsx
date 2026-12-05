@@ -35,13 +35,6 @@ const item = (overrides) => ({
   tutorial_hours: null,
   lab_hours: null,
   lab_kind: null,
-  method: "simple_count",
-  implied_lecture_sections: null,
-  implied_tutorial_sections: null,
-  implied_lab_sections: null,
-  implied_sections_total: null,
-  is_incomplete: false,
-  unresolved_pair_count: 0,
   decision_status: "not_decided",
   lecture_open: null,
   tutorial_open: null,
@@ -62,10 +55,6 @@ const csci311 = item({
   lecture_hours: "2",
   lab_hours: "2",
   lab_kind: "computing",
-  predicted_headcount: 4,
-  implied_lecture_sections: 1,
-  implied_lab_sections: 1,
-  implied_sections_total: 2,
   on_my_plan: true,
   plan_study_year: 3,
   plan_term_type: "fall",
@@ -90,8 +79,6 @@ const list = {
       code: "COMM 401",
       title: "Internship & Service Learning",
       credits: 3,
-      predicted_headcount: 1,
-      is_incomplete: true,
       on_my_plan: true,
       plan_study_year: 4,
       plan_term_type: "fall",
@@ -103,7 +90,6 @@ const list = {
       code: "CSCI 102",
       title: "Introduction to Programming",
       credits: 3,
-      predicted_headcount: null,
       eligibility: "passed",
     }),
     csci311,
@@ -222,9 +208,8 @@ describe("Expected offerings", () => {
     }
     expect(screen.getByRole("heading", { level: 1 }).textContent).toContain("Fall 2026");
     expect(screen.getByText(/phase1-baseline v1/)).toBeTruthy();
-    // A null headcount shows a dash, never 0.
-    const row = within(table).getByText("CSCI 102").closest("tr");
-    expect(within(row).getAllByText("—").length).toBeGreaterThan(0);
+    // Students see decisions, never forecast numbers.
+    expect(within(table).queryByText(/headcount|implied sections/i)).toBeNull();
     expect(document.body.textContent).not.toMatch(/confidence|retention/i);
     expect(mocks.expectedOfferings).toHaveBeenCalledWith(
       expect.objectContaining({ page: 1, page_size: 20 }),

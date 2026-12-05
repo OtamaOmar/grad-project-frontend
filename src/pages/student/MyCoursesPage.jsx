@@ -192,16 +192,6 @@ export default function MyCoursesPage() {
       render: (row) => (
         <div className="space-y-1">
           <Status group="decision_status" value={row.offering?.decision_status} />
-          {row.offering?.predicted_headcount != null && (
-            <p className="text-body-sm text-on-surface-variant">
-              {t("headcount", {
-                value: formatNumber(Number(row.offering.predicted_headcount), {
-                  maximumFractionDigits: 2,
-                }),
-              })}
-            </p>
-          )}
-          {row.offering?.is_incomplete && <Badge tone="warning">{t("incomplete")}</Badge>}
         </div>
       ),
     },
