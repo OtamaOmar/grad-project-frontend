@@ -25,11 +25,6 @@ const creditLimit = (population, max) => ({
 });
 const offering = (overrides) => ({
   decision_status: "not_decided",
-  predicted_headcount: "4.00",
-  implied_lecture_sections: 1,
-  implied_tutorial_sections: null,
-  implied_lab_sections: 1,
-  is_incomplete: false,
   lecture_open: null,
   tutorial_open: null,
   lab_open: null,
@@ -125,7 +120,7 @@ const withSheet = () => ({
       blocked_by: [],
       projection: "later",
       expected_for_me: false,
-      offering: offering({ decision_status: "not_forecast", predicted_headcount: null }),
+      offering: offering({ decision_status: "not_forecast" }),
     },
   ],
   total: 23,

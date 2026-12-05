@@ -416,7 +416,6 @@ export default function StudentDashboardPage() {
                   <th className="px-3 py-2.5 text-start">{t("expected.planTerm")}</th>
                   <th className="px-3 py-2.5 text-start">{t("expected.eligibility")}</th>
                   <th className="px-3 py-2.5 text-start">{t("expected.decision")}</th>
-                  <th className="px-3 py-2.5 text-end">{t("expected.headcount")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-outline-variant/70">
@@ -468,9 +467,6 @@ export default function StudentDashboardPage() {
                         value={item.offering?.decision_status}
                         tones={DECISION_TONE}
                       />
-                    </td>
-                    <td className="px-3 py-3 text-end font-mono">
-                      {item.offering?.predicted_headcount ?? "—"}
                     </td>
                   </tr>
                 ))}
