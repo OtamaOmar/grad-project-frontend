@@ -1,0 +1,5004 @@
+{
+  "adminAudit": {
+    "eyebrow": [
+      "نشاط النظام"
+    ],
+    "description": "سجل للقراءة فقط يضم عمليات تسجيل الدخول وتغييرات البيانات المرجعية والاستيراد وتشغيلات التوقع وقرارات الطرح.",
+    "ledger": "السجل كامل · {{value}} قيد",
+    "export": "تصدير CSV",
+    "exportFiltered": "تصدير النتائج المفلترة CSV",
+    "notice": {
+      "title": "سجل للإضافة فقط",
+      "body": "يسجّل الخادم كل حدث. لا يمكنك تعديل الأحداث أو حذفها من هذه الصفحة. تُحفظ عناوين IP مخفية جزئيًا."
+    },
+    "stats": {
+      "events": "الأحداث (آخر {{days}} يومًا)",
+      "today": "+{{value}} اليوم",
+      "eventsHint": "مسجلة خلال آخر {{days}} يومًا",
+      "actors": "الأشخاص النشطون",
+      "actorsHint": "{{value}} أشخاص معروفون في السجل",
+      "attention": "التحذيرات والأخطاء",
+      "attentionHint": "{{warnings}} تحذيرات · {{errors}} أخطاء · {{failed}} محاولات دخول فاشلة",
+      "last": "آخر حدث"
+    },
+    "readOnly": "سجل للقراءة فقط",
+    "filters": {
+      "search": "ابحث بالملخص أو العنصر أو المستخدم أو رقم الطلب…",
+      "actor": "الشخص",
+      "allActors": "الجميع",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "action": "الإجراء",
+      "allActions": "كل الإجراءات",
+      "severity": "المستوى",
+      "allSeverities": "كل المستويات",
+      "outcome": "النتيجة",
+      "allOutcomes": "كل النتائج",
+      "from": "من تاريخ",
+      "to": "إلى تاريخ"
+    },
+    "tableCaption": "قيود السجل",
+    "columns": {
+      "when": "متى",
+      "who": "من",
+      "action": "الإجراء",
+      "verification": "النتيجة"
+    },
+    "anonymous": "مجهول",
+    "anonymousAttempt": "مجهول (حاول الدخول بالاسم {{username}})",
+    "attempted": "حاول الدخول بالاسم: {{username}}",
+    "severity": {
+      "info": "معلومة",
+      "warning": "تحذير",
+      "error": "خطأ"
+    },
+    "outcome": {
+      "success": "نجاح",
+      "failure": "فشل"
+    },
+    "category": {
+      "auth": "تسجيل الدخول",
+      "user_management": "إدارة المستخدمين",
+      "catalog": "الكتالوج",
+      "import": "الاستيراد",
+      "forecast": "التوقع",
+      "offering": "قرار الطرح",
+      "data_quality": "جودة البيانات",
+      "system": "النظام"
+    },
+    "entityType": {
+      "app_user": "مستخدم",
+      "credit_limit": "حد الساعات",
+      "bylaw": "لائحة",
+      "course": "مادة",
+      "plan_template": "قالب خطة",
+      "import_batch": "دفعة استيراد",
+      "forecast_run": "تشغيل توقع",
+      "offering_decision": "قرار طرح",
+      "data_gap": "فجوة بيانات",
+      "audit_event": "السجل"
+    },
+    "actions": {
+      "auth": {
+        "login": "تسجيل دخول",
+        "login_failed": "فشل تسجيل الدخول",
+        "logout": "تسجيل خروج"
+      },
+      "user": {
+        "created": "إنشاء مستخدم",
+        "updated": "تحديث مستخدم",
+        "deactivated": "تعطيل مستخدم"
+      },
+      "credit_limit": {
+        "updated": "تحديث حد الساعات"
+      },
+      "bylaw": {
+        "updated": "تحديث اللائحة"
+      },
+      "course": {
+        "updated": "تحديث مادة"
+      },
+      "study_plan": {
+        "updated": "تحديث خطة دراسية"
+      },
+      "import": {
+        "started": "بدء الاستيراد",
+        "completed": "اكتمال الاستيراد",
+        "failed": "فشل الاستيراد",
+        "issue_reviewed": "مراجعة مشكلة استيراد"
+      },
+      "forecast_run": {
+        "started": "بدء تشغيل التوقع",
+        "completed": "اكتمال تشغيل التوقع",
+        "failed": "فشل تشغيل التوقع"
+      },
+      "offering_decision": {
+        "saved": "حفظ قرار الطرح"
+      },
+      "data_gap": {
+        "created": "تسجيل فجوة بيانات",
+        "updated": "تحديث فجوة بيانات",
+        "resolved": "حل فجوة بيانات"
+      },
+      "audit": {
+        "exported": "تصدير السجل"
+      }
+    },
+    "drawer": {
+      "title": "قيد السجل",
+      "occurredAt": "وقت الحدوث",
+      "actor": "الشخص",
+      "role": "الدور",
+      "username": "اسم المستخدم",
+      "entity": "العنصر",
+      "entityType": "نوع العنصر",
+      "ipAddress": "عنوان IP",
+      "requestId": "رقم الطلب",
+      "details": "التفاصيل المحفوظة",
+      "noDetails": "لم تُحفظ تفاصيل إضافية.",
+      "related": "أحداث مرتبطة (العنصر نفسه)",
+      "noRelated": "لا توجد أحداث أخرى لهذا العنصر."
+    },
+    "toast": {
+      "exported": "تم تصدير {{value}} قيد من السجل بصيغة CSV."
+    },
+    "policyTitle": "كيف تقرأ هذا السجل",
+    "policyBody": "يوضح كل قيد في السجل من فعل شيئًا، وما الذي تغيّر، وأي سجل تأثر. استخدم لوحة الشرح لتتبع تغيير القاعدة إلى لائحته. لا يمكنك تغيير أي شيء هنا."
+  },
+  "adminBylaws": {
+    "eyebrow": [
+      "القواعد الأكاديمية",
+      "اللوائح"
+    ],
+    "description": "اللوائح الرسمية التي تحدد درجات النجاح وحدود الساعات وشروط التخرج.",
+    "scope": "النطاق: للاطلاع فقط",
+    "newBylaw": "لائحة جديدة",
+    "isolation": {
+      "title": "اللوائح منفصلة",
+      "badge": "فصل تام",
+      "body": "اللائحة القديمة ولائحة 2025 منفصلتان تمامًا. كل طالب يتبع لائحة دفعته. لا تُدمج القواعد ولا تُحوَّل ولا تنتقل من لائحة إلى أخرى.",
+      "noMerge": "دمج اللوائح متوقف",
+      "counts": "عدد اللوائح: {{total}} · النشطة: {{active}}"
+    },
+    "listTitle": "اللوائح المخزنة",
+    "filters": {
+      "status": "التصفية حسب الحالة",
+      "all": "الكل"
+    },
+    "status": {
+      "active": "نشطة",
+      "draft": "مسودة",
+      "retired": "موقوفة"
+    },
+    "empty": {
+      "title": "لا توجد لوائح مطابقة",
+      "body": "غيّر فلتر الحالة، أو أضف لائحة من ملف PDF الخاص بها."
+    },
+    "toast": {
+      "created": "تم إنشاء {{name}}.",
+      "updated": "تم تحديث {{name}}.",
+      "deleted": "تم حذف {{name}}.",
+      "retired": "تم إيقاف {{name}}."
+    },
+    "units": {
+      "creditsShort": "{{value}} ساعة",
+      "creditHours": "ساعات معتمدة"
+    },
+    "cohorts": {
+      "onward": "دفعة {{from}} وما بعدها",
+      "range": "الدفعات {{from}} – {{to}}"
+    },
+    "card": {
+      "governedCohorts": "الدفعات التي تتبع اللائحة",
+      "passMark": "درجة النجاح",
+      "passGrade": "(التقدير {{letter}} · {{points}} نقطة)",
+      "passMarkHint": "أقل نسبة مئوية تُعد نجاحًا في المادة",
+      "finalExamFloor": "الحد الأدنى للامتحان النهائي",
+      "ofFinalExam": "من الامتحان النهائي",
+      "finalExamNotStated": "غير منصوص عليه في هذه اللائحة",
+      "finalExamHint": "مطلوب بالإضافة إلى درجة النجاح",
+      "graduationCredits": "ساعات التخرج",
+      "trainingNotStated": "ساعات التدريب في المعدل: غير مذكورة",
+      "trainingExcluded": "ساعات تدريب لا تدخل في المعدل: {{value}}",
+      "creditCap": "حد الساعات في الفصل",
+      "defaultTermMax": "الحد المعتاد للفصل",
+      "highestTermMax": "أعلى حد للفصل",
+      "summerCap": "الصيفي {{value}} ساعة",
+      "minLoad": "الحد الأدنى {{value}} ساعة",
+      "ruleCount": "القواعد: {{value}}",
+      "unstatedRows": "شرائح غير مذكورة: {{value}}",
+      "updated": "آخر تحديث {{date}}",
+      "counts": {
+        "students": "الطلاب: {{value}}",
+        "programs": "البرامج: {{value}}",
+        "tracks": "المسارات: {{value}}",
+        "courses": "المواد: {{value}}",
+        "letters": "التقديرات: {{value}}"
+      },
+      "details": "البرامج والمستوى",
+      "editLabel": "تعديل {{name}}",
+      "deleteLabel": "حذف {{name}}"
+    },
+    "detail": {
+      "title": "تفاصيل اللائحة",
+      "overview": "نظرة عامة",
+      "notStated": "غير مذكور",
+      "trainingExcluded": "التدريب خارج المعدل",
+      "updated": "آخر تحديث",
+      "students": "الطلاب على هذه اللائحة",
+      "source": "المصدر",
+      "programs": "البرامج والمسارات",
+      "noPrograms": "لا توجد برامج محفوظة لهذه اللائحة.",
+      "noTracks": "لا توجد مسارات محفوظة.",
+      "standingBands": "شرائح المستوى",
+      "noBands": "لا توجد شرائح مستوى محفوظة لهذه اللائحة.",
+      "level": "المستوى",
+      "creditsPassed": "الساعات المجتازة",
+      "bandFrom": "{{min}} فأكثر",
+      "bandRange": "من {{min}} إلى أقل من {{max}}",
+      "bandRule": "الرقم الأدنى محسوب والرقم الأعلى غير محسوب. يبقى الرقم الناقص فارغًا حتى يذكره المصدر.",
+      "edit": "تعديل اللائحة"
+    },
+    "levels": {
+      "freshman": "مستجد",
+      "sophomore": "المستوى الثاني",
+      "junior": "المستوى الثالث",
+      "senior": "المستوى الرابع"
+    },
+    "compare": {
+      "title": "اللوائح جنبًا إلى جنب",
+      "subtitle": "قارن القواعد المحفوظة لكل لائحة. اللوائح مستقلة عن بعضها.",
+      "matrix": "جدول المقارنة",
+      "dimension": "القاعدة",
+      "isolation": "كيف تبقى منفصلة",
+      "rows": {
+        "passGrade": "تقدير النجاح ونقاط الجودة",
+        "finalExam": "الحد الأدنى للامتحان النهائي",
+        "graduation": "إجمالي الساعات للتخرج",
+        "training": "ساعات التدريب خارج المعدل",
+        "termCap": "حد ساعات الخريف والربيع",
+        "summerCap": "حد ساعات الصيف",
+        "minLoad": "الحد الأدنى لساعات الفصل",
+        "programs": "البرامج والمسارات",
+        "standing": "شرائح المستوى"
+      },
+      "passGradeValue": "التقدير {{letter}} ({{pct}}، {{points}} نقطة)",
+      "creditHours": "{{value}} ساعة معتمدة",
+      "defaultCap": "{{value}} (افتراضي)",
+      "highestCap": "{{value}} (الأعلى)",
+      "programsValue": "{{programs}} · {{tracks}}",
+      "bandsValue": "الشرائح: {{value}}",
+      "isolationTags": {
+        "independentScale": "سلم تقديرات خاص",
+        "separatePassRule": "قاعدة نجاح خاصة",
+        "nonTransferable": "المواد لا تنتقل بين اللوائح",
+        "separateGpa": "قواعد معدل خاصة",
+        "distinctLoadRules": "قواعد ساعات خاصة",
+        "segregatedPrograms": "برامج خاصة",
+        "separateStanding": "قواعد مستوى خاصة"
+      },
+      "crossMerge": "دمج اللوائح",
+      "mergeProhibited": "غير مسموح (اللوائح منفصلة)",
+      "mergeAllowed": "مسموح",
+      "footnote": "القيم مأخوذة من صفوف اللوائح المحفوظة. \"غير مذكور\" تعني أن اللائحة لا تذكر رقمًا. ولا نعتبره صفرًا أبدًا."
+    },
+    "form": {
+      "createTitle": "لائحة جديدة",
+      "editTitle": "تعديل {{name}}",
+      "description": "أدخل الأرقام كما تظهر في ملف PDF الخاص باللائحة. اترك الحقول الاختيارية فارغة إذا لم تذكرها اللائحة.",
+      "code": "الرمز",
+      "codeHint": "استخدم حروفًا إنجليزية صغيرة وأرقامًا وشرطة سفلية، مثل bylaw_2025.",
+      "status": "الحالة",
+      "name": "الاسم",
+      "descriptionField": "ملاحظة النطاق",
+      "graduationCredits": "ساعات التخرج",
+      "trainingCredits": "ساعات التدريب خارج المعدل",
+      "optionalNullHint": "اتركه فارغًا إذا لم تذكره اللائحة.",
+      "passPercentage": "نسبة النجاح",
+      "finalExamMin": "الحد الأدنى للامتحان النهائي %",
+      "effectiveFromCohort": "تبدأ من دفعة",
+      "effectiveFromCohortHint": "أول سنة التحاق تتبع هذه اللائحة.",
+      "sourceReference": "المصدر",
+      "sourceReferencePlaceholder": "مثال: لائحة 2025، المادة 13",
+      "create": "إنشاء اللائحة",
+      "save": "حفظ التغييرات"
+    },
+    "fieldErrors": {
+      "required": "هذا الحقل مطلوب.",
+      "invalid": "هذه القيمة غير صحيحة.",
+      "invalid_code": "استخدم من 2 إلى 32 حرفًا إنجليزيًا صغيرًا أو رقمًا أو شرطة سفلية.",
+      "taken": "هذا الرمز تستخدمه لائحة أخرى. اختر رمزًا مختلفًا.",
+      "must_be_positive": "أدخل عددًا صحيحًا أكبر من الصفر.",
+      "must_be_zero_or_more": "أدخل عددًا صحيحًا، 0 أو أكثر.",
+      "between_0_and_100": "أدخل رقمًا من 0 إلى 100.",
+      "between_1990_and_2100": "أدخل سنة من 1990 إلى 2100."
+    },
+    "delete": {
+      "title": "حذف {{name}}؟",
+      "body": "سيحذف هذا اللائحة نهائيًا. لا يمكنك حذف لائحة إلا إذا لم يكن لها مواد أو برامج أو قواعد أو طلاب.",
+      "confirm": "حذف اللائحة",
+      "retireInstead": "أوقفها بدلًا من ذلك",
+      "inUseTitle": "هذه اللائحة ما زالت مستخدمة",
+      "inUseBody": "سجلات أخرى ما زالت تستخدم هذه اللائحة، لذلك لا يمكن حذفها. أوقفها بدلًا من ذلك لتحتفظ بالسجل."
+    },
+    "related": {
+      "course_count": "المواد",
+      "program_count": "البرامج",
+      "track_count": "المسارات",
+      "credit_limit_count": "حدود الساعات",
+      "grade_letter_count": "التقديرات",
+      "standing_band_count": "شرائح المستوى",
+      "plan_template_count": "الخطط الدراسية",
+      "student_count": "الطلاب"
+    }
+  },
+  "adminCourses": {
+    "eyebrow": [
+      "قائمة المواد",
+      "إدارة المواد"
+    ],
+    "description": "اعرض كل مواد الكتالوج والمتطلبات السابقة لكل لائحة.",
+    "define": "إضافة مادة",
+    "freeze": {
+      "enforced": "الكتالوج مقفل منذ {{date}}",
+      "open": "الكتالوج مفتوح للتعديل"
+    },
+    "bylaw": {
+      "short": {
+        "old_cs": "القديمة",
+        "bylaw_2025": "2025"
+      },
+      "long": {
+        "old_cs": "اللائحة القديمة",
+        "bylaw_2025": "لائحة 2025"
+      }
+    },
+    "stats": {
+      "total": "مواد الكتالوج",
+      "totalHint": "{{count}} نشطة",
+      "withoutComponents": "بلا ساعات أسبوعية",
+      "withoutComponentsHint": "لا توجد محاضرة أو تمارين أو معمل محفوظة",
+      "requisiteRules": "قواعد المتطلبات السابقة",
+      "openGaps": "فجوات الكتالوج المفتوحة",
+      "openGapsHint": "بيانات ناقصة للمواد وأجزائها ومتطلباتها السابقة",
+      "needsReview": "مراجعة"
+    },
+    "directive": {
+      "title": "لائحة واحدة لكل مادة",
+      "badge": "قاعدة مدمجة",
+      "body": "إذا استخدمت لائحتان رمز المادة نفسه، تأخذ كل لائحة صفًا خاصًا بها. بهذا لا تختلط المتطلبات السابقة بين اللوائح.",
+      "notice": "مواد اللائحة القديمة ولائحة 2025 تبقى في صفوف منفصلة."
+    },
+    "filters": {
+      "search": "ابحث بالرمز (مثل CSCI 207) أو العنوان…",
+      "bylaw": "اللائحة",
+      "allBylaws": "كل اللوائح",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "components": "الأجزاء",
+      "allComponents": "كل الأجزاء",
+      "component": {
+        "lecture": "فيها محاضرة",
+        "tutorial": "فيها تمارين",
+        "lab": "فيها معمل",
+        "none": "بلا ساعات أسبوعية"
+      }
+    },
+    "catalog": {
+      "title": "كتالوج المواد",
+      "badge": "القائمة الرئيسية",
+      "displaying_zero": "لا توجد مواد",
+      "displaying_one": "مادة واحدة معروضة",
+      "displaying_two": "مادتان معروضتان",
+      "displaying_few": "{{value}} مواد معروضة",
+      "displaying_many": "{{value}} مادة معروضة",
+      "displaying_other": "{{value}} مادة معروضة",
+      "reload": "إعادة تحميل الكتالوج",
+      "synced": "صفوف الكتالوج مطابقة لـ {{reference}}"
+    },
+    "columns": {
+      "code": "الرمز",
+      "bylaw": "اللائحة",
+      "credits": "الساعات المعتمدة",
+      "components": "الأجزاء",
+      "title": "العنوان",
+      "department": "القسم",
+      "requisites": "تحتاج / مطلوبة لـ",
+      "requisitesTitle": "تحتاج {{requires}} قاعدة، ومطلوبة لـ {{requiredBy}}",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "components": {
+      "none": "بلا ساعات أسبوعية",
+      "type": {
+        "lecture": "محاضرة",
+        "tutorial": "تمارين",
+        "lab": "معمل"
+      },
+      "typeLower": {
+        "lecture": "محاضرة",
+        "tutorial": "تمارين",
+        "lab": "معمل"
+      }
+    },
+    "labKind": {
+      "computing": "معمل حاسبات",
+      "physics_circuits": "معمل فيزياء / دوائر"
+    },
+    "department": {
+      "computer_science": "علوم الحاسب",
+      "basic_sciences": "العلوم الأساسية",
+      "electrical_engineering": "الهندسة الكهربائية",
+      "humanities": "العلوم الإنسانية",
+      "ai_data": "الذكاء الاصطناعي والبيانات",
+      "unknown": "غير محدد"
+    },
+    "flags": {
+      "counts_toward_degree": "تُحسب ضمن الدرجة العلمية",
+      "counts_in_gpa": "تُحسب في المعدل",
+      "counts_toward_registration_cap": "تُحسب ضمن حد الساعات",
+      "unstated": "غير محدد",
+      "yes": "نعم",
+      "no": "لا"
+    },
+    "standing": {
+      "freshman": "مستوى السنة الأولى",
+      "sophomore": "مستوى السنة الثانية",
+      "junior": "مستوى السنة الثالثة",
+      "senior": "مستوى السنة الرابعة",
+      "minCredits_zero": "على الأقل {{value}} ساعة ناجحة",
+      "minCredits_one": "على الأقل ساعة ناجحة واحدة",
+      "minCredits_two": "على الأقل ساعتان ناجحتان",
+      "minCredits_few": "على الأقل {{value}} ساعات ناجحة",
+      "minCredits_many": "على الأقل {{value}} ساعة ناجحة",
+      "minCredits_other": "على الأقل {{value}} ساعة ناجحة"
+    },
+    "requisiteType": {
+      "course": "مادة",
+      "standing": "مستوى",
+      "placement": "تحديد مستوى"
+    },
+    "requisiteTypeLong": {
+      "course": "مادة (متطلب سابق)",
+      "standing": "مستوى الطالب",
+      "placement": "اختبار تحديد المستوى"
+    },
+    "requisites": {
+      "title": "قواعد المتطلبات السابقة المحفوظة",
+      "badge": "قواعد ثابتة",
+      "subtitle": "القواعد في المجموعة نفسها مطلوبة كلها (و). المجموعات المختلفة خيارات (أو).",
+      "append": "إضافة قاعدة",
+      "empty": "لا توجد قواعد متطلبات سابقة تناسب هذا الفلتر.",
+      "unresolved": "المادة غير موجودة",
+      "remove": "إزالة {{name}} من {{course}}",
+      "columns": {
+        "course": "رمز المادة",
+        "required": "المادة أو الشرط المطلوب",
+        "type": "النوع",
+        "group": "المجموعة",
+        "enforcement": "طريقة التطبيق"
+      },
+      "enforcement": {
+        "hard": "مطلوب دائمًا"
+      }
+    },
+    "rowActions": {
+      "label": "إجراءات {{code}}",
+      "view": "عرض التفاصيل",
+      "edit": "تعديل المادة",
+      "addRequisite": "إضافة متطلب سابق",
+      "deactivate": "إيقاف",
+      "activate": "إعادة التفعيل"
+    },
+    "detail": {
+      "title": "تفاصيل المادة",
+      "edit": "تعديل المادة",
+      "addRequisite": "إضافة متطلب سابق",
+      "updated": "آخر تحديث",
+      "components": "الأجزاء الأسبوعية",
+      "totalHours_zero": "{{value}} ساعة اتصال في الأسبوع",
+      "totalHours_one": "ساعة اتصال واحدة في الأسبوع",
+      "totalHours_two": "ساعتا اتصال في الأسبوع",
+      "totalHours_few": "{{value}} ساعات اتصال في الأسبوع",
+      "totalHours_many": "{{value}} ساعة اتصال في الأسبوع",
+      "totalHours_other": "{{value}} ساعة اتصال في الأسبوع",
+      "hoursPerWeek_zero": "{{value}} س / أسبوع",
+      "hoursPerWeek_one": "{{value}} س / أسبوع",
+      "hoursPerWeek_two": "{{value}} س / أسبوع",
+      "hoursPerWeek_few": "{{value}} س / أسبوع",
+      "hoursPerWeek_many": "{{value}} س / أسبوع",
+      "hoursPerWeek_other": "{{value}} س / أسبوع",
+      "noComponents": "لا توجد أجزاء أسبوعية محفوظة لهذه المادة بعد.",
+      "requisites": "مجموعات المتطلبات السابقة",
+      "groupsExplain": "يحتاج الطالب كل عنصر في المجموعة (و). ويكفي أن يستوفي مجموعة واحدة فقط (أو).",
+      "group": "المجموعة {{number}}",
+      "groupShort": "المجموعة {{number}}",
+      "and": "و",
+      "or": "أو",
+      "noRequisites": "لا توجد متطلبات سابقة",
+      "noRequisitesBody": "يمكن للطالب التسجيل بدون أي مادة أو مستوى سابق.",
+      "removeRequisite": "إزالة المتطلب السابق {{name}}",
+      "requiredBy": "مطلوبة لـ",
+      "requiredByNone": "لا توجد مادة تحتاج هذه المادة كمتطلب سابق."
+    },
+    "form": {
+      "createTitle": "إضافة مادة",
+      "createDescription": "كل مادة تتبع لائحة واحدة. إذا اشتركت لائحتان في رمز واحد، أضف صفًا لكل لائحة.",
+      "editTitle": "تعديل المادة",
+      "bylaw": "اللائحة",
+      "bylawImmutable": "لا يمكنك تغيير اللائحة بعد إنشاء المادة.",
+      "code": "رمز المادة",
+      "codeHint": "يجب ألا يتكرر في اللائحة، مثل CSCI 207.",
+      "title": "العنوان",
+      "credits": "الساعات المعتمدة",
+      "creditsInvalid": "أدخل عددًا صحيحًا يساوي 0 أو أكثر.",
+      "sourceReference": "المصدر",
+      "sourceReferenceHint": "من أين جاءت هذه البيانات، مثل جدول مواد لائحة 2025.",
+      "flags": "قواعد الاحتساب",
+      "components": "الأجزاء الأسبوعية",
+      "componentsHint": "حدد كل جزء في المادة، ثم أدخل ساعاته في الأسبوع.",
+      "weeklyHours": "ساعات / أسبوع",
+      "weeklyHoursFor": "ساعات {{type}} في الأسبوع",
+      "hoursInvalid": "أدخل عددًا صحيحًا أكبر من 0.",
+      "labKind": "نوع المعمل",
+      "labKindUnstated": "نوع المعمل غير محدد",
+      "isActive": "نشطة في الكتالوج",
+      "create": "إنشاء المادة",
+      "save": "حفظ التغييرات"
+    },
+    "requisiteForm": {
+      "title": "إضافة قاعدة",
+      "description": "أضف متطلبًا سابقًا لمادة. يجب أن يكون من اللائحة نفسها.",
+      "descriptionFor": "أضف متطلبًا سابقًا إلى {{code}}.",
+      "course": "المادة",
+      "chooseCourse": "اختر مادة…",
+      "type": "نوع المتطلب السابق",
+      "target": {
+        "course": "المادة المطلوبة",
+        "standing": "المستوى المطلوب"
+      },
+      "chooseTarget": "اختر…",
+      "sameBylaw": "تظهر لك فقط العناصر من لائحة هذه المادة.",
+      "group": "المجموعة",
+      "groupHint": "المجموعة نفسها = و. المجموعة الجديدة تعطي الطالب طريقة أخرى للتأهل (أو).",
+      "existingGroup_zero": "المجموعة {{number}} ({{count}} عنصر، و)",
+      "existingGroup_one": "المجموعة {{number}} (عنصر واحد، و)",
+      "existingGroup_two": "المجموعة {{number}} (عنصران، و)",
+      "existingGroup_few": "المجموعة {{number}} ({{count}} عناصر، و)",
+      "existingGroup_many": "المجموعة {{number}} ({{count}} عنصرًا، و)",
+      "existingGroup_other": "المجموعة {{number}} ({{count}} عنصر، و)",
+      "newGroup": "مجموعة جديدة {{number}} (أو)",
+      "firstGroup": "المجموعة 1",
+      "submit": "إضافة القاعدة"
+    },
+    "confirm": {
+      "removeTitle": "إزالة {{name}}؟",
+      "removeBody": "لن تحتاج {{code}} إليه بعد الآن. تستخدم التوقعات وفحوص الأهلية هذا التغيير فورًا.",
+      "remove": "إزالة المتطلب السابق"
+    },
+    "toast": {
+      "created": "تمت إضافة {{code}} إلى الكتالوج.",
+      "updated": "تم تحديث {{code}}.",
+      "activated": "تمت إعادة تفعيل {{code}}.",
+      "deactivated": "تم إيقاف {{code}}.",
+      "requisiteAdded": "تمت إضافة متطلب سابق إلى {{code}}.",
+      "requisiteRemoved": "تمت إزالة متطلب سابق من {{code}}."
+    },
+    "policyTitle": "حدود صلاحيات المسؤول",
+    "policyBody": "مسؤولو البيانات المرجعية يديرون بيانات الكتالوج فقط. أعباء أعضاء هيئة التدريس وجداول الشعب تُدار في وحدات أخرى."
+  },
+  "adminCreditLimits": {
+    "eyebrow": [
+      "قواعد الساعات",
+      "حدود التسجيل"
+    ],
+    "description": "اعرض أكثر عدد وأقل عدد من الساعات يستطيع الطالب أخذه في الفصل، ونطاقات المعدل التراكمي التي تنطبق عليها، لكل لائحة. يفحص النظام القواعد حسب الأولوية. ولا يمكنك تعديل حد طالب واحد من هنا.",
+    "addRule": "إضافة قاعدة",
+    "protocol": {
+      "title": "قواعد الساعات الثابتة",
+      "badge": "تحددها اللائحة",
+      "before": "قواعد الساعات تتبع لائحة كل دفعة. القيم التي عليها علامة",
+      "after": "لم تُذكر في اللائحة. تبقى فارغة، ولا نملؤها أبدًا بتخمين."
+    },
+    "stats": {
+      "stated": "قواعد لها قيمة",
+      "statedHint": "من أصل {{total}} قاعدة لها قيمة في اللائحة",
+      "bylaws": "اللوائح المستخدمة",
+      "bylawsHint": "لكل لائحة ترتيب أولوية خاص بها",
+      "highest": "أعلى حد للساعات",
+      "highestHint": "أكبر حد أقصى مذكور في أي لائحة",
+      "unstated": "نطاقات بلا قيمة",
+      "unstatedValue": "{{value}} نطاق",
+      "actionRequired": "مطلوب إجراء: راجع المصدر",
+      "noGaps": "كل القواعد لها قيمة"
+    },
+    "gapAlert": {
+      "title": "بيانات ناقصة في حدود الساعات",
+      "open": "فجوات البيانات المفتوحة"
+    },
+    "gap": {
+      "notStated": "غير مذكور",
+      "link": "الفجوة رقم {{id}}"
+    },
+    "scopeLabel": "اللائحة",
+    "legend": "أنواع القواعد",
+    "tableCaption": "قواعد حدود الساعات في {{bylaw}} حسب الأولوية",
+    "bylawNames": {
+      "old_cs": "اللائحة القديمة",
+      "bylaw_2025": "لائحة ٢٠٢٥"
+    },
+    "columns": {
+      "priority": "الأولوية",
+      "who": "الفئة / الفصل",
+      "cgpa": "نطاق المعدل",
+      "maxCredits": "الحد الأقصى",
+      "minCredits": "الحد الأدنى",
+      "status": "النوع / المصدر",
+      "actions": "الإجراءات"
+    },
+    "populations": {
+      "default": "جميع الطلاب",
+      "past_first_year": "بعد السنة الأولى",
+      "first_semester": "الفصل الأول",
+      "graduating": "الطلاب على وشك التخرج",
+      "credits_remaining_below_minimum": "الساعات المتبقية أقل من الحد الأدنى"
+    },
+    "terms": {
+      "fall_spring": "الخريف / الربيع",
+      "summer": "الصيفي"
+    },
+    "cgpa": {
+      "label": "CGPA",
+      "any": "أي معدل تراكمي",
+      "minInclusive": "{{value}} داخل",
+      "minExclusive": "{{value}} خارج",
+      "maxInclusive": "{{value}} داخل",
+      "maxExclusive": "{{value}} خارج"
+    },
+    "categories": {
+      "standard": "حد عادي",
+      "honor": "حد المتفوقين",
+      "remedial": "حد المعدل المنخفض",
+      "population": "قاعدة فئة",
+      "minimum_load": "الحد الأدنى للعبء",
+      "unknown": "بانتظار المصدر"
+    },
+    "floorWaived": "لا ينطبق حد أدنى",
+    "units": {
+      "creditsShort": "{{value}} ساعة"
+    },
+    "rowActions": {
+      "edit": "تعديل القاعدة",
+      "delete": "حذف القاعدة",
+      "moveUp": "رفع الأولوية {{priority}}",
+      "moveDown": "خفض الأولوية {{priority}}"
+    },
+    "empty": {
+      "title": "لا توجد قواعد لهذه اللائحة",
+      "body": "أضف قواعد حدود الساعات من مادة اللائحة. وأبقها بالترتيب الذي يفحصها به النظام.",
+      "noBylaws": "لا توجد لوائح محفوظة بعد"
+    },
+    "footer": {
+      "order": "إذا انطبقت عدة قواعد على طالب، تفوز القاعدة ذات رقم الأولوية الأقل.",
+      "rows": "الصفوف المعروضة: {{shown}} من {{total}}"
+    },
+    "chart": {
+      "eyebrow": "{{bylaw}} · الخريف/الربيع والصيفي",
+      "title": "حدود الساعات حسب مستوى الطالب",
+      "caption": "الحد الأقصى للساعات في كل قاعدة حسب الأولوية",
+      "priority": "أ{{value}}",
+      "empty": "لا توجد في هذه اللائحة قواعد حد أقصى للساعات.",
+      "note": "كل عمود يوضح الحد الأقصى المذكور في القاعدة. العمود المتقطع نطاق لا تذكر اللائحة حدًا أقصى له. ويعتبر التوقع أن طلاب هذا النطاق بلا حد معروف."
+    },
+    "authority": {
+      "eyebrow": "من يستطيع فعل ماذا",
+      "title": "حدود صلاحيات المسؤول",
+      "scopeTitle": "ما يستطيع مسؤول القسم فعله",
+      "scopeBody": "يحافظ على حدود اللائحة ونطاقات المعدل وترتيب الفحص. ويضيف المادة المصدر لكل قاعدة.",
+      "prohibitedTitle": "ما لا يمكنك فعله",
+      "prohibitedBody": "تغيير حد طالب واحد، أو منح استثناءات، أو ملء قيمة ناقصة بتخمين.",
+      "footer": "بيانات مرجعية فقط",
+      "link": "عرض اللوائح"
+    },
+    "form": {
+      "createTitle": "إضافة قاعدة حد ساعات",
+      "editTitle": "تعديل الأولوية {{priority}} · {{bylaw}}",
+      "description": "انسخ القاعدة كما تذكرها مادة اللائحة تمامًا. وإذا لم تذكر المادة قيمة، اتركها فارغة.",
+      "bylaw": "اللائحة",
+      "priority": "الأولوية",
+      "priorityHint": "يجب ألا تتكرر في اللائحة. يفحص النظام الأرقام الأقل أولًا.",
+      "termType": "نوع الفصل",
+      "population": "تنطبق على",
+      "cgpaBand": "نطاق المعدل التراكمي",
+      "minCgpa": "أقل معدل",
+      "maxCgpa": "أعلى معدل",
+      "emptyNoBound": "اتركه فارغًا إذا لا يوجد حد.",
+      "inclusive": "احسب هذه القيمة نفسها ضمن النطاق",
+      "maxCredits": "الحد الأقصى للساعات",
+      "maxCreditsHint": "اتركه فارغًا إذا لم يذكره المصدر. لا تكتب 0 لقيمة غير معروفة.",
+      "minCredits": "الحد الأدنى للساعات",
+      "minCreditsHint": "اتركه فارغًا إذا لم تضع القاعدة حدًا أدنى.",
+      "unstatedNote": "إذا لم تحدد حدًا أقصى ولا أدنى، نحفظ القاعدة على أنها \"غير مذكورة\" ونعلّمها كفجوة بيانات.",
+      "floorWaivedNote": "إذا لم تحدد حدًا أدنى، يستطيع الطالب الذي بقي له ساعات أقل من الحد الأدنى الثابت أن يأخذ ما يحتاجه.",
+      "sourceReference": "المصدر",
+      "sourceReferencePlaceholder": "مثال: لائحة ٢٠٢٥، المادة ١٠",
+      "create": "إضافة القاعدة",
+      "save": "حفظ التغييرات"
+    },
+    "fieldErrors": {
+      "required": "هذا الحقل مطلوب.",
+      "invalid": "هذه القيمة غير صحيحة.",
+      "not_found": "هذه اللائحة لم تعد موجودة.",
+      "taken": "توجد قاعدة أخرى في هذه اللائحة بنفس الأولوية.",
+      "must_be_positive": "أدخل عددًا صحيحًا يساوي ١ أو أكثر.",
+      "must_be_zero_or_more": "أدخل عددًا صحيحًا يساوي ٠ أو أكثر.",
+      "between_0_and_4": "أدخل معدلًا بين ٠ و٤.",
+      "must_exceed_min_cgpa": "يجب أن يكون أعلى معدل أكبر من أقل معدل.",
+      "must_not_exceed_max_credits": "لا يمكن أن يكون الحد الأدنى أكبر من الحد الأقصى."
+    },
+    "toast": {
+      "created": "تمت إضافة القاعدة {{priority}} إلى {{bylaw}}.",
+      "updated": "تم تحديث القاعدة {{priority}} في {{bylaw}}.",
+      "deleted": "تم حذف القاعدة {{priority}}.",
+      "reordered": "نُقلت الأولوية {{from}} إلى {{to}}."
+    },
+    "confirm": {
+      "deleteTitle": "حذف القاعدة {{priority}} من {{bylaw}}؟",
+      "deleteBody": "تحتفظ القواعد الأخرى بأرقام أولويتها. والطلاب الذين انطبقت عليهم هذه القاعدة سيستخدمون القاعدة التالية التي تناسبهم.",
+      "delete": "حذف القاعدة"
+    }
+  },
+  "adminDashboard": {
+    "eyebrow": [
+      "فحص البيانات",
+      "البيانات المرجعية"
+    ],
+    "description": "تأكد أن بياناتك المرجعية صحيحة ومحدّثة وكاملة.",
+    "syncState": "آخر تحديث للكتالوج {{date}}",
+    "listSeparator": "، ",
+    "bylaw": {
+      "old_cs": "اللائحة القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "stats": {
+      "users": "المستخدمون",
+      "usersHint": "نشطون في 4 أدوار: {{students}} طالب، {{advisors}} مرشد، {{coordinators}} منسق، {{admins}} مسؤول",
+      "courses": "المواد",
+      "coursesPerBylaw": "{{bylaw}}: {{count}} نشط",
+      "openGaps": "الفجوات المفتوحة",
+      "highSeverity": "{{count}} عالية الخطورة",
+      "openGapsHint": "قواعد ناقصة أو غير واضحة وما زالت تحتاج إلى قرار",
+      "lastImport": "آخر استيراد",
+      "noImport": "لا يوجد بعد"
+    },
+    "gaps": {
+      "title": "الفجوات المفتوحة حسب الفئة",
+      "subtitle": "كيف تتوزع {{total}} من فجوات البيانات المفتوحة",
+      "total": "الإجمالي {{total}}",
+      "count_zero": "لا فجوات",
+      "count_one": "فجوة واحدة",
+      "count_two": "فجوتان",
+      "count_few": "{{value}} فجوات",
+      "count_many": "{{value}} فجوة",
+      "count_other": "{{value}} فجوة",
+      "emptyTitle": "لا توجد فجوات مفتوحة",
+      "emptyBody": "كل فجوة مسجلة لها قرار مؤكد.",
+      "more_zero": "لا توجد فئات أخرى",
+      "more_one": "عرض فئة أخرى",
+      "more_two": "عرض فئتين أخريين",
+      "more_few": "عرض {{value}} فئات أخرى",
+      "more_many": "عرض {{value}} فئة أخرى",
+      "more_other": "عرض {{value}} فئة أخرى"
+    },
+    "policy": "قاعدة: صفحات الإدارة لا تتخذ قرارات تسجيل ولا تغيّر حدود السعة ولا تخمّن إجابات للفجوات المفتوحة.",
+    "status": {
+      "title": "حالة البيانات المرجعية",
+      "subtitle": "الجداول الرئيسية، ومصدر بياناتها، وهل تم التحقق منها",
+      "auditLedger": "السجل",
+      "noImport": "تُدار داخل النظام",
+      "footer_zero": "لا توجد مجالات بيانات",
+      "footer_one": "عرض مجال بيانات واحد",
+      "footer_two": "عرض مجالين من البيانات",
+      "footer_few": "عرض {{value}} مجالات من البيانات",
+      "footer_many": "عرض {{value}} مجالًا من البيانات",
+      "footer_other": "عرض {{value}} مجال من البيانات",
+      "columns": {
+        "domain": "المجال",
+        "items": "العناصر",
+        "authority": "المصدر",
+        "state": "حالة التحقق"
+      }
+    },
+    "domains": {
+      "bylaws": "اللوائح الدراسية",
+      "grade_scales": "سلالم التقديرات",
+      "credit_limits": "حدود الساعات",
+      "courses": "كتالوج المواد",
+      "study_plans": "الخطط الدراسية",
+      "terms": "تقويم الفصول"
+    },
+    "authority": {
+      "bylaw_document": "وثيقة اللائحة",
+      "cs_department": "قسم علوم الحاسب",
+      "registrar": "شؤون التسجيل"
+    },
+    "items": {
+      "bylaws": "{{active}} نشطة من {{total}} ({{codes}})",
+      "gradeScales": "{{total}} سلالم، {{verified}} منها تمت مطابقتها مع ملف PDF",
+      "creditLimits": "{{total}} صفوف لحدود الساعات ({{split}})",
+      "courses": "{{active}} نشط من {{total}} ({{split}})",
+      "studyPlans": "{{templates}} قوالب خطط ({{split}})",
+      "terms": "{{open}} مفتوحة من {{total}} فصول"
+    },
+    "state": {
+      "validated": "تم التحقق",
+      "unverified": "لم يتم التحقق",
+      "published": "منشور",
+      "open_gaps_zero": "لا فجوات مفتوحة",
+      "open_gaps_one": "فجوة مفتوحة واحدة",
+      "open_gaps_two": "فجوتان مفتوحتان",
+      "open_gaps_few": "{{value}} فجوات مفتوحة",
+      "open_gaps_many": "{{value}} فجوة مفتوحة",
+      "open_gaps_other": "{{value}} فجوة مفتوحة"
+    }
+  },
+  "adminDataGaps": {
+    "eyebrow": [
+      "البيانات المرجعية",
+      "سجل الفجوات"
+    ],
+    "description": "عناصر غير واضحة في الكتالوج وقواعد ما زالت تحتاج إلى قرار رسمي من القسم أو من اللائحة.",
+    "unresolved_zero": "لا توجد فجوات مفتوحة",
+    "unresolved_one": "فجوة واحدة مفتوحة",
+    "unresolved_two": "فجوتان مفتوحتان",
+    "unresolved_few": "{{value}} فجوات مفتوحة",
+    "unresolved_many": "{{value}} فجوة مفتوحة",
+    "unresolved_other": "{{value}} فجوة مفتوحة",
+    "lastUpdated": "آخر تحديث {{date}}",
+    "record": "تسجيل فجوة",
+    "policyTitle": "لا تخمين",
+    "policyBody": "لا يخمّن النظام أي قيمة ناقصة ولا يضع قيمة افتراضية. تبقى الفجوة مفتوحة حتى يسجّل أحد قرارًا مؤكدًا. الحل الحقيقي هو تعديل البيانات في الجدول الخاص بها.",
+    "stats": {
+      "open": "الفجوات المفتوحة",
+      "openHint": "{{total}} مسجلة إجمالًا",
+      "high": "عالية الخطورة",
+      "highHint": "ما زالت مفتوحة: {{medium}} متوسطة و{{low}} منخفضة",
+      "cohorts": "اللوائح المتأثرة",
+      "cohortsHint": "اللوائح التي بها فجوة مفتوحة واحدة على الأقل",
+      "linked": "مشكلات الاستيراد المرتبطة",
+      "linkedHint": "صفوف تقرير الاستيراد على الفجوات المفتوحة · {{resolved}} فجوات تم حلها"
+    },
+    "register": "سجل الفجوات",
+    "registerBadge": "سجل",
+    "empty": "لم تُسجَّل أي فجوات بيانات بعد.",
+    "failClosed": "لا يخترع النظام قيمًا بديلة. القواعد التي فيها فجوات مفتوحة تتوقف حتى تُغلق الفجوة.",
+    "openDetail": "فتح {{code}}",
+    "filters": {
+      "search": "ابحث بالرمز أو الوصف أو المصدر…",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "category": "الفئة",
+      "allCategories": "كل الفئات",
+      "severity": "الخطورة",
+      "allSeverities": "كل مستويات الخطورة"
+    },
+    "columns": {
+      "gap": "الفجوة",
+      "affects": "ما تؤثر عليه",
+      "severity": "الخطورة",
+      "issues": "مشكلات الاستيراد",
+      "updated": "آخر تحديث",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "status": {
+      "open": "مفتوحة",
+      "resolved": "محلولة"
+    },
+    "severity": {
+      "high": "عالية",
+      "medium": "متوسطة",
+      "low": "منخفضة"
+    },
+    "issueSeverity": {
+      "error": "خطأ",
+      "warning": "تحذير",
+      "info": "معلومة"
+    },
+    "scope": {
+      "old_cs": "اللائحة القديمة (2019)",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "scopeShort": {
+      "old_cs": "2019",
+      "bylaw_2025": "2025"
+    },
+    "categories": {
+      "class_size": "السعة الرسمية للشعبة",
+      "course_components": "أجزاء المادة",
+      "credit_cap": "حدود الساعات",
+      "enrollment": "سجلات التسجيل",
+      "equivalence": "المواد المعادلة",
+      "registration_cap": "حدود التسجيل",
+      "retake_policy": "قواعد الإعادة",
+      "standing": "قواعد المستوى",
+      "study_plan": "الخطط الدراسية"
+    },
+    "entities": {
+      "bylaw": "اللائحة",
+      "standing_band": "شريحة المستوى",
+      "credit_limit": "حد الساعات",
+      "grade_scale": "سلم التقديرات",
+      "grade_scale_entry": "بند سلم التقديرات",
+      "course": "المادة",
+      "course_component": "جزء من المادة",
+      "requisite": "المتطلب السابق",
+      "course_equivalence": "مادة معادلة",
+      "plan_template": "قالب الخطة",
+      "plan_slot": "خانة الخطة",
+      "elective_pool": "مجموعة الاختياري",
+      "elective_pool_course": "مادة في مجموعة الاختياري",
+      "academic_term": "الفصل الدراسي",
+      "enrollment": "التسجيل"
+    },
+    "protocol": {
+      "title": "كيف تُغلق الفجوة",
+      "subtitle": "لإغلاق الفجوة تحتاج إلى قرار مؤكد من اللائحة أو من القسم. اكتبه في ملاحظات الفجوة.",
+      "noFallbacks": {
+        "title": "لا إجابات مخمّنة",
+        "body": "إذا لم تذكر اللائحة سعة الشعبة أو حد الساعات أو المتطلب السابق، فلن يستخدم النظام متوسطات سابقة أو تقديرات بدلًا منها."
+      },
+      "failClosed": {
+        "title": "توقف آمن",
+        "body": "إذا كان تقدم الطالب يعتمد على قاعدة مفتوحة، يظهر الطالب كحالة غير محسومة. ولا يخمّن النظام إجابة."
+      }
+    },
+    "byCategory": {
+      "title": "الفجوات حسب الفئة",
+      "subtitle": "الفجوات المفتوحة والمحلولة في كل فئة",
+      "counts": "{{open}} مفتوحة · {{resolved}} محلولة"
+    },
+    "detail": {
+      "title": "فجوة بيانات",
+      "entity": "الجدول المتأثر",
+      "source": "المرجع",
+      "created": "تاريخ التسجيل",
+      "updated": "آخر تحديث",
+      "linkedIssues": "مشكلات الاستيراد المرتبطة",
+      "noIssuesTitle": "لا توجد مشكلات استيراد مرتبطة",
+      "noIssuesBody": "لا يشير أي صف في تقرير الاستيراد إلى هذه الفجوة.",
+      "issueRow": "الصف {{row}}",
+      "decisionTitle": "القرار",
+      "notes": "القرار المؤكد والملاحظات",
+      "notesHint": "مطلوب لحل الفجوة. اكتب ما تم قراره وأين تم تأكيده.",
+      "notesRequired": "اكتب القرار المؤكد قبل حل الفجوة.",
+      "save": "حفظ التغييرات",
+      "resolve": "تم الحل",
+      "reopen": "إعادة فتح الفجوة"
+    },
+    "form": {
+      "createTitle": "تسجيل فجوة بيانات",
+      "createDescription": "صف القاعدة الناقصة أو غير الواضحة. لا تُدخل قيمة مخمّنة.",
+      "category": "الفئة",
+      "entity": "الجدول المتأثر",
+      "description": "الوصف",
+      "descriptionHint": "ما الناقص أو غير الواضح، ومن يتأثر به.",
+      "severity": "الخطورة",
+      "sourceReference": "المرجع",
+      "sourceReferenceHint": "مثال: لائحة 2025، المادة 10.",
+      "bylawScope": "اللوائح المتأثرة",
+      "notes": "ملاحظات",
+      "notesHint": "تفاصيل إضافية لمن سيحل الفجوة. اختياري.",
+      "create": "تسجيل الفجوة"
+    },
+    "toast": {
+      "created": "تم حفظ {{code}}.",
+      "updated": "تم تحديث {{code}}.",
+      "resolved": "تم حل {{code}}.",
+      "reopened": "تم فتح {{code}} من جديد."
+    }
+  },
+  "adminGradeScales": {
+    "eyebrow": [
+      "قواعد التقدير",
+      "سلالم التقدير الرسمية"
+    ],
+    "description": "اعرض التقديرات ونقاطها ونطاقات النسب المئوية لكل لائحة. كل سلم يتبع لائحة واحدة. ودرجة النجاح في اللائحة هي التي تحدد من ينجح ومن يرسب.",
+    "alert": {
+      "badge": "راجعها مع اللائحة",
+      "quote": "«راجع التقديرات مع ملف اللائحة قبل الاعتماد عليها.»",
+      "body": "بعض أسطر النسب المئوية مقسومة على أكثر من سطر في نص ملف PDF. إذا اختلف الملف عن نطاق محفوظ، فالصحيح ما في الملف. عند حفظ تقديرات جديدة يظهر السلم كغير مُراجع حتى تراجعه من جديد.",
+      "unverified": "سلالم تنتظر المراجعة مع الملف: {{value}}",
+      "allVerified": "روجعت كل السلالم مع الملف"
+    },
+    "stats": {
+      "frameworks": "السلالم النشطة",
+      "frameworksValue": "{{value}} سلم",
+      "frameworksHint": "سلم تقديرات واحد لكل لائحة",
+      "floor": "درجة النجاح · {{name}}",
+      "floorLoading": "درجة النجاح",
+      "floorValue": "{{pct}}",
+      "floorLetter": "التقدير {{letter}} = {{points}} نقطة",
+      "finalExam": "الامتحان النهائي ≥ {{pct}}",
+      "variance": "تغير درجة النجاح",
+      "varianceValue": "{{value}} نقطة مئوية",
+      "varianceHint": "من {{from}} إلى {{to}}"
+    },
+    "columns": {
+      "letter": "التقدير",
+      "band": "نطاق النسبة",
+      "points": "النقاط",
+      "status": "الحالة"
+    },
+    "band": {
+      "range": "من {{min}} إلى أقل من {{max}}",
+      "rangeOpenStart": "أكثر من {{min}} إلى أقل من {{max}}",
+      "rangeInclusive": "من {{min}} إلى {{max}}",
+      "rangeInclusiveOpenStart": "أكثر من {{min}} إلى {{max}}",
+      "below": "أقل من {{max}}",
+      "upTo": "حتى {{max}}",
+      "from": "{{min}} فأكثر",
+      "above": "أكثر من {{min}}"
+    },
+    "roles": {
+      "pass": "نجاح",
+      "passing_floor": "أدنى درجة نجاح",
+      "fail": "رسوب"
+    },
+    "scale": {
+      "title": "سلم تقديرات {{name}}",
+      "subtitle": "من دفعة {{cohort}} · {{source}}",
+      "verified": "روجع مع الملف",
+      "unverified": "لم يُراجع",
+      "verifiedToggle": "روجع مع ملف اللائحة",
+      "editLetters": "تعديل التقديرات",
+      "noLetters": "لا توجد تقديرات محفوظة لهذا السلم.",
+      "passRule": "النجاح: المادة ≥ {{pass}}",
+      "passRuleFinal": "النجاح: المادة ≥ {{pass}} والامتحان النهائي ≥ {{final}}",
+      "letters": "عدد التقديرات: {{value}}",
+      "updated": "آخر تحديث {{date}}"
+    },
+    "compare": {
+      "title": "أقل درجة لكل تقدير",
+      "subtitle": "أقل درجة لكل تقدير في اللائحتين. تتغير درجة النجاح بمقدار {{delta}} نقطة مئوية.",
+      "letter": "التقدير {{letter}}",
+      "letterFloor": "التقدير {{letter}} (أدنى نجاح)",
+      "delta": "{{value}} نقطة",
+      "qpTitle": "تطابق نقاط التقديرات",
+      "qpConsistent": "لكل تقدير النقاط نفسها في اللائحتين (٤٫٠٠ كحد أقصى).",
+      "qpDiffers": "بعض التقديرات لها نقاط مختلفة في اللائحتين."
+    },
+    "empty": {
+      "title": "لا توجد سلالم تقديرات محفوظة",
+      "body": "يُنشأ السلم مع لائحته. أضف اللائحة أولًا، ثم أدخل تقديراتها."
+    },
+    "editor": {
+      "title": "تعديل التقديرات · {{name}}",
+      "description": "أدخل النطاقات كما تذكرها مادة التقديرات تمامًا. عند الحفظ تُستبدل كل تقديرات هذا السلم.",
+      "fields": {
+        "letter": "التقدير",
+        "grade_points": "النقاط",
+        "min_percentage": "الحد الأدنى ٪",
+        "max_percentage": "الحد الأعلى ٪",
+        "source_reference": "المصدر"
+      },
+      "cellLabel": "{{field}}، الصف {{row}}",
+      "included": "مشمول",
+      "remove": "إزالة",
+      "removeRow": "إزالة التقدير {{letter}}",
+      "addLetter": "إضافة تقدير",
+      "bandRule": "عادةً يدخل الحد الأدنى في النطاق ولا يدخل الحد الأعلى. النطاق الأعلى يشمل ١٠٠، والتقدير F ليس له حد أدنى.",
+      "verified": "راجعت هذه التقديرات مع ملف اللائحة",
+      "verifiedHint": "اترك الخانة فارغة إذا لم تقارنها بالملف الأصلي. وسيظهر السلم حينها كغير مُراجع.",
+      "overlapTitle": "بعض النطاقات متداخلة",
+      "errorTitle": "لم نتمكن من حفظ التقديرات",
+      "save": "حفظ التقديرات"
+    },
+    "fieldErrors": {
+      "required": "مطلوب",
+      "invalid": "غير صحيح (من ١ إلى ٤ أحرف)",
+      "duplicate": "مستخدم في صف آخر",
+      "between_0_and_4": "يجب أن يكون بين ٠ و٤",
+      "between_0_and_100": "يجب أن يكون بين ٠ و١٠٠",
+      "must_exceed_min_percentage": "يجب أن يكون أكبر من الحد الأدنى",
+      "one_bound_required": "حدد حدًا واحدًا على الأقل"
+    },
+    "toast": {
+      "verified": "تم تعليم سلم {{name}} كمُراجع.",
+      "unverified": "تم تعليم سلم {{name}} كغير مُراجع.",
+      "saved": "تم حفظ {{value}} تقديرًا لسلم {{name}}."
+    }
+  },
+  "adminImports": {
+    "eyebrow": [
+      "تحميل البيانات",
+      "دفعات الاستيراد"
+    ],
+    "description": "نفحص الملفات القادمة من وثائق اللوائح وقسم علوم الحاسب وشؤون التسجيل. كل صف إما مقبول أو عليه علامة أو مرفوض. ولا نخمّن أبدًا.",
+    "auditSnapshots": "لقطات السجل",
+    "uploadAction": "رفع ملف",
+    "termLabel": "{{type}} {{year}}",
+    "termTypes": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "bylaw": {
+      "old_cs": "اللائحة القديمة (2019)",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "units": {
+      "bytes": "{{value}} بايت",
+      "kb": "{{value}} ك.ب",
+      "mb": "{{value}} م.ب",
+      "ms": "{{value}} م.ث"
+    },
+    "kinds": {
+      "bylaw_tables": "جداول اللائحة",
+      "course_table": "جدول المواد",
+      "study_plan_workbook": "ملف الخطط الدراسية",
+      "student_roster": "قائمة الطلاب",
+      "registration_export": "تصدير التسجيل"
+    },
+    "sources": {
+      "bylaw_document": "وثيقة اللائحة",
+      "cs_department": "قسم علوم الحاسب",
+      "registrar": "شؤون التسجيل"
+    },
+    "status": {
+      "validating": "جارٍ التحقق",
+      "completed": "مكتمل",
+      "failed": "فشل"
+    },
+    "outcomes": {
+      "accepted": "مقبول",
+      "inserted": "مُدرج",
+      "flagged": "مُعلَّم",
+      "rejected": "مرفوض"
+    },
+    "checkStatus": {
+      "passed": "ناجح",
+      "flagged": "مُعلَّم",
+      "failed": "فاشل",
+      "pending": "قيد الانتظار"
+    },
+    "checks": {
+      "schema_columns": "عناوين الأعمدة كما هو متوقع",
+      "bylaw_code_known": "رمز اللائحة معروف",
+      "grade_band_coverage": "شرائح التقديرات تغطي 0–100٪",
+      "credit_limit_priority_unique": "صفوف حدود الساعات لا تتعارض",
+      "source_reference_present": "المصدر مذكور",
+      "course_code_unique": "رموز المواد غير مكررة",
+      "credits_non_negative": "الساعات 0 أو أكثر",
+      "component_hours_present": "ساعات أجزاء المادة مذكورة",
+      "same_bylaw_requisites": "المتطلبات السابقة داخل اللائحة نفسها",
+      "course_code_known": "رمز المادة موجود",
+      "plan_grid_aligned": "جدول الخطة منظّم بشكل صحيح",
+      "elective_pool_consistent": "مجموعات الاختياري متسقة",
+      "university_id_unique": "الأرقام الجامعية غير مكررة",
+      "program_track_match": "البرنامج والمسار متطابقان",
+      "placement_present": "موقع المادة في الخطة مذكور",
+      "student_known": "الطالب موجود",
+      "course_known": "المادة موجودة",
+      "attempt_unique": "صف واحد لكل محاولة",
+      "percentage_in_range": "النسبة بين 0 و100",
+      "pass_test_inputs_present": "بيانات اختبار النجاح موجودة",
+      "label_matches_pass_test": "التقدير يطابق اختبار النجاح",
+      "attempt_state_derived": "يمكن تحديد حالة المحاولة"
+    },
+    "banner": {
+      "session": "جلسة الاستيراد:",
+      "cutoff": "البيانات حتى: {{term}}",
+      "source": "المصدر: {{source}}",
+      "finished": "{{name}} · اكتمل {{date}}",
+      "started": "{{name}} · بدأ {{date}}",
+      "latency": "وقت المعالجة",
+      "passRate": "نسبة النجاح"
+    },
+    "validating": {
+      "title": "نفحص ملفك",
+      "body": "نفحص {{rows}} صف وفق {{checks}} قواعد. تتحدث هذه الصفحة تلقائيًا."
+    },
+    "failed": {
+      "title": "تم رفض هذه الدفعة",
+      "body": "لم يُحمَّل أي صف. أصلح الملف وارفعه مرة أخرى."
+    },
+    "outcome": {
+      "passStatus": "المقبول",
+      "accepted": "السجلات المقبولة",
+      "compliant": "سليم",
+      "acceptedShare": "{{share}} من الصفوف",
+      "acceptedFooter": "أُضيفت دون ملاحظات",
+      "ofTotal": "{{value}} / {{total}}",
+      "discrepancyStatus": "التحذيرات",
+      "flagged": "السجلات المُعلَّمة",
+      "attention": "تحتاج إلى فحص",
+      "flaggedShare": "{{share}} مُعلَّمة",
+      "flaggedFooter": "أُضيفت مع تحذير",
+      "pendingReview": "{{count}} بانتظار المراجعة",
+      "fatalStatus": "الأخطاء",
+      "rejected": "السجلات المرفوضة",
+      "quarantined": "محجوزة",
+      "rejectedShare": "{{share}} مرفوضة",
+      "rejectedFooter": "لم تُضف",
+      "errors_zero": "لا خطأ",
+      "errors_one": "خطأ واحد",
+      "errors_two": "خطآن",
+      "errors_few": "{{value}} أخطاء",
+      "errors_many": "{{value}} خطأ",
+      "errors_other": "{{value}} خطأ"
+    },
+    "issues": {
+      "title": "تقرير التحقق",
+      "subtitle": "صفوف تقرير الدفعة {{code}}",
+      "shown": "عرض {{shown}} من {{total}} صفوف",
+      "search": "ابحث بالسجل أو الرمز أو الرسالة…",
+      "severityFilter": "الخطورة",
+      "reviewFilter": "حالة المراجعة",
+      "tabs": {
+        "all": "الكل",
+        "error": "الأخطاء",
+        "warning": "التحذيرات",
+        "info": "معلومات"
+      },
+      "review": {
+        "all": "أي حالة مراجعة",
+        "open": "بحاجة إلى مراجعة",
+        "acknowledged": "تمت مراجعتها"
+      },
+      "columns": {
+        "row": "الصف",
+        "entity": "السجل المصدر",
+        "status": "الحالة",
+        "diagnostics": "ما وجدناه",
+        "action": "الإجراء"
+      },
+      "raw": "القيمة:",
+      "gapLink": "فجوة البيانات {{code}}",
+      "noted": "للعلم فقط",
+      "reviewed": "تمت المراجعة",
+      "reopen": "إعادة فتح مراجعة الصف {{row}}",
+      "markReviewed": "تمت المراجعة",
+      "toastReviewed": "تم تحديد الصف {{row}} كمُراجَع.",
+      "toastReopened": "الصف {{row}} بحاجة إلى مراجعة مجددًا.",
+      "emptyValidating": "تظهر الصفوف هنا بعد انتهاء التحقق.",
+      "emptyClean": "لا توجد ملاحظات. كل صف اجتاز كل الفحوص."
+    },
+    "checksCard": {
+      "title": "القواعد التي نفحصها",
+      "passed": "نجح {{passed}} من {{total}}",
+      "withIssues": "{{status}} · {{count}}",
+      "footer": "الفحوص التي تمت على {{code}}"
+    },
+    "reviewCard": {
+      "title": "قائمة المراجعة",
+      "open": "{{count}} مفتوحة",
+      "body": "الصفوف المرفوضة لا تصل إلى جداول التخطيط. الصفوف التي عليها علامة تُحمَّل، لكن على المسؤول أن يراجعها. الإجماليات لكل الدفعات المكتملة:",
+      "rejectedHere": "{{count}} مرفوضة في هذه الدفعة",
+      "showRejected": "عرض الأخطاء"
+    },
+    "feedsCard": {
+      "title": "مصادر البيانات",
+      "batches": "{{count}} دفعات",
+      "lastImport": "آخر رفع {{date}}",
+      "never": "لم يُرفع"
+    },
+    "history": {
+      "title": "سجل الاستيراد",
+      "subtitle": "كل الملفات المرفوعة، الأحدث أولًا. اختر ملفًا لترى تفاصيله.",
+      "search": "ابحث باسم الملف أو رمز الدفعة أو من رفعه…",
+      "kind": "نوع الاستيراد",
+      "allKinds": "كل أنواع الاستيراد",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "viewing": "معروضة",
+      "inserted": "{{count}} مُدرجة",
+      "empty": "لم تُرفع أي ملفات بعد.",
+      "columns": {
+        "batch": "الدفعة",
+        "kind": "النوع والمصدر",
+        "rows": "الصفوف",
+        "issues": "الملاحظات",
+        "uploaded": "الرفع",
+        "status": "الحالة"
+      },
+      "errors_zero": "لا خطأ",
+      "errors_one": "خطأ واحد",
+      "errors_two": "خطآن",
+      "errors_few": "{{value}} أخطاء",
+      "errors_many": "{{value}} خطأ",
+      "errors_other": "{{value}} خطأ",
+      "warnings_zero": "لا تحذير",
+      "warnings_one": "تحذير واحد",
+      "warnings_two": "تحذيران",
+      "warnings_few": "{{value}} تحذيرات",
+      "warnings_many": "{{value}} تحذير",
+      "warnings_other": "{{value}} تحذير"
+    },
+    "empty": {
+      "title": "لا توجد عمليات استيراد بعد",
+      "body": "للبدء، ارفع جدول لائحة أو جدول مواد أو خطة دراسية أو قائمة طلاب أو ملف تسجيل."
+    },
+    "upload": {
+      "title": "رفع ملف للفحص",
+      "description": "نفحص الملف صفًا صفًا. الصفوف التي تخالف قاعدة تُرفض أو توضع عليها علامة. ولا نصححها لك أبدًا.",
+      "kind": "نوع الاستيراد",
+      "file": "الملف",
+      "fileHint": "ملف ‎.csv أو ‎.xlsx.",
+      "choose": "اختر ملف ‎.csv أو ‎.xlsx",
+      "unsupported": "ارفع ملف ‎.csv أو ‎.xlsx.",
+      "bylaw": "اللائحة",
+      "bylawHint": "اللائحة التي يتبع لها ملف الكتالوج.",
+      "noBylaw": "غير مرتبط بلائحة",
+      "term": "آخر فصل للبيانات",
+      "termHint": "آخر فصل فيه نتائج داخل الملف المصدَّر.",
+      "chooseTerm": "اختر فصلًا",
+      "termRequired": "ملفات التسجيل تحتاج إلى تحديد آخر فصل للبيانات.",
+      "notes": "ملاحظات",
+      "optionsError": "لم نستطع تحميل اللوائح والفصول. أغلق النافذة وحاول مرة أخرى.",
+      "submit": "رفع وفحص",
+      "success": "تم رفع {{file}}. نفحصه الآن."
+    }
+  },
+  "adminPrograms": {
+    "eyebrow": [
+      "البرامج",
+      "تعريفات الدرجات العلمية"
+    ],
+    "description": "اعرض البرامج الدراسية ومساراتها واللوائح التي تحدد متى يستطيع الطالب التخرج.",
+    "ch": "س.م",
+    "bylaw": {
+      "long": {
+        "old_cs": "اللائحة القديمة (2019)",
+        "bylaw_2025": "لائحة 2025"
+      },
+      "charter": {
+        "old_cs": "اللائحة القديمة (2019)",
+        "bylaw_2025": "لائحة 2025 (الجديدة)"
+      }
+    },
+    "bylawStatus": {
+      "draft": "مسودة",
+      "active": "سارية",
+      "retired": "ملغاة"
+    },
+    "degree": {
+      "bsc": "بكالوريوس"
+    },
+    "trackStatus": {
+      "active": "نشط",
+      "planned": "مخطط",
+      "inactive": "غير نشط"
+    },
+    "category": {
+      "university_requirements": "متطلبات الجامعة",
+      "faculty_core": "المتطلبات الأساسية للكلية",
+      "track_mandatory": "مواد المسار الإجبارية",
+      "electives": "المواد الاختيارية الحرة واختيارية المسار"
+    },
+    "stats": {
+      "degrees": "الدرجات العلمية",
+      "degreesHint_zero": "لا توجد صفوف برامج",
+      "degreesHint_one": "صف برنامج واحد",
+      "degreesHint_two": "صفا برنامج",
+      "degreesHint_few": "{{value}} صفوف برامج",
+      "degreesHint_many": "{{value}} صف برنامج",
+      "degreesHint_other": "{{value}} صف برنامج",
+      "degreesBadge": "لوائح الدرجات",
+      "tracks": "المسارات النشطة",
+      "tracksHint": "{{planned}} مخطط · {{inactive}} غير نشط",
+      "tracksBadge_zero": "لا مسارات",
+      "tracksBadge_one": "مسار واحد",
+      "tracksBadge_two": "مساران",
+      "tracksBadge_few": "{{value}} مسارات",
+      "tracksBadge_many": "{{value}} مسارًا",
+      "tracksBadge_other": "{{value}} مسار",
+      "frameworks": "اللوائح المستخدمة",
+      "frameworksBadge": "اللوائح"
+    },
+    "directive": {
+      "title": "كل لائحة مستقلة بذاتها",
+      "badge": "فصل اللوائح",
+      "body": "المسارات التابعة للوائح مختلفة لها متطلباتها السابقة وقواعد تخرجها الخاصة. واستبدال المادة لا ينتقل أبدًا من لائحة إلى أخرى."
+    },
+    "filters": {
+      "search": "ابحث باسم البرنامج أو رمزه…",
+      "bylaw": "اللائحة",
+      "allBylaws": "كل اللوائح"
+    },
+    "catalog": {
+      "title": "كتالوج المسارات",
+      "badge_zero": "لا برامج",
+      "badge_one": "برنامج واحد",
+      "badge_two": "برنامجان",
+      "badge_few": "{{value}} برامج",
+      "badge_many": "{{value}} برنامجًا",
+      "badge_other": "{{value}} برنامج",
+      "subtitle": "البرامج مجمعة حسب اللائحة. ويظهر لكل برنامج مساراته.",
+      "emptyTitle": "لا توجد برامج",
+      "emptyBody": "أنشئ برنامجًا تحت لائحة، ثم يمكنك إضافة المسارات.",
+      "footerNote": "ساعات التخرج تأتي من لائحة كل برنامج.",
+      "footerCount": "{{tracks}} مسارات في {{programs}} صفوف برامج",
+      "groupMeta_zero": "{{credits}} س.م للتخرج · لا برامج",
+      "groupMeta_one": "{{credits}} س.م للتخرج · برنامج واحد",
+      "groupMeta_two": "{{credits}} س.م للتخرج · برنامجان",
+      "groupMeta_few": "{{credits}} س.م للتخرج · {{programs}} برامج",
+      "groupMeta_many": "{{credits}} س.م للتخرج · {{programs}} برنامجًا",
+      "groupMeta_other": "{{credits}} س.م للتخرج · {{programs}} برنامج"
+    },
+    "program": {
+      "withoutTrack_zero": "لا طلاب بلا مسار",
+      "withoutTrack_one": "طالب واحد بلا مسار",
+      "withoutTrack_two": "طالبان بلا مسار",
+      "withoutTrack_few": "{{value}} طلاب بلا مسار",
+      "withoutTrack_many": "{{value}} طالبًا بلا مسار",
+      "withoutTrack_other": "{{value}} طالب بلا مسار",
+      "tracksCaption": "مسارات {{name}}",
+      "noTracks": "لا توجد مسارات لهذا البرنامج بعد.",
+      "trackCount_zero": "لا مسارات",
+      "trackCount_one": "مسار واحد ({{active}} نشط)",
+      "trackCount_two": "مساران ({{active}} نشط)",
+      "trackCount_few": "{{value}} مسارات ({{active}} نشطة)",
+      "trackCount_many": "{{value}} مسارًا ({{active}} نشطًا)",
+      "trackCount_other": "{{value}} مسار ({{active}} نشط)",
+      "studentCount_zero": "لا طلاب",
+      "studentCount_one": "طالب واحد",
+      "studentCount_two": "طالبان",
+      "studentCount_few": "{{value}} طلاب",
+      "studentCount_many": "{{value}} طالبًا",
+      "studentCount_other": "{{value}} طالب"
+    },
+    "columns": {
+      "track": "المسار",
+      "code": "الرمز",
+      "totalCredits": "إجمالي الساعات",
+      "status": "الحالة",
+      "students": "الطلاب",
+      "plans": "الخطط / المجموعات",
+      "plansTitle": "{{plans}} قوالب خطط، {{pools}} مجموعات مواد اختيارية",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "newProgram": "برنامج جديد",
+      "registerTrack": "إضافة مسار",
+      "edit": "تعديل",
+      "editProgram": "تعديل البرنامج {{name}}",
+      "addTrack": "إضافة مسار",
+      "editTrack": "تعديل المسار {{name}}"
+    },
+    "charters": {
+      "title": "مقارنة اللوائح",
+      "subtitle": "الساعات المطلوبة في كل لائحة. والفروق مقارنة باللائحة السابقة.",
+      "total": "الإجمالي {{value}} س.م",
+      "credits": "{{value}} س.م",
+      "diff": "{{value}} س.م",
+      "effective": "من دفعة {{cohort}}",
+      "unverified": "لم نتحقق من هذا التوزيع مع نص اللائحة",
+      "noBreakdown": "لا يوجد توزيع للساعات محفوظ لهذه اللائحة.",
+      "appliesTo": "تنطبق على: {{tracks}}",
+      "noTracks": "لا مسارات بعد",
+      "separator": "، ",
+      "phaseOut": "تنتهي مع دفعة {{cohort}}",
+      "current": "اللائحة الحالية",
+      "empty": "لا توجد لوائح بعد"
+    },
+    "form": {
+      "bylaw": "اللائحة",
+      "sourceReference": "المصدر",
+      "sourceReferenceHint": "من أين جاءت هذه البيانات، مثل لائحة 2025، المادة 4.",
+      "save": "حفظ التغييرات"
+    },
+    "programForm": {
+      "createTitle": "برنامج دراسي جديد",
+      "createDescription": "كل برنامج يتبع لائحة واحدة. والدرجة نفسها تحت لائحتين تعني صفين.",
+      "editTitle": "تعديل البرنامج",
+      "bylawImmutable": "لا يمكنك تغيير اللائحة بعد إنشاء البرنامج.",
+      "code": "رمز البرنامج",
+      "codeHint": "يجب ألا يتكرر في اللائحة، مثل CS.",
+      "name": "اسم البرنامج",
+      "create": "إنشاء البرنامج"
+    },
+    "trackForm": {
+      "createTitle": "إضافة مسار",
+      "createDescription": "يبدأ المسار الجديد بحالة مخطط حتى تفتحه للطلاب.",
+      "editTitle": "تعديل المسار",
+      "program": "البرنامج",
+      "name": "اسم المسار",
+      "code": "رمز المسار",
+      "codeHint": "استخدم أحرفًا صغيرة. يجب ألا يتكرر في البرنامج، مثل big_data.",
+      "description": "الوصف",
+      "descriptionHint": "اختياري. سطر واحد يظهر تحت اسم المسار.",
+      "status": "الحالة",
+      "create": "إضافة المسار"
+    },
+    "toast": {
+      "programCreated": "تم إنشاء البرنامج {{name}}.",
+      "programUpdated": "تم تحديث البرنامج {{name}}.",
+      "trackCreated": "تمت إضافة المسار {{name}}.",
+      "trackUpdated": "تم تحديث المسار {{name}}."
+    }
+  },
+  "adminStudyPlans": {
+    "eyebrow": [
+      "كتالوج المواد",
+      "قوالب الخطط الدراسية"
+    ],
+    "description": "أوراق الخطط الدراسية الرسمية، فصلًا بفصل. كل خانة فيها مادة واحدة أو مجموعة اختيارية واحدة، منقولة من ملف الخطط.",
+    "bylawTemplates": "{{bylaw}}: {{value}} قوالب",
+    "bylawBlocked": "{{bylaw}}: غير متاحة",
+    "notice": {
+      "title": "القوالب تتبع ملف الخطط الرسمي",
+      "badge": "قاعدة ثابتة",
+      "body": "الخانات تأتي من الأوراق المصدرية فقط. الأجزاء التي لم نستطع قراءتها تبقى فارغة وتُسجَّل كفجوات بيانات. لا نضيف خانات من عندنا.",
+      "pill": "لم نخمّن الخانات الفارغة."
+    },
+    "stats": {
+      "templates": "قوالب الخطط",
+      "templatesHint": "{{complete}} مكتملة · {{gaps}} بها فجوات بيانات",
+      "slots": "خانات الخطط",
+      "slotsHint": "{{value}} مجموعات اختيارية",
+      "courses": "مواد مختلفة",
+      "coursesHint": "الخانات الثابتة مع المواد الموجودة في المجموعات الاختيارية",
+      "approximate": "خانات غير واضحة",
+      "approximateHint": "{{value}} أجزاء غير مقروءة تُركت فارغة"
+    },
+    "blocked": {
+      "title": "قوالب {{bylaw}} غير متاحة",
+      "reason": {
+        "nile_ask_3": "لم نستلم من جامعة النيل الخطط الدراسية لهذه اللائحة فصلًا بفصل (الطلب 3). لا توجد قوالب بعد، ولن نخمّنها. ستظهر عندما تصل الأوراق الرسمية.",
+        "default": "لا توجد قوالب لهذه اللائحة بعد، ولن نخمّنها."
+      }
+    },
+    "bylaw": {
+      "old_cs": "اللائحة القديمة (2019)",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "tracks": {
+      "media": "الوسائط",
+      "big_data": "البيانات الضخمة",
+      "general": "علوم الحاسب العامة"
+    },
+    "englishPath": {
+      "intensive": "إنجليزي مكثف",
+      "english_1": "إنجليزي 1"
+    },
+    "mathPath": {
+      "precalculus": "ما قبل التفاضل",
+      "calculus_1": "تفاضل 1"
+    },
+    "termType": {
+      "fall": "الخريف",
+      "spring": "الربيع"
+    },
+    "status": {
+      "complete": "مكتمل",
+      "has_gaps": "به فجوات ({{value}})",
+      "has_gaps_short": "به فجوات بيانات"
+    },
+    "list": {
+      "title": "قوالب الخطط الدراسية المسجلة",
+      "badge": "قسم علوم الحاسب",
+      "emptyTitle": "لا توجد قوالب",
+      "emptyBlocked": "لا توجد قوالب لهذه اللائحة لأننا لم نستلم خططها الدراسية."
+    },
+    "filters": {
+      "search": "ابحث باسم الورقة أو المسار…",
+      "bylaw": "اللائحة",
+      "allBylaws": "كل اللوائح",
+      "track": "المسار",
+      "allTracks": "كل المسارات",
+      "english": "مسار الإنجليزي",
+      "allEnglish": "كل مسارات الإنجليزي",
+      "math": "مسار الرياضيات",
+      "allMath": "كل مسارات الرياضيات",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "focus": "الفصل المعروض في عمود الخانات"
+    },
+    "columns": {
+      "sheet": "الورقة",
+      "track": "المسار",
+      "english": "الإنجليزي",
+      "math": "الرياضيات",
+      "slots": "الخانات",
+      "credits": "الساعات",
+      "bylaw": "اللائحة",
+      "status": "الحالة"
+    },
+    "focusLabel": "السنة {{year}} {{term}}",
+    "focusSlots": "{{value}} في {{focus}}",
+    "totalSlots": "{{value}} خانة إجمالًا",
+    "credits": "{{value}} ساعة معتمدة",
+    "creditsShort": "{{value}} س.م",
+    "creditsUnknown": "الساعات تختلف",
+    "creditsUnknownSlots": "{{value}} خانات بساعات مختلفة",
+    "detail": {
+      "title": "الخطة حسب الفصل",
+      "subtitle": "خانات القالب",
+      "slotsLoaded": "{{value}} خانة",
+      "creditsTotal": "{{value}} ساعة معتمدة إجمالًا",
+      "addSlot": "إضافة خانة",
+      "creditsUnknown": "{{value}} خانات اختيارية فيها مواد بساعات مختلفة، لذلك لا تدخل في الإجماليات.",
+      "gapTitle": "فجوة البيانات رقم {{id}}: لم نخمّن",
+      "gapSource": "المصدر: {{source}}",
+      "source": "المصدر: {{source}}"
+    },
+    "yearN": "السنة {{n}}",
+    "yearCredits": "{{value}} ساعة معتمدة",
+    "yearCreditsPartial": "{{value}} ساعة معتمدة (الفصول المقروءة فقط)",
+    "yearNotGuessed": "الساعات غير معروفة: لم نخمّنها",
+    "termTitle": "السنة {{year}} · {{term}}",
+    "slotsCount": "{{value}} خانات",
+    "slotN": "خانة رقم {{n}}",
+    "addSlotTo": "إضافة خانة إلى {{term}}",
+    "addVerifiedSlot": "إضافة خانة من مصدر موثّق",
+    "termEmpty": "لا توجد خانات في هذا الفصل.",
+    "notGuessed": "لم نخمّن",
+    "notGuessedTitle": "جزء من الورقة غير مقروء",
+    "notGuessedGap": "مسجلة كفجوة بيانات رقم {{id}}: {{description}}",
+    "notGuessedGapId": "مسجلة كفجوة بيانات رقم {{id}}.",
+    "notGuessedBody": "لم نخمّن أي خانات لهذا الفصل.",
+    "slotKind": {
+      "course": "مادة",
+      "elective_pool": "مجموعة اختيارية"
+    },
+    "pool": {
+      "choose": "اختر {{value}}",
+      "chooseFrom": "اختر {{value}} من {{total}} مواد"
+    },
+    "prereq": "المتطلب السابق",
+    "prereqNone": "لا يوجد",
+    "or": "أو",
+    "placement": "اختبار تحديد المستوى {{code}}",
+    "standing": {
+      "freshman": "مستوى السنة الأولى",
+      "sophomore": "مستوى السنة الثانية",
+      "junior": "مستوى السنة الثالثة",
+      "senior": "مستوى السنة الرابعة"
+    },
+    "slotActions": {
+      "label": "إجراءات {{name}}",
+      "edit": "تعديل الخانة",
+      "remove": "حذف الخانة"
+    },
+    "form": {
+      "createTitle": "إضافة خانة للخطة",
+      "editTitle": "تعديل خانة الخطة",
+      "description": "القالب {{sheet}}. أدخل فقط ما تعرضه الورقة المصدرية.",
+      "year": "السنة الدراسية",
+      "term": "الفصل",
+      "position": "الترتيب",
+      "kind": "محتوى الخانة",
+      "kindHint": "الخانة فيها مادة واحدة أو مجموعة اختيارية واحدة، وليس الاثنين معًا.",
+      "course": "المادة",
+      "pickCourse": "اختر مادة…",
+      "pool": "المجموعة الاختيارية",
+      "pickPool": "اختر مجموعة اختيارية…",
+      "sourceReference": "المصدر",
+      "sourceReferenceHint": "الورقة والخلية، مثل Math_ENGL1_Media، السنة 2 خريف، الصف 3.",
+      "create": "إضافة الخانة",
+      "save": "حفظ التغييرات",
+      "errors": {
+        "taken": "هذا الترتيب مستخدم في هذا الفصل. اختر ترتيبًا آخر.",
+        "must_be_positive": "يجب أن يكون الترتيب رقمًا صحيحًا، 1 أو أكثر.",
+        "between_1_and_6": "يجب أن تكون السنة الدراسية بين 1 و6.",
+        "invalid": "هذه القيمة غير مسموحة.",
+        "course_xor_pool": "اختر مادة واحدة أو مجموعة اختيارية واحدة، وليس الاثنين.",
+        "not_found": "هذا العنصر لم يعد موجودًا.",
+        "bylaw_mismatch": "هذا العنصر يتبع لائحة مختلفة عن لائحة القالب.",
+        "required": "هذا الحقل مطلوب."
+      }
+    },
+    "confirm": {
+      "removeTitle": "حذف {{name}} من الخطة؟",
+      "removeBody": "سيصبح الترتيب {{position}} في السنة {{year}} {{term}} فارغًا. التوقعات التي تستخدم هذا القالب لن تحسبه بعد الآن.",
+      "remove": "حذف الخانة"
+    },
+    "toast": {
+      "created": "تمت إضافة {{name}} إلى الخطة.",
+      "updated": "تم تحديث خانة {{name}}.",
+      "removed": "تم حذف {{name}} من الخطة."
+    },
+    "policyTitle": "ما يمكن للمسؤول فعله هنا",
+    "policyBody": "القوالب هي البيانات الأولية لتوقعات الطلب. ما زال المنسقون هم من يقررون الشعب التي تُفتح ويضعون الجدول."
+  },
+  "adminTerms": {
+    "eyebrow": [
+      "تقويم الجامعة",
+      "سجلات شؤون الطلاب"
+    ],
+    "description": "اعرض الفصول الدراسية وترتيبها في كل عام أكاديمي. التسجيلات والتوقعات والقرارات تعتمد على الفصول، لذلك لا يمكنك حذف فصل.",
+    "cycle": "العام الأكاديمي",
+    "allYears": "كل الأعوام الأكاديمية",
+    "ayOption": "العام {{label}} ({{value}} فصول)",
+    "newTerm": "فصل جديد",
+    "termLabel": "{{type}} {{year}}",
+    "termType": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "status": {
+      "draft": "مسودة",
+      "upcoming": "قادم",
+      "active": "نشط",
+      "closed": "مغلق"
+    },
+    "registration": {
+      "locked": "مغلق",
+      "open": "مفتوح"
+    },
+    "weeks": "{{value}} أسبوعًا",
+    "noDates": "لم تُحدد التواريخ",
+    "stats": {
+      "total": "كل الفصول",
+      "current": "الفصل الحالي",
+      "next": "الفصل التالي",
+      "registrationOpen": "التسجيل مفتوح",
+      "noneActive": "لا يوجد فصل نشط",
+      "noneUpcoming": "لا يوجد فصل مخطط",
+      "ay": "العام {{label}}",
+      "startsOn": "يبدأ {{date}}",
+      "allLocked": "التسجيل مغلق في كل الفصول"
+    },
+    "list": {
+      "title": "ترتيب الفصول",
+      "badge": "ترتيب ثابت",
+      "order": "الأحدث أولًا · الخريف 1، الربيع 2، الصيف 3",
+      "footer": "لا يمكن حذف الفصول. عندما يستخدم شيء ما فصلًا، لا يمكن تغيير سنته أو نوعه.",
+      "count": "{{value}} فصول"
+    },
+    "filters": {
+      "status": "الحالة",
+      "allStatuses": "الكل",
+      "type": "نوع الفصل",
+      "allTypes": "كل أنواع الفصول"
+    },
+    "columns": {
+      "year": "العام الأكاديمي",
+      "term": "الفصل",
+      "order": "الترتيب",
+      "status": "الحالة",
+      "dates": "التواريخ",
+      "registration": "التسجيل",
+      "usage": "مستخدم في",
+      "actions": "الإجراءات"
+    },
+    "usage": {
+      "inUse": "مستخدم",
+      "none": "غير مستخدم",
+      "counts": "{{enrollments}} تسجيلات · {{forecasts}} توقعات · {{decisions}} قرارات",
+      "title": "أين يُستخدم هذا الفصل",
+      "enrollments": "التسجيلات",
+      "forecasts": "تشغيلات التوقع",
+      "decisions": "قرارات الطرح"
+    },
+    "rowActions": {
+      "label": "إجراءات {{term}}",
+      "edit": "تعديل الفصل",
+      "lock": "إغلاق التسجيل",
+      "unlock": "فتح التسجيل"
+    },
+    "timeline": {
+      "eyebrow": "الجدول الزمني للعام",
+      "title": "الجدول الزمني للعام {{label}}",
+      "titleNone": "الجدول الزمني",
+      "badge": "عام أكاديمي واحد",
+      "label": "تواريخ الفصول خلال العام الأكاديمي",
+      "noDates": "لا يوجد فصل في هذا العام له تاريخ بداية ونهاية بعد.",
+      "noSpan": "لم تُحدد التواريخ",
+      "empty": "لا توجد فصول في هذا العام الأكاديمي."
+    },
+    "rules": {
+      "title": "قواعد التقويم",
+      "body": "التسجيلات والتوقعات وقرارات الطرح كلها ترتبط بالفصول. يطبّق النظام هذه القواعد تلقائيًا.",
+      "noDelete": {
+        "title": "لا حذف",
+        "body": "لا يمكنك حذف فصل لأن سجلات أخرى تستخدمه."
+      },
+      "unique": {
+        "title": "فصل واحد لكل سنة ونوع",
+        "body": "يمكن أن يكون للعام فصل خريف واحد وفصل ربيع واحد وفصل صيف واحد."
+      },
+      "oneActive": {
+        "title": "فصل نشط واحد",
+        "body": "أغلق الفصل النشط قبل تفعيل فصل آخر."
+      },
+      "closedLocked": {
+        "title": "الفصول المغلقة يبقى تسجيلها مغلقًا",
+        "body": "يبقى التسجيل مغلقًا في الفصل المغلق."
+      },
+      "referenced": {
+        "title": "الفصول المستخدمة تحتفظ بسنتها ونوعها",
+        "body": "عندما يستخدم شيء ما فصلًا، لا يمكن تغيير سنته أو نوعه."
+      }
+    },
+    "form": {
+      "createTitle": "فصل دراسي جديد",
+      "createDescription": "يبدأ الفصل الجديد كمسودة، إلا إذا اخترت حالة أخرى.",
+      "editTitle": "تعديل {{term}}",
+      "year": "السنة الميلادية",
+      "yearHint": "يتبع العام الأكاديمي {{label}}.",
+      "type": "نوع الفصل",
+      "status": "الحالة",
+      "statusHint": "يمكن أن يكون فصل واحد فقط نشطًا في الوقت نفسه.",
+      "startsOn": "تاريخ البداية",
+      "endsOn": "تاريخ النهاية",
+      "registrationLocked": "التسجيل مغلق",
+      "registrationLockedHint": "لا يستطيع الطلاب التسجيل في فصل مغلق.",
+      "closedLocked": "التسجيل يبقى مغلقًا دائمًا في الفصل المغلق.",
+      "identityFixed": "هذا الفصل مستخدم في {{enrollments}} تسجيلات و{{forecasts}} تشغيلات توقع و{{decisions}} قرارات. لا يمكنك تغيير سنته أو نوعه.",
+      "create": "إنشاء الفصل",
+      "save": "حفظ التغييرات",
+      "errors": {
+        "between_1990_and_2100": "أدخل سنة بين 1990 و2100.",
+        "invalid": "هذه القيمة غير مسموح بها.",
+        "invalid_date": "أدخل تاريخًا صحيحًا.",
+        "must_be_after_starts_on": "يجب أن يكون تاريخ النهاية بعد تاريخ البداية.",
+        "closed_term_must_be_locked": "يجب أن يبقى التسجيل مغلقًا في الفصل المغلق.",
+        "taken": "هذا الفصل موجود بالفعل لهذه السنة.",
+        "active_term_exists": "يوجد فصل نشط بالفعل. أغلقه أولًا.",
+        "required": "هذا الحقل مطلوب.",
+        "term_in_use": "هذا الفصل مستخدم في {{enrollments}} تسجيلات و{{forecasts}} تشغيلات توقع و{{decisions}} قرارات. لا يمكنك تغيير سنته أو نوعه."
+      }
+    },
+    "toast": {
+      "created": "تم إنشاء {{term}}.",
+      "updated": "تم تحديث {{term}}.",
+      "locked": "تم إغلاق التسجيل في {{term}}.",
+      "unlocked": "تم فتح التسجيل في {{term}}."
+    }
+  },
+  "adminUniversityData": {
+    "eyebrow": [
+      "البيانات المرجعية",
+      "إدارة بيانات الجامعة"
+    ],
+    "description": "أدر البيانات المرجعية المستوردة من المسجل المركزي ونظام معلومات الطلاب. راجع سجلات الاستيراد وقوائم أعضاء هيئة التدريس والطلاب.",
+    "actions": {
+      "auditLog": "سجل الإصدارات",
+      "ingest": "استيراد لقطة"
+    },
+    "stats": {
+      "year": "العام الأكاديمي النشط",
+      "yearValue": "العام {{years}}",
+      "yearHint": "فصل التخطيط: {{term}} ({{status}})",
+      "faculty": "قائمة هيئة التدريس المراجعة",
+      "facultyHint": "{{total}} صفًا في القائمة الحالية",
+      "active": "نشط",
+      "flagged": "{{value}} عليه علامة",
+      "records": "سجلات الطلاب المستوردة",
+      "parsed": "مقروء",
+      "recordsHint": "{{students}} طالبًا مختلفًا",
+      "lock": "حالة البيانات والقفل",
+      "lockedHint": "مقفلة ضد {{scope}} منذ {{date}}",
+      "unlockedHint": "مفتوحة للقطات الجديدة"
+    },
+    "lockState": {
+      "open": "مفتوحة",
+      "pre_forecast_freeze": "مجمدة قبل التوقع",
+      "frozen": "مجمدة"
+    },
+    "lockScope": {
+      "unverified_writes": "التغييرات غير المراجعة",
+      "all_writes": "كل التغييرات"
+    },
+    "term": {
+      "label": "{{type}} {{year}}",
+      "fallback": "الفصل رقم {{id}}",
+      "type": {
+        "fall": "خريف",
+        "spring": "ربيع",
+        "summer": "صيف"
+      },
+      "status": {
+        "draft": "مسودة",
+        "upcoming": "قادم",
+        "active": "نشط",
+        "closed": "مغلق"
+      }
+    },
+    "tabs": {
+      "label": "أقسام بيانات الجامعة",
+      "faculty": "قائمة هيئة التدريس",
+      "registrations": "استيراد التسجيلات",
+      "snapshots": "سجل الإصدارات"
+    },
+    "filters": {
+      "search": {
+        "faculty": "ابحث برمز الموظف أو الاسم…",
+        "registrations": "ابحث برقم الطالب أو رمز المادة…",
+        "snapshots": "ابحث بالإصدار أو اسم الملف…"
+      },
+      "status": "الحالة",
+      "allStatuses": "كل الحالات",
+      "department": "القسم",
+      "allDepartments": "كل الأقسام",
+      "flag": "نتيجة الفحص",
+      "allFlags": "كل نتائج الفحص",
+      "flagged": "السجلات",
+      "allRecords": "كل السجلات",
+      "flaggedOnly": "التي عليها علامة فقط",
+      "acceptedOnly": "المقبولة فقط",
+      "kind": "نوع اللقطة",
+      "allKinds": "كل الأنواع"
+    },
+    "snapshot": {
+      "source": "المصدر: {{source}}",
+      "file": "الملف:",
+      "timestamp": "الوقت:",
+      "accepted": "مقبول",
+      "flagged": "عليه علامة",
+      "none": "لم تُستورد أي لقطة بعد."
+    },
+    "source": {
+      "hr_academic_affairs": "الموارد البشرية المركزية والشؤون الأكاديمية",
+      "registrar_sis": "لقطة قائمة نظام المسجل"
+    },
+    "kind": {
+      "faculty_roster": "قائمة هيئة التدريس",
+      "registration": "استيراد التسجيلات"
+    },
+    "department": {
+      "computer_science": "علوم الحاسب",
+      "ai_data": "الذكاء الاصطناعي والبيانات",
+      "basic_sciences": "العلوم الأساسية",
+      "humanities": "العلوم الإنسانية"
+    },
+    "rank": {
+      "full_professor": "أستاذ",
+      "associate_professor": "أستاذ مشارك",
+      "assistant_professor": "أستاذ مساعد",
+      "lecturer": "مدرس",
+      "assistant_lecturer": "مدرس مساعد",
+      "teaching_assistant": "معيد"
+    },
+    "facultyStatus": {
+      "verified_active": "تمت مراجعته ونشط",
+      "quota_flag": "علامة حصة",
+      "missing_rank": "الدرجة العلمية ناقصة",
+      "inactive": "غير نشط"
+    },
+    "flagReason": {
+      "dual_department_quota": "هذا الشخص يعمل في قسمين. يجب أن يؤكد مجلس الجامعة الحصة.",
+      "rank_not_in_hr": "الدرجة العلمية غير موجودة في ملف الموارد البشرية.",
+      "appointment_ended": "انتهى التعيين. لا ينبغي أن يدرّس هذا الحساب في هذا الفصل."
+    },
+    "appointment": {
+      "primary_appointment": "تعيين أساسي",
+      "tenure_track": "مسار التثبيت",
+      "ta_pool": "مجموعة المعيدين المتفرغين",
+      "none": "لا توجد ملاحظة"
+    },
+    "faculty": {
+      "title": "استيراد قائمة هيئة التدريس",
+      "split": "{{primary}} ({{primaryShare}}) / {{secondary}} ({{secondaryShare}})",
+      "noFlag": "— لا شيء ({{note}})",
+      "inspect": "فحص",
+      "resolve": "معالجة",
+      "inspectLabel": "فحص {{name}}",
+      "resolveLabel": "معالجة علامة {{name}}",
+      "note": "لا يمكنك تعديل حصص من يعمل في قسمين من هنا. أرسل طلب موافقة إلى الشؤون الأكاديمية.",
+      "columns": {
+        "id": "رقم عضو هيئة التدريس",
+        "name": "الاسم",
+        "department": "القسم",
+        "rank": "الدرجة العلمية",
+        "status": "الحالة",
+        "flag": "سبب العلامة",
+        "action": "الإجراء"
+      }
+    },
+    "facultyDetail": {
+      "title": "سجل عضو هيئة التدريس",
+      "resolveHint": "صحح هذا في المصدر (الموارد البشرية أو الشؤون الأكاديمية). ثم استورد لقطة جديدة للقائمة.",
+      "primaryShare": "الحصة الأساسية",
+      "secondary": "القسم الثاني",
+      "appointment": "التعيين",
+      "account": "الحساب المرتبط",
+      "noAccount": "لا يوجد حساب في النظام مرتبط بهذا الصف.",
+      "snapshot": "لقطة المصدر"
+    },
+    "program": {
+      "CS": "علوم الحاسب",
+      "AI": "الذكاء الاصطناعي",
+      "BMD": "المعلوماتية الطبية الحيوية",
+      "CSEC": "الأمن السيبراني"
+    },
+    "fileStatus": {
+      "passed": "ناجح",
+      "failed": "راسب",
+      "withdrawn": "منسحب",
+      "incomplete": "غير مكتمل",
+      "in_progress": "قيد الدراسة"
+    },
+    "attemptState": {
+      "passed": "ناجح",
+      "failed": "راسب",
+      "withdrawn": "منسحب",
+      "unresolved": "ما زال مفتوحًا",
+      "in_progress": "قيد الدراسة"
+    },
+    "validationFlag": {
+      "consistent": "متطابق",
+      "label_mismatch": "الملف يقول ناجح والنتيجة المحفوظة لا تقول ذلك",
+      "unresolved_result": "النتيجة لم تصبح نهائية بعد",
+      "prerequisite_not_met": "المتطلب السابق لم يكن مستوفى وقتها"
+    },
+    "flagExplain": {
+      "label_mismatch": "ملف المسجل يقول «{{file}}» لكن المحاولة المحفوظة «{{stored}}». تعتبر فحوص الأهلية المادة غير ناجحة حتى يصحح المسجل المصدر.",
+      "unresolved_result": "الملف يقول «{{file}}» ولا توجد نتيجة نهائية محفوظة بعد. تُحسب المحاولة على أنها ما زالت مفتوحة.",
+      "prerequisite_not_met": "لم ينجح الطالب في أي مجموعة متطلبات سابقة في فصل أقدم. الناقص: {{codes}}."
+    },
+    "registrations": {
+      "title": "استيراد التسجيلات",
+      "credits": "{{value}} ساعة",
+      "missing": "الناقص: {{codes}}",
+      "mismatch": "الملف: {{file}} · المحفوظ: {{stored}} ({{letter}})",
+      "audit": "السجل",
+      "compare": "مقارنة السجلات",
+      "auditLabel": "السجل الخاص بـ {{id}}، {{course}}",
+      "compareLabel": "مقارنة سجلات {{id}}، {{course}}",
+      "hash": "بصمة اللقطة:",
+      "columns": {
+        "student": "رقم الطالب",
+        "cohort": "سنة الدفعة",
+        "program": "البرنامج المختار",
+        "credits": "الساعات المكتسبة",
+        "course": "سجل المادة",
+        "flag": "نتيجة الفحص",
+        "action": "تفاصيل السجل"
+      }
+    },
+    "registrationDetail": {
+      "title": "السجل",
+      "compareTitle": "مقارنة السجلات",
+      "student": "الطالب",
+      "discrepancy": "ما الذي لا يتطابق",
+      "fileSays": "ملف المسجل",
+      "stored": "النتيجة المحفوظة",
+      "attempts_zero": "لا توجد محاولات لهذه المادة",
+      "attempts_one": "محاولة واحدة لهذه المادة",
+      "attempts_two": "محاولتان لهذه المادة",
+      "attempts_few": "{{value}} محاولات لهذه المادة",
+      "attempts_many": "{{value}} محاولة لهذه المادة",
+      "attempts_other": "{{value}} محاولة لهذه المادة"
+    },
+    "snapshots": {
+      "title": "سجل الإصدارات",
+      "subtitle": "كل لقطة استوردناها. يصبح الإصدار الجديد هو الحالي لنوعه. وتحتفظ الإصدارات الأقدم بأعدادها.",
+      "current": "الحالي",
+      "pending": "جارٍ العد…",
+      "columns": {
+        "version": "الإصدار",
+        "kind": "النوع",
+        "file": "الملف والمصدر",
+        "imported": "تاريخ الاستيراد",
+        "counts": "مقبول / عليه علامة",
+        "hash": "البصمة"
+      }
+    },
+    "snapshotForm": {
+      "title": "استيراد لقطة",
+      "description": "سجّل ملف تصدير جديدًا من المسجل أو الموارد البشرية. يصبح الإصدار الحالي لنوعه.",
+      "lockNote": "البيانات مقفلة ضد التغييرات غير المراجعة. ما زلنا نسجل اللقطات الجديدة ونفحصها قبل أن يستخدمها أحد.",
+      "kind": "نوع اللقطة",
+      "version": "اسم الإصدار",
+      "versionHint": "يجب ألا يتكرر في النوع نفسه، مثل AY2027_SPRING. نحفظه بأحرف كبيرة.",
+      "file": "اسم الملف",
+      "fileHint": "ملف التصدير كما حصلت عليه من النظام المصدر.",
+      "submit": "استيراد اللقطة"
+    },
+    "toast": {
+      "snapshotCreated": "أصبحت اللقطة {{label}} هي الحالية."
+    },
+    "policyTitle": "كيف تبقى البيانات متزامنة",
+    "policyBody": "غيّر درجات الطلاب أو حصص هيئة التدريس في نظام المسجل المركزي، وليس هنا. تحتفظ هذه البوابة بلقطات لا يمكن تغييرها، حتى يمكن تتبع التوقعات. لا يمكنك تعديل الدرجات أو تجاوزها من هنا."
+  },
+  "adminUsers": {
+    "eyebrow": [
+      "الحسابات",
+      "الصلاحيات"
+    ],
+    "description": "أدر من يستطيع استخدام النظام، وماذا يفعل كل شخص، وهل حسابه مفعّل. لا تظهر كلمات المرور أبدًا.",
+    "export": "تصدير القائمة",
+    "provision": "إضافة مستخدم",
+    "stats": {
+      "totalActive": "المستخدمون النشطون",
+      "totalActiveHint": "{{total}} حساب في المجموع",
+      "students": "الطلاب",
+      "studentsHint": "{{count}} على لائحة 2025",
+      "advisors": "أعضاء هيئة التدريس والمرشدون",
+      "advisorsHint": "يرشدون في اللائحتين",
+      "coordinators": "المنسقون",
+      "coordinatorsHint": "{{count}} مسؤولين"
+    },
+    "filters": {
+      "search": "ابحث بالاسم أو اسم المستخدم أو الرقم…",
+      "role": "الدور",
+      "allRoles": "كل الأدوار",
+      "status": "الحالة",
+      "allStatuses": "كل الحالات"
+    },
+    "columns": {
+      "user": "المستخدم والرقم",
+      "role": "الدور",
+      "scope": "اللائحة",
+      "status": "حالة الحساب",
+      "studentStatus": "حالة الطالب",
+      "lastLogin": "آخر تسجيل دخول",
+      "actions": "الإجراءات"
+    },
+    "scope": {
+      "old_cs": "اللائحة القديمة (2019)",
+      "bylaw_2025": "لائحة 2025",
+      "both": "اللائحتان",
+      "systemwide": "كل النظام"
+    },
+    "never": "لم يسجل الدخول",
+    "studentStatus": {
+      "active": "نشط",
+      "graduated": "متخرج",
+      "transferred": "منتقل"
+    },
+    "rowActions": {
+      "edit": "تعديل البيانات",
+      "deactivate": "إيقاف الحساب",
+      "activate": "إعادة التفعيل",
+      "changeStudentStatus": "تغيير حالة الطالب"
+    },
+    "studentStatusDialog": {
+      "title": "تغيير حالة الطالب {{name}}",
+      "description": "استخدم السجل الجامعي الرسمي. سيُحفظ المرجع في السجل.",
+      "status": "حالة الطالب",
+      "evidenceReference": "مرجع السجل الرسمي",
+      "evidenceHint": {
+        "active": "اكتب مرجع الموافقة المكتوبة على إعادة التفعيل.",
+        "graduated": "استخدم السجل الجامعي الرسمي الذي يؤكد أن الطالب أنهى الدرجة.",
+        "transferred": "استخدم تأكيد الانتقال الرسمي من مكتب التسجيل أو شؤون الطلاب."
+      },
+      "reactivationTitle": "إعادة التفعيل تحتاج إلى موافقة",
+      "reactivationBody": "احصل على تأكيد مكتوب من مكتب التسجيل أو شؤون الطلاب.",
+      "save": "حفظ الحالة"
+    },
+    "form": {
+      "createTitle": "إضافة موظف",
+      "createDescription": "ينشئ الطلاب حساباتهم بأرقامهم الجامعية. استخدم هذا النموذج للموظفين فقط.",
+      "editTitle": "تعديل المستخدم",
+      "fullName": "الاسم الكامل",
+      "username": "اسم المستخدم",
+      "usernameHint": "حروف إنجليزية صغيرة. يُستخدم لتسجيل الدخول.",
+      "role": "الدور",
+      "staffCode": "الرقم الوظيفي",
+      "staffCodeHint": "اختياري، مثل FAC-104.",
+      "create": "إضافة",
+      "save": "حفظ التغييرات"
+    },
+    "confirm": {
+      "deactivateTitle": "إيقاف حساب {{name}}؟",
+      "deactivateBody": "لن يستطيع تسجيل الدخول أو اعتماد القرارات حتى تعيد تفعيله.",
+      "deactivate": "إيقاف"
+    },
+    "toast": {
+      "created": "تمت إضافة {{name}}.",
+      "updated": "تم تحديث {{name}}.",
+      "deactivated": "تم إيقاف حساب {{name}}.",
+      "activated": "تمت إعادة تفعيل {{name}}.",
+      "studentStatusUpdated": "تم تغيير حالة {{name}} إلى {{status}}.",
+      "studentStatusUnchanged": "حالة {{name}} هي {{status}} بالفعل."
+    },
+    "policyTitle": "من يفعل ماذا",
+    "policyBody": "حسابات المسؤولين تعمل على البيانات المرجعية، مثل اللوائح ونطاقات التقديرات وكتالوج المواد. أما قرارات الطرح فيتخذها المنسقون.",
+    "tempPassword": {
+      "title": "تم إنشاء حساب {{name}}",
+      "body": "أعطِ كلمة المرور المؤقتة هذه إلى {{username}}. يستخدمها لتسجيل الدخول.",
+      "copy": "نسخ كلمة المرور",
+      "copied": "تم النسخ",
+      "done": "تم",
+      "warning": "تظهر كلمة المرور هذه مرة واحدة فقط. لن تستطيع قراءتها لاحقًا."
+    }
+  },
+  "advisor": {
+    "dashboard": "لوحة المرشد الأكاديمي",
+    "dashboardIntro": "تابع تقدّم طلابك نحو التخرج، ومن يحتاج إلى مساعدتك، والمواد القادمة.",
+    "students": "طلابك",
+    "studentsIntro": "تصفّح الطلاب المسندين إليك.",
+    "offerings": "توقع طرح المواد",
+    "offeringDetail": "تفاصيل طرح المادة",
+    "offeringDetailNamed": "تفاصيل طرح المادة {{code}}",
+    "studentOverview": "نظرة عامة على الطالب",
+    "studentOverviewNamed": "نظرة عامة على الطالب {{name}}",
+    "studentCoursesNamed": "المواد المرتبطة بالطرح · {{name}}",
+    "readOnly": "للعرض فقط",
+    "studentStatus": {
+      "graduated": "متخرج",
+      "transferred": "منتقل"
+    },
+    "historicalOnlyTitle": "السجلات التاريخية فقط",
+    "historicalOnlyBody": "هذا الطالب لم يعد نشطًا. يمكنك رؤية السجلات السابقة فقط. المواد المخططة والتوقعات غير متاحة.",
+    "mockData": "بيانات تجريبية",
+    "governance": "المنسق هو من يقرر المواد التي تُطرح. التوقع يعرض الطلب المتوقع ولا يضمن لك مقعدًا.",
+    "forbidden": "لا يمكنك فتح هذا السجل.",
+    "notFound": "لم نجد هذا السجل.",
+    "invalidTerm": "اختر فصلًا دراسيًا من القائمة.",
+    "loadError": "لم نستطع تحميل بياناتك كمرشد. حاول مرة أخرى.",
+    "retry": "حاول مرة أخرى",
+    "back": "رجوع",
+    "unknown": "غير متاح",
+    "noRecords": "لا توجد سجلات بعد.",
+    "noStudents": "لا يوجد طلاب يطابقون هذه التصفية. جرّب مسحها.",
+    "noCourses": "لا توجد مواد تطابق هذه التصفية. جرّب مسحها.",
+    "search": "بحث",
+    "all": "الكل",
+    "term": "الفصل الدراسي",
+    "termLabel": "{{season}} {{year}}",
+    "terms": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف",
+      "fall_spring": "الخريف أو الربيع"
+    },
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "standing": {
+      "freshman": "السنة الأولى",
+      "sophomore": "السنة الثانية",
+      "junior": "السنة الثالثة",
+      "senior": "السنة النهائية",
+      "not_scored": "لم يُحدد بعد"
+    },
+    "flags": {
+      "low_cgpa": "معدل تراكمي منخفض",
+      "unresolved_attempt": "محاولة لم تُحسم بعد",
+      "failed_outstanding": "مادة راسب فيها وتحتاج إعادة",
+      "no_template": "لا توجد ورقة خطة مطابقة",
+      "null_credit_cap": "لا يوجد حد للساعات"
+    },
+    "decision": {
+      "open": "مفتوح",
+      "not_open": "غير مفتوح",
+      "not_decided": "لم يُتخذ قرار",
+      "not_forecast": "لا يوجد توقع"
+    },
+    "eligibility": {
+      "eligible": "مؤهل",
+      "not_eligible": "غير مؤهل",
+      "unresolved": "لم يُحسم بعد"
+    },
+    "projection": {
+      "expected": "متوقع",
+      "unresolved": "لم يُحسم بعد",
+      "later": "لاحقًا"
+    },
+    "attemptState": {
+      "passed": "ناجح",
+      "failed": "راسب",
+      "withdrawn": "منسحب",
+      "unresolved": "لم يُحسم بعد",
+      "incomplete": "غير مكتمل",
+      "in_progress": "قيد الدراسة",
+      "registered": "مسجّل",
+      "active": "مسجل حاليًا"
+    },
+    "requirement": {
+      "met": "مستوفى",
+      "unmet": "غير مستوفى",
+      "unresolved": "لم يُحسم بعد"
+    },
+    "reasons": {
+      "prerequisite_attempt_unresolved": "محاولة المتطلب السابق لم تُحسم بعد.",
+      "standing_threshold_undefined": "لم يُحدد المستوى الدراسي لهذه القاعدة.",
+      "placement_result_missing": "نتيجة اختبار تحديد المستوى غير موجودة.",
+      "senior_standing_unscored": "لا نعرف بعد إن كان الطالب في السنة الرابعة.",
+      "repeat_intention_unknown": "لا نعرف إن كان الطالب سيعيد هذه المادة."
+    },
+    "populations": {
+      "default": "الحالة العادية",
+      "past_first_year": "بعد السنة الأولى",
+      "first_semester": "الفصل الأول",
+      "graduating": "الطلاب المتوقع تخرجهم",
+      "credits_remaining_below_minimum": "الساعات المتبقية أقل من الحد الأدنى"
+    },
+    "components": {
+      "lecture": "محاضرة",
+      "tutorial": "تمرين",
+      "lab": "معمل"
+    },
+    "labKinds": {
+      "computing": "معمل حاسب",
+      "physics_circuits": "معمل الفيزياء والدوائر"
+    },
+    "methods": {
+      "rates": "حسب المعدلات السابقة",
+      "simple_count": "عدّ بسيط"
+    },
+    "assigned": "طلابك",
+    "degreeCredits": "{{count}} ساعة للتخرج",
+    "adviseeProgress": "تقدّم طلابك نحو التخرج",
+    "progressHint": "الساعات التي نجح فيها الطالب من ساعات التخرج",
+    "degreeProgress": "التقدّم نحو التخرج",
+    "attention": "طلاب يحتاجون إلى اهتمامك",
+    "flaggedCount": "طلاب يحتاجون إلى اهتمامك · {{count}}",
+    "noAttention": "لا يوجد طلاب يحتاجون إلى اهتمامك الآن.",
+    "upcoming": "المواد القادمة",
+    "viewOfferings": "عرض المواد",
+    "relevantCourses": "المواد المرتبطة",
+    "roster": "قائمة طلابك",
+    "recordCount": "السجلات · {{count}}",
+    "student": "الطالب",
+    "programTrack": "البرنامج والمسار",
+    "program": "البرنامج",
+    "track": "المسار",
+    "bylaw": "اللائحة",
+    "cohort": "سنة الدفعة",
+    "academicStanding": "المستوى الدراسي",
+    "academicStatus": "الحالة الأكاديمية",
+    "cgpa": "المعدل التراكمي",
+    "credits": "الساعات",
+    "completedCredits": "الساعات المنجزة",
+    "academicProfile": "الملف الأكاديمي",
+    "cutoff": "بيانات حتى · {{term}}",
+    "creditLimits": "حدود الساعات للتسجيل",
+    "minCredits": "الحد الأدنى للساعات",
+    "maxCredits": "الحد الأقصى للساعات",
+    "capSource": "من أين جاء الحد الأقصى",
+    "floorSource": "من أين جاء الحد الأدنى",
+    "noLimits": "لا توجد حدود للساعات.",
+    "unevaluatedCreditRules": "قواعد حدود الساعات التي لم تُفحص بعد",
+    "transcript": "السجل الأكاديمي",
+    "transcriptHint": "المواد المسجلة، مرتبة حسب الفصل الدراسي",
+    "termGpa": "معدل الفصل · {{value}}",
+    "noTranscript": "لا توجد مواد في السجل بعد.",
+    "grade": "التقدير",
+    "attempt": "المحاولة",
+    "course": "المادة",
+    "remainingCourses": "المواد المتبقية",
+    "eligibleCourses": "المواد التي يستطيع الطالب أخذها",
+    "planTerm": "{{term}} · السنة {{year}}",
+    "planSequence": "فصل الخطة",
+    "eligibilityLabel": "الأهلية",
+    "forecastState": "حالة التوقع",
+    "offeringStatus": "حالة الطرح",
+    "requisites": "المتطلبات السابقة",
+    "inspect": "عرض",
+    "unresolvedEligibility": "لم نستطع فحص بعض المتطلبات من السجلات المحفوظة.",
+    "sequenceAudit": "ترتيب المواد وفحص توقع الفصل",
+    "standingRequirements": "متطلبات المستوى الدراسي",
+    "nextStanding": "المستوى الدراسي التالي",
+    "requisiteLogic": "على الطالب أن يستوفي كل متطلبات مجموعة واحدة. كل مجموعة طريقة أخرى للتأهل.",
+    "group": "المجموعة {{number}}",
+    "noRequisites": "لا توجد متطلبات سابقة مسجلة.",
+    "placement": "اختبار تحديد المستوى",
+    "minimumStandingCredits": "الحد الأدنى للساعات المنجزة · {{count}}",
+    "offeringsIntro": "شاهد الطلب المتوقع وحالة الطرح لكل فصل دراسي.",
+    "offeringMatrix": "المواد المطروحة حسب الفصل الدراسي",
+    "headcount": "عدد الطلاب المتوقع",
+    "unresolvedPairs": "أزواج لم تُحسم بعد",
+    "impliedSections": "الشعب المطلوبة",
+    "relevantAdvisees": "طلابك المعنيون",
+    "noForecast": "لم ينتهِ أي توقع لهذا الفصل. تجد قائمة المواد وأي قرارات أدناه.",
+    "noCourseForecast": "لا يوجد توقع لهذه المادة في هذا الفصل.",
+    "forecastCourses": "المواد في التوقع",
+    "runDate": "انتهى في {{date}}",
+    "forecastMethod": "طريقة التوقع",
+    "relevance": "الصلة بطلابك",
+    "adviseeRelevantOnly": "مواد طلابي فقط",
+    "demandDistribution": "توزيع عدد الطلاب المتوقع",
+    "bylawTotalsHint": "نحسب كل لائحة على حدة.",
+    "component": "الجزء",
+    "weeklyHours": "الساعات في الأسبوع",
+    "classSize": "أقصى حجم للشعبة",
+    "capacity": "الشعب والمقاعد",
+    "capacityHint": "نحسب عدد الشعب من الطلب المتوقع وأقصى حجم للشعبة.",
+    "noComponents": "لا توجد بيانات مقاعد لهذه المادة.",
+    "offeringDecision": "قرار الطرح",
+    "approver": "اعتمده",
+    "decisionDate": "تاريخ القرار",
+    "decisionNotes": "ملاحظات",
+    "noDecision": "لم يُسجَّل قرار طرح بعد.",
+    "ruleEvidence": "أدلة التوقع حسب القاعدة",
+    "rule": "القاعدة",
+    "evidenceLines": "سطور الأدلة",
+    "trimmed": "استُبعدت بسبب حد الساعات",
+    "reason": "السبب",
+    "noEvidence": "لا توجد أدلة للقواعد بعد.",
+    "unresolvedReasons": "لماذا بقيت بعض الأزواج دون حسم",
+    "noReasons": "لا توجد أسباب مسجلة.",
+    "forecastAvailable": "التوقع متاح",
+    "viewOnly": "للعرض فقط. المنسق هو من يقرر المواد التي تُطرح.",
+    "forecastNote": "التوقع يعرض الطلب المتوقع ولا يضمن مقعدًا.",
+    "assignedHint": "طلاب علوم الحاسب النشطون المسندون إليك",
+    "advisor": "المرشد",
+    "bylawHint": "طلابك في هذه اللائحة",
+    "graduationBaseline": "الساعات المطلوبة للتخرج",
+    "progressNote": "محسوب من الساعات المنجزة. المواد الجارية تُحسب بعد رصد درجاتها.",
+    "currentTerm": "مواد الفصل الحالي",
+    "currentTermHint": "مواد مسجلة هذا الفصل ولا درجة لها بعد",
+    "creditLoad": "{{count}} ساعة هذا الفصل",
+    "noCurrentTerm": "لا توجد مواد مسجلة في هذا الفصل.",
+    "creditHours": "الساعات: {{count}}",
+    "unresolvedMeaning": "«لم يُحسم بعد» يعني أننا لم نفحص هذه القاعدة.",
+    "courseDemand": "عدد الطلاب المتوقع لكل مادة",
+    "courseDemandHint": "المواد في هذه الصفحة التي عليها طلب. الأعمدة الكحلية لمواد لائحة 2025، والرمادية لمواد اللائحة القديمة.",
+    "instructionalFormat": "شكل الدراسة",
+    "labSession": "جلسة المعمل",
+    "none": "لا يوجد",
+    "targetTerm": "الفصل المستهدف",
+    "titleWithCredits": "{{title}} ({{count}} ساعات)",
+    "weeklyHoursValue": "{{component}} ({{count}} ساعة/أسبوع)"
+  },
+  "advisorAssignments": {
+    "title": "إسناد المرشدين",
+    "intro": "أسند الطلاب إلى المرشدين، أو انقلهم إلى مرشد آخر، أو أزلهم. لكل طالب مرشد واحد.",
+    "advisors": "المرشدون",
+    "advisorsHint": "اختر مرشدًا لترى طلابه",
+    "allStudents": "كل الطلاب",
+    "unassigned": "بلا مرشد",
+    "noAdvisors": "لا توجد حسابات مرشدين نشطة بعد.",
+    "students": "الطلاب",
+    "studentCount": "{{count}} طالب",
+    "search": "ابحث بالرقم الجامعي أو الاسم",
+    "bylaw": "اللائحة",
+    "allBylaws": "كل اللوائح",
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "cohort": "سنة الالتحاق",
+    "advisor": "المرشد",
+    "assignedAt": "تاريخ الإسناد",
+    "student": "الطالب",
+    "selected": "تم اختيار {{count}}",
+    "assignTo": "إسناد إلى",
+    "chooseAdvisor": "اختر مرشدًا",
+    "assign": "إسناد",
+    "unassign": "إزالة من المرشد",
+    "selectPage": "اختيار كل طلاب هذه الصفحة",
+    "selectStudent": "اختيار {{id}}",
+    "assigned": "تم: إضافة {{added}} ونقل {{moved}}.",
+    "removed": "أُزيل {{count}} من مرشدهم.",
+    "noStudents": "لا يوجد طلاب يطابقون هذه التصفية."
+  },
+  "auth": {
+    "signInTitle": "تسجيل الدخول",
+    "signInSubtitle": "نظام تخطيط طرح المواد الدراسية",
+    "welcomeSubtitle": "أهلًا بعودتك! سجّل الدخول للمتابعة.",
+    "username": "اسم المستخدم",
+    "institutionalEmail": "البريد الجامعي",
+    "usernameOrEmail": "اسم المستخدم أو البريد",
+    "usernameOrEmailPlaceholder": "اسم المستخدم أو name@nu.edu.eg",
+    "institutionalEmailPlaceholder": "name@nu.edu.eg",
+    "emailInvalid": "البريد غير صحيح. استخدم بريدك الجامعي.",
+    "password": "كلمة المرور",
+    "passwordPlaceholder": "أدخل كلمة المرور",
+    "showPassword": "إظهار كلمة المرور",
+    "hidePassword": "إخفاء كلمة المرور",
+    "rememberMe": "تذكرني",
+    "submit": "تسجيل الدخول",
+    "or": "أو",
+    "noAccount": "ليس لديك حساب؟",
+    "contactAdmin": "تواصل مع مسؤول النظام",
+    "createAccount": "إنشاء حساب",
+    "invalidCredentials": "البيانات التي أدخلتها غير صحيحة. حاول مرة أخرى.",
+    "studentStatusRestricted": "لا يمكن لهذا الحساب تسجيل الدخول الآن. اطلب المساعدة من مسؤول النظام.",
+    "required": "هذا الحقل مطلوب.",
+    "demoAccounts": "حسابات تجريبية (وضع التجربة)",
+    "demoHint": "كلمة المرور لكل الحسابات التجريبية: password",
+    "footer": "© جامعة النيل، علوم الحاسب",
+    "backToSignIn": "العودة لتسجيل الدخول",
+    "checkEmailTitle": "افحص بريدك",
+    "checkEmailDesc": "إذا كان هناك حساب بهذا البريد، فسنرسل لك خطوات إعادة تعيين كلمة المرور.",
+    "checkEmailSpam": "ابحث في صندوق الوارد وفي الرسائل غير المرغوب فيها.",
+    "resendLink": "إرسال رابط آخر",
+    "newPassword": "كلمة المرور الجديدة",
+    "newPasswordPlaceholder": "كلمة المرور الجديدة (8 أحرف على الأقل)",
+    "confirmPassword": "تأكيد كلمة المرور الجديدة",
+    "confirmPasswordPlaceholder": "اكتب كلمة المرور الجديدة مرة أخرى",
+    "passwordsDoNotMatch": "كلمتا المرور غير متطابقتين.",
+    "passwordTooShort": "يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.",
+    "passwordRequirementsTitle": "يجب أن تحتوي كلمة المرور على:",
+    "reqMinLength": "8 أحرف على الأقل",
+    "reqLettersNumbers": "أحرف وأرقام",
+    "returnToSignIn": "العودة لتسجيل الدخول",
+    "tokenExpiredTitle": "هذا الرابط لا يعمل",
+    "tokenExpiredDesc": "انتهت صلاحية الرابط أو أنه غير صحيح. اطلب رابطًا جديدًا للمتابعة.",
+    "requestNewLink": "طلب رابط جديد",
+    "branding": {
+      "acops": "ACOPS",
+      "acopsFull": "نظام تخطيط طرح المواد الدراسية",
+      "slogan": "خطّط بذكاء. وابنِ مستقبلًا أكاديميًا أفضل.",
+      "nuCs": "جامعة النيل - كلية علوم الحاسب",
+      "feature1Title": "تخطيط أذكى",
+      "feature1Desc": "استفادة أفضل من المقاعد والفصول.",
+      "feature2Title": "قرارات مبنية على البيانات",
+      "feature2Desc": "بمساعدة الذكاء الاصطناعي والتحليلات.",
+      "feature3Title": "مكان واحد للجميع",
+      "feature3Desc": "لكل الأدوار الأكاديمية.",
+      "version": "v1.0.0"
+    },
+    "contactModal": {
+      "title": "تواصل مع مسؤول النظام",
+      "desc": "تحتاج إلى حساب في ACOPS أو إلى مساعدة؟ تواصل مع إدارة كلية علوم الحاسب.",
+      "email": "البريد الإلكتروني: it-support@nu.edu.eg",
+      "office": "المكتب: المبنى B - غرفة 204",
+      "close": "إغلاق"
+    },
+    "signup": {
+      "stepCount": "الخطوة {{current}} من {{total}}",
+      "progress": "خطوات التسجيل",
+      "titles": {
+        "1": "تأكد من رقمك الجامعي",
+        "2": "أنشئ حسابك",
+        "3": "أكمل ملفك الشخصي"
+      },
+      "descriptions": {
+        "1": "اكتب الرقم الجامعي الموجود في سجلك كطالب.",
+        "2": "تم التأكد من رقمك. اختر الآن بيانات الدخول.",
+        "3": "أضف بعض البيانات الاختيارية، ثم اختر اللغة والمظهر."
+      },
+      "steps": {
+        "verification": "التأكد",
+        "account": "الحساب",
+        "onboarding": "الملف الشخصي"
+      },
+      "fields": {
+        "universityId": "الرقم الجامعي",
+        "cohort": "سنة الدفعة",
+        "fullName": "الاسم الكامل",
+        "birthdate": "تاريخ الميلاد",
+        "language": "اللغة المفضلة",
+        "theme": "المظهر المفضل"
+      },
+      "hints": {
+        "universityId": "اكتب الرقم الذي أعطتك إياه جامعة النيل.",
+        "username": "من 3 إلى 64 حرفًا. يمكنك استخدام أحرف إنجليزية صغيرة وأرقام ونقاط وشرطات.",
+        "password": "استخدم من 8 إلى 128 حرفًا."
+      },
+      "languages": {
+        "en": "English",
+        "ar": "العربية"
+      },
+      "verified": "تم التأكد من الرقم الجامعي",
+      "optional": "اختياري",
+      "haveAccount": "لديك حساب بالفعل؟",
+      "actions": {
+        "verify": "تأكد من رقمي",
+        "edit": "تعديل",
+        "createAccount": "إنشاء الحساب",
+        "finish": "حفظ ومتابعة"
+      },
+      "errors": {
+        "studentNotFound": "لا نجد هذا الرقم الجامعي. راجعه وحاول مرة أخرى.",
+        "alreadyLinked": "هذا الرقم الجامعي له حساب بالفعل. سجّل الدخول أو اطلب المساعدة.",
+        "usernameTaken": "اسم المستخدم هذا مستخدم من قبل. جرّب اسمًا آخر.",
+        "usernameFormat": "استخدم من 3 إلى 64 حرفًا إنجليزيًا صغيرًا أو أرقامًا أو نقاطًا أو شرطات.",
+        "passwordLength": "يجب أن تتكون كلمة المرور من 8 إلى 128 حرفًا.",
+        "invalid": "هذه القيمة غير صحيحة.",
+        "unexpected": "حدث خطأ. حاول مرة أخرى."
+      }
+    },
+    "signInAs": "تسجيل الدخول بصفة",
+    "mode": {
+      "staff": "الموظفون",
+      "student": "الطلاب"
+    },
+    "universityId": "الرقم الجامعي",
+    "universityIdPlaceholder": "مثال: 202312345",
+    "universityIdHint": "يسجّل الطلاب الدخول بالرقم الجامعي فقط.",
+    "unknownUniversityId": "لا نعرف هذا الرقم الجامعي. راجعه وحاول مرة أخرى.",
+    "advisorPrompt": "هل أنت مرشد أكاديمي؟",
+    "advisorSignUpLink": "إنشاء حساب مرشد",
+    "advisorSignUp": {
+      "title": "إنشاء حساب مرشد",
+      "subtitle": "سترى الطلاب الذين يسندهم إليك المنسق أو مسؤول النظام.",
+      "fullName": "الاسم الكامل",
+      "username": "اسم المستخدم",
+      "usernameRule": "من 3 إلى 64 حرفًا. يمكنك استخدام أحرف إنجليزية صغيرة وأرقام ونقاط وشرطات.",
+      "passwordRule": "8 أحرف على الأقل.",
+      "passwordMismatch": "كلمتا المرور غير متطابقتين.",
+      "usernameTaken": "اسم المستخدم هذا مستخدم من قبل. جرّب اسمًا آخر.",
+      "confirm": "تأكيد كلمة المرور",
+      "assignmentNote": "يبدأ حسابك بدون طلاب. سيسند إليك المنسق أو مسؤول النظام طلابك.",
+      "submit": "إنشاء الحساب",
+      "haveAccount": "لديك حساب بالفعل؟"
+    },
+    "forgotPasswordAskAdmin": "نسيت كلمة المرور؟ اطلب من مسؤول النظام إعادة تعيينها."
+  },
+  "common": {
+    "app": {
+      "university": "جامعة النيل",
+      "name": "نظام تخطيط طرح مواد علوم الحاسب",
+      "shortName": "تخطيط المواد"
+    },
+    "roles": {
+      "admin": "مسؤول النظام",
+      "coordinator": "منسق",
+      "student": "طالب",
+      "advisor": "مرشد أكاديمي"
+    },
+    "actions": {
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "close": "إغلاق",
+      "edit": "تعديل",
+      "delete": "حذف",
+      "create": "إنشاء",
+      "add": "إضافة",
+      "search": "بحث",
+      "filter": "تصفية",
+      "export": "تصدير",
+      "import": "استيراد",
+      "retry": "إعادة المحاولة",
+      "back": "رجوع",
+      "next": "التالي",
+      "previous": "السابق",
+      "confirm": "تأكيد",
+      "viewAll": "عرض الكل",
+      "viewDetails": "عرض التفاصيل",
+      "signOut": "تسجيل الخروج",
+      "goHome": "الذهاب للرئيسية",
+      "openMenu": "فتح القائمة",
+      "closeMenu": "إغلاق القائمة",
+      "moreActions": "إجراءات أخرى",
+      "clearFilters": "مسح التصفية",
+      "signIn": "تسجيل الدخول"
+    },
+    "states": {
+      "loading": "جارٍ التحميل…",
+      "empty": "لا يوجد شيء هنا بعد.",
+      "noResults": "لا توجد نتائج تطابق التصفية.",
+      "error": "حدث خطأ.",
+      "saved": "تم الحفظ",
+      "saving": "جارٍ الحفظ…",
+      "required": "هذا الحقل مطلوب."
+    },
+    "status": {
+      "active": "نشط",
+      "inactive": "غير نشط",
+      "draft": "مسودة",
+      "published": "منشور",
+      "archived": "مؤرشف",
+      "pending": "قيد الانتظار",
+      "validated": "تم الفحص",
+      "synced": "محدّث",
+      "failed": "فشل",
+      "open": "مفتوح",
+      "resolved": "تم حله",
+      "running": "قيد التشغيل",
+      "completed": "مكتمل",
+      "locked": "مقفل",
+      "upcoming": "قادم",
+      "warning": "تحذير"
+    },
+    "preferences": {
+      "theme": "المظهر",
+      "light": "فاتح",
+      "dark": "داكن",
+      "system": "مثل الجهاز",
+      "language": "اللغة",
+      "toggleTheme": "تبديل المظهر",
+      "toggleLanguage": "تبديل اللغة"
+    },
+    "pagination": {
+      "showing": "عرض {{from}}–{{to}} من {{total}}",
+      "page": "صفحة {{page}} من {{pages}}",
+      "rowsPerPage": "عدد الصفوف"
+    },
+    "errors": {
+      "network": "لا نستطيع الوصول إلى الخادم. افحص اتصالك وحاول مرة أخرى.",
+      "labels": {
+        "address": "العنوان",
+        "signedInAs": "تم تسجيل دخولك باسم",
+        "prerequisite": "المتطلب السابق"
+      },
+      "kinds": {
+        "badRequest": {
+          "title": "لم نستطع قبول الطلب",
+          "body": "بعض البيانات ناقصة أو غير صحيحة. ارجع وراجعها ثم حاول مرة أخرى.",
+          "prerequisite": "بيانات صحيحة"
+        },
+        "unauthorized": {
+          "title": "سجّل الدخول للمتابعة",
+          "body": "لم تسجّل الدخول، أو انتهت جلستك. سجّل الدخول مرة أخرى وسنعيدك إلى هذه الصفحة.",
+          "prerequisite": "تسجيل الدخول"
+        },
+        "forbidden": {
+          "title": "لا يمكنك فتح هذه الصفحة",
+          "body": "هذه الصفحة لدور آخر. اذهب إلى صفحتك الرئيسية، أو اطلب الصلاحية من مسؤول النظام.",
+          "prerequisite": "الدور المناسب لهذه الصفحة"
+        },
+        "notFound": {
+          "title": "لا نجد هذه الصفحة",
+          "body": "ربما يوجد خطأ في العنوان، أو نُقلت الصفحة. افحص الرابط أو ارجع إلى صفحتك الرئيسية.",
+          "prerequisite": "رابط ما زال يعمل"
+        },
+        "tooMany": {
+          "title": "محاولات كثيرة",
+          "body": "انتظر بضع دقائق ثم حاول مرة أخرى.",
+          "prerequisite": "انتظار قصير"
+        },
+        "server": {
+          "title": "لم يستطع الخادم إكمال الطلب",
+          "body": "حدث خطأ من جهتنا وليس من جهتك. حاول مرة أخرى بعد قليل.",
+          "prerequisite": "لا شيء من جهتك"
+        },
+        "offline": {
+          "title": "لا نستطيع الوصول إلى ACOPS",
+          "body": "جهازك غير متصل بالخادم. افحص اتصالك وحاول مرة أخرى.",
+          "prerequisite": "اتصال بالخادم"
+        },
+        "crash": {
+          "title": "توقفت هذه الصفحة عن العمل",
+          "body": "حدث خطأ أثناء تحميل الصفحة. إعادة التحميل تحل المشكلة غالبًا.",
+          "prerequisite": "إعادة تحميل الصفحة"
+        },
+        "notWired": {
+          "title": "غير متصل بعد",
+          "body": "هذا الجزء من ACOPS ليس جاهزًا بعد، فلا يوجد ما نعرضه. سيعمل عند الانتهاء منه.",
+          "prerequisite": "مسار جاهز في الخادم لهذه الصفحة"
+        }
+      }
+    },
+    "placeholder": {
+      "title": "هذه الصفحة قادمة قريبًا",
+      "body": "الصفحة جاهزة للبدء في بنائها.",
+      "owner": "المسؤول",
+      "branch": "الفرع",
+      "design": "مرجع التصميم"
+    }
+  },
+  "coordinatorDashboard": {
+    "title": "لوحة المنسق",
+    "description": "آخر تشغيل توقع لفصل دراسي، والمواد التي ما زالت تحتاج قرار فتح.",
+    "noRun": "لا يوجد تشغيل توقع لهذا الفصل بعد",
+    "noRunBody": "ابدأ تشغيلًا لترى العدد المتوقع والشعب المقترحة لكل مادة.",
+    "actions": {
+      "runs": "تشغيلات التوقع",
+      "decisions": "القرارات"
+    },
+    "stats": {
+      "courses": "مواد التشغيل",
+      "coursesHint": "مواد الخطط الرسمية المتوقعة",
+      "incomplete": "غير مكتملة",
+      "incompleteHint": "ينقص بعض البيانات",
+      "decisions": "تم القرار",
+      "decisionsHint": "مواد لها قرار فتح",
+      "gaps": "فجوات بيانات مفتوحة",
+      "gapsHint": "افتح قائمة فجوات البيانات"
+    },
+    "chart": {
+      "title": "أعلى الأعداد المتوقعة",
+      "subtitle": "العدد المتوقع لأكثر المواد طلبًا في هذا التشغيل. نحسب كل لائحة على حدة.",
+      "noDemand": "لا يوجد طلب على أي مادة في هذا التشغيل بعد. يحتاج الطلاب إلى خطة دراسية مطابقة (المسار ومسار الإنجليزية ومسار الرياضيات)، ولم تُحدَّد بعد."
+    },
+    "bylaws": {
+      "old_cs": "القديمة",
+      "bylaw_2025": "2025"
+    },
+    "table": {
+      "title": "مواد تحتاج إلى قرار",
+      "subtitle_one": "مادة واحدة بلا قرار فتح لهذا الفصل",
+      "subtitle_other": "{{count}} مواد بلا قرار فتح لهذا الفصل",
+      "course": "المادة",
+      "bylaw": "اللائحة",
+      "headcount": "العدد المتوقع",
+      "sections": "الشُّعب (م / ت / معمل)",
+      "data": "البيانات",
+      "incomplete": "غير مكتمل",
+      "complete": "مكتمل",
+      "action": "إجراء",
+      "decide": "قرّر",
+      "empty": "كل المواد لها قرار",
+      "all": "كل المواد ({{count}})"
+    }
+  },
+  "coordinatorForecastRunDetails": {
+    "title": "تشغيل توقع",
+    "titleFor": "تشغيل توقع · {{term}}",
+    "description": "نتائج تشغيل واحد: العدد المتوقع لكل مادة والشعب المقترحة وما لا يزال ناقصًا.",
+    "backToRuns": "كل تشغيلات التوقع",
+    "notFound": "لا نجد تشغيل توقع بهذا المعرّف",
+    "openCourses": "توقعات المواد",
+    "openSections": "حساب الشُّعب",
+    "openDecisions": "القرارات",
+    "facts": {
+      "target": "الفصل المستهدف",
+      "cutoff": "البيانات حتى",
+      "started": "وقت البدء",
+      "method": "الطريقة"
+    },
+    "stats": {
+      "courses": "المواد",
+      "coursesHint": "مواد الخطط الرسمية في هذا التشغيل",
+      "incomplete": "غير مكتملة",
+      "incompleteHint": "ينقص بعض البيانات",
+      "sections": "الشُّعب المقترحة",
+      "sectionsHint": "محاضرة / تمارين / معمل لكل المواد",
+      "decided": "تم القرار",
+      "decidedHint": "مواد لها قرار فتح لهذا الفصل"
+    },
+    "byBylaw": {
+      "title": "العدد المتوقع حسب اللائحة",
+      "subtitle": "لا نجمع أعداد اللائحتين معًا أبدًا.",
+      "courses_one": "مادة واحدة",
+      "courses_other": "{{count}} مواد"
+    },
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "methods": {
+      "rates": "معدلات",
+      "simple_count": "عدّ بسيط"
+    },
+    "noDemand": "كل مواد هذا التشغيل عددها المتوقع 0. يحدث هذا عندما لا يطابق أي طالب خطة دراسية (المسار ومسار الإنجليزية ومسار الرياضيات لم تُحدَّد بعد)، فلا يوجد طلب من الخطط.",
+    "table": {
+      "title": "المواد",
+      "search": "ابحث في المواد",
+      "bylaw": "اللائحة",
+      "allBylaws": "كل اللوائح",
+      "course": "المادة",
+      "headcount": "العدد المتوقع",
+      "sections": "الشُّعب (م / ت / معمل)",
+      "method": "الطريقة",
+      "status": "البيانات",
+      "incomplete": "غير مكتمل",
+      "complete": "مكتمل",
+      "export": "تصدير CSV",
+      "empty": "لا توجد مواد مطابقة"
+    }
+  },
+  "coordinatorForecastRuns": {
+    "title": "تشغيلات التوقع",
+    "description": "شاهد تشغيلات التوقع لفصل دراسي. ابدأ تشغيلًا جديدًا وافتح نتائجه.",
+    "engine": "PHASE1-BASELINE v1",
+    "newRun": "تشغيل جديد",
+    "stats": {
+      "runs": "تشغيلات هذا الفصل",
+      "latest": "آخر تشغيل مكتمل",
+      "latestCutoff": "البيانات حتى: {{term}}",
+      "none": "لا يوجد تشغيل بعد",
+      "courses": "المواد المتوقعة",
+      "coursesHint": "مواد الخطط الرسمية في آخر تشغيل",
+      "incomplete": "مواد غير مكتملة",
+      "incompleteHint": "مواد ينقصها بعض البيانات"
+    },
+    "log": {
+      "title": "التشغيلات",
+      "run": "وقت البدء",
+      "cutoff": "البيانات حتى",
+      "status": "الحالة",
+      "courses": "المواد",
+      "incomplete": "غير مكتملة",
+      "actions": "الإجراءات",
+      "details": "عرض التفاصيل",
+      "export": "تصدير CSV",
+      "emptyTitle": "لا توجد تشغيلات لهذا الفصل",
+      "emptyBody": "اضغط «تشغيل جديد» للبدء."
+    },
+    "info": {
+      "engineTitle": "القواعد بالترتيب",
+      "engineBody": "يأخذ كل طالب ومادة احتمالًا من أول قاعدة تناسبه (الجدول 8). نستخدم المعدلات فقط لمواد اللائحة القديمة التي لها 30 محاولة سابقة على الأقل. غير ذلك نعدّ فقط.",
+      "capacityTitle": "الشُّعب",
+      "capacityBody": "الشعب المقترحة = العدد المتوقع ÷ حجم الشعبة، مع التقريب لأعلى (محاضرة 60، تمرين 30، معمل 30 أو 15). أنت من يقرر ما يُفتح.",
+      "auditTitle": "لا اعتماد هنا",
+      "auditBody": "التشغيل يحفظ التوقع فقط. تُحفظ قرارات الفتح منفصلة في صفحة القرارات، وتظهر في السجلات."
+    },
+    "dialog": {
+      "title": "بدء تشغيل توقع",
+      "description": "اختر الفصل الذي تريد توقعه، وآخر فصل يمكن للتشغيل استخدام بياناته.",
+      "target": "الفصل المستهدف",
+      "cutoff": "استخدم البيانات حتى فصل",
+      "cutoffHint": "يجب أن يكون قبل الفصل المستهدف. تشغيل الربيع لا يستخدم درجات الخريف الذي قبله.",
+      "noCutoff": "لا يوجد فصل أقدم، لذا لا يمكن توقع هذا الفصل.",
+      "farCutoff": "هذا الفصل أقدم من الفصل المستهدف بأكثر من سنة، فلن يشمل التوقع الدرجات الحديثة وستظهر معظم المواد بصفر. اختر فصلاً أحدث.",
+      "note": "يستخدم التشغيل الخطط الدراسية الرسمية والمتطلبات السابقة وحدود الساعات. يستغرق بضع ثوانٍ ولا يعتمد أي شيء.",
+      "cancel": "إلغاء",
+      "submit": "بدء التشغيل",
+      "failed": "تعذر بدء التشغيل. حاول مرة أخرى."
+    },
+    "toast": {
+      "created": "اكتمل التشغيل: تم توقع {{count}} مادة.",
+      "planningTermSet": "تم حفظ فصل التخطيط."
+    },
+    "setPlanningTerm": "اجعله فصل التخطيط",
+    "planningTermIsSet": "هذا هو فصل التخطيط"
+  },
+  "coordinatorForecasts": {
+    "retry": "حاول مجددًا",
+    "loadError": "تعذر تحميل بيانات التوقع. حاول مرة أخرى.",
+    "proposalUnavailable": "تظهر بيانات التوقع في الوضع التجريبي فقط حتى يجهز الخادم.",
+    "noRun": "لا يوجد توقع مكتمل لهذا الفصل بعد",
+    "runNotFound": "لم نجد تشغيل التوقع هذا",
+    "term": "الفصل الدراسي",
+    "run": "تشغيل التوقع",
+    "latestRun": "آخر تشغيل مكتمل",
+    "termName": "{{season}} {{year}}",
+    "terms": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "statuses": {
+      "completed": "مكتمل",
+      "running": "قيد التشغيل",
+      "failed": "فشل",
+      "pending": "قيد الانتظار"
+    },
+    "unknown": "غير معروف",
+    "courseNotFound": "هذه المادة ليست في هذا التشغيل"
+  },
+  "coordinatorManagement": {
+    "search": "ابحث برمز المادة أو اسمها",
+    "inspect": "عرض التفاصيل",
+    "course": "المادة",
+    "termId": "معرّف الفصل الدراسي",
+    "courseId": "معرّف المادة",
+    "findCourse": "البحث عن المادة",
+    "selectCourse": "اختر مادة",
+    "selectCourseHelp": "اختر فصلًا ومادة لعرض قرار فتحها أو تسجيله. استخدم معرّف المادة للبحث عن مادة ليست في التشغيل المحدد.",
+    "open": "فتح",
+    "closed": "عدم الفتح",
+    "undecided": "غير محسوم",
+    "recorded": "مسجّل",
+    "directive": "خيارات الفتح",
+    "notes": "ملاحظات القرار",
+    "notesRequired": "اكتب سببًا إذا اختلف قرارك عن الشعب المقترحة.",
+    "save": "حفظ القرار",
+    "saved": "تم حفظ قرار فتح المادة.",
+    "saveError": "تعذر حفظ القرار. راجع الحقول وحاول مرة أخرى.",
+    "storedDecision": "القرار المحفوظ",
+    "override": "تغيير التوصية",
+    "projectionOnly": "الطلب المتوقع",
+    "provisioning": "أجزاء المادة المراد فتحها",
+    "decisionPolicy": "اختر فتح كل جزء أو عدم فتحه. لا يمكن تغيير عدد الشعب المقترحة.",
+    "noComponentRecord": "لا توجد أجزاء مسجلة لهذه المادة. ما زال بإمكانك اختيار فتح المواد التي ليس لها أجزاء.",
+    "decisionTitle": "قرار فتح المادة",
+    "decisionIntro": "راجع الطلب المتوقع وسجّل ما تريد فتحه من محاضرات وتمارين ومعامل في فصل دراسي.",
+    "historyTitle": "سجل قرارات فتح المواد",
+    "historyIntro": "اعرف من اعتمد كل قرار، ومتى، ولماذا.",
+    "auditTrail": "سجل القرارات",
+    "courseFilter": "التصفية حسب معرّف المادة {{id}}",
+    "clearFilters": "إزالة التصفية",
+    "approver": "المعتمِد",
+    "timestamp": "التاريخ والوقت",
+    "event": "الحدث",
+    "events": {
+      "created": "إنشاء",
+      "updated": "تحديث"
+    },
+    "noHistory": "لا توجد قرارات تطابق هذه التصفية.",
+    "eventDetails": "حدث القرار للمادة {{code}}",
+    "decisionId": "معرّف القرار",
+    "rulesTitle": "مرجع اللوائح والقواعد",
+    "rulesIntro": "قارن قواعد الأهلية المحفوظة وحدود الساعات والمستويات الدراسية ومقاييس الدرجات.",
+    "readOnly": "للقراءة فقط",
+    "comparison": "مقارنة اللوائح",
+    "registeredRules": "القواعد المسجّلة",
+    "creditLimits": "حدود الساعات",
+    "standing": "المستوى الدراسي",
+    "grades": "مقياس الدرجات",
+    "cgpa": "شروط المعدل التراكمي",
+    "population": "الفئة المشمولة",
+    "priority": "الأولوية",
+    "minCredits": "الحد الأدنى للساعات",
+    "maxCredits": "الحد الأقصى للساعات",
+    "earnedCredits": "الساعات المجتازة",
+    "grade": "التقدير",
+    "points": "نقاط التقدير",
+    "percentage": "نطاق النسبة المئوية",
+    "parameter": "المعيار",
+    "noRules": "لا توجد قواعد للعرض.",
+    "requisites": "متطلبات المادة",
+    "requisiteLogic": "يجب تحقق كل شروط المجموعة الواحدة. ويكفي تحقق مجموعة واحدة فقط.",
+    "group": "المجموعة {{group}}",
+    "yes": "نعم",
+    "no": "لا",
+    "termTypes": {
+      "fall_spring": "الخريف أو الربيع",
+      "summer": "الصيف"
+    },
+    "populations": {
+      "default": "الفئة العامة",
+      "past_first_year": "بعد السنة الأولى",
+      "first_semester": "الفصل الأول",
+      "graduating": "الطلاب على وشك التخرج",
+      "credits_remaining_below_minimum": "الساعات المتبقية أقل من الحد الأدنى"
+    },
+    "levels": {
+      "freshman": "السنة الأولى",
+      "sophomore": "السنة الثانية",
+      "junior": "السنة قبل النهائية",
+      "senior": "السنة النهائية"
+    },
+    "requisiteTypes": {
+      "course": "مادة متطلبة",
+      "corequisite": "متطلب متزامن",
+      "standing": "شرط المستوى",
+      "placement": "شرط تحديد المستوى"
+    },
+    "parameters": {
+      "graduation_credits": "الساعات المطلوبة للتخرج",
+      "pass_percentage": "نسبة النجاح",
+      "final_exam_min_percentage": "الحد الأدنى لنسبة الاختبار النهائي",
+      "training_credits_excluded_from_gpa": "استبعاد التدريب من المعدل",
+      "max_credits_low_cgpa": "الحد الأقصى للساعات عند انخفاض المعدل",
+      "max_credits_default": "الحد الأقصى الاعتيادي للساعات",
+      "max_credits_high_cgpa": "الحد الأقصى للساعات عند ارتفاع المعدل",
+      "max_credits_summer": "الحد الأقصى لساعات الصيف",
+      "senior_standing_min_credits": "أقل عدد ساعات للمستوى النهائي"
+    },
+    "plansTitle": "الخطط الدراسية الأساسية",
+    "plansIntro": "اطّلع على أوراق الخطط الرسمية وعدد الطلاب الذين تغطيهم والمواد في كل فصل.",
+    "templates": "القوالب",
+    "newBylawWithoutSheet": "طلاب لائحة 2025 بلا ورقة خطة",
+    "templateCoverage": "تغطية القوالب",
+    "program": "البرنامج",
+    "programNumber": "البرنامج {{id}}",
+    "track": "المسار",
+    "sheet": "اسم الورقة",
+    "englishPath": "مسار الإنجليزية",
+    "mathPath": "مسار الرياضيات",
+    "termsUsed": "الفصول المستخدمة",
+    "matchedStudents": "الطلاب المطابقون",
+    "partial": "جزئي",
+    "noTemplates": "لا توجد قوالب تطابق هذه التصفية.",
+    "no2025Templates": "لا توجد قوالب خطط دراسية للائحة 2025.",
+    "sheetValidation": "فحص الأوراق",
+    "slots": "خانات المواد",
+    "credits": "الساعات المعتمدة",
+    "unreadableSheet": "لم نستطع قراءة بعض أجزاء الورقة الأصلية.",
+    "noSlots": "لا توجد خانات محفوظة لهذا القالب.",
+    "studySemester": "السنة {{year}} · {{term}}",
+    "unavailableSlot": "تفاصيل الخانة غير متاحة",
+    "gapsTitle": "حالات ما زالت مفتوحة",
+    "gapsIntro": "اطّلع على البيانات الناقصة أو غير الواضحة التي تؤثر في التوقعات.",
+    "recordedCases": "الحالات المسجّلة",
+    "openCases": "الحالات المفتوحة",
+    "resolvedCases": "الحالات المحسومة",
+    "registry": "سجل البيانات الناقصة وغير الواضحة",
+    "case": "الحالة",
+    "caseDetails": "الحالة {{id}}",
+    "affected": "العنصر المتأثر",
+    "affectedRecord": "معرّف السجل المتأثر",
+    "severity": "الخطورة",
+    "category": "الفئة",
+    "forecastEffect": "الأثر على التوقع",
+    "source": "المصدر",
+    "gapPolicy": "يسجّل هذا السجل البيانات الناقصة. حتى يتأكد المصدر، تترك التوقعات القيم غير المدعومة مفتوحة.",
+    "noCases": "لا توجد حالات تطابق هذه التصفية.",
+    "gapStatuses": {
+      "open": "مفتوحة",
+      "resolved": "محسومة"
+    },
+    "severities": {
+      "high": "مرتفعة",
+      "medium": "متوسطة",
+      "low": "منخفضة"
+    },
+    "categories": {
+      "credit_cap": "حد الساعات",
+      "standing": "المستوى الدراسي",
+      "course_components": "أجزاء المادة",
+      "registration_cap": "حد التسجيل",
+      "enrollment": "التسجيل",
+      "equivalence": "المعادلة",
+      "class_size": "حجم الشعبة",
+      "retake_policy": "سياسة الإعادة",
+      "study_plan": "الخطة الدراسية"
+    },
+    "entities": {
+      "credit_limit": "حد الساعات",
+      "standing_band": "نطاق المستوى",
+      "course_component": "جزء من المادة",
+      "course": "المادة",
+      "enrollment": "التسجيل",
+      "course_equivalence": "معادلة المادة",
+      "elective_pool_course": "مادة في مجموعة اختيارية",
+      "bylaw": "اللائحة",
+      "plan_slot": "خانة الخطة الدراسية"
+    },
+    "explainTitle": "السجلات وشرح التوقعات",
+    "explainIntro": "اطّلع على التوقعات وقرارات الفتح المحفوظة مع شرحها.",
+    "explainRecord": "اشرح هذا السجل",
+    "explanationRecords": "السجلات المختارة",
+    "noExplanationRecord": "اختر مادة لها توقع أو قرار محفوظ لتسأل عنها.",
+    "mockExplanation": "يعرض الوضع التجريبي ملخصات جاهزة للسجلات.",
+    "contextUnavailable": "الشرح لهذه الصفحة غير مربوط بعد.",
+    "explanationTopic": "اشرح",
+    "chooseCourses": "عدد المواد المطلوبة: {{count}}"
+  },
+  "coordinatorRuleReference": {
+    "rulesTitle": "مرجع اللوائح والقواعد",
+    "rulesIntro": "قارن قواعد الأهلية المحفوظة وحدود الساعات والمستويات الدراسية ومقاييس الدرجات.",
+    "readOnly": "للقراءة فقط",
+    "comparison": "مقارنة اللوائح",
+    "registeredRules": "القواعد المسجّلة",
+    "creditLimits": "حدود الساعات",
+    "standing": "المستوى الدراسي",
+    "grades": "مقياس الدرجات",
+    "cgpa": "شروط المعدل التراكمي",
+    "population": "الفئة المشمولة",
+    "priority": "الأولوية",
+    "minCredits": "الحد الأدنى للساعات",
+    "maxCredits": "الحد الأقصى للساعات",
+    "earnedCredits": "الساعات المجتازة",
+    "grade": "التقدير",
+    "points": "نقاط التقدير",
+    "percentage": "نطاق النسبة المئوية",
+    "parameter": "المعيار",
+    "noRules": "لا توجد قواعد للعرض.",
+    "yes": "نعم",
+    "no": "لا",
+    "termTypes": {
+      "fall_spring": "الخريف أو الربيع",
+      "summer": "الصيف"
+    },
+    "populations": {
+      "default": "الفئة العامة",
+      "past_first_year": "بعد السنة الأولى",
+      "first_semester": "الفصل الأول",
+      "graduating": "الطلاب على وشك التخرج",
+      "credits_remaining_below_minimum": "الساعات المتبقية أقل من الحد الأدنى"
+    },
+    "levels": {
+      "freshman": "السنة الأولى",
+      "sophomore": "السنة الثانية",
+      "junior": "السنة قبل النهائية",
+      "senior": "السنة النهائية"
+    },
+    "parameters": {
+      "graduation_credits": "الساعات المطلوبة للتخرج",
+      "pass_percentage": "نسبة النجاح",
+      "final_exam_min_percentage": "الحد الأدنى لنسبة الاختبار النهائي",
+      "training_credits_excluded_from_gpa": "استبعاد التدريب من المعدل",
+      "max_credits_low_cgpa": "الحد الأقصى للساعات عند انخفاض المعدل",
+      "max_credits_default": "الحد الأقصى الاعتيادي للساعات",
+      "max_credits_high_cgpa": "الحد الأقصى للساعات عند ارتفاع المعدل",
+      "max_credits_summer": "الحد الأقصى لساعات الصيف",
+      "senior_standing_min_credits": "أقل عدد ساعات للمستوى النهائي"
+    },
+    "source": "المصدر",
+    "category": "الفئة",
+    "clearFilters": "إزالة التصفية",
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "term": "الفصل الدراسي",
+    "bylaw": "اللائحة",
+    "allBylaws": "كل اللوائح",
+    "retry": "حاول مجددًا",
+    "proposalUnavailable": "يظهر هذا المرجع المبدئي في الوضع التجريبي فقط.",
+    "loadError": "تعذر تحميل مرجع اللوائح. حاول مرة أخرى."
+  },
+  "coordinatorStudyPlanBaseline": {
+    "plansTitle": "الخطط الدراسية الأساسية",
+    "plansIntro": "اطّلع على أوراق الخطط الرسمية وعدد الطلاب الذين تغطيهم والمواد في كل فصل.",
+    "readOnly": "للقراءة فقط",
+    "templates": "القوالب",
+    "newBylawWithoutSheet": "طلاب لائحة 2025 بلا ورقة خطة",
+    "templateCoverage": "تغطية القوالب",
+    "program": "البرنامج",
+    "programNumber": "البرنامج {{id}}",
+    "track": "المسار",
+    "sheet": "اسم الورقة",
+    "englishPath": "مسار الإنجليزية",
+    "mathPath": "مسار الرياضيات",
+    "termsUsed": "الفصول المستخدمة",
+    "matchedStudents": "الطلاب المطابقون",
+    "partial": "جزئي",
+    "noTemplates": "لا توجد قوالب تطابق هذه التصفية.",
+    "no2025Templates": "لا توجد قوالب خطط دراسية للائحة 2025.",
+    "sheetValidation": "فحص الأوراق",
+    "slots": "خانات المواد",
+    "credits": "الساعات المعتمدة",
+    "unreadableSheet": "لم نستطع قراءة بعض أجزاء الورقة الأصلية.",
+    "noSlots": "لا توجد خانات محفوظة لهذا القالب.",
+    "studySemester": "السنة {{year}} · {{term}}",
+    "chooseCourses": "عدد المواد المطلوبة: {{count}}",
+    "unavailableSlot": "تفاصيل الخانة غير متاحة",
+    "search": "ابحث برمز المادة أو اسمها",
+    "inspect": "عرض التفاصيل",
+    "clearFilters": "إزالة التصفية",
+    "source": "المصدر",
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "bylaw": "اللائحة",
+    "complete": "مكتمل",
+    "all": "الكل",
+    "allBylaws": "كل اللوائح",
+    "status": "الحالة",
+    "actions": "الإجراءات",
+    "terms": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "missingTemplates": "طلاب بلا قالب خطة",
+    "recordNotFound": "لم نجد هذا السجل.",
+    "retry": "حاول مجددًا",
+    "proposalUnavailable": "تظهر هذه الخطط المبدئية في الوضع التجريبي فقط.",
+    "loadError": "تعذر تحميل الخطط الدراسية الأساسية. حاول مرة أخرى.",
+    "englishPaths": {
+      "intensive": "مكثّف",
+      "english_1": "إنجليزية 1"
+    },
+    "mathPaths": {
+      "precalculus": "ما قبل التفاضل",
+      "calculus_1": "تفاضل 1"
+    }
+  },
+  "courseForecastDetails": {
+    "courseDetails": "تفاصيل توقع المادة {{code}}",
+    "courseNotFound": "هذه المادة ليست في هذا التشغيل",
+    "course": "المادة",
+    "unknown": "غير معروف",
+    "methods": {
+      "rates": "حسب المعدلات",
+      "simple_count": "عدّ بسيط"
+    },
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "headcount": "العدد المتوقع",
+    "components": {
+      "lecture": "محاضرة",
+      "tutorial": "تمرين",
+      "lab": "معمل"
+    },
+    "implied": "الشعب المقترحة",
+    "complete": "مكتمل",
+    "incomplete": "غير مكتمل",
+    "rules": "القواعد المستخدمة",
+    "export": "تصدير CSV",
+    "ruleEvidence": "الأدلة وراء التوقع",
+    "noEvidence": "لا توجد أدلة للعرض.",
+    "unresolvedReasons": "لماذا بقيت بعض الأزواج مفتوحة",
+    "noReasons": "لا توجد أسباب مسجلة.",
+    "reasons": {
+      "senior_standing_unscored": "لم نستطع تحديد المستوى النهائي للطالب",
+      "repeat_intention_unknown": "لا نعرف إن كان الطالب سيعيد المادة"
+    },
+    "reason": "السبب",
+    "evidenceLines": "سطور الأدلة",
+    "trimmed": "مستبعدة بسبب حد الساعات",
+    "gaps": {
+      "null_cap_student_count": "حد الساعات ناقص",
+      "first_year_undefined_student_count": "حالة السنة الأولى غير محددة",
+      "cap_flag_unknown_student_count": "لا نعرف إن كان حد الساعات ينطبق"
+    },
+    "unresolved": "أزواج ما زالت مفتوحة",
+    "runFailed": "لم ينتهِ تشغيل التوقع. حاول بدءه مرة أخرى.",
+    "resultsPending": "نتائج التوقع ليست جاهزة بعد.",
+    "termName": "{{season}} {{year}}",
+    "terms": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "synthetic": "بيانات توقع تجريبية لمراجعة التخطيط.",
+    "dashboard": "لوحة المنسق",
+    "statuses": {
+      "completed": "مكتمل",
+      "running": "قيد التشغيل",
+      "failed": "فشل",
+      "pending": "قيد الانتظار"
+    }
+  },
+  "courseForecasts": {
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "unknown": "غير معروف",
+    "components": {
+      "lecture": "محاضرة",
+      "tutorial": "تمرين",
+      "lab": "معمل"
+    },
+    "headcount": "العدد المتوقع",
+    "course": "المادة",
+    "bylaw": "اللائحة",
+    "status": "الحالة",
+    "runFailed": "لم ينتهِ تشغيل التوقع. حاول بدءه مرة أخرى.",
+    "resultsPending": "نتائج التوقع ليست جاهزة بعد.",
+    "incomplete": "غير مكتمل",
+    "complete": "مكتمل",
+    "allBylaws": "كل اللوائح",
+    "all": "الكل",
+    "export": "تصدير CSV",
+    "search": "ابحث برمز المادة أو اسمها",
+    "noMatching": "لا توجد مواد تطابق هذه التصفية.",
+    "courseNotFound": "هذه المادة ليست في هذا التشغيل",
+    "courseForecasts": "توقعات المواد",
+    "courseForecastsIntro": "اطّلع على الطلب المتوقع لكل مادة في تشغيل التوقع والقواعد المستخدمة.",
+    "method": "الطريقة",
+    "methods": {
+      "rates": "حسب المعدلات",
+      "simple_count": "عدّ بسيط"
+    },
+    "rules": "القواعد المستخدمة",
+    "courseDetails": "تفاصيل توقع المادة {{code}}",
+    "forecastMatrix": "الطلب على كل مادة",
+    "gaps": {
+      "null_cap_student_count": "حد الساعات ناقص",
+      "first_year_undefined_student_count": "حالة السنة الأولى غير محددة",
+      "cap_flag_unknown_student_count": "لا نعرف إن كان حد الساعات ينطبق",
+      "unresolved_pair_count": "أزواج ما زالت مفتوحة"
+    },
+    "synthetic": "بيانات توقع تجريبية لمراجعة التخطيط.",
+    "decision": "قرار الفتح",
+    "decided": "تم القرار"
+  },
+  "explain": {
+    "title": "التفسير",
+    "tag": {
+      "admin": "القواعد فقط",
+      "coordinator": "فحص المنطق",
+      "student": "فحص القواعد",
+      "advisor": "فحص القواعد"
+    },
+    "subtitle": "لماذا تقول القواعد والتوقع ما تقوله",
+    "scopeTitle": "ما الذي يشرحه",
+    "scope": {
+      "admin": "يشرح قواعد المنهج النشطة، وفحص المتطلبات السابقة، وحدود الساعات، وقواعد البيانات. ولا يتخذ قرارات أكاديمية ولا يقدم نصائح عن طالب بعينه.",
+      "coordinator": "يشرح القواعد المحفوظة وسبب كل رقم في التوقع. ولا يقرر أبدًا فتح مادة أو شعبة.",
+      "student": "يشرح المتطلبات السابقة وطريقة طرح المواد، من قواعد اللائحة المحفوظة.",
+      "advisor": "يشرح المتطلبات السابقة وطريقة طرح المواد، من قواعد اللائحة المحفوظة."
+    },
+    "placeholder": "اسأل عن قاعدة",
+    "send": "إرسال",
+    "thinking": "جارٍ كتابة الإجابة…",
+    "disclaimer": "للمعلومات فقط. لا يتخذ أي قرار.",
+    "refused": "لم نستطع الإجابة",
+    "tooLong": "اجعل سؤالك أقل من {{max}} حرفًا.",
+    "you": "أنت",
+    "assistant": "التفسير",
+    "requestError": "لم نستطع تحميل الإجابة. حاول مرة أخرى.",
+    "contextInvalid": "لم نجد سجلًا محفوظًا لهذا السؤال.",
+    "contextBoundary": "الشرح يلخّص معلومات محفوظة. المنسق هو من يقرر المواد التي تُطرح.",
+    "contextForecast": "المادة {{code}} عدد الطلاب المتوقع فيها {{headcount}}، وعدد الأزواج التي لم تُحسم بعد {{unresolved}}. هذه الأرقام من سطر التوقع الذي اخترته.",
+    "contextDecision": "القرار الحالي للمادة {{code}}: {{open}} أجزاء مفتوحة و{{closed}} مغلقة.",
+    "contextDecisionNotes": "القرار الحالي للمادة {{code}}: {{open}} أجزاء مفتوحة و{{closed}} مغلقة. السبب المسجل: {{notes}}",
+    "decisionCitation": "القرار المحفوظ",
+    "forecastCitation": "التوقع المحفوظ"
+  },
+  "help": {
+    "title": "مركز المساعدة",
+    "defaultSubtitle": "إرشادات، وحدود التوقع، ومن يقرر ماذا.",
+    "searchPlaceholder": "ابحث في المواضيع أو الأسئلة…",
+    "clearSearch": "مسح البحث",
+    "guidingPrinciple": "من المفيد أن تعرف",
+    "mechanismsTitle": "كيف يعمل ACOPS",
+    "operationalFaqs": "أسئلة شائعة",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "resultsCount": "موضوع واحد",
+    "resultsCount_plural": "{{count}} مواضيع",
+    "categories": {
+      "all": "كل المواضيع",
+      "about": "عن النظام",
+      "forecast": "التوقع",
+      "sections": "الشُعب وأحجامها",
+      "decisions": "القرارات ومن يتخذها",
+      "student_data": "سجلات الطلاب",
+      "advising": "الإرشاد الأكاديمي",
+      "explanations": "مساعد الشرح",
+      "governance": "الإدارة والمتابعة",
+      "account": "الحساب والإعدادات"
+    },
+    "roles": {
+      "admin": {
+        "subtitle": "إدارة النظام والصلاحيات والقواعد والعمل الإداري اليومي.",
+        "governance": "إدارة النظام • دليل مرجعي",
+        "workflowTitle": "كيف يسير العمل الإداري",
+        "workflowBadge": "دورة مستمرة من التعديل والفحص"
+      },
+      "coordinator": {
+        "subtitle": "التخطيط والاعتمادات وطريقة العمل مع التوقع.",
+        "governance": "تخطيط المناهج • دليل علوم الحاسب",
+        "workflowTitle": "كيف يُعدّ التوقع",
+        "workflowBadge": "كل تشغيل يستخدم أحدث بيانات نظام التسجيل"
+      },
+      "student": {
+        "subtitle": "مساعدة في تخطيط دراستك، ومعلومات عن المواد، والتسجيل، وأسئلة شائعة.",
+        "governance": "تخطيط المناهج • دليل تخطيط الطالب",
+        "workflowTitle": "كيف تخطط لتقدمك",
+        "workflowBadge": "طريقك في البرنامج"
+      },
+      "advisor": {
+        "subtitle": "مساعدة الطلاب في التخطيط واختيار المواد ومتابعة تقدمهم.",
+        "governance": "الإرشاد الأكاديمي • دليل توجيه الطلاب",
+        "workflowTitle": "كيف يعمل الإرشاد",
+        "workflowBadge": "دورة مستمرة من التوجيه"
+      }
+    },
+    "principles": {
+      "admin": "التزم بالصلاحيات وسياسات الجامعة كلما غيّرت الوصول أو الإعدادات أو البيانات.",
+      "coordinator": "يتوقع ACOPS الطلب من الخطط الدراسية الرسمية والقواعد المحفوظة. وأنت من يقرر ما يُطرح. أما لوحة الشرح فتنقل القواعد والنتائج المحفوظة فقط، ولا تقرر أي شيء.",
+      "student": "استخدم المعلومات في ACOPS لتفهم خياراتك في المواد وما تحتاجه خطتك. وأكّد أي أمر رسمي من خلال قنوات الجامعة المعتادة.",
+      "advisor": "استخدم السجلات ومعلومات التخطيط لتدعم طلابك. وتذكّر أن المنسق هو من يقرر ما يُطرح."
+    },
+    "pillars": {
+      "admin": {
+        "admin-access": {
+          "num": "01 / الأمان",
+          "title": "الوصول والأدوار",
+          "description": "هناك أربعة أدوار: مسؤول النظام والمنسق والطالب والمرشد. ويحصل كل شخص على الصلاحية التي يحتاجها فقط للسجلات الأكاديمية.",
+          "badgeText": "الصلاحية اللازمة فقط"
+        },
+        "admin-reference": {
+          "num": "02 / المراجع",
+          "title": "بيانات مرجعية موثوقة",
+          "description": "أنت تتابع اللوائح الرسمية (2019 و2025) ونماذج الخطط الدراسية وحدود الساعات وسلالم التقديرات. وكل توقع يُبنى عليها.",
+          "badgeText": "اللوائح والخطط الدراسية"
+        },
+        "admin-audit": {
+          "num": "03 / المتابعة",
+          "title": "الفحص والسجلات",
+          "description": "يسجّل السجل المستخدمين الجدد وتغييرات الصلاحيات ومشكلات الاستيراد. ولا يتغير شيء ولا يضيع دون أثر.",
+          "badgeText": "سجل لا يمكن تعديله"
+        }
+      },
+      "coordinator": {
+        "coord-forecast": {
+          "num": "01 / المحرك",
+          "title": "توقع الطلب",
+          "description": "يُبنى التوقع على الخطط الدراسية الرسمية لعلوم الحاسب في جامعة النيل (لائحتا 2019 و2025). وينظر في المتطلبات السابقة المنجزة والمحاولات الراسبة وفي تقدم كل دفعة المتوقع.",
+          "badgeText": "اللوائح §§ 2.1–4.8"
+        },
+        "coord-authority": {
+          "num": "02 / الصلاحية",
+          "title": "صلاحيتك",
+          "description": "يقترح النظام عدد الشُعب التي تحتاجها. وأنت وحدك من يعتمد الشُعبة أو يدمجها أو يلغيها.",
+          "badgeText": "القرار لإنسان"
+        },
+        "coord-explain": {
+          "num": "03 / الشرح",
+          "title": "مساعد الشرح",
+          "description": "اللوحة الجانبية للقراءة فقط. تبحث في القواعد المحفوظة والنتائج السابقة وتنقل نصوص اللوائح المعنية. ولا تستطيع اتخاذ قرارات بنفسها.",
+          "badgeText": "نقل فقط، بلا تخمين"
+        }
+      },
+      "student": {
+        "student-record": {
+          "num": "01 / السجل",
+          "title": "سجلك وحالتك الأكاديمية",
+          "description": "اطّلع على كشف درجاتك المعتمد والساعات المنجزة والمعدل التراكمي والحالة الأكاديمية. وهي مأخوذة مباشرة من سجلات جامعة النيل الرسمية.",
+          "badgeText": "يطابق الكشف الرسمي"
+        },
+        "student-offerings": {
+          "num": "02 / الطرح",
+          "title": "مواد قد تراها الفصل القادم",
+          "description": "اعرف المواد التي قد تُطرح في الفصول القادمة لتخطط قبل أن يبدأ التسجيل.",
+          "badgeText": "نظرة مبكرة"
+        },
+        "student-requisites": {
+          "num": "03 / المتطلبات",
+          "title": "المتطلبات السابقة وخطتك",
+          "description": "اعرف المواد التي أنهيتها والمتطلبات السابقة التي ما زلت تحتاجها وما يلزمك للاقتراب من التخرج.",
+          "badgeText": "فحص متطلبات اللائحة"
+        }
+      },
+      "advisor": {
+        "advisor-roster": {
+          "num": "01 / القائمة",
+          "title": "طلابك",
+          "description": "اطّلع على طلاب علوم الحاسب المسندين إليك، وتابع حالتهم الأكاديمية ومعدلهم والساعات التي أنجزوها.",
+          "badgeText": "طلابك أنت فقط"
+        },
+        "advisor-planning": {
+          "num": "02 / الإرشاد",
+          "title": "المتطلبات السابقة ونصائح الخطة",
+          "description": "تحقق هل يستطيع الطالب دراسة مادة ما، وقارن احتياجات الطلاب بالمواد المتوقع طرحها.",
+          "badgeText": "فحص المتطلبات السابقة"
+        },
+        "advisor-governance": {
+          "num": "03 / السياسة",
+          "title": "ما يمكن للمرشد فعله وما لا يمكنه",
+          "description": "تقدّم للطلاب النصح والاقتراحات. أما أحجام الشُعب والجداول والتسجيل فتبقى بيد المنسق.",
+          "badgeText": "نصح فقط"
+        }
+      }
+    },
+    "workflow": {
+      "admin": {
+        "1": {
+          "title": "إدارة المستخدمين",
+          "subtitle": "تحديد الأدوار والصلاحيات",
+          "source": "لوحة المسؤول · /admin/users"
+        },
+        "2": {
+          "title": "البيانات المرجعية",
+          "subtitle": "اللوائح والخطط وسلالم التقديرات",
+          "source": "السجلات المرجعية الأكاديمية"
+        },
+        "3": {
+          "title": "الاستيراد والفحص",
+          "subtitle": "تحميل بيانات التسجيل وإيجاد الفجوات",
+          "source": "فحوص الاستيراد · /admin/imports"
+        },
+        "4": {
+          "title": "السجلات وفحص السلامة",
+          "subtitle": "مراقبة النظام والالتزام بالقواعد",
+          "source": "السجلات · /admin/audit"
+        }
+      },
+      "coordinator": {
+        "1": {
+          "title": "تحميل كشوف الدرجات",
+          "subtitle": "تاريخ الطلاب ونتائجهم",
+          "source": "بيانات كشوف الدرجات من التسجيل"
+        },
+        "2": {
+          "title": "فحص الأهلية",
+          "subtitle": "المتطلبات السابقة والحالة الأكاديمية",
+          "source": "قواعد اللائحة"
+        },
+        "3": {
+          "title": "الشُعب المقترحة",
+          "subtitle": "الطلب وأحجام الفصول",
+          "source": "أرقام التخطيط"
+        },
+        "4": {
+          "title": "القرار النهائي",
+          "subtitle": "يراجع إنسان ويعتمد",
+          "source": "قرارك"
+        }
+      },
+      "student": {
+        "1": {
+          "title": "افحص سجلك",
+          "subtitle": "راجع معدلك وساعاتك وحالتك",
+          "source": "كشف الدرجات · /student/academic-data"
+        },
+        "2": {
+          "title": "تصفّح المواد المتوقعة",
+          "subtitle": "اطّلع على المواد التي قد تُطرح",
+          "source": "قائمة التوقع · /student/expected-offerings"
+        },
+        "3": {
+          "title": "افحص المتطلبات السابقة",
+          "subtitle": "اعرف هل تستطيع دراسة كل مادة",
+          "source": "الخطة الدراسية · /student/my-courses"
+        },
+        "4": {
+          "title": "سجّل رسميًا",
+          "subtitle": "تحدث مع مرشدك ثم سجّل",
+          "source": "إدارة التسجيل بالجامعة"
+        }
+      },
+      "advisor": {
+        "1": {
+          "title": "راجع طلابك",
+          "subtitle": "اطّلع على الطلاب المسندين إليك",
+          "source": "قائمة الطلاب · /advisor/students"
+        },
+        "2": {
+          "title": "افحص طالبًا واحدًا",
+          "subtitle": "اطّلع على المعدل التراكمي والحالة الأكاديمية",
+          "source": "نظرة على الطالب · /advisor/students/:id"
+        },
+        "3": {
+          "title": "قارن بالمواد المطروحة",
+          "subtitle": "قارن طلب الطلاب بالشُعب المخطط لها",
+          "source": "مواد القسم · /advisor/offerings"
+        },
+        "4": {
+          "title": "انصح وتابع",
+          "subtitle": "قدّم النصح وتدخّل عند الحاجة",
+          "source": "تقديرك كمرشد"
+        }
+      }
+    },
+    "faqs": {
+      "1": {
+        "question": "ما الهدف من ACOPS؟",
+        "answer": "يتوقع ACOPS (نظام تخطيط طرح المواد الدراسية) كم طالبًا سيدرس كل مادة من مواد علوم الحاسب في الفصل القادم. ويعتمد على الخطط الدراسية الرسمية لجامعة النيل وكشوف درجات الطلاب وقواعد اللائحة المحفوظة. وهو يساعد في التخطيط، لكنه لا يسجّل الطلاب."
+      },
+      "2": {
+        "question": "من أين يأتي العدد المتوقع لطلاب المادة؟",
+        "answer": "يأتي من الخطط الدراسية الرسمية، ومن سجلات نجاح الطلاب ورسوبهم حتى فصل القطع، ومن قواعد المتطلبات السابقة وحدود الساعات المحفوظة. وتعطي المدخلات نفسها الأرقام نفسها دائمًا."
+      },
+      "3": {
+        "question": "لماذا يظهر التوقع غير مكتمل أو مع فجوات في البيانات؟",
+        "answer": "يُوسم التشغيل بأنه غير مكتمل عندما يتعذر حساب بعض المعلومات بوضوح. مثلًا قد يكون هناك تقدير ما زال مفتوحًا في سجل طالب، أو متطلب سابق غير مرتبط بمادة، أو لائحة قديمة لا تحدد حدًا للساعات. وتظل الأعداد ظاهرة مع أسبابها."
+      },
+      "4": {
+        "question": "كيف تُحسب أعداد الشُعب المقترحة؟",
+        "answer": "نقسم العدد المتوقع على حجم الشُعبة في التخطيط ثم نقرّب إلى أعلى. الأحجام هي: 40 للمحاضرة، و25 للتمارين، و20 لمعمل الحاسب، و15 لمعمل الفيزياء أو الدوائر. وهذه اقتراحات للتخطيط وليست حدودًا ثابتة للقاعات."
+      },
+      "5": {
+        "question": "من يتخذ القرار النهائي في طرح المواد؟",
+        "answer": "المنسق وحده يقرر. التوقع يعطيك معلومات فقط. وبعد مراجعتك تُحفظ اختياراتك لفتح المحاضرة أو التمارين أو المعمل في سجل القرارات."
+      },
+      "6": {
+        "question": "ماذا يستطيع مساعد الشرح أن يجيب عنه؟",
+        "answer": "يخبرك لماذا طُبّقت قاعدة ما، وكيف حُسب عدد الطلاب المتوقع، وأي مادة في اللائحة تحدد متطلبًا سابقًا. وهو ينقل القواعد والنتائج المحفوظة فقط. ولا يتحدث في موضوعات أخرى ولا ينفذ إجراءات."
+      },
+      "7": {
+        "question": "ماذا أفعل إذا ظهر تعارض في الجداول أو نقص في السعة؟",
+        "answer": "افتح صفحة الشُعب وانظر في أعداد الشُعب المقترحة وأحجام الفصول. ثم غيّر اختياراتك للطرح أو أعداد الشُعب بنفسك. وكل تغيير يُحفظ في سجل القرارات."
+      },
+      "8": {
+        "question": "هل المادة المتوقعة ستُطرح بالتأكيد؟",
+        "answer": "لا. تُطرح المادة فقط بعد أن يعتمدها المنسق وتضعها الجامعة في الجدول. \"متوقعة\" تعني أن المادة في خطتك الدراسية، وأنك تستوفي شروط اللائحة لها، وأن آخر توقع يُظهر طلبًا عليها."
+      },
+      "9": {
+        "question": "لماذا يقول النظام إنني لا أستطيع دراسة مادة في خطتي؟",
+        "answer": "يحدث هذا عندما لا تستوفي متطلبًا سابقًا أو أكثر لها. إذا جاءت المتطلبات في مجموعة واحدة فعليك إنهاؤها كلها. وإذا وُجدت مجموعات بديلة فيكفي إنهاء مجموعة كاملة واحدة. افتح صفحة تفاصيل المادة لتعرف المطلوب بالضبط."
+      },
+      "10": {
+        "question": "لماذا تظهر حالتي الأكاديمية \"لم تُحسب بعد\"؟",
+        "answer": "اللوائح القديمة لم تحدد حدًا للساعات يستطيع النظام أن يحسب به الحالة الأكاديمية. فإذا كان سجلك تحت لائحة قديمة، يجب أن تفحص إدارة التسجيل حالتك يدويًا."
+      },
+      "11": {
+        "question": "هل يحل ACOPS محل نظام التسجيل في الجامعة؟",
+        "answer": "لا. يساعد ACOPS في تخطيط المواد التي ستكون متاحة. وما زلت تسجّل المواد وتحذفها وتضيفها وتدفع الرسوم عبر نظام معلومات الطلاب (SIS) الرسمي في الجامعة."
+      },
+      "12": {
+        "question": "كيف أتواصل مع مرشدي أو أبلغ عن خطأ في بياناتي؟",
+        "answer": "يمكنك معرفة مرشدك من ملفك كطالب أو من مكتب قسم علوم الحاسب. وإذا كان في كشف درجاتك شيء ناقص أو خاطئ، فراسل اللجنة الأكاديمية على registrar@nu.edu.eg."
+      },
+      "13": {
+        "question": "كيف أجد الطلاب المسندين إليّ؟",
+        "answer": "افتح صفحة الطلاب (/advisor/students). تعرض الصفحة الطلاب المسندين إليك فقط، مع معدل كل طالب وساعاته المنجزة وحالته الأكاديمية."
+      },
+      "14": {
+        "question": "هل يستطيع المرشد تجاوز متطلب سابق أو فتح شُعب إضافية؟",
+        "answer": "لا. يقدّم المرشد النصح بناءً على سجلات الطلاب. أما اعتماد الشُعب وتجاوز حجم الفصل ومنح الاستثناءات من اللائحة فمن حق المنسق واللجنة الأكاديمية فقط."
+      },
+      "15": {
+        "question": "ماذا أفعل إذا كان لدى طالب مشكلة في متطلب سابق؟",
+        "answer": "افتح صفحة مواد الطالب (/advisor/students/:studentId/courses) وافحص متطلباته السابقة. وإذا كانت المشكلة بسبب ساعات معادلة غير مسجلة أو تأخر في تحديث الكشف، فاطلب من الطالب تقديم التماس إلى إدارة التسجيل قبل بدء التسجيل."
+      },
+      "16": {
+        "question": "كيف أفرّق بين التوقع والطرح المعتمد؟",
+        "answer": "افتح صفحة المواد المطروحة (/advisor/offerings) وانظر إلى شارة القرار. \"معتمد: مفتوح\" تعني أن المنسق أكّد المادة. و\"قيد المراجعة\" تعني أنه مجرد توقع أولي."
+      },
+      "17": {
+        "question": "كيف أنشئ الحسابات وأدير الأدوار؟",
+        "answer": "من صفحة المستخدمين (/admin/users) يمكنك إنشاء حسابات الموظفين وتحديد دور كل حساب (مسؤول أو منسق أو مرشد) وتشغيل الحسابات أو إيقافها. أما حسابات الطلاب فترتبط بأرقامهم الجامعية الرسمية."
+      },
+      "18": {
+        "question": "أين أرى تحذيرات الاستيراد وأخطاءه؟",
+        "answer": "افتح صفحة الاستيراد (/admin/imports). سترى كل عمليات استيراد الملفات السابقة وحالتها والصفوف التي وُسمت وأي تحذيرات من بيانات التسجيل."
+      },
+      "19": {
+        "question": "كيف تُحدَّث اللوائح وحدود الساعات؟",
+        "answer": "يدير المسؤولون اللوائح وحد الساعات لكل فصل من الصفحتين /admin/bylaws و/admin/credit-limits. وتستخدم قواعد التوقع هذه الجداول."
+      },
+      "20": {
+        "question": "أين أرى سجل إجراءات النظام؟",
+        "answer": "افتح /admin/audit لترى سجلًا بإجراءات المسؤولين مرتبة حسب الوقت. ولا يمكن تعديله. ويشمل تغييرات الصلاحيات وتحديثات البيانات المرجعية وتفاصيل الاستيراد."
+      },
+      "21": {
+        "question": "كيف أغيّر اللغة أو المظهر؟",
+        "answer": "استخدم الأزرار في الشريط العلوي أو صفحة الملف الشخصي (/profile). يمكنك التبديل بين العربية والإنجليزية أو بين الفاتح والداكن في أي وقت. وسنتذكر اختيارك في المرة القادمة."
+      },
+      "22": {
+        "question": "ماذا أفعل إذا لم يُعرف رقمي الجامعي عند تسجيل الدخول؟",
+        "answer": "يجب أن يكون رقمك الجامعي في قائمة التسجيل الرسمية لجامعة النيل. وإذا لم نجده، فتواصل مع إدارة قسم علوم الحاسب ليحدّثوا القائمة."
+      }
+    },
+    "empty": {
+      "title": "لا توجد مواضيع مطابقة",
+      "description": "لم نجد مواضيع تطابق \"{{query}}\". جرّب كلمات أخرى.",
+      "clear": "مسح البحث"
+    },
+    "footnote": {
+      "contacts": "للتواصل:",
+      "committee": "اللجنة الأكاديمية لكلية علوم الحاسب",
+      "location": "جامعة النيل • الجيزة، مصر"
+    }
+  },
+  "landing": {
+    "systemTitle": "نظام تخطيط طرح المواد الدراسية",
+    "universityName": "جامعة النيل",
+    "facultyName": "علوم الحاسب",
+    "branding": "جامعة النيل · علوم الحاسب",
+    "actions": {
+      "signIn": "تسجيل الدخول",
+      "createAccount": "طلب حساب",
+      "goToDashboard": "الذهاب إلى لوحة التحكم",
+      "explore": "استكشف ACOPS",
+      "studentSignIn": "دخول الطلاب"
+    },
+    "nav": {
+      "label": "التنقل الرئيسي",
+      "sectionsLabel": "أقسام الصفحة",
+      "goTo": "انتقل إلى {{section}}",
+      "overview": "نظرة عامة",
+      "planning": "التخطيط",
+      "progress": "التقدم الأكاديمي",
+      "decisions": "القرارات",
+      "getStarted": "ابدأ الآن"
+    },
+    "hero": {
+      "badge": "جامعة النيل · كلية علوم الحاسب",
+      "headline": "طرح المواد وتقدم الطلاب، كل شيء في مكان واحد.",
+      "description": "يجمع ACOPS البيانات المرجعية وقرارات طرح المواد وسجلات الطلاب في مساحة عمل واحدة. وما تراه يعتمد على دورك."
+    },
+    "features": {
+      "records": "السجلات الرسمية للطلاب",
+      "decisions": "قرارات طرح المواد",
+      "languages": "العربية والإنجليزية"
+    },
+    "planning": {
+      "eyebrow": "التخطيط الأكاديمي",
+      "title": "حافظ على ترتيب البيانات الأكاديمية.",
+      "description": "يستخدم المسؤولون هذه الأدوات ليبقوا السجلات التي يعتمد عليها ACOPS محدّثة.",
+      "items": {
+        "courses": {
+          "title": "دليل المواد",
+          "description": "حدّث بيانات المواد."
+        },
+        "programs": {
+          "title": "البرامج الأكاديمية",
+          "description": "أدر البرامج الأكاديمية."
+        },
+        "studyPlans": {
+          "title": "الخطط الدراسية",
+          "description": "أدر الخطط الدراسية ومواد كل خطة."
+        },
+        "bylaws": {
+          "title": "اللوائح",
+          "description": "أدر سجلات اللوائح."
+        },
+        "terms": {
+          "title": "الفصول الدراسية",
+          "description": "أدر الفصول الدراسية."
+        },
+        "gradeScales": {
+          "title": "سلالم التقديرات",
+          "description": "أدر سلالم التقديرات المستخدمة في سجلات الطلاب."
+        }
+      }
+    },
+    "progress": {
+      "eyebrow": "بيانات الطلاب",
+      "title": "تابع تقدمك بنظرة واحدة.",
+      "description": "يستطيع الطالب مراجعة سجله الرسمي: كشف الدرجات والمعدل التراكمي والساعات المنجزة والحالة الأكاديمية.",
+      "privacy": "سترى بياناتك بعد تسجيل الدخول.",
+      "items": {
+        "transcript": "كشف الدرجات حسب الفصل",
+        "gpa": "المعدل التراكمي",
+        "credits": "الساعات المكتسبة",
+        "standing": "الحالة الأكاديمية"
+      }
+    },
+    "decisions": {
+      "eyebrow": "مساحة عمل المنسق",
+      "title": "قرارات الطرح، فصلًا بعد فصل.",
+      "description": "يراجع المنسق مواد الفصل ويقرر هل تُطرح المحاضرة والتمارين والمعمل. وستظهر تفاصيل الاعتماد عند وجودها.",
+      "step": "الخطوة {{number}}",
+      "componentsLabel": "ما يمكن طرحه",
+      "components": {
+        "lecture": "محاضرة",
+        "tutorial": "تمارين",
+        "lab": "معمل"
+      },
+      "steps": {
+        "term": {
+          "title": "اختر فصلًا دراسيًا",
+          "description": "افتح القرارات الخاصة بالفصل الذي تريد مراجعته."
+        },
+        "review": {
+          "title": "راجع المواد",
+          "description": "ابحث في مواد الفصل وصفِّها."
+        },
+        "record": {
+          "title": "سجّل قرارك",
+          "description": "اختر ما سيُطرح واحفظ القرار للمادة."
+        }
+      }
+    },
+    "getStarted": {
+      "eyebrow": "ابدأ الآن",
+      "title": "اختر مساحة عملك.",
+      "description": "سجّل الدخول لتفتح مساحة العمل الخاصة بدورك. يسجّل الطلاب الدخول بالرقم الجامعي."
+    },
+    "roles": {
+      "title": {
+        "admin": "الإدارة الأكاديمية",
+        "coordinator": "تنسيق طرح المواد",
+        "student": "سجل الطالب",
+        "advisor": "مساحة عمل المرشد"
+      },
+      "desc": {
+        "admin": "أدر البيانات المرجعية مثل المواد والبرامج واللوائح والفصول الدراسية.",
+        "coordinator": "راجع قرارات المواد واختر المحاضرات والتمارين والمعامل التي ستُطرح.",
+        "student": "اطّلع على سجلك الأكاديمي والمعدل التراكمي والساعات المنجزة والحالة الأكاديمية.",
+        "advisor": "سجّل الدخول لترى الطلاب المسندين إليك."
+      },
+      "action": {
+        "admin": "الدخول كمسؤول نظام",
+        "coordinator": "الدخول كمنسق أكاديمي",
+        "student": "الدخول كطالب",
+        "advisor": "الدخول كمرشد أكاديمي"
+      }
+    },
+    "contactModal": {
+      "title": "تحتاج إلى حساب؟",
+      "desc": "يقوم مكتب علوم الحاسب بإنشاء حسابات أعضاء هيئة التدريس والموظفين. ويسجّل الطلاب الدخول بالرقم الجامعي.",
+      "office": "إدارة كلية علوم الحاسب، المبنى B، الدور الثاني",
+      "email": "it-support@nu.edu.eg",
+      "close": "إغلاق",
+      "studentSignIn": "دخول الطلاب"
+    },
+    "footer": {
+      "university": "جامعة النيل · كلية علوم الحاسب",
+      "tagline": "نظام تخطيط طرح المواد الدراسية (ACOPS)"
+    }
+  },
+  "nav": {
+    "primary": "التنقل الرئيسي",
+    "dashboard": "لوحة التحكم",
+    "users": "المستخدمون",
+    "universityData": "بيانات الجامعة",
+    "courses": "المواد",
+    "programs": "البرامج",
+    "studyPlans": "الخطط الدراسية",
+    "bylaws": "اللوائح",
+    "creditLimits": "حدود الساعات",
+    "gradeScales": "سلالم التقديرات",
+    "terms": "الفصول الدراسية",
+    "imports": "الاستيراد",
+    "dataGaps": "فجوات البيانات",
+    "audit": "السجلات",
+    "forecastRuns": "تشغيلات التوقع",
+    "courseForecasts": "توقعات المواد",
+    "sections": "الشُعب",
+    "decisions": "القرارات",
+    "history": "السجل",
+    "rules": "القواعد",
+    "explain": "الشرح",
+    "academicData": "البيانات الأكاديمية",
+    "expectedOfferings": "المواد المتوقع طرحها",
+    "myCourses": "موادي",
+    "students": "الطلاب",
+    "offeringInformation": "معلومات الطرح",
+    "notifications": "الإشعارات",
+    "help": "المساعدة",
+    "aiChat": "المحادثة الذكية",
+    "profile": "الملف الشخصي",
+    "advisorAssignments": "إسناد المرشدين"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "markAllAsRead": "تحديد الكل كمقروء",
+    "allRead": "تمت قراءة الكل",
+    "preferences": "تفضيلات الإشعارات",
+    "recentEntries": "أحدث الإشعارات",
+    "searchPlaceholder": "ابحث في الإشعارات…",
+    "dismiss": "تجاهل",
+    "markRead": "تحديد كمقروء",
+    "viewDetails": "عرض التفاصيل",
+    "viewAll": "عرض كل الإشعارات",
+    "unread": "غير مقروء",
+    "caughtUp": "لا جديد عندك!",
+    "noRecent": "لا توجد إشعارات جديدة الآن",
+    "preferencesDesc": "اختر طريقة وصول الإشعارات إليك، {{username}} ({{role}}).",
+    "preferencesOptions": {
+      "audio": "شارات وصوت داخل التطبيق",
+      "conflicts": "تنبيهات تعارض الجداول المهمة",
+      "digests": "ملخصات عند انتهاء كل دفعة"
+    },
+    "actions": {
+      "forecast_ready": "عرض التوقع",
+      "account": "مراجعة الحساب",
+      "import_finished": "مراجعة الاستيراد",
+      "data_gap": "سد الفجوة",
+      "advising_request": "فتح الطلب",
+      "student_alert": "عرض الطالب",
+      "offering_update": "عرض المواد المطروحة",
+      "decision_saved": "عرض القرارات",
+      "openRecord": "فتح السجل",
+      "viewDetails": "عرض التفاصيل"
+    },
+    "meta": {
+      "batch": "الدفعة",
+      "unmapped": "غير مرتبط",
+      "role": "الدور",
+      "course": "المادة",
+      "term": "الفصل الدراسي",
+      "studentCount": "الطلاب",
+      "universityId": "الرقم الجامعي",
+      "student": "الطالب",
+      "advisor": "المرشد الأكاديمي"
+    },
+    "roles": {
+      "admin": {
+        "stream": "السجلات • علوم الحاسب",
+        "engine": "محرك اللوائح 4.2",
+        "subtitle": "نشاط النظام ونتائج الفحص وتحديثات الإدارة.",
+        "card1": "تنبيهات غير مقروءة",
+        "card2": "إجراءات مطلوبة",
+        "card3": "نسبة الفحوص الناجحة"
+      },
+      "coordinator": {
+        "stream": "التنسيق الأكاديمي • طرح المواد",
+        "engine": "تخطيط خريف 2026",
+        "subtitle": "تحديثات التخطيط وتنبيهات الجداول وما ينتظرك.",
+        "card1": "تنبيهات غير مقروءة",
+        "card2": "بانتظار الاعتماد",
+        "card3": "تعارضات الجداول"
+      },
+      "advisor": {
+        "stream": "الإرشاد الأكاديمي • دعم الطلاب",
+        "engine": "كلية علوم الحاسب",
+        "subtitle": "أخبار طلابك وتنبيهات التخطيط والطلبات المفتوحة.",
+        "card1": "تنبيهات غير مقروءة",
+        "card2": "طلبات إرشاد مفتوحة",
+        "card3": "طلاب تحتاج إلى متابعتهم"
+      },
+      "student": {
+        "stream": "بوابة الطالب • السجل الأكاديمي",
+        "engine": "التقدم الأكاديمي",
+        "subtitle": "تحديثات أكاديمية وأخبار المواد وتذكيرات.",
+        "card1": "إشعارات غير مقروءة",
+        "card2": "مواعيد قريبة",
+        "card3": "تحديثات المواد"
+      }
+    },
+    "filters": {
+      "all": "الكل",
+      "unread": "غير مقروء",
+      "action_required": "إجراء مطلوب",
+      "read": "مقروء"
+    },
+    "status": {
+      "pendingReview": "قيد المراجعة",
+      "actionRequired": "إجراء مطلوب",
+      "savedActive": "محفوظ",
+      "systemAlert": "تنبيه من النظام",
+      "information": "معلومات",
+      "resolved": "تم"
+    },
+    "empty": {
+      "title": "لا جديد عندك!",
+      "body": "ليس لديك إشعارات الآن.",
+      "filteredTitle": "لا توجد نتائج",
+      "filteredBody": "لا توجد إشعارات تطابق التصفية أو البحث.",
+      "reset": "مسح التصفية"
+    },
+    "details": {
+      "title": "تفاصيل الإشعار",
+      "received": "تاريخ الاستلام",
+      "category": "الفئة",
+      "severity": "الأهمية",
+      "status": "الحالة",
+      "parameters": "تفاصيل النظام",
+      "action": "الانتقال إلى الصفحة",
+      "close": "إغلاق"
+    },
+    "pagination": {
+      "label": "صفحات الإشعارات",
+      "previous": "السابق",
+      "next": "التالي",
+      "page": "الصفحة {{page}} من {{total}}"
+    },
+    "termTypes": {
+      "spring": "الربيع",
+      "summer": "الصيف",
+      "fall": "الخريف"
+    },
+    "events": {
+      "advisor_assignment": {
+        "student_assigned": {
+          "title": "أصبح لديك مرشد أكاديمي",
+          "body": "أصبح {{advisor_name}} مرشدك الأكاديمي."
+        },
+        "student_transferred": {
+          "title": "تغيّر مرشدك الأكاديمي",
+          "body": "مرشدك الأكاديمي الآن {{advisor_name}}."
+        },
+        "student_assigned_to_caseload": {
+          "title": "أُضيف طالب إلى قائمتك",
+          "body": "أُضيف {{student_name}} ({{university_id}}) إلى قائمة طلابك."
+        },
+        "student_transferred_in": {
+          "title": "انتقل طالب إلى قائمتك",
+          "body": "انتقل {{student_name}} ({{university_id}}) إلى قائمة طلابك."
+        },
+        "student_transferred_out": {
+          "title": "خرج طالب من قائمتك",
+          "body": "لم يعد {{student_name}} ({{university_id}}) في قائمة طلابك."
+        }
+      },
+      "forecast_ready": {
+        "completed": {
+          "title": "التوقع جاهز",
+          "body": "توقع {{term_type}} {{academic_year}} جاهز."
+        }
+      },
+      "offering_decision": {
+        "coordinator": {
+          "title": "تم حفظ قرار الطرح",
+          "body": "تم حفظ قرارك بشأن طرح {{course_code}} في {{term}}."
+        },
+        "student": {
+          "title": "تغيّر قرار طرح مادة",
+          "body": "تم تحديث قرار طرح {{course_code}} في {{term}}."
+        },
+        "advisor": {
+          "title": "قرار مادة يخص طلابك",
+          "body": "قرار طرح {{course_code}} في {{term}} يخص {{student_count}} من طلابك."
+        }
+      }
+    },
+    "items": {
+      "import_finished_warnings": {
+        "title": "انتهى الاستيراد مع تحذيرات",
+        "body": "تم تحميل ملف التسجيل لشهر سبتمبر 2026. بعض الصفوف تحتاج إلى مراجعة."
+      },
+      "open_data_gap_credit_cap": {
+        "title": "فجوة مفتوحة: الحد الأعلى للساعات في لائحة 2025 لمعدل 3.0 إلى 3.3",
+        "body": "لا تذكر لائحة 2025 حدًا أعلى للمعدل التراكمي من 3.0 حتى 3.3. لذلك وُسمت الأعداد المتأثرة بأنها غير مكتملة."
+      },
+      "account_deactivated_salem": {
+        "title": "تم إيقاف الحساب: h.salem",
+        "body": "تم إيقاف حساب المنسق h.salem."
+      },
+      "grade_scale_updated": {
+        "title": "تم تحديث سلم التقديرات",
+        "body": "عدّل أحدهم سلم تقديرات لائحة 2025. ولم تتم مطابقته مع ملف PDF بعد."
+      },
+      "forecast_fall_2026_ready": {
+        "title": "توقع خريف 2026 جاهز",
+        "body": "بعض الأعداد وُسمت بأنها غير مكتملة. راجع التشغيل ثم سجّل قرارات الطرح."
+      },
+      "opening_decision_csc_302": {
+        "title": "تم حفظ قرار طرح CSC 302",
+        "body": "ستُطرح المحاضرة والتمارين. ولن يُطرح المعمل هذا الفصل."
+      },
+      "forecast_run_failed": {
+        "title": "فشل تشغيل التوقع",
+        "body": "يجب أن يسبق فصل القطع الفصل المستهدف."
+      },
+      "old_bylaw_senior_standing": {
+        "title": "اللائحة القديمة: مستوى السنة الرابعة بلا حد للساعات",
+        "body": "لا نستطيع حساب متطلبات مستوى السنة الرابعة لمواد اللائحة القديمة، لذلك ما زالت هذه الحالات مفتوحة."
+      },
+      "fall_2026_offering_updated": {
+        "title": "تم تحديث معلومات الطرح لخريف 2026",
+        "body": "انتهى تشغيل توقع جديد. معلومات الطرح لطلابك محدّثة."
+      },
+      "opening_decision_csc_202": {
+        "title": "تم حفظ قرار طرح CSC 202",
+        "body": "ستُطرح المحاضرة والتمارين والمعمل في خريف 2026."
+      },
+      "advising_workflow_phase_2": {
+        "title": "أدوات الإرشاد تأتي في المرحلة 2",
+        "body": "حالات الإرشاد ورسائله غير متاحة بعد. حاليًا يمكنك فقط عرض صفحات الطلاب."
+      },
+      "expected_offerings_updated": {
+        "title": "تم تحديث المواد المتوقع طرحها لخريف 2026",
+        "body": "انتهى تشغيل توقع جديد. المنسق هو من يقرر ما يُطرح، فهذا ليس وعدًا."
+      },
+      "courses_on_plan_expected": {
+        "title": "قد تُطرح مواد خطتك في خريف 2026",
+        "body": "افتح صفحة موادي لتعرف هل يمكنك دراسة كل مادة وما الذي يمنعك."
+      },
+      "csc_302_no_separate_lab": {
+        "title": "CSC 302 نظم قواعد البيانات: لا معمل منفصل هذا الفصل",
+        "body": "ستُطرح المحاضرة والتمارين في خريف 2026. ولن يُطرح المعمل."
+      },
+      "welcome_cs_planning_account": {
+        "title": "أهلًا بك في نظام تخطيط علوم الحاسب",
+        "body": "حسابك مرتبط بالرقم الجامعي 2025-0142."
+      },
+      "welcome_cs_planning_help": {
+        "title": "أهلًا بك في نظام تخطيط علوم الحاسب",
+        "body": "افتح صفحة المساعدة لجولة سريعة في صفحاتك."
+      },
+      "import_finished": {
+        "title": "اكتمل الاستيراد",
+        "body": "تم تحميل ملف التسجيل لشهر سبتمبر 2026."
+      }
+    }
+  },
+  "offeringDecisions": {
+    "title": "قرارات فتح المواد",
+    "intro": "سجّل أي أجزاء المواد ستُفتح في كل فصل دراسي.",
+    "term": "الفصل الدراسي",
+    "termId": "معرّف الفصل الدراسي",
+    "chooseTerm": "اختر فصلًا دراسيًا",
+    "loadTerm": "تحميل الفصل",
+    "termLabel": "{{season}} {{year}}",
+    "seasons": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "termHelp": "اكتب معرّف الفصل الدراسي لترى قرارات الفتح فيه.",
+    "mockNotice": "بيانات تجريبية. تُحفظ القرارات في الجلسة التجريبية فقط.",
+    "add": "إضافة قرار",
+    "register": "قرارات الفصل",
+    "search": "ابحث برمز المادة أو اسمها",
+    "bylaw": "اللائحة",
+    "allBylaws": "جميع اللوائح",
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "course": "المادة",
+    "courseId": "معرّف المادة",
+    "courseFilter": "التصفية بمعرّف المادة",
+    "loadCourse": "تحميل المادة",
+    "sort": "رتّب حسب",
+    "asc": "{{field}} · تصاعدي",
+    "desc": "{{field}} · تنازلي",
+    "sorts": {
+      "course_code": "رمز المادة",
+      "course_title": "اسم المادة",
+      "bylaw_code": "اللائحة",
+      "predicted_headcount": "العدد المتوقع",
+      "approved_by_name": "المعتمِد",
+      "approved_at": "تاريخ الاعتماد",
+      "updated_at": "آخر تحديث",
+      "created_at": "تاريخ الإنشاء"
+    },
+    "headcount": "العدد المتوقع",
+    "sections": "الشعب المحسوبة",
+    "approval": "الاعتماد",
+    "actions": "الإجراءات",
+    "edit": "تعديل",
+    "editCourse": "تعديل {{course}}",
+    "editorTitle": "قرار فتح المادة {{course}}",
+    "provisioning": "أجزاء المادة المراد فتحها",
+    "components": {
+      "lecture": "محاضرة",
+      "tutorial": "تمرين",
+      "lab": "معمل"
+    },
+    "implied": "الشعب المقترحة · {{value}}",
+    "open": "فتح",
+    "closed": "مغلق",
+    "undecided": "لم يُحسم",
+    "noComponent": "ليس لهذه المادة هذا الجزء.",
+    "invalidComponent": "تأكد من اختيارك لهذا الجزء.",
+    "notes": "ملاحظات القرار",
+    "notesHint": "اكتب سبب قرارك إذا اختلف عن التوقع.",
+    "notesRequired": "اكتب سببًا إذا اختلف قرارك عن التوقع.",
+    "cancel": "إلغاء",
+    "save": "حفظ القرار",
+    "saved": "تم حفظ قرار فتح المادة.",
+    "retry": "حاول مجددًا",
+    "loading": "جارٍ تحميل القرار…",
+    "empty": "لا توجد قرارات تطابق هذه التصفية.",
+    "loadError": "تعذر تحميل قرارات الفتح. حاول مرة أخرى.",
+    "saveError": "تعذر حفظ القرار. راجع الحقول وحاول مرة أخرى.",
+    "invalidCourse": "معرّف المادة غير صحيح.",
+    "forbidden": "ليست لديك صلاحية لعرض قرارات الفتح.",
+    "governance": "السياسة",
+    "policy": "أنت تسجل قرارات الفتح. لا يمكن تغيير الطلب المتوقع وعدد الشعب المقترحة هنا.",
+    "assistantDraftTitle": "من المساعد",
+    "assistantDraft": "هذه المسودة غير محفوظة بعد. راجعها وعدّل ما تريد، ثم اضغط حفظ القرار."
+  },
+  "pages": {
+    "public": {
+      "landing": "مرحبًا",
+      "login": "تسجيل الدخول",
+      "signUp": "إنشاء حساب"
+    },
+    "shared": {
+      "notifications": "الإشعارات",
+      "help": "المساعدة",
+      "profile": "الملف الشخصي"
+    },
+    "admin": {
+      "dashboard": "لوحة تحكم المسؤول",
+      "users": "إدارة المستخدمين",
+      "universityData": "إدارة بيانات الجامعة",
+      "courses": "إدارة المواد",
+      "programs": "إدارة البرامج والمسارات",
+      "studyPlans": "إدارة الخطط الدراسية",
+      "bylaws": "إدارة اللوائح",
+      "creditLimits": "إدارة حدود الساعات",
+      "gradeScales": "إدارة سلالم التقديرات",
+      "terms": "إدارة الفصول الدراسية",
+      "imports": "استيراد البيانات وفحصها",
+      "dataGaps": "فجوات البيانات",
+      "audit": "السجلات"
+    },
+    "coordinator": {
+      "dashboard": "لوحة تحكم المنسق",
+      "forecastRuns": "تشغيلات التوقع",
+      "forecastRunDetails": "تفاصيل تشغيل التوقع",
+      "courseForecasts": "توقعات المواد",
+      "courseForecastDetails": "تفاصيل توقع المادة",
+      "sections": "حساب الشُعب",
+      "decisions": "قرار الطرح",
+      "decisionHistory": "سجل قرارات الطرح",
+      "rules": "اللوائح والقواعد",
+      "studyPlans": "الخطة الدراسية الأساسية",
+      "dataGaps": "الحالات المفتوحة",
+      "explain": "شرح الذكاء الاصطناعي"
+    },
+    "student": {
+      "dashboard": "لوحة تحكم الطالب",
+      "academicData": "بياناتي الأكاديمية",
+      "expectedOfferings": "المواد المتوقع طرحها",
+      "offeringDetails": "تفاصيل طرح المادة",
+      "myCourses": "موادي"
+    },
+    "advisor": {
+      "dashboard": "لوحة تحكم المرشد",
+      "students": "الطلاب",
+      "studentOverview": "نظرة على تقدم الطالب",
+      "studentCourses": "مواد الطالب",
+      "offerings": "معلومات طرح المواد",
+      "offeringForecast": "تفاصيل توقع الطرح"
+    }
+  },
+  "profile": {
+    "meta": {
+      "directory": "دليل الجامعة",
+      "academicYear": "العام الأكاديمي 2026–2027",
+      "title": "إعدادات الحساب والملف الشخصي",
+      "subtitle": "أدر ملفك الشخصي وطريقة عمل التطبيق وشكله لك.",
+      "accountActive": "أنت مسجّل الدخول",
+      "accountSource": "الحساب الحالي",
+      "ssoActive": "الدخول الموحد لجامعة النيل مفعّل",
+      "ssoSync": "تم فحص دخولك مع دليل التسجيل"
+    },
+    "identity": {
+      "faculty": "كلية علوم الحاسب",
+      "department": "قسم علوم الحاسب",
+      "memberAccount": "حساب جامعي",
+      "tenured": "عضو هيئة تدريس",
+      "registered": "طالب مسجل",
+      "adminScope": "إدارة الكلية"
+    },
+    "fields": {
+      "fullName": "الاسم الكامل",
+      "fullNameHint": "اسمك الرسمي. يظهر في طرح المواد وفي الموافقات.",
+      "email": "البريد الجامعي",
+      "emailHint": "نستخدم هذا البريد لإشعارات النظام ورسائل التسجيل.",
+      "phone": "رقم الهاتف",
+      "phoneHint": "اختياري. رقم هاتف المكتب أو الجوال.",
+      "office": "مكتب القسم",
+      "officeHours": "الساعات المكتبية",
+      "officeHoursHint": "الأوقات التي يمكن للطلاب مقابلتك فيها للإرشاد.",
+      "identifier": "المعرّف الجامعي",
+      "studentId": "الرقم الجامعي",
+      "username": "اسم المستخدم",
+      "usernameHint": "لا يمكن تغيير اسم المستخدم من هنا.",
+      "staffCode": "الكود الوظيفي",
+      "identifierHint": "يحدده قسم التسجيل. لا يمكنك تغييره.",
+      "department": "القسم أو الوحدة",
+      "program": "البرنامج والمسار",
+      "role": "الدور والصلاحيات",
+      "roleDesc": "يحدد دليل التسجيل دورك. تواصل مع الشؤون الأكاديمية إذا احتجت إلى دور آخر.",
+      "restricted": "صلاحية محدودة",
+      "verified": "صلاحية معتمدة"
+    },
+    "preferences": {
+      "langTitle": "اللغة",
+      "enOption": "English (US)",
+      "enDesc": "الإنجليزية · من اليسار إلى اليمين",
+      "arOption": "العربية (Arabic)",
+      "arDesc": "العربية · من اليمين إلى اليسار",
+      "themeTitle": "المظهر",
+      "themeLight": "فاتح",
+      "themeLightDesc": "ساطع وواضح. وهو المظهر الافتراضي.",
+      "themeDark": "داكن",
+      "themeDarkDesc": "كحلي غامق، أريح للعين في الإضاءة الخافتة."
+    },
+    "roles": {
+      "student": {
+        "title": "تقدمك في الدراسة",
+        "standing": "الحالة الأكاديمية",
+        "standings": {
+          "freshman": "السنة الأولى",
+          "sophomore": "السنة الثانية",
+          "junior": "السنة الثالثة",
+          "senior": "السنة الرابعة"
+        },
+        "bylaws": {
+          "bylaw_2025": "لائحة علوم الحاسب 2025",
+          "old_cs": "لائحة علوم الحاسب القديمة"
+        },
+        "paths": {
+          "english_1": "اللغة الإنجليزية 1",
+          "intensive": "اللغة الإنجليزية المكثفة",
+          "calculus_1": "التفاضل والتكامل 1",
+          "precalculus": "ما قبل التفاضل والتكامل"
+        },
+        "notAvailable": "غير متاح",
+        "academicDataError": "لم نستطع تحميل بياناتك الأكاديمية.",
+        "cohort": "الدفعة",
+        "creditHours": "الساعات المنجزة",
+        "creditHoursValue": "{{passed}} من {{total}} ساعة",
+        "program": "البرنامج",
+        "path": "مسارات المواد التأسيسية"
+      }
+    },
+    "compliance": {
+      "title": "ما تعرضه هذه الصفحة",
+      "text": "تعرض هذه الصفحة بيانات الحساب والإعدادات التي يدعمها ACOPS."
+    },
+    "actions": {
+      "save": "حفظ التغييرات",
+      "saving": "جارٍ الحفظ…",
+      "cancel": "إلغاء",
+      "retry": "إعادة المحاولة",
+      "fullNameRequired": "أدخل الاسم الكامل.",
+      "edit": "تعديل الملف",
+      "changePassword": "تغيير كلمة المرور",
+      "signOut": "تسجيل الخروج",
+      "successToast": "تم حفظ ملفك وإعداداتك.",
+      "errorToast": "لم نستطع حفظ ملفك. راجع ما كتبته وحاول مرة أخرى."
+    },
+    "password": {
+      "title": "تغيير كلمة المرور",
+      "description": "سنسجّل خروجك من أجهزتك الأخرى عند تغييرها.",
+      "current": "كلمة المرور الحالية",
+      "new": "كلمة المرور الجديدة",
+      "newHint": "8 أحرف على الأقل.",
+      "confirm": "أعد كتابة كلمة المرور الجديدة",
+      "submit": "تغيير كلمة المرور",
+      "changed": "تم تغيير كلمة المرور.",
+      "required": "أدخل كلمة المرور الحالية.",
+      "tooShort": "استخدم 8 أحرف على الأقل.",
+      "sameAsCurrent": "اختر كلمة مرور مختلفة عن الحالية.",
+      "mismatch": "كلمتا المرور الجديدتان غير متطابقتين.",
+      "incorrect": "كلمة المرور الحالية غير صحيحة."
+    }
+  },
+  "sectionCalculation": {
+    "bylaws": {
+      "old_cs": "لائحة علوم الحاسب القديمة",
+      "bylaw_2025": "لائحة 2025"
+    },
+    "unknown": "غير معروف",
+    "components": {
+      "lecture": "محاضرة",
+      "tutorial": "تمرين",
+      "lab": "معمل"
+    },
+    "headcount": "العدد المتوقع",
+    "course": "المادة",
+    "bylaw": "اللائحة",
+    "status": "الحالة",
+    "runFailed": "لم ينتهِ تشغيل التوقع. حاول بدءه مرة أخرى.",
+    "resultsPending": "نتائج التوقع ليست جاهزة بعد.",
+    "incomplete": "غير مكتمل",
+    "complete": "مكتمل",
+    "allBylaws": "كل اللوائح",
+    "all": "الكل",
+    "export": "تصدير CSV",
+    "search": "ابحث برمز المادة أو اسمها",
+    "noMatching": "لا توجد مواد تطابق هذه التصفية.",
+    "courseNotFound": "هذه المادة ليست في هذا التشغيل",
+    "sections": "حساب الشعب",
+    "sectionsIntro": "اطّلع على حساب شعب المحاضرات والتمارين والمعامل لكل مادة.",
+    "component": "الجزء",
+    "capacity": "الحد الأقصى لحجم الشعبة",
+    "formula": "طريقة الحساب",
+    "implied": "الشعب المقترحة",
+    "calculated": "محسوبة",
+    "noComponent": "لا يوجد جزء",
+    "unavailable": "غير متاح",
+    "available": "لها أجزاء",
+    "calculationPolicy": "كيف نحسب الشعب",
+    "calculationNote": "لكل جزء نقسم العدد المتوقع على حجم الشعبة المحفوظ ونقرّب الناتج لأعلى. إذا غاب الجزء أو حجم الشعبة، أو كانت المادة من اللائحة القديمة، فلا يوجد عدد شعب مقترح.",
+    "sectionMatrix": "جدول حساب الشعب",
+    "courseSections": "شعب المادة {{code}}",
+    "synthetic": "بيانات توقع تجريبية لمراجعة التخطيط.",
+    "componentDemand": "الطلب على الجزء"
+  },
+  "shell": {
+    "skipToContent": "الانتقال إلى المحتوى الرئيسي",
+    "menu": "القائمة",
+    "account": "الحساب",
+    "signedInAs": "تم تسجيل دخولك باسم",
+    "openExplain": "فتح لوحة الشرح",
+    "workspace": "مساحة العمل"
+  },
+  "studentAcademicData": {
+    "breadcrumb": "السجل الأكاديمي / دفعة البكالوريوس",
+    "title": "بياناتي الأكاديمية",
+    "academicYear": "العام الأكاديمي {{year}}",
+    "terms": {
+      "fall": "الخريف",
+      "spring": "الربيع"
+    },
+    "exportAudit": "تصدير السجل",
+    "studentInfo": {
+      "studentId": "الرقم الجامعي: {{id}}",
+      "degreeCandidate": "مرشح للتخرج",
+      "activeRegular": "طالب منتظم ونشط",
+      "program": "البرنامج",
+      "bylaws": {
+        "bylaw_2025": "لائحة علوم الحاسب 2025",
+        "old_cs": "لائحة علوم الحاسب القديمة"
+      },
+      "department": "القسم",
+      "bylaw": "اللائحة",
+      "cohort": "الدفعة",
+      "majorTrack": "مسار التخصص"
+    },
+    "standingProgress": {
+      "title": "المستوى الدراسي والتقدم",
+      "statusPending": "الحالة لم تتحدد بعد",
+      "goodStanding": "وضع جيد",
+      "academicStanding": "المستوى الدراسي",
+      "notYetScored": "لم يُحدد بعد",
+      "levels": {
+        "freshman": "السنة الأولى",
+        "sophomore": "السنة الثانية",
+        "junior": "السنة الثالثة",
+        "senior": "السنة الرابعة"
+      },
+      "minimumCredits": "الحد الأدنى للساعات المنجزة: {{min}}",
+      "requiresGraded": "يحتاج إلى 12 ساعة على الأقل لها درجات",
+      "cumulativeGpa": "المعدل التراكمي",
+      "degreeCreditCompletion": "ساعات الدرجة المنجزة",
+      "creditsCount": "{{passed}} من {{total}} ساعة",
+      "coreBreakdown": "الأساسية: {{passed}}/{{total}} ساعة",
+      "electivesBreakdown": "الاختيارية: {{passed}}/{{total}} ساعة",
+      "completedPercent": "أُنجز {{percent}}%"
+    },
+    "currentCourses": {
+      "title": "مواد بانتظار الدرجات",
+      "unresolvedSummary": "{{count}} مواد بانتظار الدرجات ({{credits}} ساعة)",
+      "pendingGrade": "الدرجة لم تظهر بعد",
+      "empty": "لا توجد مواد بانتظار الدرجات.",
+      "courseCode": "رمز المادة",
+      "courseTitle": "اسم المادة",
+      "credits": "الساعات",
+      "term": "الفصل",
+      "section": "الشعبة",
+      "status": "الحالة",
+      "active": "جارية",
+      "creditsUnit": "{{credits}} ساعات"
+    },
+    "completedCourses": {
+      "title": "المواد المنجزة",
+      "passedSummary": "{{count}} مواد ناجح فيها ({{credits}} ساعة مكتسبة)",
+      "empty": "لا توجد مواد ناجح فيها بعد.",
+      "grade": "الدرجة",
+      "passed": "ناجح"
+    },
+    "prerequisiteAlert": {
+      "title": "تنبيه المتطلبات السابقة",
+      "unavailableDescription": "لا توجد تنبيهات للمتطلبات السابقة في سجلك الآن.",
+      "viewDegreeTree": "عرض شجرة المواد"
+    }
+  },
+  "studentCourses": {
+    "title": "موادي",
+    "subtitle": "المواد في خطتك الدراسية التي لم تنجح فيها بعد. شاهد ما يقوله التوقع والمنسق عن كل مادة.",
+    "notice": "هذه ليست شاشة تسجيل",
+    "noticeText": "هذه مواد الخطة التي نظر فيها التوقع. التسجيل يتم في نظام الجامعة.",
+    "loadError": "لم نستطع تحميل مواد خطتك. حاول مرة أخرى.",
+    "planningTerm": "فصل التخطيط: {{term}}",
+    "termLabel": "{{term}} {{year}}",
+    "planTerm": "السنة {{year}} · {{term}}",
+    "position": "مكانك في الخطة: السنة {{year}} · {{term}} (الفصل {{ordinal}})",
+    "runFinished": "انتهى التوقع في {{date}}",
+    "noRun": "لا يوجد توقع لهذا الفصل بعد",
+    "credits": "الساعات: {{value}}",
+    "attempts": "المحاولات: {{value}}",
+    "lastAttempt": "الأخيرة: {{result}} ({{term}})",
+    "blockedBy": "يمنعها",
+    "headcount": "عدد الطلاب المتوقع {{value}}",
+    "incomplete": "التوقع غير مكتمل",
+    "termType": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "attemptState": {
+      "passed": "ناجح",
+      "failed": "راسب",
+      "withdrawn": "منسحب",
+      "unresolved": "لم يُحسم بعد",
+      "active": "جارية"
+    },
+    "plan_status": {
+      "behind": "متأخر",
+      "this_term": "هذا الفصل",
+      "later": "لاحقًا"
+    },
+    "eligibility": {
+      "eligible": "مؤهل",
+      "not_eligible": "غير مؤهل",
+      "unresolved": "لم يُحسم بعد"
+    },
+    "decision_status": {
+      "open": "مطروح",
+      "not_open": "غير مطروح",
+      "not_decided": "لم يُتخذ قرار",
+      "not_forecast": "ليست في التوقع"
+    },
+    "expected_for_me": {
+      "true": "متوقع لي",
+      "false": "غير متوقع لي"
+    },
+    "population": {
+      "default": "الحالة العادية",
+      "past_first_year": "بعد السنة الأولى",
+      "first_semester": "الفصل الأول",
+      "graduating": "على وشك التخرج",
+      "credits_remaining_below_minimum": "الساعات المتبقية أقل من الحد الأدنى"
+    },
+    "standing": {
+      "freshman": "السنة الأولى",
+      "sophomore": "السنة الثانية",
+      "junior": "السنة الثالثة",
+      "senior": "السنة الرابعة"
+    },
+    "noSheet": {
+      "title": "لم نطابق ورقة خطتك بعد",
+      "description": "لا نعرف مسارك أو مسار دراستك (الإنجليزية أو الرياضيات) بعد، فلا نستطيع عرض مواد خطتك. اسأل مرشدك إن بدا لك هذا خطأ."
+    },
+    "summary": {
+      "remaining": "مواد الخطة المتبقية",
+      "remainingCredits": "باقٍ {{value}} ساعة",
+      "electiveSlots": "خانات اختيارية مفتوحة: {{value}} (نعدّها ولا نعرضها)",
+      "thisTerm": "مواد الخطة هذا الفصل",
+      "expectedForMe": "متوقع لي: {{value}}",
+      "behind": "متأخر: {{value}}",
+      "later": "لاحقًا: {{value}}",
+      "eligible": "مؤهل الآن",
+      "ofRemaining": "من {{value}} متبقية",
+      "notEligible": "لا يمكن أخذها: {{notEligible}} · لم تُحسم بعد: {{unresolved}}",
+      "creditLimit": "حد الساعات هذا الفصل",
+      "graduating": "على وشك التخرج",
+      "noLimitRow": "لا توجد قاعدة حد ساعات مطابقة"
+    },
+    "unresolved": {
+      "title": "بعض الفحوصات لم تُحسم بعد",
+      "description": "لا توجد لدينا معلومات كافية للحكم على هذه المواد، مثلًا قد تكون الدرجة ناقصة. تظهر على أنها لم تُحسم بعد، لا مؤهل ولا ممنوع."
+    },
+    "filters": {
+      "all": "الكل",
+      "search": "بحث",
+      "searchPlaceholder": "رمز المادة أو اسمها",
+      "plan_status": "حالة الخطة",
+      "eligibility": "الأهلية",
+      "decision_status": "قرار الطرح",
+      "expected_for_me": "متوقع لي",
+      "reset": "مسح التصفية"
+    },
+    "table": {
+      "heading": "مواد الخطة المتبقية",
+      "count": "{{value}} مواد",
+      "code": "المادة",
+      "title": "اسم المادة",
+      "planTerm": "فصل الخطة",
+      "planStatus": "حالة الخطة",
+      "eligibility": "الأهلية",
+      "offering": "الطرح",
+      "action": "إجراء",
+      "requisites": "المتطلبات السابقة",
+      "footer": "الأهلية وحالة الخطة والطرح تأتي من قواعد الجامعة وقرارات المنسق."
+    },
+    "requisites": {
+      "logic": "كل مجموعة طريقة للتأهل. عليك استيفاء كل متطلبات مجموعة واحدة.",
+      "group": "المجموعة {{number}}",
+      "met": "مستوفى",
+      "unmet": "غير مستوفى",
+      "unknown": "لم يُحسم بعد",
+      "credits": "{{value}} ساعة منجزة",
+      "standing": "مستوى {{level}}",
+      "placement": "اختبار تحديد المستوى {{code}}",
+      "none": "هذه المادة ليس لها متطلبات سابقة.",
+      "offeringDetails": "تفاصيل الطرح"
+    },
+    "empty": {
+      "filteredTitle": "لا توجد مواد مطابقة",
+      "filteredDescription": "لا توجد مواد في خطتك تطابق بحثك أو التصفية.",
+      "noneTitle": "لا توجد مواد متبقية في الخطة",
+      "noneDescription": "نجحت في كل مواد خطتك."
+    }
+  },
+  "studentDashboard": {
+    "header": {
+      "breadcrumb": "مساحة الخطة الدراسية",
+      "title": "لوحة الطالب",
+      "signedInAs": "سجلك الأكاديمي وخطتك للفصل القادم. الرقم الجامعي:",
+      "planningTerm": "فصل التخطيط: {{term}}",
+      "position": "مكانك في الخطة: السنة {{year}} · {{term}} (الفصل {{ordinal}})"
+    },
+    "terms": {
+      "fall": "الخريف",
+      "spring": "الربيع",
+      "summer": "الصيف"
+    },
+    "bylaws": {
+      "bylaw_2025": "لائحة علوم الحاسب 2025",
+      "old_cs": "لائحة علوم الحاسب القديمة"
+    },
+    "englishPath": {
+      "intensive": "الإنجليزية المكثفة",
+      "english_1": "الإنجليزية 1"
+    },
+    "mathPath": {
+      "precalculus": "ما قبل التفاضل",
+      "calculus_1": "التفاضل والتكامل 1"
+    },
+    "standing": {
+      "freshman": "السنة الأولى",
+      "sophomore": "السنة الثانية",
+      "junior": "السنة الثالثة",
+      "senior": "السنة الرابعة"
+    },
+    "population": {
+      "default": "العبء العادي",
+      "first_semester": "الفصل الأول",
+      "past_first_year": "بعد السنة الأولى",
+      "graduating": "على وشك التخرج",
+      "summer": "الصيف"
+    },
+    "eligibility": {
+      "eligible": "مؤهل",
+      "unresolved": "بانتظار الدرجات",
+      "not_eligible": "غير مؤهل"
+    },
+    "planStatus": {
+      "behind": "متأخر عن الخطة",
+      "this_term": "هذا الفصل",
+      "later": "لاحقًا"
+    },
+    "decision": {
+      "open": "مطروح",
+      "not_open": "غير مطروح",
+      "not_decided": "لم يُتخذ قرار",
+      "not_forecast": "لا يوجد توقع"
+    },
+    "forecast": {
+      "title": "توقع طرح المواد لفصل {{term}}",
+      "finished": "انتهى آخر توقع في {{date}}. هذا ما قرره المنسق لكل مادة:",
+      "noneTitle": "لا يوجد توقع بعد",
+      "noneBody": "لا يوجد توقع لفصل {{term}} بعد. ستظهر قرارات المنسق هنا بعد تشغيل التوقع."
+    },
+    "noSheet": {
+      "title": "لم نطابق ورقة خطتك بعد",
+      "body": "لا نعرف مسارك أو مسار دراستك بعد، فلا نستطيع ربطك بخطة دراسية رسمية. ستظهر موادك المتبقية عندما نفعل ذلك.",
+      "short": "لا نعرف مسارك أو مسار دراستك بعد."
+    },
+    "cards": {
+      "cgpa": {
+        "label": "المعدل التراكمي",
+        "hint": "من سجلك الرسمي",
+        "none": "لا توجد مواد لها درجات بعد"
+      },
+      "credits": {
+        "label": "الساعات المجتازة",
+        "of": "من {{total}} ساعة للتخرج",
+        "remaining": "باقٍ {{value}} ساعة"
+      },
+      "standing": {
+        "label": "المستوى الدراسي",
+        "band": "يبدأ عند {{min}} ساعة منجزة",
+        "unresolved": "مواد بانتظار الدرجات"
+      },
+      "limit": {
+        "label": "الحد الأقصى للساعات",
+        "hint": "أقصى عدد ساعات يمكنك أخذها في {{term}}",
+        "graduating": "على وشك التخرج",
+        "rule": "القاعدة"
+      }
+    },
+    "profile": {
+      "noTrack": "لا يوجد مسار بعد",
+      "cohort": "الدفعة",
+      "bylaw": "اللائحة",
+      "english": "مسار الإنجليزية",
+      "math": "مسار الرياضيات",
+      "advisor": "المرشد:",
+      "noAdvisor": "لا يوجد مرشد بعد",
+      "source": "هذه البيانات من سجلك الرسمي."
+    },
+    "plan": {
+      "title": "ما تبقى من الخطة",
+      "subtitle": "المواد التي ما زالت في خطتك الدراسية الرسمية",
+      "remaining": "المواد المتبقية",
+      "remainingCredits": "الساعات المتبقية",
+      "electiveSlots": "خانات اختيارية مفتوحة",
+      "eligible": "يمكنك أخذها الآن",
+      "unresolved": "بانتظار الدرجات",
+      "notEligible": "لا يمكنك أخذها بعد",
+      "behind": "متأخر عن الخطة",
+      "thisTerm": "هذا الفصل",
+      "later": "فصول قادمة",
+      "footer": "نفحص هذا بقواعد الجامعة."
+    },
+    "expected": {
+      "title": "المتوقع لفصل {{term}}",
+      "subtitle": "مواد خطتك لهذا الفصل، وهل يمكنك أخذها، وما قرره المنسق.",
+      "count": "{{value}} مواد",
+      "empty": "لا نتوقع أن تأخذ مواد من خطتك هذا الفصل.",
+      "code": "رمز المادة",
+      "courseTitle": "اسم المادة",
+      "credits": "الساعات",
+      "planTerm": "فصل الخطة",
+      "planYear": "السنة {{year}} · {{term}}",
+      "eligibility": "الأهلية",
+      "decision": "قرار الطرح",
+      "headcount": "الطلب المتوقع"
+    },
+    "awaiting": {
+      "title": "مواد بانتظار الدرجات",
+      "subtitle": "مواد أخذتها وليس لها درجة نهائية بعد.",
+      "empty": "لا توجد مواد بانتظار الدرجات.",
+      "term": "الفصل",
+      "status": "الحالة",
+      "pending": "الدرجة لم تظهر بعد"
+    },
+    "links": {
+      "academicData": "البيانات الأكاديمية",
+      "academicDataDesc": "كشف درجاتك والفصول التي أنهيتها وملخص حالتك.",
+      "myCourses": "موادي",
+      "myCoursesDesc": "موادك المتبقية في الخطة وهل يمكنك أخذها.",
+      "expectedOfferings": "المواد المتوقع طرحها",
+      "expectedOfferingsDesc": "قرارات المنسق للفصل القادم."
+    },
+    "error": {
+      "title": "لم نستطع تحميل لوحتك",
+      "description": "حدث خطأ أثناء تحميل سجلاتك. حاول مرة أخرى."
+    }
+  },
+  "studentExpectedOfferings": {
+    "eyebrow": {
+      "planning": "تخطيط الدراسة",
+      "offerings": "المواد المتوقع طرحها"
+    },
+    "title": "المواد المتوقع طرحها — {{term}}",
+    "titleNoTerm": "المواد المتوقع طرحها",
+    "availabilityNotice": "المنسق هو من يقرر المواد التي تُطرح. والتوقع ليس وعدًا.",
+    "termLabel": "{{season}} {{year}}",
+    "yes": "نعم",
+    "no": "لا",
+    "terms": {
+      "fall": "خريف",
+      "spring": "ربيع",
+      "summer": "صيف"
+    },
+    "planPosition": "السنة {{year}} {{term}}",
+    "run": {
+      "label": "التوقع {{method}}",
+      "finished": "انتهى التوقع في {{date}}",
+      "none": "لم يُشغَّل أي توقع لهذا الفصل بعد. تظهر المقررات بعد أن يشغّل المنسق توقعًا.",
+      "incomplete": "{{count}} مواد في هذا التوقع تنقصها بعض البيانات."
+    },
+    "stats": {
+      "courses": "مواد لائحتك",
+      "onMyPlan": "في خطتي",
+      "onMyPlanHint": "مواد من خطتك الدراسية الرسمية",
+      "expectedForMe": "متوقعة لي",
+      "expectedForMeHint": "في خطتك، وموعدها الآن، ومتطلباتها السابقة مستوفاة",
+      "decisions": "فتحها المنسق",
+      "decisionsHint": "{{notOpen}} لم تُفتح · {{notDecided}} لم يُتخذ فيها قرار"
+    },
+    "controls": {
+      "search": "ابحث برمز المادة أو اسمها",
+      "decisionTabs": "قرار المنسق",
+      "all": "الكل",
+      "eligibility": "الأهلية",
+      "planStatus": "موعد المادة في الخطة",
+      "show": "عرض",
+      "allCourses": "كل المواد",
+      "onMyPlanOnly": "في خطتي فقط",
+      "expectedOnly": "المتوقعة لي فقط",
+      "reset": "مسح التصفية"
+    },
+    "decision": {
+      "open": "مفتوح",
+      "not_open": "لم تُفتح",
+      "not_decided": "لم يُتخذ قرار",
+      "not_forecast": "ليست في التوقع"
+    },
+    "eligibility": {
+      "passed": "ناجح",
+      "eligible": "مؤهل",
+      "not_eligible": "غير مؤهل",
+      "unresolved": "لم يُحسم بعد"
+    },
+    "planStatus": {
+      "behind": "متأخر عن الخطة",
+      "this_term": "هذا الفصل",
+      "later": "لاحقًا"
+    },
+    "components": {
+      "lecture": "محاضرة",
+      "tutorial": "تمرين",
+      "lab": "معمل"
+    },
+    "labKinds": {
+      "computing": "معمل حاسب",
+      "physics": "معمل فيزياء",
+      "circuits": "معمل دوائر",
+      "physics_circuits": "معمل فيزياء ودوائر"
+    },
+    "methods": {
+      "rates": "معدلات سابقة",
+      "simple_count": "عدّ بسيط"
+    },
+    "table": {
+      "caption": "المواد المتوقع طرحها",
+      "course": "المادة",
+      "credits": "الساعات",
+      "headcount": "عدد الطلاب المتوقع",
+      "sections": "الشعب المطلوبة",
+      "eligibility": "أهليتي",
+      "availability": "هل ستُطرح",
+      "details": "التفاصيل",
+      "offeringDetails": "تفاصيل الطرح",
+      "onPlan": "في خطتي",
+      "expected": "متوقع لي",
+      "incomplete": "بيانات ناقصة",
+      "blockedBy": "تحتاج {{codes}}",
+      "empty": "لا توجد مواد تطابق هذه التصفية."
+    },
+    "demand": {
+      "title": "عدد الطلاب المتوقع في هذه الصفحة",
+      "subtitle": "مجموع احتمال أخذ كل طالب للمادة، قبل أن يقرر المنسق."
+    },
+    "notes": {
+      "headcount": "عدد الطلاب المتوقع هو مجموع احتمالات أخذ كل طالب للمادة، حسب الخطط الدراسية الرسمية، دون تقريب. الشعب المطلوبة = عدد الطلاب ÷ حجم الشعبة، مقرّبًا إلى أعلى. «—» تعني لا توجد قيمة، وليست صفرًا."
+    },
+    "detail": {
+      "back": "المواد المتوقع طرحها",
+      "title": "تفاصيل الطرح: {{code}}",
+      "loading": "تفاصيل طرح المادة",
+      "notFound": "هذه المادة ليست ضمن مواد لائحتك.",
+      "credits": "الساعات المعتمدة",
+      "creditsValue": "{{count}} ساعات",
+      "format": "الشكل الأسبوعي",
+      "hours": "{{component}} {{count}} س",
+      "noComponents": "لا توجد أجزاء مسجلة",
+      "targetTerm": "الفصل المستهدف",
+      "headcount": "عدد الطلاب المتوقع",
+      "impliedTotal": "الشعب المطلوبة",
+      "sectionsTitle": "أجزاء المقرر وفتحها",
+      "sectionsSubtitle": "كل جزء من المقرر وهل فتحه المنسق.",
+      "component": "الجزء",
+      "weeklyHours": "الساعات الأسبوعية",
+      "implied": "الشعب المطلوبة",
+      "openFlag": "قرار المنسق",
+      "whyTitle": "لماذا نتوقع هذه المادة",
+      "whySubtitle": "فحوصات أجريناها على سجلك",
+      "expectedYes": "نتوقع أن تأخذ هذه المادة هذا الفصل.",
+      "expectedNo": "لا نتوقع أن تأخذ هذه المادة هذا الفصل.",
+      "reasons": {
+        "on_my_plan": "في خطتي الدراسية",
+        "requisites": "المتطلبات السابقة",
+        "plan_term": "موعد المادة في الخطة",
+        "decision": "قرار المنسق"
+      },
+      "notOnPlan": "ليست في خطتك الدراسية",
+      "check": {
+        "true": "مستوفى",
+        "false": "غير مستوفى",
+        "null": "لم يُحسم بعد"
+      },
+      "requisitesTitle": "المتطلبات السابقة",
+      "requisitesSubtitle": "كل مجموعة طريقة أخرى للتأهل. يكفي أن تستوفي كل متطلبات مجموعة واحدة.",
+      "noRequisites": "لا توجد متطلبات سابقة مسجلة لهذه المادة.",
+      "group": "المجموعة {{number}}",
+      "groupSatisfied": "مستوفاة",
+      "groupNotSatisfied": "غير مستوفاة",
+      "groupUnresolved": "لم تُحسم بعد",
+      "blockedBy": "يمنعها",
+      "req": {
+        "standing": "مستوى {{level}}",
+        "credits": "{{count}} ساعة منجزة",
+        "placement": "اختبار تحديد المستوى: {{code}}"
+      },
+      "standing": {
+        "freshman": "السنة الأولى",
+        "sophomore": "السنة الثانية",
+        "junior": "السنة الثالثة",
+        "senior": "السنة الرابعة"
+      },
+      "planTitle": "خطتي",
+      "planSlot": "مكانها في الخطة",
+      "planStatus": "موعد المادة في الخطة",
+      "planningPosition": "مكاني في الخطة",
+      "attempts": "المحاولات",
+      "lastAttempt": "آخر محاولة",
+      "lastAttemptValue": "{{term}} · {{state}}",
+      "attemptStates": {
+        "passed": "ناجح",
+        "failed": "راسب",
+        "withdrawn": "منسحب",
+        "unresolved": "لم يُحسم بعد",
+        "active": "جارية"
+      },
+      "courseTitle": "معلومات المادة",
+      "countsTowardDegree": "تُحسب ضمن درجتك",
+      "countsInGpa": "تُحسب في المعدل التراكمي",
+      "countsTowardCap": "تُحسب ضمن حد الساعات",
+      "source": "المصدر",
+      "historyTitle": "تاريخ الطرح",
+      "historySubtitle": "فصول سابقة سجّل فيها طلاب في هذه المادة",
+      "hadEnrollments": "سجّل فيها طلاب",
+      "noEnrollments": "لم يسجّل فيها أحد",
+      "noHistory": "لا يوجد تسجيل سابق في هذه المادة.",
+      "samePlanTitle": "نفس فصل الخطة",
+      "samePlanSubtitle": "مواد أخرى في نفس موضع خطتك الدراسية",
+      "noSamePlan": "لا توجد مواد أخرى في هذا الفصل من الخطة."
+    }
+  },
+  "unresolvedCases": {
+    "search": "ابحث برمز المادة أو اسمها",
+    "inspect": "عرض التفاصيل",
+    "clearFilters": "إزالة التصفية",
+    "timestamp": "التاريخ والوقت",
+    "readOnly": "للقراءة فقط",
+    "gapsTitle": "حالات ما زالت مفتوحة",
+    "gapsIntro": "اطّلع على البيانات الناقصة أو غير الواضحة التي تؤثر في التوقعات.",
+    "recordedCases": "الحالات المسجّلة",
+    "openCases": "الحالات المفتوحة",
+    "resolvedCases": "الحالات المحسومة",
+    "registry": "سجل البيانات الناقصة وغير الواضحة",
+    "case": "الحالة",
+    "caseDetails": "الحالة {{id}}",
+    "affected": "العنصر المتأثر",
+    "severity": "الخطورة",
+    "category": "الفئة",
+    "forecastEffect": "الأثر على التوقع",
+    "source": "المصدر",
+    "gapPolicy": "يسجّل هذا السجل البيانات الناقصة. حتى يتأكد المصدر، تترك التوقعات القيم غير المدعومة مفتوحة.",
+    "noCases": "لا توجد حالات تطابق هذه التصفية.",
+    "gapStatuses": {
+      "open": "مفتوحة",
+      "resolved": "محسومة"
+    },
+    "severities": {
+      "high": "مرتفعة",
+      "medium": "متوسطة",
+      "low": "منخفضة"
+    },
+    "categories": {
+      "credit_cap": "حد الساعات",
+      "standing": "المستوى الدراسي",
+      "course_components": "أجزاء المادة",
+      "registration_cap": "حد التسجيل",
+      "enrollment": "التسجيل",
+      "equivalence": "المعادلة",
+      "class_size": "حجم الشعبة",
+      "retake_policy": "سياسة الإعادة",
+      "study_plan": "الخطة الدراسية"
+    },
+    "entities": {
+      "credit_limit": "حد الساعات",
+      "standing_band": "نطاق المستوى",
+      "course_component": "جزء من المادة",
+      "course": "المادة",
+      "enrollment": "التسجيل",
+      "course_equivalence": "معادلة المادة",
+      "elective_pool_course": "مادة في مجموعة اختيارية",
+      "bylaw": "اللائحة",
+      "plan_slot": "خانة الخطة الدراسية"
+    },
+    "all": "الكل",
+    "actions": "الإجراءات",
+    "status": "الحالة",
+    "retry": "حاول مجددًا",
+    "loadError": "تعذر تحميل قائمة الحالات. حاول مرة أخرى.",
+    "forbidden": "ليست لديك صلاحية لعرض قائمة الحالات.",
+    "sort": "رتّب",
+    "descending": "{{field}} · تنازلي",
+    "sortFields": {
+      "id": "المعرّف",
+      "gap_code": "رمز الفجوة",
+      "category": "الفئة",
+      "status": "الحالة",
+      "affected_entity": "الكيان المتأثر",
+      "created_at": "تاريخ الإنشاء",
+      "updated_at": "آخر تحديث"
+    }
+  }
+}

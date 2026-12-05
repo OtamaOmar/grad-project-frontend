@@ -6,7 +6,7 @@ describe("getLocalizedNotification", () => {
   it("localizes role-specific advisor assignment messages", () => {
     const item = {
       type: "advisor_assignment",
-      title: "Academic advisor changed",
+      title: "Your academic advisor changed",
       body: "Your assigned academic advisor has changed.",
       params: {
         audience: "student",
@@ -16,7 +16,7 @@ describe("getLocalizedNotification", () => {
     };
 
     expect(getLocalizedNotification(item, i18n.getFixedT("en"))).toEqual({
-      title: "Academic advisor changed",
+      title: "Your academic advisor changed",
       body: "Your academic advisor is now Dr. Samir.",
     });
   });
@@ -35,7 +35,7 @@ describe("getLocalizedNotification", () => {
     };
 
     const translated = getLocalizedNotification(item, i18n.getFixedT("ar"));
-    expect(translated.title).toBe("اكتمل تشغيل التوقع");
+    expect(translated.title).toBe("التوقع جاهز");
     expect(translated.body).toContain("الخريف 2026");
   });
 

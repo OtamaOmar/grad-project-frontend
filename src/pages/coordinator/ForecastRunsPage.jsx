@@ -296,6 +296,9 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
   const cutoffs = targetTerm ? terms.filter((term) => termOrder(term) < termOrder(targetTerm)) : [];
   const [cutoff, setCutoff] = useState(defaultCutoffId(cutoffs));
   const cutoffValue = cutoffs.some((term) => term.id === Number(cutoff)) ? cutoff : defaultCutoffId(cutoffs);
+  const cutoffTerm = cutoffs.find((term) => term.id === Number(cutoffValue));
+  // termOrder is year * 10 + term, so a gap above 10 is more than a year.
+  const isFarCutoff = cutoffTerm && termOrder(targetTerm) - termOrder(cutoffTerm) > 10;
   const mutation = useMutation({
     mutationFn: () =>
       createForecastRun({
@@ -363,6 +366,7 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
           )}
         </Field>
         {!cutoffs.length && <Alert tone="warning">{t("dialog.noCutoff")}</Alert>}
+        {isFarCutoff && <Alert tone="warning">{t("dialog.farCutoff")}</Alert>}
         <Alert tone="info">{t("dialog.note")}</Alert>
         {mutation.error && (
           <Alert tone="danger">{mutation.error.message || t("dialog.failed")}</Alert>

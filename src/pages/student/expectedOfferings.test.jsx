@@ -219,7 +219,7 @@ describe("Expected offerings", () => {
   it("says so when no forecast has been run", async () => {
     mocks.expectedOfferings.mockResolvedValue({ ...list, run: null });
     renderAt("/student/expected-offerings");
-    expect(await screen.findByText(/No forecast has been run/)).toBeTruthy();
+    expect(await screen.findByText(/No forecast has run for this term yet/)).toBeTruthy();
   });
 
   it("sends URL filters to the server", async () => {
@@ -240,10 +240,10 @@ describe("Offering details", () => {
     expect(mocks.expectedOffering).toHaveBeenCalledWith("117");
     const group1 = screen.getByRole("region", { name: "Group 1" });
     expect(within(group1).getByText("CSCI 221")).toBeTruthy();
-    expect(within(group1).getByText("Satisfied")).toBeTruthy();
+    expect(within(group1).getByText("Met")).toBeTruthy();
     const group2 = screen.getByRole("region", { name: "Group 2" });
     expect(within(group2).getByText("87 passed credits")).toBeTruthy();
-    expect(screen.getByText("This course is expected for you this term.")).toBeTruthy();
+    expect(screen.getByText("We expect you to take this course this term.")).toBeTruthy();
     expect(screen.getByText("CSCI 313")).toBeTruthy();
     expect(document.body.textContent).not.toMatch(/confidence/i);
   });
@@ -253,6 +253,6 @@ describe("Offering details", () => {
       Object.assign(new Error("Not found"), { status: 404 }),
     );
     renderAt("/student/expected-offerings/999");
-    expect(await screen.findByText("This course is not in your bylaw's catalogue.")).toBeTruthy();
+    expect(await screen.findByText("This course isn't in your bylaw's course list.")).toBeTruthy();
   });
 });
