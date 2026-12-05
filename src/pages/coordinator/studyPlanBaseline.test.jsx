@@ -72,5 +72,5 @@ it("opens a direct sheet link and filters the baseline by bylaw", async () => {
   fireEvent.change(await screen.findByRole("combobox", { name: "Bylaw" }), {
     target: { value: "bylaw_2025" },
   });
-  await screen.findByText("No study plan templates are available for the 2025 bylaw.");
+  await screen.findByText("There are no study plan templates for the 2025 bylaw.");
 });

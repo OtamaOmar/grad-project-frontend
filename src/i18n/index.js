@@ -3,17 +3,14 @@ import { initReactI18next } from "react-i18next";
 import { LANGUAGE_KEY as STORAGE_KEY } from "@/features/preferences/storage";
 
 /**
- * Every file in ./locales/<lang>/<namespace>.json is registered automatically.
- * To add strings for a new page, create the same file under en/ and ar/.
+ * One file per language: ./locales/en.json and ./locales/ar.json.
+ * Each top-level key is a namespace (the first argument of useTranslation).
+ * To add strings for a page, add a namespace to both files.
  */
-const files = import.meta.glob("./locales/*/*.json", { eager: true, import: "default" });
+import en from "./locales/en.json";
+import ar from "./locales/ar.json";
 
-const resources = {};
-for (const [path, messages] of Object.entries(files)) {
-  const [, lang, ns] = path.match(/\.\/locales\/([^/]+)\/([^/]+)\.json$/);
-  resources[lang] ??= {};
-  resources[lang][ns] = messages;
-}
+const resources = { en, ar };
 
 export const LANGUAGES = Object.freeze({
   en: { label: "English", dir: "ltr", locale: "en-GB" },

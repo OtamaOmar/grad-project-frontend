@@ -76,10 +76,10 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
   it("lets the coordinator set another term as the planning term", async () => {
     const other = academicTerms.find((term) => term.id !== PLANNING_TERM_ID);
     open(`/coordinator/forecast-runs?termId=${other.id}`);
-    const button = await screen.findByRole("button", { name: "Set as planning term" });
+    const button = await screen.findByRole("button", { name: "Make planning term" });
     await waitFor(() => expect(button.disabled).toBe(false));
     fireEvent.click(button);
-    await screen.findByText("Planning term set.");
+    await screen.findByText("Planning term saved.");
   });
 
   it("shows that the planning term is already set", async () => {
@@ -90,7 +90,7 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
 
   it("filters decision history and restores a direct URL", async () => {
     open("/coordinator/decisions/history?q=no-such-record");
-    await screen.findByText("No decision records match these filters.");
+    await screen.findByText("No decisions match these filters.");
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
     expect((await screen.findAllByRole("button", { name: "Inspect" })).length).toBeGreaterThan(0);
   });
@@ -115,7 +115,7 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
     fireEvent.change(await screen.findByRole("combobox", { name: "Bylaw" }), {
       target: { value: "bylaw_2025" },
     });
-    await screen.findByText("No study plan templates are available for the 2025 bylaw.");
+    await screen.findByText("There are no study plan templates for the 2025 bylaw.");
   });
 
   it("filters and inspects the read-only gap registry in Arabic, RTL and dark mode", async () => {
@@ -154,13 +154,13 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
     localStorage.setItem(THEME_KEY, "dark");
     await i18n.changeLanguage("ar");
     open("/coordinator/data-gaps?severity=high");
-    await screen.findByRole("heading", { name: "الحالات غير المحسومة" });
+    await screen.findByRole("heading", { name: "حالات ما زالت مفتوحة" });
     expect(document.documentElement.dir).toBe("rtl");
     expect(document.documentElement.classList.contains("dark")).toBe(true);
-    const table = await screen.findByRole("table", { name: "سجل فجوات البيانات والالتباسات" });
+    const table = await screen.findByRole("table", { name: "سجل البيانات الناقصة وغير الواضحة" });
     expect(within(table).queryByText("منخفضة")).toBeNull();
     fireEvent.click(within(table).getAllByRole("button", { name: "عرض التفاصيل" })[0]);
-    await within(await screen.findByRole("dialog")).findByText("أثر الحالة في التنبؤ");
+    await within(await screen.findByRole("dialog")).findByText("الأثر على التوقع");
   });
 
   it("shows the explanation page as not connected until the AI service exists", async () => {
@@ -169,7 +169,7 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
     open(
       `/coordinator/explain?termId=${row.academic_term_id}&runId=${runId}&courseId=${row.course_id}`,
     );
-    await screen.findByRole("heading", { name: "Audit & Model Explanation Engine" });
+    await screen.findByRole("heading", { name: "Logs & Forecast Explanations" });
     // POST /explanations waits for the FastAPI service, so asking is switched off.
     await waitFor(() => expect(screen.getByRole("textbox").disabled).toBe(true));
   });

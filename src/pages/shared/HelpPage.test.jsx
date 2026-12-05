@@ -22,7 +22,7 @@ describe("HelpPage", () => {
     expect(screen.getByText("What is the primary purpose of ACOPS?")).toBeTruthy();
 
     fireEvent.change(screen.getByRole("searchbox"), {
-      target: { value: "upcoming planning term" },
+      target: { value: "coming term" },
     });
 
     expect(screen.getByText("What is the primary purpose of ACOPS?")).toBeTruthy();

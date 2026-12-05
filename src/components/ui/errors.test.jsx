@@ -50,7 +50,7 @@ describe("ErrorState", () => {
         error={new ApiError({ status: 0, code: "NETWORK_ERROR", message: "Failed to fetch" })}
       />,
     );
-    expect(screen.getByText("Can't reach ACOPS")).toBeTruthy();
+    expect(screen.getByText("We can't reach ACOPS")).toBeTruthy();
     expect(screen.queryByText("Failed to fetch")).toBeNull();
   });
 });

@@ -70,12 +70,12 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
   it("navigates from dashboard to the roster and paginates and filters assigned students", async () => {
     const router = open("/advisor");
     await screen.findByRole("heading", { name: "Advisor Dashboard" });
-    await screen.findByText("Advisee Degree Completion Progress");
+    await screen.findByText("Degree progress of your students");
     expect(screen.getByRole("link", { name: "Offering Forecast" }).getAttribute("href")).toMatch(
       /termId=/,
     );
-    fireEvent.click(screen.getByRole("link", { name: "Assigned Students" }));
-    const roster = await screen.findByRole("table", { name: "Assigned student roster" });
+    fireEvent.click(screen.getByRole("link", { name: "Your Students" }));
+    const roster = await screen.findByRole("table", { name: "Your student list" });
     expect(within(roster).getAllByRole("row")).toHaveLength(6);
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     await waitFor(() =>
@@ -83,18 +83,18 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
     );
     await waitFor(() =>
       expect(
-        within(screen.getByRole("table", { name: "Assigned student roster" })).getAllByRole("row"),
+        within(screen.getByRole("table", { name: "Your student list" })).getAllByRole("row"),
       ).toHaveLength(4),
     );
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "missing-student" } });
-    await screen.findByText("No assigned students match these filters.");
+    await screen.findByText("No students match these filters. Try clearing them.");
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
     fireEvent.change(screen.getByRole("combobox", { name: "Bylaw" }), {
       target: { value: "bylaw_2025" },
     });
     // The table stays on screen while the filtered page loads: wait for its new rows.
     await waitFor(() => {
-      const filtered = screen.getByRole("table", { name: "Assigned student roster" });
+      const filtered = screen.getByRole("table", { name: "Your student list" });
       expect(within(filtered).getAllByRole("link").length).toBeGreaterThan(0);
       expect(within(filtered).queryByText("Old CS bylaw")).toBeNull();
     });
@@ -104,31 +104,31 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
     const roster = await advisorStudentsApi.list();
     const row = roster.items.find((item) => item.credits_passed > 0);
     const router = open(`/advisor/students/${row.id}?termId=5`);
-    await screen.findByRole("heading", { name: /Student Academic Overview:/ });
+    await screen.findByRole("heading", { name: /Student Overview:/ });
     await screen.findByText("Academic transcript");
-    expect(screen.getByText("Registration credit limits")).toBeTruthy();
+    expect(screen.getByText("Credit limits for registration")).toBeTruthy();
     fireEvent.click(screen.getByRole("link", { name: "Remaining courses" }));
     const table = await screen.findByRole("table", {
-      name: "Curriculum Sequence & Term Forecast Audit",
+      name: "Course Order and Term Forecast Check",
     });
     expect(router.state.location.search).toBe("?termId=5");
-    fireEvent.click(within(table).getAllByRole("button", { name: "Inspect" })[0]);
+    fireEvent.click(within(table).getAllByRole("button", { name: "View" })[0]);
     const dialog = await screen.findByRole("dialog");
     expect(
       within(dialog)
-        .getByRole("link", { name: "Course Offering Information" })
+        .getByRole("link", { name: "Course Offering Details" })
         .getAttribute("href"),
     ).toContain("termId=5");
     fireEvent.click(within(dialog).getByRole("button", { name: "Close" }));
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "missing-course" } });
-    await screen.findByText("No courses match these filters.");
+    await screen.findByText("No courses match these filters. Try clearing them.");
     fireEvent.change(screen.getByRole("searchbox"), { target: { value: "" } });
     fireEvent.change(screen.getByRole("combobox", { name: "Eligibility" }), {
       target: { value: "eligible" },
     });
     const eligible = await screen.findByRole("table", {
-      name: "Curriculum Sequence & Term Forecast Audit",
+      name: "Course Order and Term Forecast Check",
     });
     expect(within(eligible).queryByText("Not eligible")).toBeNull();
   });
@@ -136,11 +136,11 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
   it("rejects unassigned and unknown student URLs without exposing academic records", async () => {
     const unassigned = advisorAssignments[9][0];
     const router = open(`/advisor/students/${unassigned}`);
-    await screen.findByText("You do not have access to this record.");
+    await screen.findByText("You can't open this record.");
     expect(screen.queryByText("Academic transcript")).toBeNull();
     for (const studentId of [unassigned, 999999]) {
       await act(() => router.navigate(`/advisor/students/${studentId}/courses?termId=5`));
-      await screen.findByText("You do not have access to this record.");
+      await screen.findByText("You can't open this record.");
       expect(screen.queryByRole("table")).toBeNull();
     }
   });
@@ -148,22 +148,22 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
   it("selects a term in the offering matrix and preserves it in course details and on direct entry", async () => {
     const router = open("/advisor/offerings");
     await screen.findByRole("heading", { name: "Offering Forecast" });
-    const term = await screen.findByRole("combobox", { name: "Academic term" });
+    const term = await screen.findByRole("combobox", { name: "Term" });
     fireEvent.change(term, { target: { value: "5" } });
-    const table = await screen.findByRole("table", { name: "Term Course Offerings Matrix" });
+    const table = await screen.findByRole("table", { name: "Course Offerings by Term" });
     const link = within(table).getAllByRole("link")[0];
     expect(link.getAttribute("href")).toContain("termId=5");
     fireEvent.click(link);
-    await screen.findByRole("heading", { name: /Course Offering Information:/ });
-    await screen.findByRole("table", { name: "Section Provisioning & Capacity" });
-    await screen.findByRole("table", { name: "Aggregate Forecast Evidence" });
+    await screen.findByRole("heading", { name: /Course Offering Details:/ });
+    await screen.findByRole("table", { name: "Sections and Seats" });
+    await screen.findByRole("table", { name: "Forecast Evidence by Rule" });
     expect(screen.getByRole("link", { name: "Offering Forecast" }).getAttribute("href")).toBe(
       "/advisor/offerings?termId=5",
     );
     const url = router.state.location.pathname + router.state.location.search;
     cleanup();
     open(url);
-    await screen.findByRole("heading", { name: /Course Offering Information:/ });
+    await screen.findByRole("heading", { name: /Course Offering Details:/ });
     expect(screen.getByRole("link", { name: "Offering Forecast" }).getAttribute("href")).toBe(
       "/advisor/offerings?termId=5",
     );
@@ -171,13 +171,13 @@ describe("Advisor routes on the mock reads", { timeout: 16000 }, () => {
 
   it("renders course and term errors and can recover from an invalid term", async () => {
     const router = open("/advisor/offerings/999999?termId=5");
-    await screen.findByText("This record could not be found.");
+    await screen.findByText("We couldn't find this record.");
     await act(() => router.navigate("/advisor/offerings?termId=999999"));
-    await screen.findByText("Select an available academic term.");
-    fireEvent.change(await screen.findByRole("combobox", { name: "Academic term" }), {
+    await screen.findByText("Choose a term from the list.");
+    fireEvent.change(await screen.findByRole("combobox", { name: "Term" }), {
       target: { value: "5" },
     });
-    await screen.findByRole("table", { name: "Term Course Offerings Matrix" });
+    await screen.findByRole("table", { name: "Course Offerings by Term" });
   });
 
   it("uses the shared settings controls to switch the theme and Arabic RTL", async () => {

@@ -222,7 +222,7 @@ describe("MyCoursesPage", () => {
     mocks.myCourses.mockResolvedValue(noSheet());
     renderPage();
 
-    expect(await screen.findByText("Your plan sheet is not matched yet")).toBeTruthy();
+    expect(await screen.findByText("We haven't matched your plan sheet yet")).toBeTruthy();
     expect(screen.queryByRole("table")).toBeNull();
   });
 });

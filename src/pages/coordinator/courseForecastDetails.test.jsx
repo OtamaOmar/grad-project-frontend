@@ -75,13 +75,13 @@ it("loads evidence from a direct URL and shows a localized 404 for an unknown co
     "/coordinator/course-forecasts/:courseId",
     "/coordinator/course-forecasts/18?runId=" + RUN_ID,
   );
-  await screen.findByRole("table", { name: "Forecast evaluation evidence" });
-  await screen.findByRole("table", { name: "Unresolved reasons" });
+  await screen.findByRole("table", { name: "Evidence behind the forecast" });
+  await screen.findByRole("table", { name: "Why some pairs are still open" });
   cleanup();
   open(
     CourseForecastDetailsPage,
     "/coordinator/course-forecasts/:courseId",
     "/coordinator/course-forecasts/999?runId=" + RUN_ID,
   );
-  await screen.findByText("Course not found in this run", { selector: "p" });
+  await screen.findByText("This course isn't in this run", { selector: "p" });
 });

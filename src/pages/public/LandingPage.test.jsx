@@ -41,14 +41,14 @@ describe("LandingPage", () => {
 
     expect(
       screen.getByRole("heading", {
-        name: "Course offerings and student progress, clearly organized.",
+        name: "Course offerings and student progress, all in one place.",
       }),
     ).not.toBeNull();
     expect(screen.getByText("Course catalog")).not.toBeNull();
     expect(screen.getByText("Academic standing")).not.toBeNull();
     expect(screen.getByRole("heading", { name: "Academic administration" })).not.toBeNull();
     expect(
-      screen.getByText(/Coordinators can review course decisions for an academic term/),
+      screen.getByText(/Coordinators can review the courses for a term/),
     ).not.toBeNull();
     expect(screen.queryByText("roles.admin.title")).toBeNull();
     expect(screen.queryByText(/Fall 2026|CS 101|Term Draft v3/)).toBeNull();

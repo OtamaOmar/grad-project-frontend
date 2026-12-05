@@ -74,9 +74,9 @@ describe("StudentStatusDialog", () => {
     fireEvent.change(screen.getByLabelText("Student status"), {
       target: { value: "active" },
     });
-    expect(screen.getByText("Reactivation requires approval")).toBeTruthy();
+    expect(screen.getByText("Reactivation needs approval")).toBeTruthy();
     expect(
-      screen.getByText("Use written confirmation from the Registrar or Student Affairs Office."),
+      screen.getByText("Get written confirmation from the Registrar or the Student Affairs Office."),
     ).toBeTruthy();
   });
 });
