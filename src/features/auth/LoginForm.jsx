@@ -38,6 +38,12 @@ export function LoginForm() {
   );
   const [universityId, setUniversityId] = useState("");
   const isStudent = mode === "student";
+  const signInError = (error, fallback) =>
+    error.code === "STUDENT_STATUS_RESTRICTED"
+      ? t("studentStatusRestricted")
+      : error.status === 401
+        ? t(fallback)
+        : error.message;
 
   const switchMode = (next) => {
     setMode(next);
@@ -79,7 +85,7 @@ export function LoginForm() {
         const user = await signInWithUniversityId(universityId.trim());
         navigate(postLoginPath(searchParams, user.role), { replace: true });
       } catch (error) {
-        setFormError(error.status === 401 ? t("unknownUniversityId") : error.message);
+        setFormError(signInError(error, "unknownUniversityId"));
         setSubmitting(false);
       }
       return;
@@ -108,7 +114,7 @@ export function LoginForm() {
 
       navigate(postLoginPath(searchParams, user.role), { replace: true });
     } catch (error) {
-      setFormError(error.status === 401 ? t("invalidCredentials") : error.message);
+      setFormError(signInError(error, "invalidCredentials"));
       setSubmitting(false);
     }
   };
