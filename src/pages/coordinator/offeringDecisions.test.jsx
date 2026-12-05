@@ -14,6 +14,7 @@ import { env } from "@/config/env";
 import { setSessionUser } from "@/test/mockApi/session";
 import { saveOfferingDecision } from "@/services/api/coordinator/offeringDecisions";
 import OfferingDecisionPage from "./OfferingDecisionPage";
+import { readAssistantDraft } from "./assistantDraft";
 
 configure({ asyncUtilTimeout: 4500 });
 
@@ -61,10 +62,14 @@ const puts = () =>
     .map(([, init]) => JSON.parse(init.body));
 
 function open(path = "/coordinator/decisions?termId=7") {
+  return openEntry(path);
+}
+
+function openEntry(entry) {
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   const router = createMemoryRouter(
     [{ path: "/coordinator/decisions", element: <OfferingDecisionPage /> }],
-    { initialEntries: [path] },
+    { initialEntries: [entry] },
   );
   render(
     <QueryClientProvider client={client}>
@@ -286,5 +291,64 @@ describe("Offering Decisions API page", () => {
       page: "1",
       page_size: "1",
     });
+  });
+
+  it("prefills the editor from an assistant draft and saves only on Save", async () => {
+    openEntry({
+      pathname: "/coordinator/decisions",
+      state: {
+        assistantDraft: {
+          kind: "offering_decision",
+          values: {
+            course_id: 38,
+            academic_term_id: 7,
+            lecture_open: false,
+            lab_open: true,
+            decision_notes: "Draft from the assistant",
+          },
+        },
+      },
+    });
+    const editor = await screen.findByRole("dialog");
+    const lecture = await within(editor).findByRole("group", { name: "Lecture" });
+    expect(within(editor).getByText("From the assistant")).toBeTruthy();
+    expect(within(lecture).getByRole("radio", { name: "Closed" }).checked).toBe(true);
+    expect(puts()).toHaveLength(0);
+    fireEvent.click(within(editor).getByRole("button", { name: "Save decision" }));
+    await screen.findByText("Offering decision saved.");
+    expect(puts()).toEqual([
+      {
+        course_id: 38,
+        academic_term_id: 7,
+        lecture_open: false,
+        tutorial_open: false,
+        lab_open: true,
+        decision_notes: "Draft from the assistant",
+      },
+    ]);
+  });
+
+  it("ignores an assistant draft with unknown fields", () => {
+    const values = { course_id: 38, academic_term_id: 7 };
+    expect(readAssistantDraft({ assistantDraft: { kind: "offering_decision", values } })).toEqual({
+      courseId: 38,
+      termId: 7,
+      flags: {},
+      notes: null,
+    });
+    for (const bad of [
+      { ...values, approved_by: 1 },
+      { ...values, lecture_open: "yes" },
+      { course_id: 38 },
+    ]) {
+      expect(
+        readAssistantDraft({ assistantDraft: { kind: "offering_decision", values: bad } }),
+      ).toBeNull();
+    }
+    expect(readAssistantDraft({ assistantDraft: { kind: "other", values } })).toBeNull();
+    expect(
+      readAssistantDraft({ assistantDraft: { kind: "offering_decision", values: null } }),
+    ).toBeNull();
+    expect(readAssistantDraft(null)).toBeNull();
   });
 });

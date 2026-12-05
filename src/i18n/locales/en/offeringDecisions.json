@@ -72,5 +72,7 @@
   "invalidCourse": "The course ID was not accepted.",
   "forbidden": "You do not have permission to access offering decisions.",
   "governance": "Governance policy",
-  "policy": "The coordinator records opening flags. Forecast demand and implied section counts are read-only."
+  "policy": "The coordinator records opening flags. Forecast demand and implied section counts are read-only.",
+  "assistantDraftTitle": "From the assistant",
+  "assistantDraft": "This draft is not saved. Review it, change anything, and press Save decision to apply it."
 }
