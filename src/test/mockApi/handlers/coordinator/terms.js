@@ -43,4 +43,13 @@ export default [
       };
     },
   },
+  {
+    // Backend #75. The mock keeps its fixed planning term and echoes the request.
+    method: "PUT",
+    path: "/coordinator/planning-term",
+    handler: ({ body }) => {
+      requireRole("coordinator");
+      return { planning_term_id: body.term_id, unchanged: body.term_id === PLANNING_TERM_ID };
+    },
+  },
 ];

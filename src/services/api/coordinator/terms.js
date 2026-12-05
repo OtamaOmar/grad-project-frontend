@@ -11,3 +11,13 @@ import { http } from "@/services/http";
 export function listCoordinatorTerms() {
   return http.get("/coordinator/terms");
 }
+
+/**
+ * PUT /coordinator/planning-term (backend #75). The coordinator picks the planning term; one term
+ * holds the flag. Audited. The same term again changes nothing.
+ * @param {number} termId
+ * @returns {Promise<{ planning_term_id: number, unchanged: boolean }>}
+ */
+export function setPlanningTerm(termId) {
+  return http.put("/coordinator/planning-term", { term_id: termId });
+}

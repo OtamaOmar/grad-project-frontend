@@ -21,6 +21,7 @@ import {
 import { useToast } from "@/hooks/useToast";
 import { PATHS } from "@/routes/paths";
 import { createForecastRun } from "@/services/api/coordinator/forecastRuns";
+import { setPlanningTerm } from "@/services/api/coordinator/terms";
 import { formatDate, formatNumber } from "@/utils/format";
 import { ForecastState, TermField } from "./ForecastControls";
 import {
@@ -48,6 +49,16 @@ export default function ForecastRunsPage() {
   const terms = useForecastTerms(true);
   const termId = Number(params.get("termId")) || defaultTermId(terms.data);
   const runs = useForecastRuns(termId, true);
+  const toast = useToast();
+  const client = useQueryClient();
+  const planning = useMutation({
+    mutationFn: () => setPlanningTerm(termId),
+    onSuccess: async () => {
+      await client.invalidateQueries({ queryKey: ["coordinator", "terms"] });
+      toast.success(t("toast.planningTermSet"));
+    },
+    onError: (error) => toast.error(error.message),
+  });
   const term = terms.data?.items.find((item) => item.id === termId);
   const rows = runs.data ?? [];
   const latest = rows.find((run) => run.status === "completed");
@@ -136,9 +147,19 @@ export default function ForecastRunsPage() {
           </Badge>
         }
         actions={
-          <Button icon="add" onClick={() => setDialogOpen(true)} disabled={!terms.data}>
-            {t("newRun")}
-          </Button>
+          <>
+            <Button
+              variant="secondary"
+              icon="event_available"
+              onClick={() => planning.mutate()}
+              disabled={!terms.data || !termId || terms.data.planning_term_id === termId || planning.isPending}
+            >
+              {terms.data?.planning_term_id === termId ? t("planningTermIsSet") : t("setPlanningTerm")}
+            </Button>
+            <Button icon="add" onClick={() => setDialogOpen(true)} disabled={!terms.data}>
+              {t("newRun")}
+            </Button>
+          </>
         }
       />
 
