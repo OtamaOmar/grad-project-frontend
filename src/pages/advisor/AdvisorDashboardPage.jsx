@@ -1,15 +1,33 @@
-import { useQuery } from "@tanstack/react-query";
+import { keepPreviousData, useQuery } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router";
-import { Badge, Button, Card, CardHeader, Icon, PageHeader, StatCard } from "@/components/ui";
+import {
+  Badge,
+  Button,
+  Card,
+  CardHeader,
+  Icon,
+  PageHeader,
+  Pagination,
+  StatCard,
+} from "@/components/ui";
+import { useListParams } from "@/hooks/useListParams";
 import { advisorDashboardApi } from "@/services/api/advisor/dashboard";
 import { formatNumber } from "@/utils/format";
 import { AdvisorNotice, AdvisorState, AdvisorStatus, DegreeProgress } from "./AdvisorControls";
-import { advisorUrl, codeLabel, paths, termLabel } from "./advisorData";
+import { advisorUrl, codeLabel, pageNumber, paths, termLabel } from "./advisorData";
+
+const PAGE_SIZE = 8;
 
 export default function AdvisorDashboardPage() {
   const { t } = useTranslation("advisor");
-  const query = useQuery({ queryKey: ["advisor", "dashboard"], queryFn: advisorDashboardApi.get });
+  const { params, setPage } = useListParams();
+  const request = { page: pageNumber(params.page), page_size: PAGE_SIZE };
+  const query = useQuery({
+    queryKey: ["advisor", "dashboard", request],
+    queryFn: () => advisorDashboardApi.get(request),
+    placeholderData: keepPreviousData,
+  });
   const data = query.isError ? undefined : query.data;
   const termId = data?.planning_term?.id;
   return (
@@ -111,6 +129,14 @@ export default function AdvisorDashboardPage() {
               ) : (
                 <AdvisorState empty="noStudents" />
               )}
+              {data.progress_page.total > PAGE_SIZE && (
+                <Pagination
+                  page={data.progress_page.page}
+                  pageSize={data.progress_page.page_size}
+                  total={data.progress_page.total}
+                  onPageChange={setPage}
+                />
+              )}
               <p className="m-4 mt-0 flex items-center gap-2 rounded-lg bg-surface-container-low p-3 text-body-sm text-on-surface-variant">
                 <Icon name="sync" size={18} />
                 {t("progressNote")}
@@ -147,6 +173,18 @@ export default function AdvisorDashboardPage() {
                   </ul>
                 ) : (
                   <p className="p-4 text-on-surface-variant">{t("noAttention")}</p>
+                )}
+                {data.caseload.flagged_count > data.attention.length && (
+                  <div className="px-4 pb-4">
+                    <Button
+                      as={Link}
+                      variant="ghost"
+                      size="sm"
+                      to={advisorUrl(paths.students, { termId })}
+                    >
+                      {t("seeAllStudents")}
+                    </Button>
+                  </div>
                 )}
               </Card>
               <Card>

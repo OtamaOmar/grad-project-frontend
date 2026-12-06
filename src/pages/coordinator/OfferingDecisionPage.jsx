@@ -28,6 +28,8 @@ import {
 import { listCoordinatorTerms } from "@/services/api/coordinator/terms";
 import { readAssistantDraft } from "./assistantDraft";
 import { formatDate, formatNumber } from "@/utils/format";
+import { PageTabs } from "./PageTabs";
+import { DECISION_TABS } from "./pageTabItems";
 
 const COMPONENTS = ["lecture", "tutorial", "lab"];
 const SORTS = [
@@ -219,6 +221,7 @@ export default function OfferingDecisionPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <PageTabs label="decisionTabs" items={DECISION_TABS} />
       <PageHeader
         title={t("title")}
         description={t("intro")}

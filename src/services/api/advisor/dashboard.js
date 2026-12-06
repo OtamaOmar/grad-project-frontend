@@ -11,14 +11,15 @@ import { http } from "@/services/http";
  *     started_at, finished_at, course_count, incomplete_course_count } | null,
  *   caseload: { total, by_bylaw: [{ bylaw_id, bylaw_code, graduation_credits, count }],
  *     flagged_count, unresolved_attempt_count, without_template_count, not_scored_standing_count },
+ *   progress_page: { page, page_size, total },  // progress is one page, lowest progress first
  *   progress: [{ student_id, university_id, full_name, bylaw_code, credits_passed,
  *     graduation_credits, progress_percent, cgpa, standing, standing_status }],
  *   attention: [{ student_id, university_id, full_name, bylaw_code, cgpa, unresolved_count,
- *     flags: string[] }],
+ *     flags: string[] }],  // first 5 flagged students; the total is caseload.flagged_count
  *   offering_overview: { advisee_relevant_course_count, open_count, not_open_count,
  *     not_decided_count, not_forecast_count, catalog_course_count }
  * }
  */
 export const advisorDashboardApi = {
-  get: () => http.get("/advisor/dashboard"),
+  get: (query) => http.get("/advisor/dashboard", { query }),
 };

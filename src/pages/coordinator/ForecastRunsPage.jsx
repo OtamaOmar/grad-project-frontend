@@ -32,6 +32,8 @@ import {
   useForecastTerms,
 } from "./forecastData";
 import { termName } from "./forecastLabels";
+import { PageTabs } from "./PageTabs";
+import { FORECAST_TABS } from "./pageTabItems";
 
 const PAGE_SIZE = 10;
 const runId = (run) => run.id ?? run.forecast_run_id;
@@ -138,6 +140,7 @@ export default function ForecastRunsPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <PageTabs label="forecastTabs" items={FORECAST_TABS} />
       <PageHeader
         title={t("title")}
         description={t("description")}
@@ -152,9 +155,16 @@ export default function ForecastRunsPage() {
               variant="secondary"
               icon="event_available"
               onClick={() => planning.mutate()}
-              disabled={!terms.data || !termId || terms.data.planning_term_id === termId || planning.isPending}
+              disabled={
+                !terms.data ||
+                !termId ||
+                terms.data.planning_term_id === termId ||
+                planning.isPending
+              }
             >
-              {terms.data?.planning_term_id === termId ? t("planningTermIsSet") : t("setPlanningTerm")}
+              {terms.data?.planning_term_id === termId
+                ? t("planningTermIsSet")
+                : t("setPlanningTerm")}
             </Button>
             <Button icon="add" onClick={() => setDialogOpen(true)} disabled={!terms.data}>
               {t("newRun")}
@@ -295,7 +305,9 @@ function NewRunDialog({ terms, initialTarget, onClose, onCreated }) {
   // The cutoff must come before the target; the newest finalised such term is the default.
   const cutoffs = targetTerm ? terms.filter((term) => termOrder(term) < termOrder(targetTerm)) : [];
   const [cutoff, setCutoff] = useState(defaultCutoffId(cutoffs));
-  const cutoffValue = cutoffs.some((term) => term.id === Number(cutoff)) ? cutoff : defaultCutoffId(cutoffs);
+  const cutoffValue = cutoffs.some((term) => term.id === Number(cutoff))
+    ? cutoff
+    : defaultCutoffId(cutoffs);
   const cutoffTerm = cutoffs.find((term) => term.id === Number(cutoffValue));
   // termOrder is year * 10 + term, so a gap above 10 is more than a year.
   const isFarCutoff = cutoffTerm && termOrder(targetTerm) - termOrder(cutoffTerm) > 10;
