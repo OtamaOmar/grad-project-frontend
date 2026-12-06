@@ -1,4 +1,6 @@
 import { useEffect, useState } from "react";
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useTranslation } from "react-i18next";
 import { useSearchParams } from "react-router";
 import {
@@ -17,8 +19,10 @@ import {
   Select,
   Skeleton,
   StatCard,
+  Tabs,
 } from "@/components/ui";
 import { PlanGrid } from "@/features/admin/study-plans/PlanGrid";
+import { PlanSwitcher } from "@/features/admin/study-plans/PlanSwitcher";
 import { SlotFormDialog } from "@/features/admin/study-plans/SlotFormDialog";
 import {
   useCreateSlot,
@@ -32,6 +36,7 @@ import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useListParams } from "@/hooks/useListParams";
 import { useToast } from "@/hooks/useToast";
 import { ModalSlot } from "@/motion/ModalSlot";
+import { DURATION, EASE } from "@/motion/tokens";
 import { cn } from "@/utils/cn";
 import { formatNumber } from "@/utils/format";
 
@@ -72,7 +77,15 @@ export default function StudyPlansPage() {
   // Unfiltered list, only to offer the tracks that actually have templates.
   const allTemplates = useStudyPlansList({ page_size: 100 });
 
-  const firstId = list.data?.items[0]?.id;
+  // Older bylaw first, then track and paths, so the switcher opens on the first old-bylaw sheet.
+  const orderedTemplates = [...(allTemplates.data?.items ?? [])].sort(
+    (a, b) =>
+      a.bylaw_id - b.bylaw_id ||
+      String(a.track_code).localeCompare(b.track_code) ||
+      a.english_path.localeCompare(b.english_path) ||
+      a.math_path.localeCompare(b.math_path),
+  );
+  const firstId = orderedTemplates[0]?.id ?? list.data?.items[0]?.id;
   const selectedId = selectedParam ?? (firstId ? String(firstId) : null);
   const plan = useStudyPlan(selectedId);
 
@@ -81,6 +94,7 @@ export default function StudyPlansPage() {
   const deleteSlot = useDeleteSlot();
   const [dialog, setDialog] = useState(null); // { mode: "create", defaults } | { mode: "edit", slot }
   const [removing, setRemoving] = useState(null);
+  const [yearView, setYearView] = useState("all");
 
   const selectTemplate = (id) =>
     setSearchParams(
@@ -259,6 +273,9 @@ export default function StudyPlansPage() {
   ];
 
   const p = plan.data;
+  const planYears = p ? [...new Set(p.terms.map((term) => term.study_year))].sort() : [];
+  const yearFilter =
+    yearView !== "all" && planYears.includes(Number(yearView)) ? Number(yearView) : null;
 
   return (
     <div className="flex flex-col gap-6">
@@ -363,6 +380,137 @@ export default function StudyPlansPage() {
           })}
         </Alert>
       ))}
+
+      {allTemplates.data && (
+        <PlanSwitcher
+          templates={orderedTemplates}
+          selectedId={selectedId}
+          onSelect={selectTemplate}
+        />
+      )}
+
+      {selectedId && (
+        <Card as="section" aria-labelledby="plan-detail-title">
+          <div className="flex flex-col gap-4 border-b border-outline-variant/70 p-5 md:flex-row md:items-start md:justify-between">
+            <div className="flex min-w-0 gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-container-high text-primary">
+                <Icon name="view_week" size={22} />
+              </span>
+              <div className="min-w-0">
+                <h2
+                  id="plan-detail-title"
+                  className="font-serif text-headline-md font-semibold text-on-surface sm:text-headline-lg"
+                >
+                  {t("detail.title")}
+                </h2>
+                {p ? (
+                  <p className="mt-0.5 text-body-sm text-on-surface-variant">
+                    {t("detail.subtitle")}{" "}
+                    <span dir="ltr" className="font-semibold break-all text-primary">
+                      {p.source_sheet}
+                    </span>
+                    {" · "}
+                    {t(`tracks.${p.track_code}`, { defaultValue: p.track_name })}
+                    {" · "}
+                    {t(`englishPath.${p.english_path}`)}
+                    {" · "}
+                    {t(`mathPath.${p.math_path}`)}
+                  </p>
+                ) : (
+                  <Skeleton className="mt-1 h-4 w-64 max-w-full" />
+                )}
+              </div>
+            </div>
+            {p && (
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-semibold">
+                  {t("detail.slotsLoaded", { value: formatNumber(p.slot_count) })}
+                </span>
+                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-semibold text-primary">
+                  {t("detail.creditsTotal", { value: formatNumber(p.credits_total) })}
+                </span>
+                <Button icon="add" size="sm" onClick={() => openCreate(null)}>
+                  {t("detail.addSlot")}
+                </Button>
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-col gap-4 p-5">
+            {plan.isError ? (
+              <ErrorState error={plan.error} onRetry={plan.refetch} />
+            ) : plan.isPending ? (
+              <div className="grid gap-3 lg:grid-cols-2">
+                {Array.from({ length: 4 }, (_, i) => (
+                  <Skeleton key={i} className="h-40" />
+                ))}
+              </div>
+            ) : (
+              <>
+                {p.credits_unknown_slot_count > 0 && (
+                  <Alert tone="info">
+                    {t("detail.creditsUnknown", {
+                      value: formatNumber(p.credits_unknown_slot_count),
+                    })}
+                  </Alert>
+                )}
+                {p.data_gaps.map((gap) => (
+                  <Alert
+                    key={gap.id}
+                    tone="warning"
+                    icon="grid_off"
+                    title={t("detail.gapTitle", { id: formatNumber(gap.id) })}
+                  >
+                    <p>{gap.description}</p>
+                    {gap.notes && <p className="mt-0.5">{gap.notes}</p>}
+                    <p className="mt-1 text-body-sm opacity-80">
+                      {t("detail.gapSource", { source: gap.source_reference })}
+                    </p>
+                  </Alert>
+                ))}
+                <Tabs
+                  label={t("detail.years")}
+                  value={yearFilter === null ? "all" : String(yearFilter)}
+                  onChange={setYearView}
+                  items={[
+                    { value: "all", label: t("detail.allYears") },
+                    ...planYears.map((year) => ({
+                      value: String(year),
+                      label: t("yearN", { n: formatNumber(year) }),
+                    })),
+                  ]}
+                />
+                <AnimatePresence mode="wait" initial={false}>
+                  <m.div
+                    key={`${p.id}-${yearFilter}`}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: DURATION.small, ease: EASE.out }}
+                  >
+                    <PlanGrid
+                      plan={p}
+                      year={yearFilter}
+                      onAdd={openCreate}
+                      onEdit={(slot) => setDialog({ mode: "edit", slot })}
+                      onRemove={setRemoving}
+                    />
+                  </m.div>
+                </AnimatePresence>
+                <p
+                  className={cn(
+                    "flex items-center gap-2 text-body-sm text-on-surface-variant",
+                    "border-t border-outline-variant/60 pt-3",
+                  )}
+                >
+                  <Icon name="description" size={16} />
+                  {t("detail.source", { source: p.source_reference })}
+                </p>
+              </>
+            )}
+          </div>
+        </Card>
+      )}
 
       <Card>
         <div className="flex flex-col gap-3 border-b border-outline-variant/70 p-4">
@@ -489,106 +637,6 @@ export default function StudyPlansPage() {
           </>
         )}
       </Card>
-
-      {selectedId && (
-        <Card as="section" aria-labelledby="plan-detail-title">
-          <div className="flex flex-col gap-4 border-b border-outline-variant/70 p-5 md:flex-row md:items-start md:justify-between">
-            <div className="flex min-w-0 gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg bg-surface-container-high text-primary">
-                <Icon name="view_week" size={22} />
-              </span>
-              <div className="min-w-0">
-                <h2
-                  id="plan-detail-title"
-                  className="font-serif text-headline-md font-semibold text-on-surface sm:text-headline-lg"
-                >
-                  {t("detail.title")}
-                </h2>
-                {p ? (
-                  <p className="mt-0.5 text-body-sm text-on-surface-variant">
-                    {t("detail.subtitle")}{" "}
-                    <span dir="ltr" className="font-semibold break-all text-primary">
-                      {p.source_sheet}
-                    </span>
-                    {" · "}
-                    {t(`tracks.${p.track_code}`, { defaultValue: p.track_name })}
-                    {" · "}
-                    {t(`englishPath.${p.english_path}`)}
-                    {" · "}
-                    {t(`mathPath.${p.math_path}`)}
-                  </p>
-                ) : (
-                  <Skeleton className="mt-1 h-4 w-64 max-w-full" />
-                )}
-              </div>
-            </div>
-            {p && (
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-semibold">
-                  {t("detail.slotsLoaded", { value: formatNumber(p.slot_count) })}
-                </span>
-                <span className="rounded-md border border-outline-variant px-3 py-1.5 text-label-md font-semibold text-primary">
-                  {t("detail.creditsTotal", { value: formatNumber(p.credits_total) })}
-                </span>
-                <Button icon="add" size="sm" onClick={() => openCreate(null)}>
-                  {t("detail.addSlot")}
-                </Button>
-              </div>
-            )}
-          </div>
-
-          <div className="flex flex-col gap-4 p-5">
-            {plan.isError ? (
-              <ErrorState error={plan.error} onRetry={plan.refetch} />
-            ) : plan.isPending ? (
-              <div className="grid gap-3 lg:grid-cols-2">
-                {Array.from({ length: 4 }, (_, i) => (
-                  <Skeleton key={i} className="h-40" />
-                ))}
-              </div>
-            ) : (
-              <>
-                {p.credits_unknown_slot_count > 0 && (
-                  <Alert tone="info">
-                    {t("detail.creditsUnknown", {
-                      value: formatNumber(p.credits_unknown_slot_count),
-                    })}
-                  </Alert>
-                )}
-                {p.data_gaps.map((gap) => (
-                  <Alert
-                    key={gap.id}
-                    tone="warning"
-                    icon="grid_off"
-                    title={t("detail.gapTitle", { id: formatNumber(gap.id) })}
-                  >
-                    <p>{gap.description}</p>
-                    {gap.notes && <p className="mt-0.5">{gap.notes}</p>}
-                    <p className="mt-1 text-body-sm opacity-80">
-                      {t("detail.gapSource", { source: gap.source_reference })}
-                    </p>
-                  </Alert>
-                ))}
-                <PlanGrid
-                  plan={p}
-                  onAdd={openCreate}
-                  onEdit={(slot) => setDialog({ mode: "edit", slot })}
-                  onRemove={setRemoving}
-                />
-                <p
-                  className={cn(
-                    "flex items-center gap-2 text-body-sm text-on-surface-variant",
-                    "border-t border-outline-variant/60 pt-3",
-                  )}
-                >
-                  <Icon name="description" size={16} />
-                  {t("detail.source", { source: p.source_reference })}
-                </p>
-              </>
-            )}
-          </div>
-        </Card>
-      )}
 
       <Alert tone="policy" icon="info" title={t("policyTitle")}>
         {t("policyBody")}

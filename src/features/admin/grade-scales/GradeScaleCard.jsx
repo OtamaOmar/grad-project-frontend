@@ -1,7 +1,10 @@
+import { AnimatePresence } from "motion/react";
+import * as m from "motion/react-m";
 import { useTranslation } from "react-i18next";
 import { Badge, Button, Card, DataTable, Switch } from "@/components/ui";
 import { formatPct, formatPoints } from "@/features/admin/bylaws/numbers";
 import { bylawName } from "@/features/admin/credit-limits/constants";
+import { DURATION, EASE } from "@/motion/tokens";
 import { cn } from "@/utils/cn";
 import { formatDate, formatNumber } from "@/utils/format";
 import { bandLabel, ROLE_STYLE } from "./bands";
@@ -33,7 +36,15 @@ function BandMeter({ entry, passPercentage, label }) {
 }
 
 /** One bylaw's letter scale ("Old Bylaw Grade Scale" / "2025 Bylaw Grade Scale"). */
-export function GradeScaleCard({ scale, latest, onEdit, onToggleVerified, toggling }) {
+export function GradeScaleCard({
+  scale,
+  latest,
+  onEdit,
+  onToggleVerified,
+  toggling,
+  activeLetter,
+  onActiveLetter,
+}) {
   const { t } = useTranslation(["adminGradeScales", "adminCreditLimits"]);
   const name = bylawName(t, scale.bylaw_code);
 
@@ -42,13 +53,19 @@ export function GradeScaleCard({ scale, latest, onEdit, onToggleVerified, toggli
       key: "letter",
       header: t("columns.letter"),
       render: (entry) => (
-        <span
+        <button
+          type="button"
           dir="ltr"
           data-floor={entry.band_role === "passing_floor" || undefined}
-          className="font-mono font-semibold text-on-surface"
+          data-active={entry.letter === activeLetter || undefined}
+          onPointerEnter={() => onActiveLetter(entry.letter)}
+          onPointerLeave={() => onActiveLetter(null)}
+          onFocus={() => onActiveLetter(entry.letter)}
+          onBlur={() => onActiveLetter(null)}
+          className="rounded-sm px-1 font-mono font-semibold text-on-surface"
         >
           {entry.letter}
-        </span>
+        </button>
       ),
     },
     {
@@ -110,13 +127,23 @@ export function GradeScaleCard({ scale, latest, onEdit, onToggleVerified, toggli
               </p>
             </div>
           </div>
-          <Badge
-            tone={scale.verified_against_pdf ? "success" : "warning"}
-            icon={scale.verified_against_pdf ? "verified" : "pending"}
-            className="uppercase"
-          >
-            {t(scale.verified_against_pdf ? "scale.verified" : "scale.unverified")}
-          </Badge>
+          <AnimatePresence mode="wait" initial={false}>
+            <m.span
+              key={String(scale.verified_against_pdf)}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: DURATION.micro, ease: EASE.out }}
+            >
+              <Badge
+                tone={scale.verified_against_pdf ? "success" : "warning"}
+                icon={scale.verified_against_pdf ? "verified" : "pending"}
+                className="uppercase"
+              >
+                {t(scale.verified_against_pdf ? "scale.verified" : "scale.unverified")}
+              </Badge>
+            </m.span>
+          </AnimatePresence>
         </div>
         <div className="flex flex-wrap items-center justify-between gap-3">
           <Switch
@@ -138,7 +165,7 @@ export function GradeScaleCard({ scale, latest, onEdit, onToggleVerified, toggli
         rows={scale.entries}
         minWidth={440}
         empty={t("scale.noLetters")}
-        className="[&_tr:has([data-floor])]:bg-warning-container/40"
+        className="[&_tr:has([data-floor])]:bg-warning-container/40 [&_tr:has([data-active])]:bg-primary-fixed/50"
       />
 
       <footer className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-outline-variant/70 px-5 py-3 text-body-sm text-on-surface-variant">
