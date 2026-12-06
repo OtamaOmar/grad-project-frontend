@@ -42,7 +42,9 @@ export function Tabs({ items, value, onChange, label, className }) {
             role="tab"
             data-value={item.value}
             aria-selected={selected}
-            tabIndex={selected ? 0 : -1}
+            tabIndex={
+              selected || (!items.some((i) => i.value === value) && item === items[0]) ? 0 : -1
+            }
             onClick={() => onChange(item.value)}
             className={cn(
               "relative inline-flex items-center gap-2 rounded-md px-3 py-1.5 text-label-md font-semibold whitespace-nowrap transition-colors duration-150",

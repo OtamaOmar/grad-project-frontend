@@ -30,11 +30,28 @@ function useInvalidateGradeScales() {
     ]);
 }
 
+/** The verified switch flips at once and rolls back if the server refuses. */
 export function useUpdateGradeScale() {
+  const queryClient = useQueryClient();
   const invalidate = useInvalidateGradeScales();
   return useMutation({
     mutationFn: ({ id, ...changes }) => gradeScalesApi.update(id, changes),
-    onSuccess: invalidate,
+    onMutate: async ({ id, ...changes }) => {
+      await queryClient.cancelQueries({ queryKey: gradeScalesKeys.all });
+      const previous = queryClient.getQueriesData({ queryKey: gradeScalesKeys.all });
+      queryClient.setQueriesData({ queryKey: [...gradeScalesKeys.all, "list"] }, (data) =>
+        data?.items
+          ? {
+              ...data,
+              items: data.items.map((item) => (item.id === id ? { ...item, ...changes } : item)),
+            }
+          : data,
+      );
+      return { previous };
+    },
+    onError: (_error, _vars, context) =>
+      context?.previous.forEach(([key, data]) => queryClient.setQueryData(key, data)),
+    onSettled: invalidate,
   });
 }
 
