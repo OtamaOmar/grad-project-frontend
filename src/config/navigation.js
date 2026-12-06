@@ -34,14 +34,9 @@ export const NAVIGATION = Object.freeze({
     {
       to: PATHS.coordinator.forecastRuns,
       forecastContext: "term",
-      label: "forecastRuns",
-      icon: "play_circle",
-    },
-    {
-      to: PATHS.coordinator.courseForecasts,
-      forecastContext: "run",
-      label: "courseForecasts",
+      label: "forecast",
       icon: "monitoring",
+      also: [PATHS.coordinator.courseForecasts],
     },
     {
       to: PATHS.coordinator.sections,
@@ -49,8 +44,12 @@ export const NAVIGATION = Object.freeze({
       label: "sections",
       icon: "view_column",
     },
-    { to: PATHS.coordinator.decisions, label: "decisions", icon: "fact_check", end: true },
-    { to: PATHS.coordinator.decisionHistory, label: "history", icon: "history" },
+    {
+      to: PATHS.coordinator.decisions,
+      label: "decisions",
+      icon: "fact_check",
+      also: [PATHS.coordinator.decisionHistory],
+    },
     { to: PATHS.coordinator.rules, label: "rules", icon: "gavel" },
     { to: PATHS.coordinator.studyPlans, label: "studyPlans", icon: "list_alt" },
     { to: PATHS.coordinator.dataGaps, label: "dataGaps", icon: "report" },
@@ -59,7 +58,6 @@ export const NAVIGATION = Object.freeze({
       label: "advisorAssignments",
       icon: "supervisor_account",
     },
-    { to: PATHS.coordinator.explain, label: "explain", icon: "psychology" },
   ],
   [ROLES.STUDENT]: [
     { to: PATHS.student.dashboard, label: "dashboard", icon: "dashboard", end: true },

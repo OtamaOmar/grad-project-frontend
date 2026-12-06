@@ -27,6 +27,8 @@ import {
   downloadForecastCsv,
   useForecastContext,
 } from "./forecastData";
+import { PageTabs } from "./PageTabs";
+import { FORECAST_TABS } from "./pageTabItems";
 
 const PAGE_SIZE = 10;
 const formatHeadcount = (value) =>
@@ -49,6 +51,7 @@ export default function CourseForecastsPage() {
   });
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <PageTabs label="forecastTabs" items={FORECAST_TABS} />
       <PageHeader title={t("courseForecasts")} description={t("courseForecastsIntro")} />
       <Card className="p-4">
         <RunFields context={context} />

@@ -1,4 +1,4 @@
-import { NavLink, useMatch, useSearchParams } from "react-router";
+import { NavLink, useLocation, useMatch, useSearchParams } from "react-router";
 import { useTranslation } from "react-i18next";
 import * as m from "motion/react-m";
 import { Icon } from "@/components/ui";
@@ -14,6 +14,10 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
   const { t } = useTranslation("nav");
   const [query] = useSearchParams();
   const match = useMatch(PATHS.coordinator.forecastRunDetails);
+  const { pathname } = useLocation();
+  // A page that lives under another nav item (a tab of it) keeps that item lit.
+  const lit = (item, isActive) =>
+    isActive || Boolean(item.also?.some((to) => pathname.startsWith(to)));
 
   function destination(item) {
     if (!item.forecastContext) return item.to;
@@ -38,7 +42,7 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
                 className={({ isActive }) =>
                   cn(
                     "pressable flex items-center gap-3 rounded-md px-3 py-2.5 text-label-lg",
-                    isActive
+                    lit(item, isActive)
                       ? "bg-primary-fixed font-semibold text-on-primary-fixed"
                       : "text-on-surface-variant hover:bg-surface-container hover:text-on-surface",
                   )
@@ -71,25 +75,28 @@ export function RoleNav({ items, variant = "tabs", onNavigate }) {
                 )
               }
             >
-              {({ isActive }) => (
-                <>
-                  {t(item.label)}
-                  {/* The underline travels to the new tab instead of blinking between them. */}
-                  {isActive ? (
-                    <m.span
-                      layoutId="role-nav-underline"
-                      aria-hidden="true"
-                      transition={SPRING.indicator}
-                      className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary"
-                    />
-                  ) : (
-                    <span
-                      aria-hidden="true"
-                      className="absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 rounded-full bg-outline-variant transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-x-100"
-                    />
-                  )}
-                </>
-              )}
+              {({ isActive: linkActive }) => {
+                const isActive = lit(item, linkActive);
+                return (
+                  <>
+                    {t(item.label)}
+                    {/* The underline travels to the new tab instead of blinking between them. */}
+                    {isActive ? (
+                      <m.span
+                        layoutId="role-nav-underline"
+                        aria-hidden="true"
+                        transition={SPRING.indicator}
+                        className="absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-primary"
+                      />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-x-0 -bottom-px h-0.5 origin-center scale-x-0 rounded-full bg-outline-variant transition-transform duration-200 ease-[var(--ease-out)] group-hover:scale-x-100"
+                      />
+                    )}
+                  </>
+                );
+              }}
             </NavLink>
           </li>
         ))}

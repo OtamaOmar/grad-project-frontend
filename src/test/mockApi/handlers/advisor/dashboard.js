@@ -24,8 +24,10 @@ export default [
   {
     method: "GET",
     path: "/advisor/dashboard",
-    handler: () => {
+    handler: ({ query }) => {
       const user = requireRole("advisor");
+      const page = Math.max(1, Number(query.page) || 1);
+      const pageSize = Math.min(50, Number(query.page_size) || 10);
       const advisees = adviseeIds(user.id).map(findStudent);
 
       const rows = advisees.map((student) => {
@@ -63,21 +65,25 @@ export default [
           ).length,
         },
         // "Advisee Degree Completion Progress" list.
-        progress: rows.map(({ profile, summary }) => ({
-          student_id: profile.id,
-          university_id: profile.university_id,
-          full_name: profile.full_name,
-          bylaw_code: profile.bylaw_code,
-          credits_passed: summary.credits_passed,
-          graduation_credits: summary.graduation_credits,
-          progress_percent: summary.progress_percent,
-          cgpa: summary.cgpa,
-          standing: summary.standing,
-          standing_status: summary.standing_status,
-        })),
+        progress_page: { page, page_size: pageSize, total: rows.length },
+        progress: rows
+          .slice((page - 1) * pageSize, page * pageSize)
+          .map(({ profile, summary }) => ({
+            student_id: profile.id,
+            university_id: profile.university_id,
+            full_name: profile.full_name,
+            bylaw_code: profile.bylaw_code,
+            credits_passed: summary.credits_passed,
+            graduation_credits: summary.graduation_credits,
+            progress_percent: summary.progress_percent,
+            cgpa: summary.cgpa,
+            standing: summary.standing,
+            standing_status: summary.standing_status,
+          })),
         // Students needing attention: any flag from STUDENT_FLAGS (derive.js).
         attention: rows
           .filter((row) => row.flags.length)
+          .slice(0, 5)
           .map(({ profile, summary, flags }) => ({
             student_id: profile.id,
             university_id: profile.university_id,
