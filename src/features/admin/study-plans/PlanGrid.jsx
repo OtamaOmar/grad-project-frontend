@@ -227,7 +227,7 @@ function TermPanel({ term, gap, onAdd, onEdit, onRemove }) {
  * Template detail: study years as rows, fall and spring side by side (stacked on small
  * screens). Terms whose sheet region was unreadable are shown as "not guessed".
  */
-export function PlanGrid({ plan, onAdd, onEdit, onRemove }) {
+export function PlanGrid({ plan, year: onlyYear = null, onAdd, onEdit, onRemove }) {
   const { t } = useTranslation(["adminStudyPlans", "common"]);
   const gaps = new Map((plan.data_gaps ?? []).map((gap) => [gap.id, gap]));
   const years = [...new Set(plan.terms.map((term) => term.study_year))].sort((a, b) => a - b);
@@ -256,7 +256,9 @@ export function PlanGrid({ plan, onAdd, onEdit, onRemove }) {
     (a, b) => a.study_year - b.study_year || TERM_ORDER[a.term_type] - TERM_ORDER[b.term_type],
   );
 
-  const allYears = [...years, ...new Set(extraTerms.map((term) => term.study_year))];
+  const allYears = [...years, ...new Set(extraTerms.map((term) => term.study_year))].filter(
+    (year) => onlyYear === null || year === onlyYear,
+  );
 
   return (
     <div className="flex flex-col gap-5">

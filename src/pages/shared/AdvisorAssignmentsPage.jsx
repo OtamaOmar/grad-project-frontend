@@ -13,6 +13,7 @@ import {
   Pagination,
   SearchInput,
   Select,
+  Tabs,
 } from "@/components/ui";
 import { useDebouncedValue } from "@/hooks/useDebouncedValue";
 import { useListParams } from "@/hooks/useListParams";
@@ -48,6 +49,7 @@ export default function AdvisorAssignmentsPage() {
     q: q || undefined,
     bylaw_code: params.bylaw_code || undefined,
     unassigned: params.view === "unassigned" ? "true" : undefined,
+    assigned: params.view === "assigned" ? "true" : undefined,
     advisor_id: /^\d+$/.test(params.view) ? Number(params.view) : undefined,
     page: params.page,
     page_size: PAGE_SIZE,
@@ -102,6 +104,11 @@ export default function AdvisorAssignmentsPage() {
     });
 
   const advisorList = advisors.data?.items ?? [];
+  const assignedCount = advisorList.reduce((sum, row) => sum + row.student_count, 0);
+  const unassignedCount = advisors.data?.unassigned_student_count ?? 0;
+  const counts = advisors.isSuccess
+    ? { all: assignedCount + unassignedCount, assigned: assignedCount, unassigned: unassignedCount }
+    : {};
   const advisorName = (row) => row.full_name ?? row.username;
   const columns = [
     {
@@ -222,6 +229,18 @@ export default function AdvisorAssignmentsPage() {
               students.data && t("studentCount", { count: formatNumber(students.data.total) })
             }
           />
+          <div className="px-4 pt-4">
+            <Tabs
+              label={t("assignmentFilter")}
+              value={["all", "assigned", "unassigned"].includes(params.view) ? params.view : ""}
+              onChange={(value) => changeFilter("view", value)}
+              items={[
+                { value: "all", label: t("filterAll"), count: counts.all },
+                { value: "assigned", label: t("filterAssigned"), count: counts.assigned },
+                { value: "unassigned", label: t("filterUnassigned"), count: counts.unassigned },
+              ]}
+            />
+          </div>
           <div className="grid items-end gap-3 p-4 sm:grid-cols-2">
             <SearchInput
               aria-label={t("search")}

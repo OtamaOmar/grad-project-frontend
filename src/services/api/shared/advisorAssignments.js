@@ -8,7 +8,7 @@ export const advisorAssignmentsApi = {
   /** @returns {Promise<{ items: Array<{ id, username, full_name, staff_code, student_count }>, unassigned_student_count: number }>} */
   advisors: () => http.get("/advisor-assignments/advisors"),
   /**
-   * @param {{ q?: string, advisor_id?: number, unassigned?: "true", bylaw_code?: string,
+   * @param {{ q?: string, advisor_id?: number, unassigned?: "true", assigned?: "true", bylaw_code?: string,
    *   sort?: string, page?: number, page_size?: number }} [query]
    */
   students: (query) => http.get("/advisor-assignments/students", { query }),

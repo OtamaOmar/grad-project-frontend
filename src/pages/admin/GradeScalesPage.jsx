@@ -37,6 +37,9 @@ export default function GradeScalesPage() {
   const replaceEntries = useReplaceGradeScaleEntries();
 
   const [editing, setEditing] = useState(null);
+  const [hoverLetter, setHoverLetter] = useState(null);
+  const [pinnedLetter, setPinnedLetter] = useState(null);
+  const activeLetter = hoverLetter ?? pinnedLetter;
 
   const scales = list.data?.items ?? [];
   const latestCohort = Math.max(...scales.map((scale) => scale.effective_from_cohort ?? 0));
@@ -223,12 +226,22 @@ export default function GradeScalesPage() {
               onEdit={() => setEditing(scale)}
               onToggleVerified={(verified) => toggleVerified(scale, verified)}
               toggling={updateScale.isPending && updateScale.variables?.id === scale.id}
+              activeLetter={activeLetter}
+              onActiveLetter={setHoverLetter}
             />
           ))}
         </div>
       )}
 
-      {s && <CutoffComparison summary={s} />}
+      {s && (
+        <CutoffComparison
+          summary={s}
+          activeLetter={activeLetter}
+          pinnedLetter={pinnedLetter}
+          onActiveLetter={setHoverLetter}
+          onPin={setPinnedLetter}
+        />
+      )}
 
       <ModalSlot value={editing}>
         {(editing, open) => (

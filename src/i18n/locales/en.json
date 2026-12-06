@@ -1039,7 +1039,14 @@
       "delta": "{{value}} pts",
       "qpTitle": "Grade points match",
       "qpConsistent": "Each letter has the same grade points in both bylaws (4.00 at most).",
-      "qpDiffers": "Some letters have different grade points in the two bylaws."
+      "qpDiffers": "Some letters have different grade points in the two bylaws.",
+      "metric": "Compare by",
+      "metricMin": "Lowest score",
+      "metricPoints": "Grade points",
+      "changedOnly": "Only letters that changed",
+      "noChanges": "Every letter is the same in both bylaws.",
+      "unpin": "Unpin {{letter}}",
+      "deltaPoints": "{{value}} pts"
     },
     "empty": {
       "title": "No grade scales saved",
@@ -1555,7 +1562,9 @@
       "creditsUnknown": "{{value}} elective slots hold courses with different credits, so they are not in the totals.",
       "gapTitle": "Data gap #{{id}}: not guessed",
       "gapSource": "Source: {{source}}",
-      "source": "Source: {{source}}"
+      "source": "Source: {{source}}",
+      "years": "Study year",
+      "allYears": "All years"
     },
     "yearN": "Year {{n}}",
     "yearCredits": "{{value}} credit hours",
@@ -1634,7 +1643,15 @@
       "removed": "{{name}} was removed from the plan."
     },
     "policyTitle": "What admins can do here",
-    "policyBody": "Templates are the starting data for demand forecasts. Coordinators still decide which sections to open and set the timetable."
+    "policyBody": "Templates are the starting data for demand forecasts. Coordinators still decide which sections to open and set the timetable.",
+    "switcher": {
+      "title": "Switch study plan",
+      "hint": "{{value}} official sheets. Plan {{position}} is open below.",
+      "bylaw": "Bylaw",
+      "track": "Track",
+      "english": "English path",
+      "math": "Math path"
+    }
   },
   "adminTerms": {
     "eyebrow": [
@@ -2389,7 +2406,11 @@
     "selectStudent": "Select {{id}}",
     "assigned": "Done: {{added}} added, {{moved}} moved.",
     "removed": "{{count}} removed from their advisor.",
-    "noStudents": "No students match these filters."
+    "noStudents": "No students match these filters.",
+    "assignmentFilter": "Filter by assignment",
+    "filterAll": "All",
+    "filterAssigned": "Assigned",
+    "filterUnassigned": "Unassigned"
   },
   "auth": {
     "signInTitle": "Sign in",

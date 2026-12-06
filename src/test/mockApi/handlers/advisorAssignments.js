@@ -61,7 +61,8 @@ export default [
         .filter(
           (row) =>
             (!query?.advisor_id || row.advisor_id === Number(query.advisor_id)) &&
-            (query?.unassigned !== "true" || row.advisor_id === null),
+            (query?.unassigned !== "true" || row.advisor_id === null) &&
+            (query?.assigned !== "true" || row.advisor_id !== null),
         );
       return listResponse(rows, query, {
         searchFields: ["university_id", "student_name"],
