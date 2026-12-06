@@ -19,11 +19,9 @@ import { appUsers } from "@/test/mockApi/data/people";
 import { academicTerms, PLANNING_TERM_ID } from "@/test/mockApi/data/reference";
 import { setSessionUser } from "@/test/mockApi/session";
 import { coordinatorRoutes } from "@/routes/coordinatorRoutes";
-import { listRunCourses } from "@/services/api/coordinator/forecastRuns";
 import { listStudyPlanBaseline } from "@/services/api/coordinator/studyPlans";
 
 configure({ asyncUtilTimeout: 5000 });
-const runId = "7c9e6679-7425-40de-944b-e07fc1f90ae7";
 
 function open(path) {
   const client = new QueryClient({
@@ -161,16 +159,5 @@ describe("Coordinator management routes", { timeout: 16000 }, () => {
     expect(within(table).queryByText("منخفضة")).toBeNull();
     fireEvent.click(within(table).getAllByRole("button", { name: "عرض التفاصيل" })[0]);
     await within(await screen.findByRole("dialog")).findByText("الأثر على التوقع");
-  });
-
-  it("shows the explanation page as not connected until the AI service exists", async () => {
-    const rows = await listRunCourses(runId, { page_size: 100 });
-    const row = rows.items[0];
-    open(
-      `/coordinator/explain?termId=${row.academic_term_id}&runId=${runId}&courseId=${row.course_id}`,
-    );
-    await screen.findByRole("heading", { name: "Logs & Forecast Explanations" });
-    // POST /explanations waits for the FastAPI service, so asking is switched off.
-    await waitFor(() => expect(screen.getByRole("textbox").disabled).toBe(true));
   });
 });

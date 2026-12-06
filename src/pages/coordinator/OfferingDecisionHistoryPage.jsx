@@ -27,6 +27,8 @@ import {
   ManagementSearch,
   RecordDetails,
 } from "./ManagementControls";
+import { PageTabs } from "./PageTabs";
+import { DECISION_TABS } from "./pageTabItems";
 
 const paths = PATHS.coordinator;
 
@@ -104,6 +106,7 @@ export default function OfferingDecisionHistoryPage() {
   ];
   return (
     <div className="flex min-w-0 flex-col gap-6">
+      <PageTabs label="decisionTabs" items={DECISION_TABS} />
       <PageHeader
         title={t("historyTitle")}
         description={t("historyIntro")}

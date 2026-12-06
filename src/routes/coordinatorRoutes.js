@@ -28,5 +28,4 @@ export const coordinatorRoutes = [
     path: p.advisorAssignments,
     ...lazyPage(() => import("@/pages/shared/AdvisorAssignmentsPage")),
   },
-  { path: p.explain, ...lazyPage(() => import("@/pages/coordinator/AiExplanationPage")) },
 ];

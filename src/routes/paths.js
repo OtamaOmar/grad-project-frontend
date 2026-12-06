@@ -43,7 +43,6 @@ export const PATHS = Object.freeze({
     rules: "/coordinator/rules",
     studyPlans: "/coordinator/study-plans",
     dataGaps: "/coordinator/data-gaps",
-    explain: "/coordinator/explain",
     advisorAssignments: "/coordinator/advisor-assignments",
   },
 
